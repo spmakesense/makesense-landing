@@ -1,0 +1,68 @@
+{
+  "cycles": [
+    {
+      "version": "1.3.1",
+      "date": "2026-06-16",
+      "lessons": [
+        "Resolved this cycle: esek za'ir governing section was cited as Income Tax Ordinance section 17א; corrected to section 87ב (added by Amendment 277). The surrounding facts (30% normative deduction, 25% related-party cap, shared osek-patur ceiling) were already correct.",
+        "Resolved this cycle: 2026 BL self-employed advance figures were stale (min 187, max 7,850, income floor 2,065); corrected to min 265, max 8,550, floor 3,442 per BTL circular 1502. Note: kolzchut pages still showed the prior-year values during review, so verify BL advance figures against the official annual BTL circular, not kolzchut.",
+        "Resolved this cycle: the mkdamot deadline was mis-stated as 'bi-monthly filers: 19th'. The 19th is actually the online-payment extension (standard due date is the 15th for all filers; paying via the Tax Authority website extends to the 19th, 18:30; bi-monthly requires prior approval). Fixed in SKILL body and deadline-calendar.md table.",
+        "Resolved this cycle: deadline-calendar.md omitted the BL direct-debit (horaat keva) extension to the 22nd that the SKILL body had; added it so the alert-setup reference matches the body.",
+        "Expert MINOR deferred (in scope, informational): osek patur threshold-crossing guidance (Step 5 / Example 2) should add the nuance that crossing the ceiling makes the dealer retroactively liable for VAT on the excess turnover for that year, not only prospectively. Next cycle: add a one-line note to Step 5."
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-07-26",
+      "lessons": [
+        "CRITICAL FIX, time-sensitive: the invoice allocation-number (מספר הקצאה) threshold dropped to 5,000 NIS before VAT on 1 June 2026, but the skill still presented 10,000 as current and 5,000 as a future change, in six places across three files including the conversion checklist a freelancer follows the day they register. Following it would mean issuing a 7,000 NIS invoice with no allocation number, and the CLIENT permanently loses the input-VAT deduction. Verified against Grant Thornton and Stark CPA coverage of the Tax Authority rollout.",
+        "RESOLVED the carried-forward osek-patur crossing item, in two parts, both quoted verbatim from kolzchut: the duty to notify is triggered by the PROJECTION that year-end income will exceed the ceiling ('ברגע שצופים שההכנסות עד סוף השנה יעברו אות התקרה'), not by receiving the money; and input VAT on expenses incurred while still osek patur can NEVER be reclaimed after converting ('אי אפשר לדרוש רטרואקטיבית קיזוז מע\"מ...אלא רק על הוצאות שייווצרו מרגע הפיכתו לעוסק מורשה'). Deliberately did NOT state a notification deadline in days or a penalty figure: practitioner sites assert them but they are not in the regulations, which impose only the annual 31 January turnover declaration.",
+        "FIXED an internal contradiction the expert caught: the alert table classified a freelancer by year-to-date PERCENTAGE while the crossing rule keys off the PROJECTION. Someone at 95,000 in July looked 'informational' under the bands while their projection was already far past the ceiling. The projection is now the primary trigger and the bands are secondary context.",
+        "FIXED wrong causality on Bituach Leumi. The skill said 'Bituach Leumi payments may increase' as a consequence of converting to osek murshe. BL is driven by income, not VAT status. What actually matters, and was missing, is the duty to file a revised income declaration with BL and a בקשה לשינוי מקדמות with the Tax Authority when income jumps, otherwise the year ends in a debt with linkage.",
+        "REMOVED an unsourced indexation mechanism. The skill said the osek patur ceiling is 'CPI-indexed'. No primary source publishes a CPI-linkage formula; the statute sets a base figure (120,000) and empowers the Finance Minister to raise it. Now described as updated periodically by order.",
+        "Broadened the esek za'ir citation from section 87ב to sections 87ב-87ז.",
+        "PROCESS, fourth occurrence in this batch: the first pass of this cycle removed the CPI claim from ONE sentence and left it standing three more times in English, twice in Hebrew and once in evidence.json, and never propagated the 87ב-87ז broadening to evidence.json. Both reviewers caught it. The discipline that works is mechanical: after any figure or rule change, grep the OLD value across the whole folder INCLUDING evidence.json and metadata.json, and require zero unqualified hits before running the panel.",
+        "VERIFIED AND KEPT (do not re-litigate): the skill uses the esek za'ir 25% correctly as an ELIGIBILITY DISQUALIFIER (no more than 25% of revenue from a related party or former employer), not as a deduction rate. A research subagent asserted it was a skill error; reading the actual text refuted that.",
+        "VERIFIED AND KEPT: the deadline split by authority is correct. Tax Authority mkdamot are due the 15th, extended to the 19th if paid online by 18:30; Bituach Leumi is due the 15th with direct-debit payers debited on the 22nd. A previous cycle fixed this and it held.",
+        "CARRY: the monthly-vs-bi-monthly VAT filing threshold is referenced five times without ever being quantified, so an agent cannot classify a user. Two sources disagreed on the current figure (1,725,000 vs 1,775,000), so nothing was written this cycle. Resolve against a primary source and state it once.",
+        "CARRY: the Form 1301 annual-report deadlines (31 May paper / 30 June online) are asserted flatly in five places but the evidence entry is marked confidence 'medium' with a fetch_note saying it could not be source-verified this cycle. The Tax Authority service page 403s to automated fetch and the kolzchut annual-report page does not carry the dates in fetchable text. Re-anchor to a primary source.",
+        "CARRY: the expert argues turnover above the ceiling is VAT-bearing for that year, so a crossing freelancer should hold an 18% reserve on everything invoiced after the projection shows a crossing. Kolzchut supports prospective liability from reclassification; a practitioner site asserts VAT on the excess. The sources conflict, so nothing was asserted. Resolve before the next release, because it is the most expensive fact for this user.",
+        "CARRY: the skill never states the MECHANISM for notifying the Tax Authority (change-of-classification at the VAT station for an existing osek number, what to bring, that it can be started online, and that the user must keep issuing kabalot until it is approved). Withholding an unsourced deadline is right; withholding the mechanism is not.",
+        "CARRY: keren hishtalmut for the self-employed is omitted entirely while pension gets four paragraphs, even though its deadline is the same 31 December the skill already alerts on.",
+        "CARRY: the esek za'ir block sits inside the crossing section, which obscures that it is an income-tax reporting election and not a VAT status. It also presents the 30% normative deduction only as a benefit, when a freelancer whose real expenses exceed 30% of turnover is worse off.",
+        "CARRY: references/deadline-calendar.md has no pension section even though the SKILL body treats the 31 December pension deadlines as a first-class alert, and the reference file is what the skill tells the agent to consult when setting up alerts."
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-08-27",
+      "lessons": [
+        "The same rule was stated three times in one skill and only one of the three was right. Grep every occurrence of a staged threshold across BOTH language files and the Gotchas before deciding the skill is consistent; the correct copy in the Gotchas is what hid the wrong copy in the body.",
+        "A self-contradicting sentence (\"the threshold is 5,000, and from June 2026 it drops to 5,000\") reads as fluent and survives review. Any sentence where a value appears on both sides of a \"drops to\" deserves a second look.",
+        "A staged threshold needs the issue-date rule stated next to it, not just the current number. Without it, an agent tests a March 2026 invoice against the June 2026 threshold and reports a defect that does not exist.",
+        "Four sibling skills in the same repo carried the correct ladder. Cross-checking the catalogue is cheaper than re-fetching gov.il and it also proves the corrected value is the one the rest of the catalogue already agrees on."
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-10-19",
+      "lessons": [
+        "RESOLVED CARRY (1.4.0): monthly vs bi-monthly VAT threshold now stated once: 1,775,000 NIS, gov.il new-dealer guide + VAT Law s.67(א2) note; re-indexed each 1 September (s.126(ד)). No post-1.9.2026 figure found on 2026-10-19; re-check next cycle.",
+        "RESOLVED CARRY (1.4.0): Form 1301 tax-year-2025 dates re-anchored by browser render of gov.il: 29.5.2026 non-online, 30.6.2026 online. The skill had said 31 May. Tax-year-2026 dates not published; add them when the Tax Authority publishes.",
+        "RESOLVED CARRY (1.4.0): osek patur reclassification mechanism = regional VAT office, before the crossing payment (Kol Zchut).",
+        "RESOLVED CARRY (1.4.0): keren hishtalmut for the self-employed added (4.5% of 293,397 = 13,203; 20,566 exempt-gains cap) and a pension/hishtalmut section added to deadline-calendar.md.",
+        "RESOLVED CARRY (1.4.0): esek za'ir reframed as an income-tax status, its 30% downside stated, and moved out of the 'alternative to converting' framing.",
+        "STILL OPEN (3rd cycle, CARRY-STALE next time): whether VAT is owed on turnover above the osek patur ceiling before reclassification. No primary source settles it; the skill now tells the agent not to say there is no exposure and to flag it for the accountant. Next cycle: read VAT Law s.31/s.1 definitions and Tax Authority guidance, or move to Out of scope explicitly.",
+        "REVERSED a 1.4.0 lesson: the osek patur ceiling IS CPI-indexed by statute every 1 January (VAT Law s.126(א)), unless set by order in the preceding six months (s.126(ג)). 1.4.0 removed it as unsourced; the statute was never opened. Open the statute before removing a mechanism.",
+        "REMOVED unsupported attributions: 'Amendment 277' for esek za'ir (Wikisource tags the chapter to the 2023 Economic Efficiency Law) and 'BTL circular 1502'. Both sat in the skill for several cycles because the figures next to them were right.",
+        "Allocation-number 2024 row: no primary source for a 5 May 2024 start date was found; the row now reads '2024 (pilot year)' per the API spec section 1.2. If a primary source for 5 May 2024 turns up, restore it.",
+        "Bituach Leumi self-employed due date: the '15th of each month' claim had no source (Kol Zchut defers to BL's payment schedule). Now 'per the user's BL payment sheet'. Next cycle: anchor the day to a btl.gov.il page.",
+        "Projection rule took three arithmetic rounds: r1 double counted contracts, the r2 fix dropped the run rate for any month with a retainer, the r3 fix discarded one-off projects. The final rule: run rate on recurring income, per month max(contracted, run rate), one-offs added on top, user facts override. Lesson: a projection rule needs adversarial cases for retainers, one-offs (past and future) and mid-year openings before it ships.",
+        "Proration of the osek patur ceiling for a mid-year opening is unverified; the skill says so. Resolve from a primary source next cycle.",
+        "Deferred (expert minor, word cap): Cash Reduction Law limits on accepting cash settlements of a 90+ debt; point to the Tax Authority new-dealer guide chapter without stating a figure.",
+        "Word cap: SKILL.md body is at ~4,970/5,000 words. The next cycle must move content (e.g. Step 6 package or the reg. 13 list) to references/ before adding anything.",
+        "Process: three of the expert's 1.7.0 findings (reg. 13 group instruction, s.49 VAT on unpaid invoices, withholding at source) were core coverage that six earlier cycles never raised, because no cycle ran the aggregator sweep against Kol Zchut's osek patur page in full. The FAQ answers on that page are collapsed; render with textContent, not innerText."
+      ]
+    }
+  ]
+}
