@@ -373,6 +373,33 @@ html #ed-fab:hover{opacity:1}
 .mfoot b{color:var(--navy)}
 .cval .taxline .tv{font-size:40px}
 
+/* sync + tooltip */
+.cnw{display:flex;align-items:center;gap:8px;min-width:0}
+.cnw .cname{flex:1}
+.cinfo{flex:none;width:26px;height:26px;border-radius:13px;background:var(--teal-l);color:var(--teal-t);font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;font-style:italic;cursor:help}
+.crow[data-key]:hover{background:#f4f8fe}
+.chint{font-size:18px;font-weight:500;color:#7d89a8}
+.subtip{position:absolute;z-index:40;width:620px;background:#fff;border-radius:22px;padding:22px 26px;box-shadow:0 24px 60px rgba(11,42,111,.28);border-top:8px solid var(--teal);direction:rtl;pointer-events:none;animation:rise .2s ease-out both}
+.subtip .stt{font-family:'Karantina',sans-serif;font-size:46px;font-weight:700;color:var(--blue);line-height:1}
+.subtip .sts{font-size:18px;color:#7d89a8;margin-bottom:10px}
+.subtip .str{display:grid;grid-template-columns:1fr 110px 56px 130px;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.subtip .stn{font-size:22px;color:var(--ink)}
+.subtip .stb{height:10px;background:#e8eef8;border-radius:5px;overflow:hidden;display:flex;direction:rtl}
+.subtip .stb i{display:block;height:100%;background:linear-gradient(to left,var(--blue),var(--teal))}
+.subtip .stp{font-size:20px;color:var(--teal-t);font-weight:700;text-align:center}
+.subtip .stv{font-size:22px;font-weight:700;color:var(--navy);direction:ltr;text-align:left}
+.subtip .str.tot{border-bottom:0;border-top:2px solid var(--navy);margin-top:4px}
+.subtip .str.tot .stn{font-weight:800}
+.minputs .mro{font-family:'Karantina',sans-serif;font-size:44px;font-weight:700;color:var(--navy);background:#eef3fc;border-radius:12px;padding:4px 16px;direction:ltr;text-align:right;line-height:1.1}
+.msync{font-size:16px;font-weight:700;color:var(--teal-t);background:var(--teal-l);border-radius:20px;padding:2px 10px;margin-right:6px}
+.tin{width:100%;font-family:'Heebo',Arial,sans-serif;font-size:30px;font-weight:700;color:var(--blue);border:2px solid var(--blue);border-radius:10px;padding:2px 10px;background:#f2f6fd;text-align:right;outline:none}
+.mpwrap{display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end}
+.mpwrap input{width:90px;font-family:'Heebo',Arial,sans-serif;font-size:26px;font-weight:700;border:2px solid var(--line) !important;border-radius:10px;padding:4px 8px;text-align:center;color:var(--ink);outline:none;background:#fff}
+.mpwrap input:focus{border-color:var(--blue) !important}
+.mpwrap span{font-size:24px;font-weight:700;color:var(--teal-t)}
+.mstable .mvalc{font-size:26px;font-weight:700;color:var(--navy);direction:ltr;text-align:left}
+table.t td:first-child,table.t th{white-space:nowrap}
+
 
 /* ===== BRAIN DECK · EDIT MODE UI v2 (additive) ===== */
 #ed-fab{position:fixed;bottom:24px;right:24px;z-index:9998;background:linear-gradient(135deg,#5f3698,#8f4fd7);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:50px;padding:13px 24px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 14px 40px rgba(143,79,215,.45);font-family:'Futurism',sans-serif;transition:transform .15s;}
@@ -440,7 +467,7 @@ body.ed-on .ed-img,body.ed-on .ed-blur,body.ed-on .ed-shape,body.ed-on .ed-textb
 <div class="cside">
 <div class="card cland">
 <p class="clab">עלות הקרקע</p>
-<div class="cinput"><span>₪</span><input id="landCost" class="num" type="text" inputmode="numeric" value="700,000" aria-label="עלות הקרקע בשקלים"></div>
+<div class="cinput"><span>₪</span><input id="landCost" class="num" type="text" inputmode="numeric" value="700,000" aria-label="עלות הקרקע בשקלים" data-bind="land"></div>
 <div class="taxline"><p>מס רכישה (6%)</p><p class="tv" id="taxGross">42,000 ₪</p></div>
 <label class="credit"><input id="permitCredit" type="checkbox"><span>זיכוי 1% אם הוצא היתר תוך 24 חודשים</span></label>
 <div class="taxline cr"><p>זיכוי</p><p class="tv" id="taxCredit">0 ₪</p></div>
@@ -449,19 +476,19 @@ body.ed-on .ed-img,body.ed-on .ed-blur,body.ed-on .ed-shape,body.ed-on .ed-textb
 <div class="ctotal"><p>סה״כ עלות הפרויקט</p><p class="tt" id="calcTotal">2,887,000 ₪</p><p class="ts">קרקע + מס רכישה + כל העלויות הנלוות</p></div>
 </div>
 <div class="card ctable">
-<div class="chead"><p>עלויות נלוות</p><p>סכום (₪)</p></div>
-<div id="costRows"><div class="crow"><input class="cname" type="text" value="היטלי פיתוח" aria-label="שם הסעיף"><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="200,000" aria-label="סכום בשקלים"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div><div class="crow"><input class="cname" type="text" value="תכנון, אדריכל ואגרות היתר" aria-label="שם הסעיף"><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="120,000" aria-label="סכום בשקלים"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div><div class="crow"><input class="cname" type="text" value="בניית הבית" aria-label="שם הסעיף"><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="1,500,000" aria-label="סכום בשקלים"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div><div class="crow"><input class="cname" type="text" value="עבודות חוץ: גינה, גדר, חניה" aria-label="שם הסעיף"><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="150,000" aria-label="סכום בשקלים"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div><div class="crow"><input class="cname" type="text" value="עו״ד, שמאי ועמלות" aria-label="שם הסעיף"><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="25,000" aria-label="סכום בשקלים"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div><div class="crow"><input class="cname" type="text" value="רזרבה לבלת״מ" aria-label="שם הסעיף"><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="150,000" aria-label="סכום בשקלים"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div></div>
+<div class="chead"><p>עלויות נלוות <span class="chint">· מעבר עם העכבר על סעיף מציג פירוט</span></p><p>סכום (₪)</p></div>
+<div id="costRows"><div class="crow" data-key="levies"><div class="cnw"><input class="cname" type="text" value="היטלי פיתוח" aria-label="שם הסעיף"><span class="cinfo" title="מעבר עם העכבר לפירוט">i</span></div><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="200,000" aria-label="סכום בשקלים" data-bind="c_levies"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div><div class="crow" data-key="planning"><div class="cnw"><input class="cname" type="text" value="תכנון, אדריכל ואגרות היתר" aria-label="שם הסעיף"><span class="cinfo" title="מעבר עם העכבר לפירוט">i</span></div><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="120,000" aria-label="סכום בשקלים" data-bind="c_planning"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div><div class="crow" data-key="build"><div class="cnw"><input class="cname" type="text" value="בניית הבית" aria-label="שם הסעיף"><span class="cinfo" title="מעבר עם העכבר לפירוט">i</span></div><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="1,500,000" aria-label="סכום בשקלים" data-bind="c_build"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div><div class="crow" data-key="exterior"><div class="cnw"><input class="cname" type="text" value="עבודות חוץ: גינה, גדר, חניה" aria-label="שם הסעיף"><span class="cinfo" title="מעבר עם העכבר לפירוט">i</span></div><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="150,000" aria-label="סכום בשקלים" data-bind="c_exterior"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div><div class="crow" data-key="legal"><div class="cnw"><input class="cname" type="text" value="עו״ד, שמאי ועמלות" aria-label="שם הסעיף"><span class="cinfo" title="מעבר עם העכבר לפירוט">i</span></div><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="25,000" aria-label="סכום בשקלים" data-bind="c_legal"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div><div class="crow" data-key="reserve"><div class="cnw"><input class="cname" type="text" value="רזרבה לבלת״מ" aria-label="שם הסעיף"><span class="cinfo" title="מעבר עם העכבר לפירוט">i</span></div><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="150,000" aria-label="סכום בשקלים" data-bind="c_reserve"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button></div></div>
 <button class="cadd" id="addRow" type="button">+ הוספת שורה</button>
 </div>
 </div><svg class="corner cr" viewBox="0 0 120 200" aria-hidden="true"><polygon points="0,90 60,60 120,90 120,200 0,200" fill="#0d4fc0"/><polygon points="0,90 60,60 60,200 0,200" fill="#1a6be0"/><polygon points="40,150 90,125 120,140 120,200 40,200" fill="#1fb3c6"/><polygon points="60,40 120,10 120,60 60,90" fill="#c9d1e3" opacity=".7"/></svg><svg class="corner cl" viewBox="0 0 120 200" aria-hidden="true"><polygon points="120,90 60,60 0,90 0,200 120,200" fill="#0d4fc0"/><polygon points="120,90 60,60 60,200 120,200" fill="#1a6be0"/><polygon points="80,150 30,125 0,140 0,200 80,200" fill="#1fb3c6"/><polygon points="60,40 0,10 0,60 60,90" fill="#c9d1e3" opacity=".7"/></svg><div class="foot"><div class="fbrand"><div class="flogo" role="img" aria-label="MAKE SENSE"></div><p>שיראל פרגר – יועץ משכנתאות | MAKESENSE</p></div><p class="sign">איתכם לכל הדרך, שיראל.</p><div class="fassoc"><div class="fass" role="img" aria-label="חבר בהתאחדות יועצי המשכנתאות"></div><p class="pg">5 / 23</p></div></div></section>
 <section class="slide light calc" id="s6"><div class="head"><div class="hrow"><p class="badge"><span class="bn">04</span>איך גוזרים את גובה המשכנתא</p><div class="track"><span class="tk cur"><b>1</b>תכנון</span><span class="tk "><b>2</b>קרקע</span><span class="tk "><b>3</b>היתר</span><span class="tk "><b>4</b>בנייה</span><span class="tk "><b>5</b>טופס 4</span></div></div><h2>כמה הבנק יממן? שלושה צעדים</h2></div>
 <div class="mwrap">
 <div class="card minputs">
-<div class="mfield"><label for="mLand">שווי קרקע + פיתוח (לפי שמאי)</label><div class="cinput sm"><span>₪</span><input id="mLand" class="num" type="text" inputmode="numeric" value="900,000"></div></div>
-<div class="mfield"><label for="mBuild">עלות בנייה צפויה</label><div class="cinput sm"><span>₪</span><input id="mBuild" class="num" type="text" inputmode="numeric" value="1,700,000"></div><p class="mhint">הנמוך מבין הצעת הקבלן להערכת השמאי</p></div>
+<div class="mfield"><label>קרקע + היטלי פיתוח <span class="msync">מסונכרן</span></label><p class="mro" id="mLandShow">900,000 ₪</p></div>
+<div class="mfield"><label for="mBuild">עלות הבנייה <span class="msync">מסונכרן עם טבלת העלויות</span></label><div class="cinput sm"><span>₪</span><input id="mBuild" class="num" type="text" inputmode="numeric" value="1,500,000" data-bind="c_build"></div><p class="mhint">הנמוך מבין הצעת הקבלן להערכת השמאי</p></div>
 <div class="mfield"><label for="mLtv">סוג הלווה</label><select id="mLtv"><option value="75">דירה יחידה · עד 75%</option><option value="70" selected>משפר דיור · עד 70%</option><option value="50">נכס נוסף · עד 50%</option><option value="60">מדיניות בנק לבנייה · 60%</option></select></div>
-<div class="mfield"><label for="mIncome">הכנסה נטו חודשית (כל הלווים)</label><div class="cinput sm"><span>₪</span><input id="mIncome" class="num" type="text" inputmode="numeric" value="25,000"></div></div>
-<div class="mfield"><label for="mLandLoan">משכנתא שכבר נלקחה לקרקע</label><div class="cinput sm"><span>₪</span><input id="mLandLoan" class="num" type="text" inputmode="numeric" value="630,000"></div></div>
+<div class="mfield"><label for="mIncome">הכנסה נטו חודשית (כל הלווים)</label><div class="cinput sm"><span>₪</span><input id="mIncome" class="num" type="text" inputmode="numeric" value="25,000" data-bind="income"></div></div>
+<div class="mfield"><label>משכנתא לקרקע <span class="msync">מחושב: עד 70%, לא יותר ממחיר הקרקע</span></label><p class="mro" id="mLandLoanShow">630,000 ₪</p></div>
 </div>
 <div class="msteps">
 <div class="mstep"><p class="msn">1</p><div class="msb"><p class="mst">שווי הנכס הגמור</p><p class="msf">קרקע ופיתוח + עלות בנייה</p></div><p class="msv" id="mValue">2,600,000 ₪</p></div>
@@ -498,13 +525,13 @@ body.ed-on .ed-img,body.ed-on .ed-blur,body.ed-on .ed-shape,body.ed-on .ed-textb
 <p>הבנק מממן עד 70% מעלות הקרקע וההיטלים. את <b>ההיטלים</b> משלמים מההון העצמי <b>לפני</b> שהבנק מעביר את ההלוואה.</p>
 <div class="callout soft"><p>כשההיטלים גבוהים, ההון העצמי נקבע לפיהם ולא לפי ה-30%.</p></div>
 </div>
-<table class="t in" style="--i:1;flex:1.25">
-<tr class="h"><th>באלפי ₪</th><th>היטלים נמוכים</th><th>היטלים גבוהים</th></tr>
-<tr><td>מחיר הקרקע</td><td>700</td><td>700</td></tr>
-<tr><td>היטלי פיתוח</td><td>200</td><td>570</td></tr>
-<tr class="sh"><td>עלות מוכרת</td><td>900</td><td>1,270</td></tr>
-<tr><td>משכנתא בפועל</td><td>630</td><td>700</td></tr>
-<tr class="am"><td><b>הון עצמי לקרקע</b></td><td><b>270</b></td><td><b>570</b></td></tr>
+<table class="t in" style="--i:1;flex:1.3">
+<tr class="h"><th>₪</th><th>הפרויקט שלכם</th><th>תרחיש: היטלים גבוהים</th></tr>
+<tr><td>מחיר הקרקע</td><td id="l8Land1">700,000</td><td id="l8Land2">700,000</td></tr>
+<tr><td>היטלי פיתוח</td><td id="l8Lev1">200,000</td><td><input class="tin num" type="text" inputmode="numeric" value="570,000" data-bind="levHigh" aria-label="היטלים בתרחיש"></td></tr>
+<tr class="sh"><td>עלות מוכרת</td><td id="l8Cost1">900,000</td><td id="l8Cost2">1,270,000</td></tr>
+<tr><td>משכנתא בפועל</td><td id="l8Loan1">630,000</td><td id="l8Loan2">700,000</td></tr>
+<tr class="am"><td><b>הון עצמי לקרקע</b></td><td id="l8Eq1">270,000</td><td id="l8Eq2">570,000</td></tr>
 </table>
 </div><svg class="corner cr" viewBox="0 0 120 200" aria-hidden="true"><polygon points="0,90 60,60 120,90 120,200 0,200" fill="#0d4fc0"/><polygon points="0,90 60,60 60,200 0,200" fill="#1a6be0"/><polygon points="40,150 90,125 120,140 120,200 40,200" fill="#1fb3c6"/><polygon points="60,40 120,10 120,60 60,90" fill="#c9d1e3" opacity=".7"/></svg><svg class="corner cl" viewBox="0 0 120 200" aria-hidden="true"><polygon points="120,90 60,60 0,90 0,200 120,200" fill="#0d4fc0"/><polygon points="120,90 60,60 60,200 120,200" fill="#1a6be0"/><polygon points="80,150 30,125 0,140 0,200 80,200" fill="#1fb3c6"/><polygon points="60,40 0,10 0,60 60,90" fill="#c9d1e3" opacity=".7"/></svg><div class="foot"><div class="fbrand"><div class="flogo" role="img" aria-label="MAKE SENSE"></div><p>שיראל פרגר – יועץ משכנתאות | MAKESENSE</p></div><p class="sign">איתכם לכל הדרך, שיראל.</p><div class="fassoc"><div class="fass" role="img" aria-label="חבר בהתאחדות יועצי המשכנתאות"></div><p class="pg">9 / 23</p></div></div></section>
 <section class="slide dark" id="s10"><div class="head"><div class="hrow"><p class="badge"><span class="bn">08</span>תחנה 2 · קרקע</p><div class="track"><span class="tk done"><b>1</b>תכנון</span><span class="tk cur"><b>2</b>קרקע</span><span class="tk "><b>3</b>היתר</span><span class="tk "><b>4</b>בנייה</span><span class="tk "><b>5</b>טופס 4</span></div></div><h2>שובר רמ״י: 90 יום, והשעון כבר רץ</h2></div>
@@ -531,9 +558,9 @@ body.ed-on .ed-img,body.ed-on .ed-blur,body.ed-on .ed-shape,body.ed-on .ed-textb
 <section class="slide light calc" id="s13"><div class="head"><div class="hrow"><p class="badge"><span class="bn">11</span>תחנה 4 · בנייה</p><div class="track"><span class="tk done"><b>1</b>תכנון</span><span class="tk done"><b>2</b>קרקע</span><span class="tk done"><b>3</b>היתר</span><span class="tk cur"><b>4</b>בנייה</span><span class="tk "><b>5</b>טופס 4</span></div></div><h2>שחרור הכסף לפי אבני דרך</h2></div>
 <div class="mmeth"><p class="mml">3 שיטות שחרור, לפי הבנק:</p><p class="mmc on2">לפי שווי בשמאות בכל שלב</p><p class="mmc">אחוזים קבועים מראש</p><p class="mmc">החזר לפי קבלות</p></div>
 <div class="card mstable">
-<div class="mhead"><p>אבן דרך</p><p>שווי לפי שמאי (₪)</p><p>% מהשווי הסופי</p><p>משכנתא מצטברת</p><p>שחרור בשלב</p><p></p></div>
-<div id="msRows"><div class="mrow"><input class="mname" type="text" value="היתר / מצב קיים" aria-label="אבן דרך"><input class="mval num" type="text" inputmode="numeric" value="900,000" aria-label="שווי לפי שמאי"><p class="mpct">0%</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div><div class="mrow"><input class="mname" type="text" value="גמר יסודות" aria-label="אבן דרך"><input class="mval num" type="text" inputmode="numeric" value="1,100,000" aria-label="שווי לפי שמאי"><p class="mpct">0%</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div><div class="mrow"><input class="mname" type="text" value="גמר שלד" aria-label="אבן דרך"><input class="mval num" type="text" inputmode="numeric" value="1,650,000" aria-label="שווי לפי שמאי"><p class="mpct">0%</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div><div class="mrow"><input class="mname" type="text" value="טיח פנים" aria-label="אבן דרך"><input class="mval num" type="text" inputmode="numeric" value="2,000,000" aria-label="שווי לפי שמאי"><p class="mpct">0%</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div><div class="mrow"><input class="mname" type="text" value="ריצוף וטיח חוץ" aria-label="אבן דרך"><input class="mval num" type="text" inputmode="numeric" value="2,300,000" aria-label="שווי לפי שמאי"><p class="mpct">0%</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div><div class="mrow"><input class="mname" type="text" value="גמר בנייה וטופס 4" aria-label="אבן דרך"><input class="mval num" type="text" inputmode="numeric" value="2,600,000" aria-label="שווי לפי שמאי"><p class="mpct">0%</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div></div>
-<div class="mfoot"><button class="cadd" id="addMs" type="button">+ הוספת שלב</button><p>משכנתא מאושרת <b id="msLoan">1,820,000 ₪</b> · כבר נלקח לקרקע <b id="msLand">630,000 ₪</b></p></div>
+<div class="mhead"><p>אבן דרך</p><p>התקדמות בנייה</p><p>שווי לפי שמאי (₪)</p><p>משכנתא מצטברת</p><p>שחרור בשלב</p><p></p></div>
+<div id="msRows"><div class="mrow"><input class="mname" type="text" value="היתר / מצב קיים" aria-label="אבן דרך"><div class="mpwrap"><input class="mpin num" type="text" inputmode="numeric" value="0" aria-label="אחוז התקדמות הבנייה"><span>%</span></div><p class="mvalc">0</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div><div class="mrow"><input class="mname" type="text" value="גמר יסודות" aria-label="אבן דרך"><div class="mpwrap"><input class="mpin num" type="text" inputmode="numeric" value="12" aria-label="אחוז התקדמות הבנייה"><span>%</span></div><p class="mvalc">0</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div><div class="mrow"><input class="mname" type="text" value="גמר שלד" aria-label="אבן דרך"><div class="mpwrap"><input class="mpin num" type="text" inputmode="numeric" value="44" aria-label="אחוז התקדמות הבנייה"><span>%</span></div><p class="mvalc">0</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div><div class="mrow"><input class="mname" type="text" value="טיח פנים" aria-label="אבן דרך"><div class="mpwrap"><input class="mpin num" type="text" inputmode="numeric" value="65" aria-label="אחוז התקדמות הבנייה"><span>%</span></div><p class="mvalc">0</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div><div class="mrow"><input class="mname" type="text" value="ריצוף וטיח חוץ" aria-label="אבן דרך"><div class="mpwrap"><input class="mpin num" type="text" inputmode="numeric" value="82" aria-label="אחוז התקדמות הבנייה"><span>%</span></div><p class="mvalc">0</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div><div class="mrow"><input class="mname" type="text" value="גמר בנייה וטופס 4" aria-label="אבן דרך"><div class="mpwrap"><input class="mpin num" type="text" inputmode="numeric" value="100" aria-label="אחוז התקדמות הבנייה"><span>%</span></div><p class="mvalc">0</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button></div></div>
+<div class="mfoot"><button class="cadd" id="addMs" type="button">+ הוספת שלב</button><p>שווי גמור <b id="msValue">2,400,000 ₪</b> · משכנתא מאושרת <b id="msLoan">1,680,000 ₪</b> · נלקח לקרקע <b id="msLand">630,000 ₪</b></p></div>
 </div><svg class="corner cr" viewBox="0 0 120 200" aria-hidden="true"><polygon points="0,90 60,60 120,90 120,200 0,200" fill="#0d4fc0"/><polygon points="0,90 60,60 60,200 0,200" fill="#1a6be0"/><polygon points="40,150 90,125 120,140 120,200 40,200" fill="#1fb3c6"/><polygon points="60,40 120,10 120,60 60,90" fill="#c9d1e3" opacity=".7"/></svg><svg class="corner cl" viewBox="0 0 120 200" aria-hidden="true"><polygon points="120,90 60,60 0,90 0,200 120,200" fill="#0d4fc0"/><polygon points="120,90 60,60 60,200 120,200" fill="#1a6be0"/><polygon points="80,150 30,125 0,140 0,200 80,200" fill="#1fb3c6"/><polygon points="60,40 0,10 0,60 60,90" fill="#c9d1e3" opacity=".7"/></svg><div class="foot"><div class="fbrand"><div class="flogo" role="img" aria-label="MAKE SENSE"></div><p>שיראל פרגר – יועץ משכנתאות | MAKESENSE</p></div><p class="sign">איתכם לכל הדרך, שיראל.</p><div class="fassoc"><div class="fass" role="img" aria-label="חבר בהתאחדות יועצי המשכנתאות"></div><p class="pg">13 / 23</p></div></div></section>
 <section class="slide light" id="s14"><div class="head"><div class="hrow"><p class="badge"><span class="bn">12</span>תחנה 4 · בנייה</p><div class="track"><span class="tk done"><b>1</b>תכנון</span><span class="tk done"><b>2</b>קרקע</span><span class="tk done"><b>3</b>היתר</span><span class="tk cur"><b>4</b>בנייה</span><span class="tk "><b>5</b>טופס 4</span></div></div><h2>הפער שתוקע פרויקטים: תזרים</h2></div>
 <div class="chart in" style="--i:0"><div class="legend"><p class="lg1">הכסף שיצא מהכיס (מצטבר)</p><p class="lg2">הכסף שהבנק שחרר (מצטבר)</p></div><svg viewBox="0 0 1600 470" width="1600" height="470" aria-label="המחשה: הוצאות מצטברות מול שחרורי הבנק">
@@ -594,7 +621,7 @@ body.ed-on .ed-img,body.ed-on .ed-blur,body.ed-on .ed-shape,body.ed-on .ed-textb
 <div id="nav"><button class="nav-btn" id="prev" title="הקודם">&#8249;</button><span id="slide-counter"></span><button class="nav-btn" id="next" title="הבא">&#8250;</button><button class="nav-btn" id="nbtn" title="הערות דובר (N)">N</button></div>
 <div id="notes"></div>
 <script>
-var NOTES=["פתיחה. שלום, אני שיראל. המטרה של הפגישה היום: שתצאו עם תמונה ברורה של כל הדרך הפיננסית של הבנייה, כמה זה יעלה, מאיפה יגיע הכסף ומתי.", "שלושה מספרים שילוו אותנו: בדרך כלל שתי משכנתאות, קרקע ובנייה. כסף הבנייה משתחרר בשלבים, בדרך כלל 4 עד 6, והמספר המדויק נקבע לפי הבנק. ותקרת המימון לפי בנק ישראל: 75% לדירה יחידה, 70% למשפרי דיור ו-50% לנכס נוסף. בפועל בבנייה עצמית בנקים מאשרים לעיתים פחות.", "זו מפת הדרך. חמש תחנות. בכל שקף מכאן והלאה תראו למעלה באיזו תחנה אנחנו. ההחלטות הכי חשובות נעשות בתחנה הראשונה, עוד לפני שיש קרקע.", "העיקרון המרכזי: לא מתחילים מהקרקע. מתחילים מהבית הגמור ומההחזר החודשי שנוח לכם, ועובדים אחורה. כך לא נתקעים באמצע.", "מחשבון חי: מזינים את עלות הקרקע, ומס הרכישה מחושב אוטומטית לפי 6%. אם הלקוח צפוי להוציא היתר תוך 24 חודשים, מסמנים את הזיכוי של 1%. בטבלה משמאל אפשר לשנות כל סעיף, לשנות שמות, למחוק ולהוסיף שורות. הסכום הכולל מתעדכן מיד, וגם עובר לשקף הבא. (לפני השימוש: לאמת מול עו״ד את שיעור המס ותנאי הזיכוי לכל לקוח.)", "כך הבנק גוזר את גובה המשכנתא. צעד ראשון: שווי הנכס הגמור, קרקע ופיתוח ועוד עלות הבנייה. את עלות הבנייה הבנק לוקח לפי הנמוך מבין הצעת הקבלן להערכת השמאי. צעד שני: אחוז המימון לפי סוג הלווה, 75% לדירה יחידה, 70% למשפר דיור, 50% לנכס נוסף. בבנייה עצמית יש בנקים שמאשרים בפועל פחות, ולכן יש גם אפשרות של 60%. צעד שלישי: יכולת ההחזר. בנק ישראל מגביל את ההחזר ל-50% מההכנסה, ומעל 40% זה נחשב סיכון גבוה, לכן המחשבון עובד עם 40%. המשכנתא המקסימלית היא הנמוך מבין שתי התקרות, ומזה מורידים את מה שכבר נלקח לקרקע. מה שנשאר הוא ההשלמה לבנייה. שימו לב שאחוז המימון בפועל על הבנייה יכול לצאת נמוך מהצפוי.", "השקף הזה מחבר בין שני המחשבונים. עלות הפרויקט מגיעה ממחשבון העלויות, והמשכנתא המקסימלית ממחשבון המשכנתא. ההפרש הוא ההון העצמי שהלקוח צריך להביא לאורך כל הפרויקט. ממליצים להוסיף מרווח ביטחון של 10% עד 15%, כי בקשה לתוספת מימון באמצע הבנייה מתומחרת מחדש ובדרך כלל ביוקר.", "התחנה הראשונה היא החשובה ביותר. בונים תקציב מלא, מגישים לבנק תיק אמיתי לאישור עקרוני, ומוודאים שההחזר העתידי של שתי ההלוואות יחד מסתדר. הבנק בודק את זה כבר בשלב הקרקע.", "אותה קרקע ב-700 אלף. כשההיטלים 200 אלף, צריך 270 אלף הון עצמי. כשההיטלים 570 אלף, ההיטלים כבר שולמו מכספכם ולבנק נשאר לממן רק את מחיר הקרקע, ולכן צריך 570 אלף. בודקים את גובה ההיטלים לפני שנכנסים להגרלה או לעסקה.", "בקרקע של רמ״י או משרד השיכון יש בדרך כלל כ-90 יום לשלם את השובר. בתוך הזמן הזה צריך אישור עקרוני, מכרז ריביות, שמאות וחתימות. לכן מכינים את התיק עוד לפני שהשובר מגיע.", "עוד שכבת עלויות שמשלמים מהכיס: מס רכישה, דמי חברות או קליטה, תשלומים ליישוב ולרשות. ואם קונים מגרש ממישהו אחר, חובה לבדוק שכל ההיטלים מהעבר שולמו. (לאמת מול עו״ד את שיעור מס הרכישה לכל לקוח.)", "משכנתא הבנייה משתחררת רק כשיש היתר בתוקף. עד אז, כל התכנון יוצא מהכיס. והמימון נקבע לפי שווי הבית הגמור כפי שהשמאי מעריך, לכן כדאי לעשות שמאות מקדימה כבר בשלב התכניות.", "כך משתחרר הכסף בפועל, לפי השיטה הנפוצה: בסוף כל שלב השמאי מעריך כמה הנכס שווה באותו רגע. המשכנתא המצטברת היא המשכנתא המאושרת כפול היחס בין השווי הנוכחי לשווי הסופי, והשחרור בכל שלב הוא ההפרש מהשלב הקודם. בשלב ההיתר, מה שכבר נלקח לקרקע מקוזז. מספר השלבים לא קבוע: יש בנקים עם 4, יש עם 5 או 6, ואפשר להוסיף או למחוק שלבים בטבלה. יש בנקים שעובדים באחוזים קבועים מראש לכל שלב, ויש שמחזירים חלק מהקבלות. את השיטה בודקים מראש מול הבנק, כי היא קובעת את התזרים.", "זה השקף הכי חשוב. הקו הכחול הוא הכסף שאתם משלמים לאורך הבנייה. הקו הכתום הוא מה שהבנק משחרר, במדרגות ובאיחור, כי הוא משלם רק אחרי שמאי. השטח הכתום ביניהם הוא הפער. רוב הפרויקטים שנתקעים נתקעים כאן: לא בגלל שחסר כסף בסך הכול, אלא כי חסר כסף בזמן הנכון.", "ארבעה כלים שבונים יחד לפני שמתחילים: כרית נזילה, חוזה קבלן שמתואם עם הפעימות, תיאום שמאי בזמן, ותזרים חודשי כתוב. זה ההבדל בין פרויקט שזורם לפרויקט שנעצר.", "קבלן עד מפתח עולה יותר, אבל מתאם את כל בעלי המקצוע ומקל על התזרים. קבלני ביצוע יכולים לחסוך, אבל אתם הופכים למנהלי הפרויקט. בכל מקרה החוזה צריך להיות צמוד לפעימות הבנק.", "בנייה קלה, פלדה, עץ או פאנלים, יכולה לקבל משכנתא רגילה, באותם אחוזי מימון, בתנאי שיש יסודות יצוקים וממ״ד תקני. כדאי לעבוד עם שמאי שמכיר את השיטה.", "אחרי טופס 4 כל הנתונים על השולחן: שווי, עלויות וריביות. זה הזמן למחזור גדול ולשיפור תנאים. ולכן כבר בתכנון הראשוני בונים תמהיל שמאפשר את זה בלי עמלות גבוהות.", "שבע טעויות שחוזרות שוב ושוב. כל אחת מהן נמנעת בתכנון מוקדם. עברנו על כולן בפגישה.", "רשימה בסיסית של מסמכים. חלקם נדרשים כבר לאישור העקרוני, חלקם רק בשלב הבנייה. כדאי להתחיל לאסוף עכשיו.", "ככה נראה הליווי: מתחילים בתקציב ובתכנית הון עצמי, מגישים לאישור עקרוני, עושים מכרז ריביות, מלווים את הפעימות והתזרים בבנייה, ובסוף ממחזרים אחרי טופס 4.", "ארבע שאלות שאני שומע כמעט בכל פגישה. ואם יש לכם שאלות נוספות, זה הזמן.", "הצעד הבא: פגישת תכנון שבה נבנה את המספרים שלכם, תקציב, הון עצמי ותזרים. תודה רבה."];
+var NOTES=["פתיחה. שלום, אני שיראל. המטרה של הפגישה היום: שתצאו עם תמונה ברורה של כל הדרך הפיננסית של הבנייה, כמה זה יעלה, מאיפה יגיע הכסף ומתי.", "שלושה מספרים שילוו אותנו: בדרך כלל שתי משכנתאות, קרקע ובנייה. כסף הבנייה משתחרר בשלבים, בדרך כלל 4 עד 6, והמספר המדויק נקבע לפי הבנק. ותקרת המימון לפי בנק ישראל: 75% לדירה יחידה, 70% למשפרי דיור ו-50% לנכס נוסף. בפועל בבנייה עצמית בנקים מאשרים לעיתים פחות.", "זו מפת הדרך. חמש תחנות. בכל שקף מכאן והלאה תראו למעלה באיזו תחנה אנחנו. ההחלטות הכי חשובות נעשות בתחנה הראשונה, עוד לפני שיש קרקע.", "העיקרון המרכזי: לא מתחילים מהקרקע. מתחילים מהבית הגמור ומההחזר החודשי שנוח לכם, ועובדים אחורה. כך לא נתקעים באמצע.", "מחשבון חי: מזינים את עלות הקרקע, ומס הרכישה מחושב אוטומטית לפי 6%. אם הלקוח צפוי להוציא היתר תוך 24 חודשים, מסמנים את הזיכוי של 1%. בטבלה משמאל אפשר לשנות כל סעיף, לשנות שמות, למחוק ולהוסיף שורות. מעבר עם העכבר על סעיף מציג פירוט של תתי הנושאים לפי חלוקה מקובלת, והסכומים בפירוט מתעדכנים לפי סכום הסעיף. כל מספר שמשנים כאן מתעדכן בכל שאר השקפים. הסכום הכולל מתעדכן מיד, וגם עובר לשקף הבא. (לפני השימוש: לאמת מול עו״ד את שיעור המס ותנאי הזיכוי לכל לקוח.)", "כך הבנק גוזר את גובה המשכנתא. צעד ראשון: שווי הנכס הגמור, קרקע ופיתוח ועוד עלות הבנייה. את עלות הבנייה הבנק לוקח לפי הנמוך מבין הצעת הקבלן להערכת השמאי. צעד שני: אחוז המימון לפי סוג הלווה, 75% לדירה יחידה, 70% למשפר דיור, 50% לנכס נוסף. בבנייה עצמית יש בנקים שמאשרים בפועל פחות, ולכן יש גם אפשרות של 60%. צעד שלישי: יכולת ההחזר. בנק ישראל מגביל את ההחזר ל-50% מההכנסה, ומעל 40% זה נחשב סיכון גבוה, לכן המחשבון עובד עם 40%. המשכנתא המקסימלית היא הנמוך מבין שתי התקרות, ומזה מורידים את מה שכבר נלקח לקרקע. מה שנשאר הוא ההשלמה לבנייה. שימו לב שאחוז המימון בפועל על הבנייה יכול לצאת נמוך מהצפוי.", "השקף הזה מחבר בין שני המחשבונים. עלות הפרויקט מגיעה ממחשבון העלויות, והמשכנתא המקסימלית ממחשבון המשכנתא. ההפרש הוא ההון העצמי שהלקוח צריך להביא לאורך כל הפרויקט. ממליצים להוסיף מרווח ביטחון של 10% עד 15%, כי בקשה לתוספת מימון באמצע הבנייה מתומחרת מחדש ובדרך כלל ביוקר.", "התחנה הראשונה היא החשובה ביותר. בונים תקציב מלא, מגישים לבנק תיק אמיתי לאישור עקרוני, ומוודאים שההחזר העתידי של שתי ההלוואות יחד מסתדר. הבנק בודק את זה כבר בשלב הקרקע.", "העמודה הראשונה מגיעה ישירות ממחשבון העלויות: מחיר הקרקע וההיטלים של הלקוח. המשכנתא לקרקע היא עד 70% מהעלות המוכרת, אבל לא יותר ממחיר הקרקע, כי את ההיטלים משלמים מההון העצמי לפני שהבנק מעביר כסף. בעמודה השנייה אפשר להקליד גובה היטלים אחר ולהראות ללקוח איך היטלים גבוהים מקפיצים את ההון העצמי הנדרש. בודקים את גובה ההיטלים לפני שנכנסים להגרלה או לעסקה.", "בקרקע של רמ״י או משרד השיכון יש בדרך כלל כ-90 יום לשלם את השובר. בתוך הזמן הזה צריך אישור עקרוני, מכרז ריביות, שמאות וחתימות. לכן מכינים את התיק עוד לפני שהשובר מגיע.", "עוד שכבת עלויות שמשלמים מהכיס: מס רכישה, דמי חברות או קליטה, תשלומים ליישוב ולרשות. ואם קונים מגרש ממישהו אחר, חובה לבדוק שכל ההיטלים מהעבר שולמו. (לאמת מול עו״ד את שיעור מס הרכישה לכל לקוח.)", "משכנתא הבנייה משתחררת רק כשיש היתר בתוקף. עד אז, כל התכנון יוצא מהכיס. והמימון נקבע לפי שווי הבית הגמור כפי שהשמאי מעריך, לכן כדאי לעשות שמאות מקדימה כבר בשלב התכניות.", "כך משתחרר הכסף בפועל, לפי השיטה הנפוצה: בסוף כל שלב השמאי מעריך כמה הנכס שווה באותו רגע. בטבלה מזינים רק את אחוז התקדמות הבנייה בכל שלב, והשווי מחושב מהקרקע, ההיטלים ועלות הבנייה שהוזנו במחשבונים. המשכנתא המצטברת היא המשכנתא המאושרת כפול היחס בין השווי הנוכחי לשווי הסופי, והשחרור בכל שלב הוא ההפרש מהשלב הקודם. בשלב ההיתר, מה שכבר נלקח לקרקע מקוזז. מספר השלבים לא קבוע: יש בנקים עם 4, יש עם 5 או 6, ואפשר להוסיף או למחוק שלבים בטבלה. יש בנקים שעובדים באחוזים קבועים מראש לכל שלב, ויש שמחזירים חלק מהקבלות. את השיטה בודקים מראש מול הבנק, כי היא קובעת את התזרים.", "זה השקף הכי חשוב. הקו הכחול הוא הכסף שאתם משלמים לאורך הבנייה. הקו הכתום הוא מה שהבנק משחרר, במדרגות ובאיחור, כי הוא משלם רק אחרי שמאי. השטח הכתום ביניהם הוא הפער. רוב הפרויקטים שנתקעים נתקעים כאן: לא בגלל שחסר כסף בסך הכול, אלא כי חסר כסף בזמן הנכון.", "ארבעה כלים שבונים יחד לפני שמתחילים: כרית נזילה, חוזה קבלן שמתואם עם הפעימות, תיאום שמאי בזמן, ותזרים חודשי כתוב. זה ההבדל בין פרויקט שזורם לפרויקט שנעצר.", "קבלן עד מפתח עולה יותר, אבל מתאם את כל בעלי המקצוע ומקל על התזרים. קבלני ביצוע יכולים לחסוך, אבל אתם הופכים למנהלי הפרויקט. בכל מקרה החוזה צריך להיות צמוד לפעימות הבנק.", "בנייה קלה, פלדה, עץ או פאנלים, יכולה לקבל משכנתא רגילה, באותם אחוזי מימון, בתנאי שיש יסודות יצוקים וממ״ד תקני. כדאי לעבוד עם שמאי שמכיר את השיטה.", "אחרי טופס 4 כל הנתונים על השולחן: שווי, עלויות וריביות. זה הזמן למחזור גדול ולשיפור תנאים. ולכן כבר בתכנון הראשוני בונים תמהיל שמאפשר את זה בלי עמלות גבוהות.", "שבע טעויות שחוזרות שוב ושוב. כל אחת מהן נמנעת בתכנון מוקדם. עברנו על כולן בפגישה.", "רשימה בסיסית של מסמכים. חלקם נדרשים כבר לאישור העקרוני, חלקם רק בשלב הבנייה. כדאי להתחיל לאסוף עכשיו.", "ככה נראה הליווי: מתחילים בתקציב ובתכנית הון עצמי, מגישים לאישור עקרוני, עושים מכרז ריביות, מלווים את הפעימות והתזרים בבנייה, ובסוף ממחזרים אחרי טופס 4.", "ארבע שאלות שאני שומע כמעט בכל פגישה. ואם יש לכם שאלות נוספות, זה הזמן.", "הצעד הבא: פגישת תכנון שבה נבנה את המספרים שלכם, תקציב, הון עצמי ותזרים. תודה רבה."];
 var cur=0;
 function fit(){var d=document.getElementById('deck');var s=Math.min(innerWidth/1920,innerHeight/1080);d.style.transform='scale('+s+')';d.style.left=((innerWidth-1920*s)/2)+'px';d.style.top=((innerHeight-1080*s)/2)+'px';}
 function show(n){var l=document.querySelectorAll('.slide');n=Math.max(0,Math.min(l.length-1,n));l.forEach(function(s,i){s.classList.toggle('active',i===n);});cur=n;document.getElementById('slide-counter').textContent=(n+1)+' / '+l.length;document.getElementById('notes').textContent=NOTES[n]||'';if(typeof calc==='function')calc();try{history.replaceState(null,'','#'+(n+1));}catch(e){}}
@@ -609,66 +636,144 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='f'||e.key==='F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
 });
 
-function num(v){return parseFloat(String(v).replace(/[^\d.]/g,''))||0;}
+/* ===== MAKE SENSE deck: one model, every slide synced ===== */
+function num(v){return parseFloat(String(v).replace(/[^\d.\-]/g,''))||0;}
 function fmt(n){return Math.round(n).toLocaleString('en-US');}
 function setT(id,t){var e=document.getElementById(id); if(e) e.textContent=t;}
-function gv(id){var e=document.getElementById(id); return e?num(e.value):0;}
-function mortgage(){
-  var V=gv('mLand')+gv('mBuild'), ltvEl=document.getElementById('mLtv'), ltv=ltvEl?(parseFloat(ltvEl.value)||70):70;
-  var capV=V*ltv/100, pay=gv('mIncome')*0.40, r=0.05/12, n=360, capI=pay*(1-Math.pow(1+r,-n))/r;
-  var max=Math.min(capV,capI), land=gv('mLandLoan'), bl=Math.max(max-land,0), bc=gv('mBuild');
+function allShow(key,t){document.querySelectorAll('[data-show="'+key+'"]').forEach(function(e){e.textContent=t;});}
+function bindVal(key){var e=document.querySelector('[data-bind="'+key+'"]'); return e?num(e.value):0;}
+function rowVal(key){var r=document.querySelector('#costRows .crow[data-key="'+key+'"]'); return r?num(r.querySelector('.camt').value):0;}
+
+/* sub-topic breakdowns shown on hover (read-only, shares of the category) */
+var BREAK={
+ levies:[['פיתוח קרקע (רמ״י / מכרז)',45],['פיתוח תשתיות',30],['היטל ביוב',10],['היטל בנייה ואגרות רשות',10],['חיבור מים ושעון',5]],
+ planning:[['אדריכל',40],['אגרות בנייה ורשות מקומית',20],['קונסטרוקטור (מהנדס בניין)',15],['יועצים: אינסטלציה, חשמל, קרקע',12],['העתקות, פינוי פסולת וביטוח',10],['מודד',3]],
+ build:[['שלד ועבודות עפר',35],['נגרות ומטבח',9],['אלומיניום וחלונות',8],['ריצוף וחיפוי',8],['חשמל',7],['אינסטלציה',7],['טיח ושליכט',7],['סניטריה ומקלחונים',4],['צבע וגבס',4],['דלתות פנים וכניסה',4],['הכנות מיזוג',4],['איטום',3]],
+ exterior:[['פיתוח שטח, דשא והשקיה',35],['חניה ושבילים',20],['גדרות ושערים',15],['קירות תמך ומסלעות',15],['פרגולה',10],['תאורת חוץ',5]],
+ legal:[['עורך דין',45],['ביטוחים: חיים, מבנה, בנה ביתך',20],['שמאי (ביקור בכל שלב)',15],['פתיחת תיק ועמלות בנק',10],['נוטריון ורישום משכון',10]],
+ reserve:[['עליות מחירים וחריגות',50],['שינויים בתכנון',30],['עיכובים ומימון גישור',20]]
+};
+
+function mortgage(land,levies,build){
+  var ll=land+levies, V=ll+build, ltvEl=document.getElementById('mLtv'), ltv=ltvEl?(parseFloat(ltvEl.value)||70):70;
+  var capV=V*ltv/100, pay=bindVal('income')*0.40, r=0.05/12, n=360, capI=pay*(1-Math.pow(1+r,-n))/r;
+  var max=Math.min(capV,capI), landLoan=Math.min(ll*0.70,land), bl=Math.max(max-landLoan,0);
+  setT('mLandShow',fmt(ll)+' ₪');
   setT('mValue',fmt(V)+' ₪'); setT('mCapVf','שווי × '+ltv+'%'); setT('mCapV',fmt(capV)+' ₪');
   setT('mCapIf','החזר עד 40% מההכנסה ('+fmt(pay)+' ₪) · 30 שנה · ריבית 5% להמחשה'); setT('mCapI',fmt(capI)+' ₪');
   setT('mMax',fmt(max)+' ₪'); setT('mBind', capV<=capI?'המגבלה כאן: שווי הנכס':'המגבלה כאן: יכולת ההחזר');
-  setT('mLandOut',fmt(land)+' ₪'); setT('mBuildLoan',fmt(bl)+' ₪'); setT('mEff', bc?Math.round(bl/bc*100)+'%':'-');
-  return {max:max, land:land, value:V};
+  setT('mLandLoanShow',fmt(landLoan)+' ₪');
+  setT('mLandOut',fmt(landLoan)+' ₪'); setT('mBuildLoan',fmt(bl)+' ₪'); setT('mEff', build?Math.round(bl/build*100)+'%':'-');
+  return {max:max, landLoan:landLoan, ll:ll, value:V, build:build};
 }
+
+function landSlide(land,levies){
+  function col(sfx,lev){
+    var cost=land+lev, loan=Math.min(cost*0.70,land), eq=cost-loan;
+    setT('l8Land'+sfx,fmt(land)); setT('l8Cost'+sfx,fmt(cost)); setT('l8Loan'+sfx,fmt(loan)); setT('l8Eq'+sfx,fmt(eq));
+    if(sfx==='1') setT('l8Lev1',fmt(lev));
+  }
+  col('1',levies); col('2',bindVal('levHigh'));
+}
+
 function milestones(mv){
   var rows=document.querySelectorAll('#msRows .mrow'); if(!rows.length) return;
-  var vals=[]; rows.forEach(function(r){vals.push(num(r.querySelector('.mval').value));});
-  var Vf=vals[vals.length-1]||1, prev=mv.land, rel=[], mx=1;
-  rows.forEach(function(r,i){var pct=vals[i]/Vf, cum=mv.max*pct, d=Math.max(cum-prev,0); prev=Math.max(prev,cum); rel.push(d); if(d>mx) mx=d;
-    r.querySelector('.mpct').textContent=Math.round(pct*100)+'%'; r.querySelector('.mcum').textContent=fmt(cum); r.querySelector('.mrel').textContent=fmt(d);});
+  var prev=mv.landLoan, rel=[], mx=1;
+  rows.forEach(function(r){
+    var pct=Math.min(Math.max(num(r.querySelector('.mpin').value),0),100);
+    var val=mv.ll+mv.build*pct/100, share=mv.value?val/mv.value:0, cum=mv.max*share, d=Math.max(cum-prev,0);
+    prev=Math.max(prev,cum); rel.push(d); if(d>mx) mx=d;
+    r.querySelector('.mvalc').textContent=fmt(val); r.querySelector('.mcum').textContent=fmt(cum); r.querySelector('.mrel').textContent=fmt(d);
+  });
   rows.forEach(function(r,i){r.querySelector('.mbar div').style.width=Math.max(rel[i]/mx*100,1)+'%';});
-  setT('msLoan',fmt(mv.max)+' ₪'); setT('msLand',fmt(mv.land)+' ₪');
+  setT('msLoan',fmt(mv.max)+' ₪'); setT('msLand',fmt(mv.landLoan)+' ₪'); setT('msValue',fmt(mv.value)+' ₪');
 }
+
 function calc(){
-  var land=document.getElementById('landCost'); if(!land) return;
-  var L=num(land.value), gross=L*0.06, cb=document.getElementById('permitCredit'), credit=(cb&&cb.checked)?L*0.01:0, net=gross-credit;
-  document.getElementById('taxGross').textContent=fmt(gross)+' ₪';
-  document.getElementById('taxCredit').textContent=(credit?'-':'')+fmt(credit)+' ₪';
-  document.getElementById('taxNet').textContent=fmt(net)+' ₪';
+  var landEl=document.querySelector('[data-bind="land"]'); if(!landEl) return;
+  var L=num(landEl.value), gross=L*0.06, cb=document.getElementById('permitCredit'), credit=(cb&&cb.checked)?L*0.01:0, net=gross-credit;
+  setT('taxGross',fmt(gross)+' ₪'); setT('taxCredit',(credit?'-':'')+fmt(credit)+' ₪'); setT('taxNet',fmt(net)+' ₪');
+  allShow('tax',fmt(net)+' ₪');
   var rows=document.querySelectorAll('#costRows .crow'), sum=0, mx=Math.max(L,1), vals=[];
   rows.forEach(function(r){var v=num(r.querySelector('.camt').value); vals.push(v); sum+=v; if(v>mx) mx=v;});
   rows.forEach(function(r,i){r.querySelector('.cbar div').style.width=Math.max(vals[i]/mx*100,1)+'%';});
-  var total=L+net+sum;
-  document.getElementById('calcTotal').textContent=fmt(total)+' ₪';
-  var mv=mortgage(); var loan=Math.min(mv.max,total), eq=Math.max(total-loan,0), H=560;
+  var total=L+net+sum, levies=rowVal('levies'), build=rowVal('build');
+  setT('calcTotal',fmt(total)+' ₪');
+  allShow('land',fmt(L)+' ₪');
+  var mv=mortgage(L,levies,build);
+  landSlide(L,levies);
+  var loan=Math.min(mv.max,total), eq=Math.max(total-loan,0), H=560;
+  setT('suTotal',fmt(total/1000)); setT('suLoan',fmt(loan/1000)); setT('suEq',fmt(eq/1000));
   setT('suTotal2',fmt(total)+' ₪'); setT('suLoan2',fmt(loan)+' ₪'); setT('suEq2',fmt(eq)+' ₪');
+  var lb=document.getElementById('suLoanBlk'), eb=document.getElementById('suEqBlk');
+  if(lb&&eb){var lh=total?Math.max(H*loan/total,110):H/2, eh=Math.max(H-lh,110); lb.style.height=lh+'px'; eb.style.height=eh+'px';}
   milestones(mv);
-  document.getElementById('suTotal').textContent=fmt(total/1000);
-  document.getElementById('suLoan').textContent=fmt(loan/1000);
-  document.getElementById('suEq').textContent=fmt(eq/1000);
-  var lh=total?Math.max(H*loan/total,110):H/2, eh=Math.max(H-lh,110);
-  document.getElementById('suLoanBlk').style.height=lh+'px';
-  document.getElementById('suEqBlk').style.height=eh+'px';
 }
-function syncAttr(el){ if(el.tagName==='SELECT'){ [].forEach.call(el.options,function(o){ if(o.selected) o.setAttribute('selected',''); else o.removeAttribute('selected'); }); return; } if(el.type==='checkbox'){ if(el.checked) el.setAttribute('checked',''); else el.removeAttribute('checked'); } else el.setAttribute('value',el.value); }
-document.addEventListener('input',function(e){ var t=e.target; if(!t.closest||!t.closest('.slide')) return; syncAttr(t); calc(); });
-document.addEventListener('change',function(e){ var t=e.target; if(!t.closest||!t.closest('.slide')) return;
-  if(t.classList.contains('num')) { t.value=fmt(num(t.value)); } syncAttr(t); calc(); });
+
+function syncAttr(el){
+  if(el.tagName==='SELECT'){[].forEach.call(el.options,function(o){if(o.selected)o.setAttribute('selected','');else o.removeAttribute('selected');});return;}
+  if(el.type==='checkbox'){if(el.checked)el.setAttribute('checked','');else el.removeAttribute('checked');}
+  else el.setAttribute('value',el.value);
+}
+/* copy a bound value to every other field with the same key, on every slide */
+function propagate(src){
+  var k=src.getAttribute('data-bind'); if(!k) return;
+  document.querySelectorAll('[data-bind="'+k+'"]').forEach(function(o){ if(o!==src){ o.value=src.value; syncAttr(o);} });
+}
+/* on load: the first field of each key (in slide order) wins, so restored edits stay consistent */
+function unify(){
+  var seen={};
+  document.querySelectorAll('[data-bind]').forEach(function(e){var k=e.getAttribute('data-bind'); if(!(k in seen)){seen[k]=e.value;} else if(e.value!==seen[k]){e.value=seen[k]; syncAttr(e);} });
+}
+
+document.addEventListener('input',function(e){var t=e.target; if(!t.closest||!t.closest('.slide')) return; syncAttr(t); propagate(t); calc();});
+document.addEventListener('change',function(e){var t=e.target; if(!t.closest||!t.closest('.slide')) return;
+  if(t.classList.contains('num')) t.value=fmt(num(t.value));
+  syncAttr(t); propagate(t); calc();});
+
+function newCostRow(){var r=document.createElement('div'); r.className='crow';
+  r.innerHTML='<input class="cname" type="text" value="סעיף חדש" aria-label="שם הסעיף"><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="0" aria-label="סכום בשקלים"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button>'; return r;}
+function newMsRow(){var r=document.createElement('div'); r.className='mrow';
+  r.innerHTML='<input class="mname" type="text" value="שלב חדש" aria-label="אבן דרך"><div class="mpwrap"><input class="mpin num" type="text" inputmode="numeric" value="0" aria-label="אחוז התקדמות"><span>%</span></div><p class="mvalc">0</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button>'; return r;}
+
 document.addEventListener('click',function(e){
   if(document.body.classList.contains('ed-on')) return;
   var t=e.target;
-  if(t.closest&&t.closest('.mdel')){ t.closest('.mrow').remove(); calc(); return; }
-  if(t.id==='addMs'){ var c2=document.getElementById('msRows'); var last=c2.lastElementChild; var r2=document.createElement('div'); r2.className='mrow';
-    r2.innerHTML='<input class="mname" type="text" value="שלב חדש" aria-label="אבן דרך"><input class="mval num" type="text" inputmode="numeric" value="0" aria-label="שווי לפי שמאי"><p class="mpct">0%</p><p class="mcum">0</p><div class="mrelc"><div class="mbar"><div></div></div><p class="mrel">0</p></div><button class="mdel" type="button" title="מחק שלב" aria-label="מחק שלב">×</button>';
-    if(last) c2.insertBefore(r2,last); else c2.appendChild(r2); r2.querySelector('.mname').select(); calc(); return; }
-  if(t.closest&&t.closest('.cdel')){ t.closest('.crow').remove(); calc(); }
-  else if(t.id==='addRow'){ var c=document.getElementById('costRows'); var r=document.createElement('div'); r.className='crow';
-    r.innerHTML='<input class="cname" type="text" value="סעיף חדש" aria-label="שם הסעיף"><div class="cbar"><div></div></div><input class="camt num" type="text" inputmode="numeric" value="0" aria-label="סכום בשקלים"><button class="cdel" type="button" title="מחק שורה" aria-label="מחק שורה">×</button>';
-    c.appendChild(r); r.querySelector('.cname').select(); calc(); }
+  if(t.closest&&t.closest('.mdel')){t.closest('.mrow').remove(); calc(); return;}
+  if(t.id==='addMs'){var c=document.getElementById('msRows'), last=c.lastElementChild, r=newMsRow(); if(last) c.insertBefore(r,last); else c.appendChild(r); r.querySelector('.mname').select(); calc(); return;}
+  if(t.closest&&t.closest('.cdel')){hideTip(); t.closest('.crow').remove(); calc(); return;}
+  if(t.id==='addRow'){var c2=document.getElementById('costRows'), r2=newCostRow(); c2.appendChild(r2); r2.querySelector('.cname').select(); calc();}
 });
+
+/* hover breakdown tooltip */
+var tipRow=null;
+function hideTip(){var t=document.getElementById('subTip'); if(t) t.remove(); tipRow=null;}
+function showTip(row){
+  var key=row.getAttribute('data-key'), parts=BREAK[key]; if(!parts) return;
+  if(tipRow===row) return; hideTip(); tipRow=row;
+  var slide=row.closest('.slide'), amt=num(row.querySelector('.camt').value), name=row.querySelector('.cname').value;
+  var deck=document.getElementById('deck'), s=deck.getBoundingClientRect().width/1920, sr=slide.getBoundingClientRect(), rr=row.getBoundingClientRect(), tb=row.closest('.ctable').getBoundingClientRect();
+  var tip=document.createElement('div'); tip.id='subTip'; tip.className='subtip ed-runtime';
+  var h='<p class="stt">'+name+'</p><p class="sts">פירוט תתי נושאים · חלוקה מקובלת להמחשה</p>';
+  parts.forEach(function(p){h+='<div class="str"><span class="stn">'+p[0]+'</span><span class="stb"><i style="width:'+p[1]+'%"></i></span><span class="stp">'+p[1]+'%</span><span class="stv">'+fmt(amt*p[1]/100)+' ₪</span></div>';});
+  h+='<div class="str tot"><span class="stn">סה״כ</span><span></span><span></span><span class="stv">'+fmt(amt)+' ₪</span></div>';
+  tip.innerHTML=h; slide.appendChild(tip);
+  var left=(tb.right-sr.left)/s+24, top=(rr.top-sr.top)/s-20, th=tip.offsetHeight;
+  top=Math.max(80,Math.min(top,1080-th-30));
+  tip.style.left=left+'px'; tip.style.top=top+'px';
+}
+document.addEventListener('mouseover',function(e){
+  if(document.body.classList.contains('ed-on')) return;
+  var r=e.target.closest&&e.target.closest('#costRows .crow[data-key]');
+  if(r) showTip(r); else if(!(e.target.closest&&e.target.closest('#subTip'))) hideTip();
+});
+document.addEventListener('focusin',function(e){var r=e.target.closest&&e.target.closest('#costRows .crow[data-key]'); if(r) showTip(r);});
+
+unify();
+
+function refreshTip(){if(tipRow){var r=tipRow; tipRow=null; showTip(r);}}
+document.addEventListener("input",function(){setTimeout(refreshTip,0);});
+
 addEventListener('resize',fit); fit(); calc(); setTimeout(calc,300);
 show(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
 </script>
