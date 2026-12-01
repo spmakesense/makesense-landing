@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>מדריך התחדשות עירונית</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--royal:#0d21a1;--royal-d:#081890;--amber:#FF9D00;--amber-l:#fff4e0;--teal:#3BBDD4;--teal-l:#e8f8fb;--coral:#E5614A;--coral-l:#fef0ee;--lime:#8BB84A;--lime-l:#f2f7e8;--ink:#1b1f3b;--mute:#5a6078;--line:#e3e5ee;--bg:#f6f7fb}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:0}
+body{font-family:'Heebo',Arial,sans-serif;color:var(--ink);background:#d9dbe3;font-size:10.4pt;line-height:1.45}
+.page{width:210mm;height:297mm;margin:0 auto 10mm;background:#fff;position:relative;overflow:hidden;padding:13mm 14mm 16mm;page-break-after:always}
+@media print{body{background:#fff}.page{margin:0}}
+h1,h2,h3,.rubik{font-family:'Rubik','Heebo',sans-serif}
+h2{font-size:15pt;color:var(--royal);margin:0 0 2.5mm;display:flex;align-items:center;gap:2.5mm}
+h2 .n{background:var(--amber);color:#fff;border-radius:50%;width:8mm;height:8mm;display:inline-flex;align-items:center;justify-content:center;font-size:11pt}
+h3{font-size:11pt;color:var(--royal);margin-bottom:1mm}
+p{margin-bottom:1.6mm}
+b{font-weight:700}
+.foot{position:absolute;bottom:6mm;right:14mm;left:14mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--mute);border-top:1px solid var(--line);padding-top:2mm}
+.foot b{color:var(--royal)}
+/* cover header */
+.hero{background:var(--royal);color:#fff;margin:-13mm -14mm 5mm;padding:8mm 14mm 7mm;position:relative}
+.hero:after{content:"";position:absolute;bottom:0;right:0;left:0;height:2mm;background:var(--amber)}
+.hero .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3mm}
+.hero img{width:15mm;height:15mm;border-radius:3mm;background:#fff}
+.tag{font-size:8.5pt;letter-spacing:.5px;background:rgba(255,255,255,.14);padding:1mm 3mm;border-radius:10mm}
+.hero h1{font-size:25pt;line-height:1.1;font-weight:900}
+.hero h1 span{color:var(--amber)}
+.hero .sub{font-size:11.5pt;margin-top:2.5mm;opacity:.92;max-width:150mm}
+.mini{background:var(--royal);color:#fff;margin:-13mm -14mm 5mm;padding:5mm 14mm;display:flex;justify-content:space-between;align-items:center;border-bottom:2mm solid var(--amber)}
+.mini .t{font-family:'Rubik';font-weight:800;font-size:13pt}
+.mini .t span{color:var(--amber)}
+.mini img{width:10mm;height:10mm;border-radius:2mm;background:#fff}
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-bottom:4mm}
+.card{border:1px solid var(--line);border-radius:3mm;padding:3mm 3.5mm;background:var(--bg)}
+.card .k{font-family:'Rubik';font-weight:800;font-size:11.5pt;color:var(--royal)}
+.card .d{font-size:9pt;color:var(--mute);margin-top:.5mm}
+.card .x{font-size:8.6pt;margin-top:1.5mm;border-top:1px dashed var(--line);padding-top:1.5mm}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:9.2pt;margin-bottom:4mm;border:1px solid var(--line);border-radius:3mm;overflow:hidden}
+th,td{padding:1.4mm 2.5mm;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--royal);color:#fff;font-family:'Rubik';font-size:10pt}
+thead th:first-child{background:var(--royal-d);width:24mm}
+tbody th{background:var(--bg);color:var(--royal);font-weight:700;font-size:8.8pt}
+td.g{color:#1d7a32}td.r{color:#b23a26}
+.box{border-radius:3mm;padding:3.5mm 4mm;margin-bottom:4mm}
+.box.amber{background:var(--amber-l);border-right:1.5mm solid var(--amber)}
+.box.teal{background:var(--teal-l);border-right:1.5mm solid var(--teal)}
+.box.coral{background:var(--coral-l);border-right:1.5mm solid var(--coral)}
+.box.lime{background:var(--lime-l);border-right:1.5mm solid var(--lime)}
+.box h3{margin-bottom:1.2mm}
+.box p:last-child{margin-bottom:0}
+ul.c{list-style:none}
+ul.c li{position:relative;padding-right:5mm;margin-bottom:1.1mm}
+ul.c li:before{content:"";position:absolute;right:0;top:1.8mm;width:2mm;height:2mm;border-radius:50%;background:var(--amber)}
+ul.v li:before{content:"✓";background:none;color:var(--lime);font-weight:800;top:0;width:auto;height:auto}
+ul.w li:before{content:"!";background:none;color:var(--coral);font-weight:900;top:0;width:auto;height:auto;right:1mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+/* timeline */
+.tl{position:relative;padding-right:11mm;margin-top:1mm}
+.tl:before{content:"";position:absolute;right:4mm;top:2mm;bottom:3mm;width:.8mm;background:linear-gradient(var(--royal),var(--amber))}
+.st{position:relative;margin-bottom:2.6mm}
+.st .dot{position:absolute;right:-11mm;top:0;width:8.5mm;height:8.5mm;border-radius:50%;background:var(--royal);color:#fff;font-family:'Rubik';font-weight:800;display:flex;align-items:center;justify-content:center;font-size:10.5pt;border:.8mm solid #fff;box-shadow:0 0 0 .4mm var(--royal)}
+.st .hd{display:flex;justify-content:space-between;align-items:baseline;gap:3mm}
+.st .hd h3{font-size:11.3pt;margin:0}
+.st .dur{font-size:8.3pt;background:var(--amber-l);color:#8a5000;padding:.4mm 2.5mm;border-radius:5mm;white-space:nowrap;font-weight:700}
+.st .bd{font-size:9.3pt;margin-top:.6mm}
+.st .do{font-size:8.9pt;color:var(--royal);margin-top:.6mm}
+.st .do b{color:var(--amber);font-weight:800}
+.phase{font-family:'Rubik';font-weight:800;font-size:8.5pt;color:var(--mute);letter-spacing:.3px;margin:3mm 0 2mm;border-bottom:1px solid var(--line);padding-bottom:.8mm}
+.total{display:flex;gap:3mm;align-items:center;background:var(--royal);color:#fff;border-radius:3mm;padding:3mm 4mm;font-size:9.6pt}
+.total .big{font-family:'Rubik';font-weight:900;font-size:17pt;color:var(--amber);white-space:nowrap}
+dl{display:grid;grid-template-columns:24mm 1fr;gap:1mm 3mm;font-size:9pt}
+dt{font-weight:800;color:var(--royal)}
+.cta{background:var(--royal);color:#fff;border-radius:3mm;padding:4mm 5mm;display:flex;gap:4mm;align-items:center}
+.cta img{width:14mm;height:14mm;border-radius:2.5mm;background:#fff}
+.cta .t{font-family:'Rubik';font-weight:800;font-size:12pt}
+.cta .t span{color:var(--amber)}
+.cta .s{font-size:9pt;opacity:.92}
+.cta .ph{margin-right:auto;text-align:left;font-family:'Rubik';font-weight:800;font-size:12pt;color:var(--amber);white-space:nowrap}
+.disc{font-size:7.6pt;color:var(--mute);margin-top:3mm}
+</style>
+</head>
+<body>
+
+<!-- ============ עמוד 1 ============ -->
+<section class="page">
+  <div class="hero">
+    <div class="top"><span class="tag">מדריך מעשי · 3 עמודים</span><img src="LOGO" alt="MAKE SENSE"></div>
+    <h1>התחדשות עירונית<br><span>מהדפיקה בדלת ועד המפתח</span></h1>
+    <p class="sub">מה קורה בכל שלב, כמה זמן הוא לוקח, ומה אתם צריכים לעשות בו. כולל ההבדל בין מסלול יזמי למסלול רשויות, ומה זה אומר כשתוכנית "מקודמת בוותמ״ל".</p>
+  </div>
+
+  <h2><span class="n">1</span>קודם כל: על איזה פרויקט מדברים?</h2>
+  <div class="grid3">
+    <div class="card"><div class="k">פינוי־בינוי</div><div class="d">הורסים מתחם של כמה בניינים ובונים מחדש, לרוב עם הרבה יותר דירות.</div><div class="x">הדיירים יוצאים לשכירות ומקבלים דירה חדשה וגדולה יותר.<br><b>משך: 8–15 שנים</b></div></div>
+    <div class="card"><div class="k">הריסה ובנייה (בניין בודד)</div><div class="d">בניין אחד נהרס ונבנה מחדש. בעבר תמ״א 38/2, היום בעיקר "חלופת שקד" ותוכניות עירוניות.</div><div class="x">פרויקט קטן יותר וקצר יותר.<br><b>משך: 5–8 שנים</b></div></div>
+    <div class="card"><div class="k">חיזוק ותוספות</div><div class="d">מחזקים את הבניין ומוסיפים ממ״ד, מעלית וקומות. הדיירים לרוב נשארים לגור בבית.</div><div class="x">היקף שינוי קטן, יותר אי־נוחות בזמן העבודות.<br><b>משך: 3–5 שנים</b></div></div>
+  </div>
+
+  <h2><span class="n">2</span>מסלול יזמי מול מסלול רשויות</h2>
+  <p>בפינוי־בינוי השאלה הראשונה היא <b>מי מוביל את התכנון</b>. זה משפיע על הקצב, על כוח המיקוח שלכם ועל רמת הסיכון.</p>
+  <table>
+    <thead><tr><th></th><th>מסלול יזמי</th><th>מסלול רשויות</th></tr></thead>
+    <tbody>
+      <tr><th>מי יוזם</th><td>יזם פרטי מאתר מתחם ופונה לדיירים</td><td>העירייה, בדרך כלל דרך מנהלת התחדשות עירונית, ביחד עם הרשות הממשלתית להתחדשות עירונית</td></tr>
+      <tr><th>מי מממן תכנון</th><td>היזם, על חשבונו ובסיכון שלו</td><td>המדינה והרשות המקומית</td></tr>
+      <tr><th>מתי נכנס יזם</th><td>בהתחלה: הדיירים חותמים איתו לפני שיש תב״ע</td><td>בסוף התכנון: בוחרים יזם כשהתוכנית כבר מאושרת או קרובה לאישור</td></tr>
+      <tr><th>יתרון</th><td class="g">התחלה מהירה, גורם אחד שמוביל ומשלם, ליווי צמוד</td><td class="g">ודאות תכנונית, יותר כוח מיקוח, אפשר להשוות כמה יזמים על תוכנית קיימת</td></tr>
+      <tr><th>סיכון</th><td class="r">התחייבות מוקדמת. אם היזם נתקע, הפרויקט נתקע איתו</td><td class="r">תלוי בתקציבים ובסדרי העדיפויות של העירייה. לפעמים איטי בהתחלה</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:9.2pt;color:var(--mute);margin-top:-2mm">יש גם <b>מסלול מיסוי</b>: מתחם שמוכרז לצורכי הטבות מס בלבד, כשהתכנון כבר קיים. הוא נותן לדיירים פטורים ממס שבח, ממס רכישה ומשאר המיסים על העסקה.</p>
+
+  <div class="box amber">
+    <h3>מה זה אומר "התוכנית מקודמת בוותמ״ל"?</h3>
+    <p><b>ותמ״ל</b> היא הוועדה הארצית לתכנון מתחמים מועדפים לדיור. זה מסלול תכנון מהיר שעוקף את הוועדה המקומית ואת הוועדה המחוזית, ומיועד לתוכניות דיור גדולות. היום הוא פתוח גם לפרויקטי פינוי־בינוי בהיקף גדול. התוכנית שהיא מאשרת נקראת <b>תמ״ל</b>.</p>
+    <ul class="c">
+      <li><b>הצד הטוב:</b> בדרך כלל אישור מהיר יותר מהמסלול הרגיל, ודדליינים מוגדרים בחוק לכל שלב.</li>
+      <li><b>מה חשוב לזכור:</b> אישור תמ״ל הוא <u>לא</u> היתר בנייה. אחריו עדיין צריך היתר, ויש שלב של התנגדויות כמו בכל תוכנית.</li>
+      <li><b>איך בודקים:</b> מחפשים את מספר התוכנית באתר מינהל התכנון (iplan) ורואים באיזה שלב היא נמצאת.</li>
+    </ul>
+  </div>
+
+  <div class="foot"><span><b>MAKE SENSE</b> · מדריך התחדשות עירונית</span><span>עמוד 1 מתוך 3</span></div>
+</section>
+
+<!-- ============ עמוד 2 ============ -->
+<section class="page">
+  <div class="mini"><div class="t">התהליך <span>שלב אחר שלב</span></div><img src="LOGO" alt=""></div>
+  <p style="margin-bottom:2mm">ככה נראה פרויקט פינוי־בינוי טיפוסי, לפי סדר הזמנים. המשכים הם הערכה ממוצעת, ובפועל הם משתנים בין עיר לעיר ובין פרויקט לפרויקט.</p>
+
+  <div class="tl">
+    <div class="phase">שלב א׳ · התארגנות וחתימה</div>
+    <div class="st"><div class="dot">1</div>
+      <div class="hd"><h3>התארגנות הדיירים ובחירת נציגות</h3><span class="dur">3–12 חודשים</span></div>
+      <div class="bd">יזם או מארגן פונה לבניין, או שהדיירים עצמם מתחילים. בוחרים נציגות של 3–5 דיירים שתנהל את המגעים.</div>
+      <div class="do"><b>מה אתם עושים:</b> לא חותמים על שום מסמך, גם לא על "הסכמה עקרונית" או על הסכם עם מארגן, לפני שיש לכם עו״ד.</div></div>
+    <div class="st"><div class="dot">2</div>
+      <div class="hd"><h3>בחירת עו״ד ומפקח מטעם הדיירים</h3><span class="dur">1–3 חודשים</span></div>
+      <div class="bd">עו״ד הדיירים מנהל את המשא ומתן, והמפקח ההנדסי בודק את המפרט ואחר כך את הבנייה. שכר הטרחה שלהם משולם בדרך כלל על ידי היזם, אבל הם עובדים בשבילכם.</div>
+      <div class="do"><b>מה אתם עושים:</b> בוחרים את העו״ד בעצמכם, לא לפי המלצה של היזם. משווים לפחות 2–3 הצעות של יזמים.</div></div>
+    <div class="st"><div class="dot">3</div>
+      <div class="hd"><h3>חתימה על הסכם עם היזם</h3><span class="dur">6–18 חודשים</span></div>
+      <div class="bd">ההסכם קובע את התמורה (גודל הדירה, קומה, חניה, מחסן), את המפרט, את הערבויות ואת לוחות הזמנים. כדי להתקדם צריך רוב מיוחס של בעלי הדירות שקבוע בחוק. דייר שמסרב בלי סיבה סבירה עלול להיתבע כ"דייר סרבן".</div>
+      <div class="do"><b>מה אתם עושים:</b> מוודאים שבהסכם יש תנאים מתלים עם תאריך יעד, למשל תב״ע תוך X שנים, ושאם התנאים לא מתקיימים אפשר לצאת מההסכם.</div></div>
+
+    <div class="phase">שלב ב׳ · תכנון</div>
+    <div class="st"><div class="dot">4</div>
+      <div class="hd"><h3>הכרזה על מתחם להתחדשות עירונית</h3><span class="dur">6–12 חודשים</span></div>
+      <div class="bd">הרשות הממשלתית להתחדשות עירונית מכריזה על המתחם. בעקבות ההכרזה נפתחות הטבות מס ותקציבי ליווי, ולפעמים זה השלב שבו מתחיל מסלול רשויות.</div></div>
+    <div class="st"><div class="dot">5</div>
+      <div class="hd"><h3>הכנה ואישור של תב״ע (תוכנית בניין עיר)</h3><span class="dur">3–6 שנים</span></div>
+      <div class="bd">התב״ע קובעת כמה דירות ייבנו, כמה קומות ומה ייעוד הקרקע. היא מוגשת לוועדה המקומית, לוועדה המחוזית או לוותמ״ל, ועוברת את המסלול הזה: <b>הגשה ← דיון להפקדה ← הפקדה (60 יום להתנגדויות) ← דיון בהתנגדויות ← אישור ופרסום למתן תוקף</b>.</div>
+      <div class="do"><b>מה אתם עושים:</b> עוקבים אחרי השלבים באתר iplan ומבקשים מהנציגות דיווח רבעוני. זה השלב הכי ארוך, ובו רוב הפרויקטים נתקעים.</div></div>
+    <div class="st"><div class="dot">6</div>
+      <div class="hd"><h3>היתר בנייה</h3><span class="dur">1–2 שנים</span></div>
+      <div class="bd">אחרי שהתב״ע מאושרת, היזם מכין תכנון מפורט ומגיש בקשה להיתר. ההיתר מאושר רק אחרי שעומדים בתנאים: אישורי הנדסה, איכות סביבה, היטלים ועוד.</div></div>
+
+    <div class="phase">שלב ג׳ · ביצוע</div>
+    <div class="st"><div class="dot">7</div>
+      <div class="hd"><h3>ליווי בנקאי, ערבויות ופינוי</h3><span class="dur">3–6 חודשים</span></div>
+      <div class="bd">בנק מלווה נכנס לפרויקט ומנפיק לכם ערבויות: ערבות לפי חוק המכר, ערבות לתשלום שכר הדירה ועוד. רק אחרי שהן אצלכם עוברים לדירה שכורה. היזם משלם שכר דירה והובלה.</div>
+      <div class="do"><b>מה אתם עושים:</b> לא מפנים את הדירה לפני שקיבלתם את <u>כל</u> הערבויות. אם יש לכם משכנתא, מתאמים מראש עם הבנק (פירוט בעמוד 3).</div></div>
+    <div class="st"><div class="dot">8</div>
+      <div class="hd"><h3>הריסה ובנייה</h3><span class="dur">3–4 שנים</span></div>
+      <div class="bd">המפקח מטעמכם מלווה את העבודות. שכר הדירה ממשיך להיות משולם עד המסירה.</div></div>
+    <div class="st"><div class="dot">9</div>
+      <div class="hd"><h3>מסירה, טופס 4 ורישום בטאבו</h3><span class="dur">1–3 שנים</span></div>
+      <div class="bd">מקבלים טופס 4, עושים פרוטוקול מסירה וחוזרים הביתה. אחר כך מגיעים תעודת הגמר, תקופת הבדק והאחריות, ורישום הבית המשותף בטאבו.</div></div>
+  </div>
+
+  <div class="total"><span class="big">8–15 שנים</span><span>זה משך ממוצע מהחתימה ועד המפתח. רוב הזמן הולך על התכנון (שלבים 4–6), ולכן תב״ע מאושרת היא נקודת המפנה הגדולה של הפרויקט.</span></div>
+
+  <div class="foot"><span><b>MAKE SENSE</b> · מדריך התחדשות עירונית</span><span>עמוד 2 מתוך 3</span></div>
+</section>
+
+<!-- ============ עמוד 3 ============ -->
+<section class="page">
+  <div class="mini"><div class="t">צ׳ק־ליסט <span>לפני שחותמים</span></div><img src="LOGO" alt=""></div>
+
+  <div class="two">
+    <div class="box lime">
+      <h3>10 דברים שחייבים להופיע בהסכם</h3>
+      <ul class="c v">
+        <li>תוספת שטח מוגדרת במ״ר, בנוסף לממ״ד ולמרפסת</li>
+        <li>קומה, כיוון ומיקום הדירה, ומנגנון הוגן לבחירתה</li>
+        <li>חניה ומחסן, כולל מיקום</li>
+        <li>מפרט טכני מפורט שמצורף להסכם</li>
+        <li>ערבות חוק מכר, ערבות לשכר הדירה, ערבות בדק וערבות רישום</li>
+        <li>שכר דירה לפי דירה דומה באזור, כולל הובלה הלוך וחזור</li>
+        <li>תנאים מתלים עם תאריכים ואפשרות לצאת מההסכם</li>
+        <li>השתתפות היזם בוועד הבית ובתחזוקה לכמה שנים</li>
+        <li>היזם נושא בכל המיסים וההיטלים</li>
+        <li>פיצוי על כל חודש איחור במסירה</li>
+      </ul>
+    </div>
+    <div class="box coral">
+      <h3>הטעויות הנפוצות</h3>
+      <ul class="c w">
+        <li><b>לחתום מהר</b> על "מסמך הסכמה" או על הסכם מארגן לפני שיש עו״ד לדיירים</li>
+        <li><b>לא לבדוק את היזם:</b> פרויקטים שהשלים, איתנות פיננסית, ליווי בנקאי בפרויקטים קודמים</li>
+        <li><b>לסמוך על הבטחות בעל פה.</b> מה שלא כתוב בהסכם לא קיים</li>
+        <li><b>לבלבל בין שלבים.</b> "יש תב״ע" זה לא "יש היתר", ו"מקודם בוותמ״ל" זה לא "מאושר"</li>
+        <li><b>לפנות את הדירה</b> לפני שכל הערבויות אצלכם</li>
+        <li><b>לשכוח את המשכנתא</b> ולגלות בדקה ה־90 שהבנק צריך לאשר</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box teal">
+    <h3>יש לכם משכנתא על הדירה? כדאי לדעת</h3>
+    <div class="two" style="gap:5mm">
+      <ul class="c">
+        <li><b>הבנק הוא צד לעסקה.</b> השעבוד צריך לעבור מהדירה הישנה לזכויות בדירה החדשה, ובלי אישור הבנק אי אפשר לפנות.</li>
+        <li><b>מתחילים מוקדם.</b> פונים לבנק כבר בשלב ההיתר, לא בחודש הפינוי.</li>
+      </ul>
+      <ul class="c">
+        <li><b>קונים או מוכרים דירה בפרויקט?</b> אחוזי המימון ותנאי הבנקים משתנים לפי השלב התכנוני. כדאי לבדוק לפני שחותמים על זיכרון דברים.</li>
+        <li><b>זו הזדמנות לבחון מחזור</b> או איחוד הלוואות לפני כניסה לתקופה ארוכה של שינויים.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="font-size:13pt"><span class="n" style="width:7mm;height:7mm;font-size:10pt">?</span>מילון מושגים מהיר</h2>
+  <dl>
+    <dt>תב״ע</dt><dd>תוכנית בניין עיר. היא קובעת מה מותר לבנות במתחם. בלי תב״ע מאושרת אין פרויקט.</dd>
+    <dt>הפקדה</dt><dd>השלב שבו התוכנית מתפרסמת לציבור ואפשר להגיש נגדה התנגדויות.</dd>
+    <dt>ותמ״ל / תמ״ל</dt><dd>ועדה ארצית לתכנון מהיר של מתחמי דיור גדולים, והתוכנית שהיא מאשרת.</dd>
+    <dt>הכרזה</dt><dd>הכרה רשמית במתחם כמתחם להתחדשות עירונית. פותחת הטבות מס ותקציבים.</dd>
+    <dt>דייר סרבן</dt><dd>דייר שמסרב לעסקה בלי סיבה סבירה, כשרוב הדיירים כבר חתמו. הוא חשוף לתביעה.</dd>
+    <dt>ליווי בנקאי</dt><dd>בנק שמממן את הבנייה ומפקח עליה, ומנפיק ערבויות לדיירים.</dd>
+    <dt>טופס 4</dt><dd>אישור לחבר את הבניין לחשמל, למים ולביוב. מאפשר לחזור לגור בדירה.</dd>
+    <dt>היטל השבחה</dt><dd>מס על עליית שווי הקרקע. בהתחדשות עירונית בדרך כלל היזם משלם אותו או שיש פטור.</dd>
+  </dl>
+
+  <div style="height:4mm"></div>
+  <div class="cta">
+    <img src="LOGO" alt="">
+    <div><div class="t">שיראל פרגר · <span>MAKE SENSE</span></div><div class="s">ייעוץ משכנתאות ומימון לבעלי דירות בפרויקטים של התחדשות עירונית</div></div>
+    <div class="ph">052-4415395</div>
+  </div>
+  <p class="disc">המידע במדריך כללי ומיועד להתמצאות בלבד. הוא אינו ייעוץ משפטי, תכנוני או מיסויי, ואינו מחליף ליווי של עו״ד ואנשי מקצוע. הרגולציה בתחום מתעדכנת לעיתים קרובות (למשל תמ״א 38 שהסתיימה וחלופת שקד שבאה במקומה, הרוב הנדרש לחתימה ותנאי המיסוי), ולכן חשוב לבדוק את המצב העדכני לפני כל החלטה. המשכים בכל שלב הם הערכה ממוצעת.</p>
+
+  <div class="foot"><span><b>MAKE SENSE</b> · מדריך התחדשות עירונית</span><span>עמוד 3 מתוך 3</span></div>
+</section>
+</body>
+</html>
