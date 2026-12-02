@@ -13,7 +13,7 @@ const { applyTheme } = require(process.env.PPTX_SKILL + '/scripts/apply_theme.js
 const A = f => path.join(__dirname, 'assets', f);
 const AI = f => A('ai/' + f + '.jpg');
 const OUT = path.join(__dirname, 'ההורים-שלנו-הכסף-שלהם-שיראל-פרגר.pptx');
-const HEX = { navy: '001A4D', blue: '004AAD', cyan: '1FB3C8', teal: '137897', ice: 'E8F8FB', ink: '14213D', muted: '5A6478', line: 'DDE3EF', gray: 'F1F3F7', white: 'FFFFFF', gray2: '8A93A6', warn: 'E5614A', warnD: 'C2410C' };
+const HEX = { navy: '001A4D', blue: '004AAD', cyan: '1FB3C8', teal: '137897', ice: 'E8F8FB', ink: '14213D', muted: '5A6478', line: 'DDE3EF', gray: 'F1F3F7', white: 'FFFFFF', gray2: '8A93A6', warn: '137897', warnD: '0E5E76' };
 const THEME = { name: 'MAKE SENSE', headFontFace: 'Arial', bodyFontFace: 'Arial',
   colors: { dk1: HEX.ink, lt1: HEX.white, dk2: HEX.navy, lt2: HEX.ice, accent1: HEX.blue, accent2: HEX.cyan, accent3: HEX.teal, accent4: HEX.muted, accent5: HEX.line, accent6: HEX.gray, hlink: HEX.blue, folHlink: HEX.teal } };
 
@@ -176,7 +176,7 @@ async function ic(name, hex) {
   await photo(s, 'parents-home', 0, 0, 13.333, 7.5, 'ההורים של נועה בסלון', '!!hero');
   veil(s, 0, 0, 6.3, 7.5, 8, HEX.navy, '!!veil');
   T(s, 'ההורים של נועה', { x: 0.6, y: 0.7, w: 5.3, h: 0.7, fontSize: 32, bold: true, color: C.accent2, objectName: an(1) });
-  const gap = [['נכנס בחודש', '7,200 ₪', HEX.white, 'קצבאות ופנסיה'], ['יוצא בחודש', '9,500 ₪', 'F4A28C', 'מחיה, תרופות, עזרה בבית'], ['חסר בחודש', '2,300 ₪', HEX.cyan, '']];
+  const gap = [['נכנס בחודש', '7,200 ₪', HEX.white, 'קצבאות ופנסיה'], ['יוצא בחודש', '9,500 ₪', '9FD9E6', 'מחיה, תרופות, עזרה בבית'], ['חסר בחודש', '2,300 ₪', HEX.cyan, '']];
   gap.forEach(([l, n, c, sub], i) => { const y = 1.6 + i * 1.38;
     T(s, l, { x: 0.6, y, w: 5.3, h: 0.4, fontSize: 18, bold: true, color: 'CFEFF5', objectName: an(2 + i) + 'l' });
     T(s, [{ text: n, options: { color: c } }, ...(sub ? [{ text: '  ' + sub, options: { fontSize: 15, bold: false, color: 'CFEFF5' } }] : [])], { x: 0.6, y: y + 0.38, w: 5.3, h: 0.8, fontSize: 40, bold: true, valign: 'middle', objectName: an(2 + i) }); });
@@ -231,7 +231,7 @@ async function ic(name, hex) {
   big(s, '5,422 ₪', 6.95, 3.1, 5.78, 1.3, HEX.white, 56, { objectName: an(1) + 'n' });
   T(s, 'מהפנסיה החודשית יכולים להיות פטורים ממס (2026), עם הטופס המלא', { x: 7.1, y: 4.45, w: 5.48, h: 0.9, fontSize: 19, color: C.background2, align: 'center', valign: 'top', objectName: an(1) + 't' });
   card(s, 0.6, 2.9, 6.05, 2.85, C.background1, an(2));
-  await bubble(s, 5.6, 3.15, 0.85, 'FDECE8', 'LuTriangleAlert', HEX.warn, an(2) + 'b');
+  await bubble(s, 5.6, 3.15, 0.85, 'EEF1F6', 'LuTriangleAlert', HEX.warn, an(2) + 'b');
   T(s, [{ text: 'הטעות הנפוצה: הטופס המקוצר', options: { breakLine: true, color: C.accent1, bold: true, paraSpaceAfter: 6 } }, { text: 'בטופס 161ח הפטור נקבע על 22.5% בלבד, במקום עד 57.5% בטופס המלא.', options: { breakLine: true, color: C.text1, paraSpaceAfter: 6 } }, { text: 'מה עושים: ממלאים את הטופס המלא, עם יועץ פרישה או רואה חשבון.', options: { color: C.accent3, fontSize: 17 } }], { x: 0.85, y: 3.1, w: 4.6, h: 2.55, fontSize: 19, valign: 'top', objectName: an(2) + 't' });
   card(s, 0.6, 5.95, 12.13, 0.5, C.background2, an(3));
   T(s, 'ההורים של נועה: +300 ₪ בחודש', { x: 0.9, y: 5.95, w: 11.5, h: 0.5, fontSize: 18, bold: true, color: C.accent3, align: 'center', valign: 'middle', objectName: an(3) + 't' });
@@ -396,7 +396,7 @@ async function ic(name, hex) {
       T(s, [{ text: name, options: { breakLine: true, bold: true, color: C.accent1, fontSize: 18 } }, { text: sub, options: { fontSize: 13, color: C.accent4 } }], { x: 9.25, y, w: 3.48, h: rh, valign: 'middle', objectName: an(1 + i) + 'l' });
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: X0, y, w: xEnd - X0, h: rh, rectRadius: 0.12, fill: { color: col }, line: { type: 'none' }, objectName: an(1 + i) });
       T(s, txt, { x: X0 + 0.15, y, w: xEnd - X0 - 0.3, h: rh, fontSize: 16, bold: true, color: C.background1, align: 'center', valign: 'middle', objectName: an(1 + i) + 't' });
-      if (i === 1) { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: X5 + 0.08, y, w: XE - X5 - 0.08, h: rh, rectRadius: 0.12, fill: { color: 'FDECE8' }, line: { color: HEX.warn, width: 1, dashType: 'dash' }, objectName: an(4) });
+      if (i === 1) { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: X5 + 0.08, y, w: XE - X5 - 0.08, h: rh, rectRadius: 0.12, fill: { color: 'EEF1F6' }, line: { color: HEX.warn, width: 1, dashType: 'dash' }, objectName: an(4) });
         T(s, 'ואחרי 5 שנים? המשפחה, החסכונות, או הבית', { x: X5 + 0.2, y, w: XE - X5 - 0.35, h: rh, fontSize: 15, bold: true, color: HEX.warnD, align: 'center', valign: 'middle', objectName: an(4) + 't' }); } });
     const ax = [['היום', X0], ['5 שנים', X5], ['15 שנים', X15], ['ומעבר', XE]];
     ax.forEach(([t, xv]) => T(s, t, { x: xv - 0.7, y: top + 3 * gapY - 0.02, w: 1.4, h: 0.35, fontSize: 13, bold: true, color: C.accent4, align: 'center' })); }

@@ -14,7 +14,7 @@ const { applyTheme } = require(process.env.PPTX_SKILL + '/scripts/apply_theme.js
 const A = f => path.join(__dirname, 'assets', f);
 const AI = f => A('ai/' + f + '.jpg');
 const OUT = path.join(__dirname, 'ההורים-שלנו-הכסף-שלהם-15-שקפים-שיראל-פרגר.pptx');
-const HEX = { navy: '001A4D', blue: '004AAD', cyan: '1FB3C8', teal: '137897', ice: 'E8F8FB', ink: '14213D', muted: '5A6478', line: 'DDE3EF', gray: 'F1F3F7', white: 'FFFFFF', gray2: '8A93A6', warn: 'E5614A', warnD: 'C2410C' };
+const HEX = { navy: '001A4D', blue: '004AAD', cyan: '1FB3C8', teal: '137897', ice: 'E8F8FB', ink: '14213D', muted: '5A6478', line: 'DDE3EF', gray: 'F1F3F7', white: 'FFFFFF', gray2: '8A93A6', warn: '137897', warnD: '0E5E76' };
 const THEME = { name: 'MAKE SENSE', headFontFace: 'Arial', bodyFontFace: 'Arial',
   colors: { dk1: HEX.ink, lt1: HEX.white, dk2: HEX.navy, lt2: HEX.ice, accent1: HEX.blue, accent2: HEX.cyan, accent3: HEX.teal, accent4: HEX.muted, accent5: HEX.line, accent6: HEX.gray, hlink: HEX.blue, folHlink: HEX.teal } };
 
@@ -136,7 +136,7 @@ async function ic(name, hex) {
   await photo(s, 'parents-home', 0, 0, 13.333, 7.5, 'ההורים של נועה בסלון', '!!hero');
   veil(s, 0, 0, 6.3, 7.5, 8, HEX.navy, '!!veil');
   T(s, 'ההורים של נועה', { x: 0.6, y: 0.7, w: 5.3, h: 0.7, fontSize: 32, bold: true, color: C.accent2, objectName: an(1) });
-  const gap = [['נכנס בחודש', '7,200 ₪', HEX.white, 'קצבאות ופנסיה'], ['יוצא בחודש', '9,500 ₪', 'F4A28C', 'מחיה, תרופות, עזרה בבית'], ['חסר בחודש', '2,300 ₪', HEX.cyan, 'כ-550 אלף ₪ ב-20 שנה']];
+  const gap = [['נכנס בחודש', '7,200 ₪', HEX.white, 'קצבאות ופנסיה'], ['יוצא בחודש', '9,500 ₪', '9FD9E6', 'מחיה, תרופות, עזרה בבית'], ['חסר בחודש', '2,300 ₪', HEX.cyan, 'כ-550 אלף ₪ ב-20 שנה']];
   gap.forEach(([l, n, c, sub], i) => { const y = 1.6 + i * 1.38;
     T(s, l, { x: 0.6, y, w: 5.3, h: 0.4, fontSize: 18, bold: true, color: 'CFEFF5', objectName: an(2 + i) + 'l' });
     T(s, [{ text: n, options: { color: c } }, ...(sub ? [{ text: '  ' + sub, options: { fontSize: 15, bold: false, color: 'CFEFF5' } }] : [])], { x: 0.6, y: y + 0.38, w: 5.3, h: 0.8, fontSize: 40, bold: true, valign: 'middle', objectName: an(2 + i) }); });
@@ -185,7 +185,7 @@ async function ic(name, hex) {
   big(s, '5,422 ₪', 6.95, 3.1, 5.78, 1.3, HEX.white, 56, { objectName: an(1) + 'n' });
   T(s, 'מהפנסיה החודשית יכולים להיות פטורים ממס (2026), עם הטופס המלא', { x: 7.1, y: 4.45, w: 5.48, h: 0.9, fontSize: 19, color: C.background2, align: 'center', valign: 'top', objectName: an(1) + 't' });
   card(s, 0.6, 2.9, 6.05, 2.85, C.background1, an(2));
-  await bubble(s, 5.6, 3.15, 0.85, 'FDECE8', 'LuTriangleAlert', HEX.warn, an(2) + 'b');
+  await bubble(s, 5.6, 3.15, 0.85, 'EEF1F6', 'LuTriangleAlert', HEX.warn, an(2) + 'b');
   T(s, [{ text: 'הטעות הנפוצה: הטופס המקוצר', options: { breakLine: true, color: C.accent1, bold: true, paraSpaceAfter: 6 } }, { text: 'בטופס 161ח הפטור נקבע על 22.5% בלבד, במקום עד 57.5% בטופס המלא.', options: { breakLine: true, color: C.text1, paraSpaceAfter: 6 } }, { text: 'מה עושים: ממלאים את הטופס המלא, עם יועץ פרישה או רואה חשבון.', options: { color: C.accent3, fontSize: 17 } }], { x: 0.85, y: 3.1, w: 4.6, h: 2.55, fontSize: 19, valign: 'top', objectName: an(2) + 't' });
   card(s, 0.6, 5.95, 12.13, 0.5, C.background2, an(3));
   T(s, 'כמה זה שווה: כ-860 ₪ בחודש על פנסיה של 12,000 ₪ · ההורים של נועה: 300 ₪ בחודש', { x: 0.9, y: 5.95, w: 11.5, h: 0.5, fontSize: 18, bold: true, color: C.accent3, align: 'center', valign: 'middle', objectName: an(3) + 't' });
@@ -256,7 +256,7 @@ async function ic(name, hex) {
   T(s, 'המחיר, בגלוי', { x: 7.25, y: 1.72, w: 5.23, h: 0.5, fontSize: 22, bold: true, color: C.accent1, objectName: an(2) + 'h' });
   const costs = ['הריבית מצטברת על כל שקל שנמשך, והחוב גדל עם השנים.', 'הבדל של 1% בריבית: כ-250 אלף ₪ חוב נוסף אחרי 15 שנה, על 900 אלף.', 'יש עמלות פתיחה, שמאות ועורך דין. בודקים מראש.', 'לוקחים רק מה שצריך, ומשווים 2–3 גופים מתאימים.'];
   T(s, costs.map((c, i) => ({ text: c, options: { bullet: { indent: 18 }, breakLine: i < costs.length - 1, paraSpaceAfter: 5 } })), { x: 7.25, y: 2.25, w: 5.23, h: 2.45, fontSize: 15, color: C.text1, valign: 'top', objectName: an(3) });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.2, y: 4.8, w: 5.33, h: 1.4, rectRadius: 0.12, fill: { color: 'FDECE8' }, line: { type: 'none' }, objectName: an(4) });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.2, y: 4.8, w: 5.33, h: 1.4, rectRadius: 0.12, fill: { color: 'EEF1F6' }, line: { type: 'none' }, objectName: an(4) });
   T(s, [{ text: 'מתי זה לא מתאים', options: { breakLine: true, bold: true, color: HEX.warnD, fontSize: 16 } }, { text: 'כשמתכננים למכור בקרוב, כשצריך סכום קטן, או כשחשוב להוריש דירה מלאה.', options: { fontSize: 14 } }], { x: 7.4, y: 4.8, w: 4.93, h: 1.4, color: C.text1, valign: 'middle', objectName: an(4) + 't' });
   src(s, 'מקור: השוואת תנאי גופים מלווים בשוק, 2026; החישוב להמחשה, בלי הצמדה למדד');
   notes(s, 'אחוז המימון המרבי בשוק עולה עם הגיל: 35% בגיל 55 ועד 60% מגיל 90. בגיל 70 על דירה של 3 מיליון זה עד כ-1.4 מיליון ₪, וההורים של נועה לקחו רק 900 אלף, כי הריבית נצברת על כל שקל. חישוב: 900,000 × 1.05 בחזקת 15 = כ-1.87 מיליון; × 1.04 בחזקת 15 = כ-1.62 מיליון; הפרש כ-250 אלף ₪. מתי לא מתאים: כשמתכננים למכור בקרוב (העלויות לא משתלמות), כשצריך סכום קטן (יש דרכים זולות יותר), או כשלהורים חשוב להוריש דירה מלאה. חלופות: מעבר לדירה קטנה, השכרת יחידה, מחזור משכנתה קיימת. השוואת ביטוח מול בנק בשקף גיבוי.');
@@ -332,7 +332,7 @@ async function ic(name, hex) {
       T(s, [{ text: name, options: { breakLine: true, bold: true, color: C.accent1, fontSize: 18 } }, { text: sub, options: { fontSize: 13, color: C.accent4 } }], { x: 9.25, y, w: 3.48, h: rh, valign: 'middle', objectName: an(1 + i) + 'l' });
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: X0, y, w: xEnd - X0, h: rh, rectRadius: 0.12, fill: { color: col }, line: { type: 'none' }, objectName: an(1 + i) });
       T(s, txt, { x: X0 + 0.15, y, w: xEnd - X0 - 0.3, h: rh, fontSize: 16, bold: true, color: C.background1, align: 'center', valign: 'middle', objectName: an(1 + i) + 't' });
-      if (i === 1) { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: X5 + 0.08, y, w: XE - X5 - 0.08, h: rh, rectRadius: 0.12, fill: { color: 'FDECE8' }, line: { color: HEX.warn, width: 1, dashType: 'dash' }, objectName: an(4) });
+      if (i === 1) { s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: X5 + 0.08, y, w: XE - X5 - 0.08, h: rh, rectRadius: 0.12, fill: { color: 'EEF1F6' }, line: { color: HEX.warn, width: 1, dashType: 'dash' }, objectName: an(4) });
         T(s, 'ואחרי 5 שנים? המשפחה, החסכונות, או הבית', { x: X5 + 0.2, y, w: XE - X5 - 0.35, h: rh, fontSize: 15, bold: true, color: HEX.warnD, align: 'center', valign: 'middle', objectName: an(4) + 't' }); } });
     const ax = [['היום', X0], ['5 שנים', X5], ['15 שנים', X15], ['ומעבר', XE]];
     ax.forEach(([t, xv]) => T(s, t, { x: xv - 0.7, y: top + 3 * gapY - 0.02, w: 1.4, h: 0.35, fontSize: 13, bold: true, color: C.accent4, align: 'center' })); }
