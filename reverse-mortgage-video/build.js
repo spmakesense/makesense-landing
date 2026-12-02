@@ -60,7 +60,7 @@ scene(6, a => `
   <div class="bg-white"></div>
   <img class="hero" src="${PHOTO}" style="${a('slideR', .1, 1)}">
   <div class="intro">
-    <p class="small-royal" style="${a('fadeUp', .4)}">נעים מאוד,</p>
+    <p class="small-royal" style="${a('fadeUp', .4)}">הכירו את</p>
     <h1 class="name" style="${a('fadeUp', .7)}">שיראל פרגר</h1>
     <p class="role" style="${a('fadeUp', 1.1)}">יועץ משכנתאות &nbsp;|&nbsp; MAKE SENSE</p>
     <div class="pill" style="${a('pop', 2.2)}">6 השאלות החשובות על משכנתה הפוכה</div>
@@ -154,8 +154,8 @@ scene(11, a => `<div class="bg-off"></div>${qHead(6, 'על מה חשוב לשי�
 scene(10, a => `
   <div class="bg-royal"></div>
   <div class="why">
-    <h2 class="wtitle" style="${a('fadeUp', .2)}">למה לבדוק את זה איתי?</h2>
-    <p class="wsub" style="${a('fadeUp', .7)}">התנאים בין הגופים המממנים שונים מאוד — ואני עובד מול כולם</p>
+    <h2 class="wtitle" style="${a('fadeUp', .2)}">למה לבדוק את זה עם שיראל?</h2>
+    <p class="wsub" style="${a('fadeUp', .7)}">התנאים בין הגופים המממנים שונים מאוד, ושיראל משווה בין 2–3 הגופים שמתאימים לכם</p>
     <div class="lenders">
       ${['בנקים', 'חברות ביטוח', 'גופים חוץ-בנקאיים'].map((t, k) => `<div class="lender" style="${a('pop', 1.6 + k * .5)}">${ic.bank}<span>${t}</span></div>`).join('')}
     </div>
