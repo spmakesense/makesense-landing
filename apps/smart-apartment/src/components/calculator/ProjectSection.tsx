@@ -115,7 +115,7 @@ export function ProjectSection() {
                     <NumInput id={id} describedBy={describedBy} unit="%" value={p.discountPercent} onChange={(v) => set("discountPercent", v)} invalid={!!issueFor(firstIssues, "discountRate")} />
                   )}
                 </Field>
-                <Field label="תקרת הנחה" hint="אפשר להזין כל סכום לפי תנאי המכרז, כולל מע״מ. ערך ייחוס: 500,000 ₪." error={issueFor(firstIssues, "discountCap")}>
+                <Field label="תקרת הנחה" hint="ברירת מחדל: 600,000 ₪, כולל מע״מ. אפשר לשנות לפי תנאי המכרז." error={issueFor(firstIssues, "discountCap")}>
                   {({ id, describedBy }) => (
                     <NumInput id={id} describedBy={describedBy} unit="₪" value={p.discountCap} onChange={(v) => set("discountCap", v)} invalid={!!issueFor(firstIssues, "discountCap")} />
                   )}

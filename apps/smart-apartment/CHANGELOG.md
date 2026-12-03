@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 0.2.1 (2026-12-03)
+### Changed
+- Discount cap is pre-filled with 600,000 ₪. An empty cap (or discount rate) now shows "יש להזין תקרת הנחה." instead of
+  silently using the rule's reference value. The synthetic example's 4-room price is therefore 1,598,595 ₪
+  (Example A, with a 500,000 cap, is still 1,698,595 ₪ and is still tested).
+### Fixed
+- Number fields no longer rewrite their text on focus. Previously, selecting the value and typing could append digits to
+  the old value (e.g. "600,000,700,000"). Grouping is now kept while typing, with the caret restored.
+
 ## 0.2.0 (2026-12-03)
 ### Added
 - Shared project areas, entered once: balcony, storage, and main area for 3/4/5/6 rooms. Apartment types inherit them;

@@ -4,14 +4,27 @@ import { emptyState, exampleState } from "./state";
 
 describe("calculator derive layer (UI ↔ engine)", () => {
   it("example 4-room type reproduces reference Example A through the net-price UI path", () => {
-    const d = deriveCalculator(exampleState());
+    const s = exampleState();
+    s.project.discountCap = "500000"; // reference Example A uses a 500,000 cap
+    const d = deriveCalculator(s);
     const four = d.apartments.find((a) => a.apt.id === "ex-4")!;
     expect(four.price!.weightedArea!.toString()).toBe("108");
     expect(four.price!.finalPriceRounded!.toString()).toBe("1698595");
     expect(four.effectiveKind).toBe("calculated");
   });
 
-  it("discount cap is user-editable and not limited to the reference 500,000", () => {
+  it("discount cap defaults to 600,000 and an empty cap is reported as missing", () => {
+    const s = exampleState();
+    expect(s.project.discountCap).toBe("600000");
+    expect(emptyState().project.discountCap).toBe("600000");
+    s.project.discountCap = "";
+    const empty = deriveCalculator(s).apartments.find((a) => a.apt.id === "ex-4")!;
+    expect(empty.price!.status).toBe("incomplete");
+    expect(empty.price!.issues.some((i) => i.code === "missing_discount_cap")).toBe(true);
+    expect(empty.effectivePrice).toBeNull();
+  });
+
+  it("discount cap is user-editable", () => {
     const s = exampleState();
     s.project.discountCap = "600000";
     const four = deriveCalculator(s).apartments.find((a) => a.apt.id === "ex-4")!;

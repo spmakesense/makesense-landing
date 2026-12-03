@@ -84,10 +84,9 @@ export function calculatePriceTarget(input: PriceTargetInput): PriceTargetResult
   const c = rule.coefficients;
 
   const vatRate = input.vatRate != null && input.vatRate !== "" ? maybe(input.vatRate) : d(rule.vatRate);
-  const discountRate =
-    input.discountRate != null && input.discountRate !== "" ? maybe(input.discountRate) : d(rule.discountRate);
-  const discountCap =
-    input.discountCap != null && input.discountCap !== "" ? maybe(input.discountCap) : d(rule.discountCap);
+  // Omitted → the rule's reference value. Passed but empty/null → missing (never a silent fallback).
+  const discountRate = input.discountRate !== undefined ? maybe(input.discountRate) : d(rule.discountRate);
+  const discountCap = input.discountCap !== undefined ? maybe(input.discountCap) : d(rule.discountCap);
 
   issues.push(...validateVatRate(vatRate));
   if (discountRate === null) issues.push(err("missing_discount_rate", "יש להזין אחוז הנחה.", "discountRate"));

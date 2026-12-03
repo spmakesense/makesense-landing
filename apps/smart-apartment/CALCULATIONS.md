@@ -29,9 +29,11 @@ updG      = updatedPricePerSqm(net) × (1 + vat)
 base      = W · baseG
 updated   = W · updG
 discounted= updated · (1 − d)          d = 0.25 (reference)
-capped    = updated − cap              cap = 500,000 (reference)
+capped    = updated − cap              cap: form default 600,000 (editable); rule reference 500,000
 final     = min(base, max(discounted, capped))
 ```
+- The calculator form pre-fills the cap with **600,000 ₪** (advisor instruction). An empty cap or discount rate is reported as
+  missing ("יש להזין תקרת הנחה."), never silently replaced. The rule reference values apply only when the caller omits the field.
 - `bindingConstraint` is `basePrice`, `discountRate` or `discountCap`. A Hebrew explanation is shown.
 - Garden area > 0 with no verified coefficient → **incomplete**.
 - Balcony > 30 sqm with no verified excess rule → **incomplete**. The excess is never silently ignored.

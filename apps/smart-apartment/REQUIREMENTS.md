@@ -44,7 +44,7 @@ This file records what is implemented, the business rules, and what is still ope
 | Item | Value | Status |
 |---|---|---|
 | VAT rate | 18% | provisional default, editable |
-| Price Target 3.0 coefficients, discount 25%, cap 500,000 ₪ | per brief / reference images | reference rule, not verified against tender documents |
+| Price Target 3.0 coefficients, discount 25%, cap (form default 600,000 ₪ per advisor; reference rule 500,000 ₪) | per brief / reference images / advisor | reference rule, not verified against tender documents |
 | Illustrative financing ratio | 75% | assumption, not a regulatory rule |
 | Third-party claims seen in reference material | 75% LTV, 2.1M appraisal cap, 60k/100k minimum equity, parking 70k fixed price | **not used**, need official sources |
 | Interest scenarios | 3.5–6% | illustrative only |

@@ -18,18 +18,39 @@ test("no horizontal page overflow", async ({ page }) => {
   expect(sw).toBeLessThanOrEqual(cw);
 });
 
-test("Example A: 4-room final price is 1,698,595 ₪", async ({ page }) => {
-  const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
-  await expect(row).toContainText("1,698,595");
-});
-
-test("discount cap accepts amounts above the 500,000 reference", async ({ page }) => {
+test("default 600,000 cap: 4-room price is 1,598,595 ₪; a 500,000 cap reproduces Example A", async ({ page }) => {
   const cap = page.getByLabel("תקרת הנחה");
-  await cap.fill("600000");
-  await cap.blur();
   await expect(cap).toHaveValue("600,000");
   const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
   await expect(row).toContainText("1,598,595");
+  await cap.fill("500000");
+  await cap.blur();
+  await expect(row).toContainText("1,698,595");
+});
+
+test("discount cap accepts any amount, and an empty cap asks for a value", async ({ page }) => {
+  const cap = page.getByLabel("תקרת הנחה");
+  await cap.fill("700000");
+  await cap.blur();
+  const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
+  await expect(row).toContainText("1,498,595");
+  await cap.fill("");
+  await cap.blur();
+  await expect(page.getByText("יש להזין תקרת הנחה.").first()).toBeVisible();
+});
+
+test("number fields: replacing a value and typing digit by digit", async ({ page }) => {
+  const cap = page.getByLabel("תקרת הנחה");
+  await cap.click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type("750000");
+  await expect(cap).toHaveValue("750,000");
+  await cap.click();
+  await page.keyboard.press("End");
+  await page.keyboard.press("Backspace");
+  await expect(cap).toHaveValue("75,000");
+  await page.keyboard.type("1");
+  await expect(cap).toHaveValue("750,001");
 });
 
 test("shared area defaults are entered once and update every type", async ({ page }) => {
@@ -71,7 +92,7 @@ test("lead form requires contact consent", async ({ page }) => {
 test("report page renders with the price", async ({ page }) => {
   await page.goto("/calculator/report");
   await expect(page.getByText("תוכנית אישית לבחירת דירה").first()).toBeVisible();
-  await expect(page.getByText("1,698,595").first()).toBeVisible();
+  await expect(page.getByText("1,598,595").first()).toBeVisible();
   const { sw, cw } = await page.evaluate(() => ({
     sw: document.documentElement.scrollWidth,
     cw: document.documentElement.clientWidth,

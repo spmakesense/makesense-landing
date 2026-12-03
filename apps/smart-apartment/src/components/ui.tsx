@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, CheckCircle2, Info, XCircle } from "lucide-react";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Dec } from "@/engine";
 import { fmtILS, fmtNum, fmtPct, fmtRatio, fmtSqm, MISSING } from "@/lib/format";
 
@@ -81,11 +81,29 @@ export function NumInput({
   integer?: boolean;
   ariaLabel?: string;
 }) {
-  const [focused, setFocused] = useState(false);
-  const shown = focused ? value : groupDigits(value);
+  // The value is shown grouped ("600,000") both while focused and not, so focusing never rewrites the text
+  // (rewriting it on focus dropped a select-all, and new digits were appended to the old value).
+  // After each edit the caret is restored by counting the significant characters before it.
+  const shown = groupDigits(value);
+  const ref = useRef<HTMLInputElement>(null);
+  const pendingCaret = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const n = pendingCaret.current;
+    pendingCaret.current = null;
+    if (!el || n === null || document.activeElement !== el) return;
+    let pos = 0;
+    let seen = 0;
+    while (pos < shown.length && seen < n) {
+      if (/[\d.\-]/.test(shown[pos]!)) seen += 1;
+      pos += 1;
+    }
+    el.setSelectionRange(pos, pos);
+  }, [shown]);
   return (
     <div className="relative">
       <input
+        ref={ref}
         id={id}
         type="text"
         inputMode={integer ? "numeric" : "decimal"}
@@ -95,10 +113,11 @@ export function NumInput({
         aria-invalid={invalid || undefined}
         placeholder={placeholder}
         value={shown}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
         onChange={(e) => {
-          const cleaned = e.target.value.replace(/[,\s₪%]/g, "").replace(/[^\d.\-]/g, "");
+          const raw = e.target.value;
+          const caret = e.target.selectionStart ?? raw.length;
+          pendingCaret.current = raw.slice(0, caret).replace(/[^\d.\-]/g, "").length;
+          const cleaned = raw.replace(/[,\s₪%]/g, "").replace(/[^\d.\-]/g, "");
           onChange(cleaned);
         }}
         className={`${controlBase} tabular ${unit ? "pl-14" : ""} ${invalid ? "border-negative" : "border-line"}`}

@@ -165,7 +165,7 @@ export function exampleState(): CalculatorState {
       updatedPriceNet: "17252",
       vatPercent: "18",
       discountPercent: "25",
-      discountCap: "500000",
+      discountCap: "600000",
       priceSource: "נתוני דוגמה סינתטיים",
     },
     // Synthetic shared defaults, entered once and inherited by every apartment type.
@@ -219,7 +219,7 @@ export function emptyState(): CalculatorState {
       pricingMethod: "price_target_3_reference",
       vatPercent: "18",
       discountPercent: "25",
-      discountCap: "500000",
+      discountCap: "600000",
       grantVerified: false,
     },
     defaults: blankDefaults(),
