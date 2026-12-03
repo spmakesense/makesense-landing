@@ -2,9 +2,24 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
-import { blankApartment, blankDefaults, emptyState, exampleState, type ApartmentTypeForm, type CalculatorState, type DefaultsForm, type FinanceForm, type ProjectForm, type RentalForm } from "./state";
+import {
+  blankApartment,
+  blankDefaults,
+  blankNotes,
+  emptyState,
+  exampleState,
+  NOTES_MAX_LENGTH,
+  type ApartmentTypeForm,
+  type CalculatorState,
+  type DefaultsForm,
+  type FinanceForm,
+  type NotesForm,
+  type ProjectForm,
+  type RentalForm,
+} from "./state";
 
 interface Actions {
+  setNotes: (k: keyof NotesForm, v: string) => void;
   setProject: <K extends keyof ProjectForm>(k: K, v: ProjectForm[K]) => void;
   setDefault: <K extends keyof DefaultsForm>(k: K, v: DefaultsForm[K]) => void;
   setFinance: <K extends keyof FinanceForm>(k: K, v: FinanceForm[K]) => void;
@@ -64,18 +79,22 @@ export const useCalculator = create<CalculatorState & Actions>()(
           return { apartments, selectedApartmentId };
         }),
       selectApartment: (id) => set({ selectedApartmentId: id }),
-      loadExample: () => set(exampleState()),
+      setNotes: (k, v) => set((s) => ({ notes: { ...s.notes, [k]: v.slice(0, NOTES_MAX_LENGTH) } })),
+      // Loading the example replaces the numbers but keeps the visitor's own notes.
+      loadExample: () => set((s) => ({ ...exampleState(), notes: s.notes })),
       clearAll: () => set(emptyState()),
     }),
     {
       name: "makesense-calculator-v1",
       skipHydration: true,
-      version: 2,
+      version: 3,
       // v1 drafts had no shared defaults and stored "0" for an unset balcony/storage. Keep their values as
       // per-type overrides and add empty defaults, so nothing the visitor entered changes meaning.
+      // v2 drafts had no notes.
       migrate: (persisted, version) => {
-        const s = (persisted ?? {}) as Partial<CalculatorState>;
-        if (version < 2) return { ...s, defaults: blankDefaults() } as CalculatorState;
+        let s = (persisted ?? {}) as Partial<CalculatorState>;
+        if (version < 2) s = { ...s, defaults: blankDefaults() };
+        if (version < 3) s = { ...s, notes: blankNotes() };
         return s as CalculatorState;
       },
       storage: createJSONStorage(() => safeStorage),
@@ -86,6 +105,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
         apartments: s.apartments,
         finance: s.finance,
         rental: s.rental,
+        notes: s.notes,
         selectedApartmentId: s.selectedApartmentId,
       }),
     },

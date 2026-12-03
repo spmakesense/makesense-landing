@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, Info, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, Info, XCircle } from "lucide-react";
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Dec } from "@/engine";
 import { fmtILS, fmtNum, fmtPct, fmtRatio, fmtSqm, MISSING } from "@/lib/format";
@@ -410,6 +410,134 @@ export function TableScroll({ label, children }: { label: string; children: Reac
     >
       {children}
     </div>
+  );
+}
+
+/**
+ * Collapsible block (native <details>). Starts closed unless `defaultOpen`.
+ * Used for secondary analysis (sensitivity, scenarios) so the page stays short on a phone.
+ */
+export function Collapsible({
+  title,
+  meta,
+  children,
+  defaultOpen = false,
+  className = "",
+  testId,
+}: {
+  title: ReactNode;
+  meta?: ReactNode;
+  children: ReactNode;
+  defaultOpen?: boolean;
+  className?: string;
+  testId?: string;
+}) {
+  return (
+    <details open={defaultOpen} data-testid={testId} className={`group rounded-[12px] border border-line bg-surface shadow-soft ${className}`}>
+      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 md:px-5 [&::-webkit-details-marker]:hidden">
+        <ChevronDown aria-hidden className="size-5 shrink-0 text-brand transition-transform duration-150 group-open:rotate-180" />
+        <span className="text-[17px] font-extrabold leading-tight text-brand-deep md:text-[19px]">{title}</span>
+        {meta && <span className="ms-auto text-[13px] font-medium text-ink-2 group-open:hidden">{meta}</span>}
+      </summary>
+      <div className="border-t border-line p-4 md:p-5">{children}</div>
+    </details>
+  );
+}
+
+/**
+ * A table row shown as a card on narrow screens: the row header becomes the card title and each
+ * column becomes a label/value line. The full table is shown from the breakpoint the caller chooses.
+ */
+export function RecordCard({
+  title,
+  headline,
+  headlineLabel,
+  fields,
+  more,
+  moreLabel = "פירוט מלא",
+  children,
+  highlight,
+  level = 3,
+}: {
+  level?: 3 | 4;
+  title: ReactNode;
+  headline?: ReactNode;
+  headlineLabel?: string;
+  fields: [ReactNode, ReactNode][];
+  more?: [ReactNode, ReactNode][];
+  moreLabel?: string;
+  children?: ReactNode;
+  highlight?: boolean;
+}) {
+  const Heading = level === 4 ? "h4" : "h3";
+  return (
+    <li className={`rounded-[12px] border bg-surface p-4 shadow-soft ${highlight ? "border-brand" : "border-line"}`}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <Heading className="text-[17px] font-extrabold text-brand-deep">{title}</Heading>
+        {headline !== undefined && (
+          <p className="text-end">
+            {headlineLabel && <span className="block text-[12px] text-ink-2">{headlineLabel}</span>}
+            <span className="text-[20px] font-black text-ink">{headline}</span>
+          </p>
+        )}
+      </div>
+      {children}
+      <dl className="mt-3 flex flex-col text-[14px]">
+        {fields.map(([k, v], i) => (
+          <div key={i} className="flex items-baseline justify-between gap-3 border-t border-line/70 py-2">
+            <dt className="text-ink-2">{k}</dt>
+            <dd className="text-end font-bold tabular">{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {more && more.length > 0 && (
+        <details className="group mt-1">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-[14px] font-bold text-brand [&::-webkit-details-marker]:hidden">
+            <ChevronDown aria-hidden className="size-4 transition-transform duration-150 group-open:rotate-180" />
+            {moreLabel}
+          </summary>
+          <dl className="flex flex-col text-[14px]">
+            {more.map(([k, v], i) => (
+              <div key={i} className="flex items-baseline justify-between gap-3 border-t border-line/70 py-2">
+                <dt className="text-ink-2">{k}</dt>
+                <dd className="text-end font-bold tabular">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      )}
+    </li>
+  );
+}
+
+export function TextArea({
+  id,
+  value,
+  onChange,
+  describedBy,
+  placeholder,
+  maxLength,
+  rows = 6,
+}: {
+  id?: string;
+  value: string;
+  onChange: (v: string) => void;
+  describedBy?: string;
+  placeholder?: string;
+  maxLength?: number;
+  rows?: number;
+}) {
+  return (
+    <textarea
+      id={id}
+      value={value}
+      rows={rows}
+      maxLength={maxLength}
+      aria-describedby={describedBy}
+      placeholder={placeholder}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full resize-y rounded-[8px] border border-line bg-surface px-3 py-2.5 text-[16px] leading-relaxed text-ink placeholder:text-ink-2/60 hover:border-ink-2/50 focus:border-brand focus:outline-none focus-visible:outline-3 focus-visible:outline-turquoise"
+    />
   );
 }
 

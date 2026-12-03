@@ -3,7 +3,7 @@
 import { D, maybe, type Dec } from "@/engine";
 import { PRICE_SOURCE_LABELS } from "@/engine";
 import { fmtILS } from "@/lib/format";
-import { Chapter, Note, Panel, StatusTag, TableScroll, td, th, V } from "../ui";
+import { Chapter, Note, Panel, RecordCard, StatusTag, TableScroll, td, th, V } from "../ui";
 import { useDerived } from "./useDerived";
 
 export function PriceSection() {
@@ -21,7 +21,46 @@ export function PriceSection() {
       title="כמה תעלה כל דירה?"
       intro="המחיר הסופי כולל מע״מ, וממנו נגזרים המשכנתה, ההון העצמי והתשואה."
     >
-      <TableScroll label="השוואת מחירי הדירות">
+      {/* Narrow screens: one card per apartment type (the table's columns become lines). */}
+      <ul aria-label="השוואת מחירי הדירות" className="grid gap-3 md:grid-cols-2 xl:hidden" data-testid="price-cards">
+        {rows.map((r) => (
+          <RecordCard
+            key={r.apt.id}
+            title={r.title}
+            headlineLabel="מחיר לניתוח"
+            headline={<V v={r.effectivePrice} />}
+            fields={[
+              ["הנחה מחושבת", <V key="d" v={r.discountAmount} />],
+              ["מקור המחיר לניתוח", r.effectiveKind ? PRICE_SOURCE_LABELS[r.effectiveKind] : <StatusTag tone="neutral">אין מספיק נתונים</StatusTag>],
+            ]}
+            more={[
+              [
+                "מחיר סופי משוער",
+                r.price?.status === "complete" ? <V key="f" v={r.price.finalPriceRounded} /> : r.price ? <StatusTag tone="warning">חישוב חלקי</StatusTag> : <V v={null} />,
+              ],
+              ["מחיר רשמי", <V key="o" v={r.officialGross} />],
+              ["שטח עיקרי", <V key="a" v={maybe(r.areas.mainArea)} kind="sqm" />],
+              ["שטח משוקלל", <V key="w" v={r.price?.weightedArea} kind="sqm" />],
+              ["מחיר בסיס", <V key="b" v={r.price?.basePrice} />],
+              ["מחיר עדכני (ייחוס)", <V key="u" v={r.price?.updatedPrice} />],
+              [
+                "הפרש רשמי מול משוער",
+                r.discrepancy ? (
+                  <span className={r.discrepancy.significant ? "text-warning" : ""}>
+                    <V v={r.discrepancy.difference} />
+                    {r.discrepancy.significant && " · פער מהותי"}
+                  </span>
+                ) : (
+                  <V v={null} />
+                ),
+              ],
+            ]}
+          />
+        ))}
+      </ul>
+
+      <div className="hidden xl:block">
+      <TableScroll label="טבלת השוואת מחירי הדירות">
         <table className="w-full min-w-[980px] border-collapse">
           <caption className="sr-only">השוואת מחירי הדירות לפי סוג</caption>
           <thead>
@@ -75,6 +114,7 @@ export function PriceSection() {
           </tbody>
         </table>
       </TableScroll>
+      </div>
       <p className="mt-2 text-[13px] text-ink-2">כל הסכומים כוללים מע״מ. הפרש = מחיר רשמי פחות מחיר משוער. פער של יותר מ-1% מסומן לבדיקה.</p>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1fr]">

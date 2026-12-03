@@ -107,3 +107,27 @@ describe("calculator derive layer (UI ↔ engine)", () => {
     expect(deriveCalculator(exampleState()).apartments[0]!.rental).toBeNull();
   });
 });
+
+describe("which apartment can you buy (withinMaxPrice)", () => {
+  it("compares each price used for analysis with the estimated maximum price", () => {
+    const r = deriveCalculator(exampleState());
+    const max = r.profile.maxAffordablePrice!;
+    expect(max).not.toBeNull();
+    for (const a of r.apartments) {
+      expect(a.withinMaxPrice).toBe(a.effectivePrice!.lte(max));
+    }
+    // Synthetic example: equity-limited maximum (435,000 ÷ 25% = 1,740,000) → 3 and 4 rooms fit, 5 and 6 do not.
+    expect(max.toFixed(0)).toBe("1740000");
+    expect(r.apartments.map((a) => a.withinMaxPrice)).toEqual([true, true, false, false]);
+  });
+
+  it("is null (not false) when the maximum price cannot be estimated", () => {
+    const s = exampleState();
+    s.finance.maxPayment = "";
+    s.finance.desiredPayment = "";
+    s.finance.financingRatioPercent = "";
+    const r = deriveCalculator(s);
+    expect(r.profile.maxAffordablePrice).toBeNull();
+    expect(r.apartments.every((a) => a.withinMaxPrice === null)).toBe(true);
+  });
+});

@@ -6,6 +6,7 @@ import { deriveCalculator } from "@/lib/calculator/derive";
 import { useCalculator } from "@/lib/calculator/store";
 import { useStoreHydrated } from "../calculator/StoreHydrator";
 import { Button } from "../ui";
+import { FitToWidth } from "./FitToWidth";
 import { ReportDocument } from "./ReportDocument";
 
 export function ReportView() {
@@ -28,11 +29,16 @@ export function ReportView() {
           </Button>
         </div>
       </div>
-      <main className="relative mx-auto max-w-[860px] overflow-x-auto py-6 print:max-w-none print:overflow-visible print:py-0">
+      <main className="relative mx-auto max-w-[860px] overflow-x-hidden px-2 py-4 sm:px-4 md:py-6 print:max-w-none print:overflow-visible print:p-0">
         {hydrated ? (
-          <div className="overflow-hidden shadow-raised print:shadow-none">
-            <ReportDocument state={state} derived={derived} generatedAt={now} />
-          </div>
+          <>
+            <p className="no-print mb-3 text-center text-[13px] text-ink-2 md:hidden">הדוח מוצג בגודל עמוד A4 מוקטן. אפשר להגדיל בצביטה.</p>
+            <FitToWidth width={820}>
+              <div className="overflow-hidden shadow-raised print:shadow-none">
+                <ReportDocument state={state} derived={derived} generatedAt={now} />
+              </div>
+            </FitToWidth>
+          </>
         ) : (
           <p role="status" className="p-8 text-center text-ink-2">טוען את הדוח…</p>
         )}

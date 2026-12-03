@@ -10,6 +10,10 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
+// The price comparison is a table on wide screens and one card per apartment type on narrow screens.
+const priceRow = (page: import("@playwright/test").Page, title: string) =>
+  page.locator("#prices").locator("[data-testid=price-cards] > li, table tbody tr").filter({ hasText: title, visible: true }).first();
+
 test("no horizontal page overflow", async ({ page }) => {
   const { sw, cw } = await page.evaluate(() => ({
     sw: document.documentElement.scrollWidth,
@@ -21,7 +25,7 @@ test("no horizontal page overflow", async ({ page }) => {
 test("default 600,000 cap: 4-room price is 1,598,595 ₪; a 500,000 cap reproduces Example A", async ({ page }) => {
   const cap = page.getByLabel("תקרת הנחה");
   await expect(cap).toHaveValue("600,000");
-  const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
+  const row = priceRow(page, "4 חדרים");
   await expect(row).toContainText("1,598,595");
   await cap.fill("500000");
   await cap.blur();
@@ -32,7 +36,7 @@ test("discount cap accepts any amount, and an empty cap asks for a value", async
   const cap = page.getByLabel("תקרת הנחה");
   await cap.fill("700000");
   await cap.blur();
-  const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
+  const row = priceRow(page, "4 חדרים");
   await expect(row).toContainText("1,498,595");
   await cap.fill("");
   await cap.blur();
@@ -70,7 +74,7 @@ test("shared area defaults are entered once and update every type", async ({ pag
   const area4 = page.getByLabel("שטח דירת 4 חדרים");
   await area4.fill("110");
   await area4.blur();
-  const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
+  const row = priceRow(page, "4 חדרים");
   await expect(row).toContainText("110 מ״ר");
 });
 
@@ -80,7 +84,7 @@ test("price chart shows the discount amount above each bar", async ({ page }) =>
 });
 
 test("missing values are shown as a dash, never as zero", async ({ page }) => {
-  const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
+  const row = priceRow(page, "4 חדרים");
   await expect(row).toContainText("—");
 });
 
@@ -116,4 +120,43 @@ test("report page renders with the price", async ({ page }) => {
     cw: document.documentElement.clientWidth,
   }));
   expect(sw).toBeLessThanOrEqual(cw);
+});
+
+test("every table fits its screen without horizontal scrolling (collapsed sections opened)", async ({ page }) => {
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+  const overflowing = await page.evaluate(() =>
+    [...document.querySelectorAll("main table")]
+      .filter((t) => (t as HTMLElement).offsetParent !== null && !t.closest("[inert]"))
+      .filter((t) => (t as HTMLElement).scrollWidth > t.parentElement!.clientWidth + 1)
+      .map((t) => t.closest("[aria-label]")?.getAttribute("aria-label") ?? "table"),
+  );
+  expect(overflowing).toEqual([]);
+});
+
+test("sensitivity analyses start collapsed and open on request", async ({ page }) => {
+  for (const id of ["rate-sensitivity", "rental-sensitivity"]) {
+    const box = page.getByTestId(id);
+    await expect(box).not.toHaveAttribute("open", "");
+    await box.locator("summary").click();
+    await expect(box).toHaveAttribute("open", "");
+  }
+  await expect(page.getByRole("region", { name: "טבלת רגישות לריבית" })).toBeVisible();
+});
+
+test("which apartment can you buy: each type is compared with the estimated maximum price", async ({ page }) => {
+  const list = page.getByTestId("which-apartment");
+  await expect(page.getByRole("heading", { name: "איזו דירה אפשר לקנות?" })).toBeVisible();
+  await expect(list.locator("li", { hasText: "4 חדרים" })).toContainText("בטווח המחיר המשוער");
+  await expect(list.locator("li", { hasText: "5 חדרים" })).toContainText("מעל המחיר המשוער");
+});
+
+test("notes and meeting summary are saved in the browser and printed in the report", async ({ page }) => {
+  await page.getByLabel("הערות", { exact: true }).fill("לבדוק כיווני אוויר");
+  await page.getByLabel("סיכום הפגישה והצעדים הבאים").fill("להביא אישור עקרוני");
+  await page.reload();
+  await expect(page.getByLabel("הערות", { exact: true })).toHaveValue("לבדוק כיווני אוויר");
+  await page.goto("/calculator/report");
+  const notes = page.getByTestId("report-notes");
+  await expect(notes).toContainText("לבדוק כיווני אוויר");
+  await expect(notes).toContainText("להביא אישור עקרוני");
 });

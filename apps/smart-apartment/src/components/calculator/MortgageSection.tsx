@@ -3,9 +3,13 @@
 import { maybe, type Dec } from "@/engine";
 import { useCalculator } from "@/lib/calculator/store";
 import type { FinanceForm } from "@/lib/calculator/state";
-import { Chapter, Field, Note, NumInput, Panel, Select, StatusTag, TableScroll, td, th, V } from "../ui";
+import { Chapter, Collapsible, Field, Note, NumInput, Panel, Select, StatusTag, V } from "../ui";
 import { issueFor, useDerived } from "./useDerived";
 import { ApartmentPicker } from "./ApartmentPicker";
+
+// Compact cells so the 5-column sensitivity table fits a 390px phone without scrolling.
+const thc = "bg-page px-1.5 py-2 text-start text-[12px] font-bold text-ink-2 md:px-3 md:text-[13px]";
+const tdc = "border-t border-line px-1.5 py-2 text-[12.5px] tabular whitespace-nowrap md:px-3 md:text-[14px]";
 
 export function MortgageSection() {
   const f = useCalculator((s) => s.finance);
@@ -16,6 +20,7 @@ export function MortgageSection() {
   const issues = fp?.issues ?? derived.profile.issues;
   const maxPmt = maybe(f.maxPayment);
   const desired = maybe(f.desiredPayment);
+  const within = derived.apartments.filter((a) => a.withinMaxPrice === true);
 
   const num = (k: keyof FinanceForm, label: string, unit: string, hint?: string, fieldKey?: string) => (
     <Field label={label} hint={hint} error={issueFor(issues, fieldKey ?? k)}>
@@ -145,124 +150,146 @@ export function MortgageSection() {
       </div>
 
       {sel && fp && (
-        <div className="mt-8 grid gap-6 xl:grid-cols-2">
-          <div>
-            <h3 className="mb-3 text-[20px] font-extrabold text-brand-deep">החזר חודשי לפי תקופה — {sel.title}</h3>
-            <TableScroll label="החזר חודשי לפי תקופה">
-              <table className="w-full min-w-[560px] border-collapse">
-                <thead>
-                  <tr>
-                    <th scope="col" className={th}>תקופה</th>
-                    <th scope="col" className={th}>החזר חודשי</th>
-                    <th scope="col" className={th}>סך תשלומים</th>
-                    <th scope="col" className={th}>סך ריבית</th>
-                    <th scope="col" className={th}>מול התקציב</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {fp.termPayments.length === 0 ? (
-                    <tr><td colSpan={5} className={`${td} text-ink-2`}>אין מספיק נתונים לחישוב.</td></tr>
-                  ) : (
-                    fp.termPayments.map((t) => (
-                      <tr key={t.years} className={String(t.years) === f.years ? "bg-cyan-light/40" : ""}>
-                        <th scope="row" className={`${td} text-start font-bold`}>{t.years} שנה</th>
-                        <td className={`${td} font-bold`}><V v={t.monthlyPayment} /></td>
-                        <td className={td}><V v={t.totalRepayment} /></td>
-                        <td className={td}><V v={t.totalInterest} /></td>
-                        <td className={td}>{budgetTag(t.monthlyPayment)}</td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </TableScroll>
-            <p className="mt-2 text-[13px] text-ink-2">
-              ריבית קבועה להמחשה ({f.ratePercent || "—"}%), לוח שפיצר. ההחזר אינו הצעה של בנק ואינו כולל: {fp.excludedCosts.join(", ")}.
-            </p>
-          </div>
+        <div className="mt-8">
+          <h3 className="mb-3 text-[20px] font-extrabold text-brand-deep">החזר חודשי לפי תקופה: {sel.title}</h3>
+          {fp.termPayments.length === 0 ? (
+            <p className="rounded-[12px] border border-dashed border-line p-5 text-[15px] text-ink-2">אין מספיק נתונים לחישוב.</p>
+          ) : (
+            <ul aria-label="החזר חודשי לפי תקופה" className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-testid="term-payments">
+              {fp.termPayments.map((t) => {
+                const current = String(t.years) === f.years;
+                return (
+                  <li key={t.years} className={`flex flex-col gap-1 rounded-[12px] border bg-surface p-3.5 shadow-soft md:p-4 ${current ? "border-brand ring-1 ring-brand" : "border-line"}`}>
+                    <p className="flex items-center justify-between gap-2 text-[14px] font-bold text-ink-2">
+                      {t.years} שנה
+                      {current && <span className="rounded-full bg-cyan-light px-2 py-0.5 text-[12px] text-brand-deep">נבחר</span>}
+                    </p>
+                    <p className="text-[22px] font-black leading-tight text-brand-deep md:text-[26px]">
+                      <V v={t.monthlyPayment} />
+                      <span className="sr-only"> בחודש</span>
+                    </p>
+                    <p className="text-[12.5px] leading-snug text-ink-2">
+                      סך ריבית <span className="font-semibold text-ink"><V v={t.totalInterest} /></span>
+                      <br />
+                      סך תשלומים <span className="font-semibold text-ink"><V v={t.totalRepayment} /></span>
+                    </p>
+                    <div className="mt-1">{budgetTag(t.monthlyPayment)}</div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <p className="mt-2 text-[13px] text-ink-2">
+            ריבית קבועה להמחשה ({f.ratePercent || "—"}%), לוח שפיצר. ההחזר אינו הצעה של בנק ואינו כולל: {fp.excludedCosts.join(", ")}.
+          </p>
 
-          <div>
-            <h3 className="mb-3 text-[20px] font-extrabold text-brand-deep">רגישות לריבית — {sel.title}</h3>
-            <TableScroll label="טבלת רגישות לריבית">
-              <table className="w-full min-w-[520px] border-collapse">
-                <thead>
-                  <tr>
-                    <th scope="col" className={th}>ריבית</th>
-                    {derived.terms.map((t) => <th key={t} scope="col" className={th}>{t} שנה</th>)}
-                  </tr>
-                </thead>
-                <tbody>
-                  {(sel.sensitivity ?? []).map((row, i) => (
-                    <tr key={i}>
-                      <th scope="row" className={`${td} text-start font-bold`}>
-                        <V v={row[0]!.annualRate.times(100)} kind="pct" digits={1} />
-                      </th>
-                      {row.map((c) => (
-                        <td key={c.years} className={`${td} ${c.exceedsBudget ? "bg-negative-bg font-semibold text-negative" : ""}`}>
-                          <V v={c.monthlyPayment} />
-                          {c.exceedsBudget && <span className="ms-1 text-[12px]">· מעל התקציב</span>}
-                        </td>
+          <Collapsible className="mt-6" title={`ניתוח רגישות לריבית: ${sel.title}`} meta="פתיחה" testId="rate-sensitivity">
+            {sel.sensitivity ? (
+              <>
+                <div role="region" aria-label="טבלת רגישות לריבית" tabIndex={0} className="relative overflow-x-auto">
+                  <table className="w-full border-collapse">
+                    <thead>
+                      <tr>
+                        <th scope="col" className={thc}>ריבית</th>
+                        {derived.terms.map((t) => <th key={t} scope="col" className={thc}>{t} שנה</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sel.sensitivity.map((row, i) => (
+                        <tr key={i}>
+                          <th scope="row" className={`${tdc} text-start font-bold`}>
+                            <V v={row[0]!.annualRate.times(100)} kind="pct" digits={1} />
+                          </th>
+                          {row.map((c) => (
+                            <td key={c.years} className={`${tdc} ${c.exceedsBudget ? "bg-negative-bg font-bold text-negative" : ""}`}>
+                              <V v={c.monthlyPayment} />
+                              {c.exceedsBudget && (
+                                <>
+                                  <span aria-hidden> *</span>
+                                  <span className="sr-only"> (מעל התקציב)</span>
+                                </>
+                              )}
+                            </td>
+                          ))}
+                        </tr>
                       ))}
-                    </tr>
-                  ))}
-                  {!sel.sensitivity && (
-                    <tr><td colSpan={5} className={`${td} text-ink-2`}>אין מספיק נתונים לחישוב.</td></tr>
-                  )}
-                </tbody>
-              </table>
-            </TableScroll>
-            <p className="mt-2 text-[13px] text-ink-2">שיעורי הריבית הם תרחישים להמחשה בלבד, לא הצעות שוק עדכניות. סימון &quot;מעל התקציב&quot; לפי ההחזר המרבי שהגדרתם.</p>
-          </div>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-3 text-[13px] text-ink-2">
+                  * מעל ההחזר החודשי המרבי שהגדרתם. שיעורי הריבית הם תרחישים להמחשה בלבד, לא הצעות שוק עדכניות.
+                </p>
+              </>
+            ) : (
+              <p className="text-[15px] text-ink-2">אין מספיק נתונים לחישוב.</p>
+            )}
+          </Collapsible>
         </div>
       )}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <Panel title="כמה דירה אפשר לקנות?">
-          <dl className="flex flex-col gap-3 text-[15px]">
-            <Row label="משכנתה מרבית לפי ההחזר המרבי" v={derived.profile.maxAffordableMortgage} />
-            <Row label="מחיר דירה מרבי משוער" v={derived.profile.maxAffordablePrice} strong />
-            <Row label="הון עצמי זמין לרכישה" v={derived.profile.availableEquityForPurchase} />
-          </dl>
-          <p className="mt-3 text-[13px] text-ink-2">
-            {derived.profile.maxAffordablePriceConstraint === "equity"
-              ? "המחיר המרבי מוגבל כאן בהון העצמי, לפי הנחת שיעור המימון."
-              : derived.profile.maxAffordablePriceConstraint === "monthlyPayment"
-                ? "המחיר המרבי מוגבל כאן בהחזר החודשי המרבי שהגדרתם."
-                : "יש להזין החזר חודשי מרבי או רצוי כדי לחשב."}{" "}
-            זו הערכת יכולת של משק הבית, לא אישור בנק.
-          </p>
-        </Panel>
+      <section aria-labelledby="which-apartment-title" className="mt-10 rounded-[12px] border border-line bg-surface p-5 shadow-soft md:p-6">
+        <h3 id="which-apartment-title" className="text-[22px] font-black text-brand-deep md:text-[26px]">איזו דירה אפשר לקנות?</h3>
+        <p className="mt-1 text-[15px] text-ink-2">כל סוג דירה מול המחיר המרבי המשוער וההחזר החודשי שהגדרתם.</p>
+        <div className="mt-5 grid gap-6 lg:grid-cols-[0.75fr_1.25fr]">
+          <div>
+            <dl className="flex flex-col gap-3 text-[15px]">
+              <Row label="מחיר דירה מרבי משוער" v={derived.profile.maxAffordablePrice} strong />
+              <Row label="משכנתה מרבית לפי ההחזר המרבי" v={derived.profile.maxAffordableMortgage} />
+              <Row label="הון עצמי זמין לרכישה" v={derived.profile.availableEquityForPurchase} />
+            </dl>
+            <p className="mt-3 text-[13px] text-ink-2">
+              {derived.profile.maxAffordablePriceConstraint === "equity"
+                ? "המחיר המרבי מוגבל כאן בהון העצמי, לפי הנחת שיעור המימון."
+                : derived.profile.maxAffordablePriceConstraint === "monthlyPayment"
+                  ? "המחיר המרבי מוגבל כאן בהחזר החודשי המרבי שהגדרתם."
+                  : "יש להזין החזר חודשי מרבי או רצוי כדי לחשב."}{" "}
+              זו הערכת יכולת של משק הבית, לא אישור בנק.
+            </p>
+            {within.length > 0 && (
+              <Note tone="positive" className="mt-4" title="בטווח המחיר המשוער">
+                {within.map((a) => a.title).join(", ")}
+              </Note>
+            )}
+          </div>
 
-        <div>
-          <h3 className="mb-3 text-[20px] font-extrabold text-brand-deep">כל סוגי הדירות במבט אחד</h3>
-          <TableScroll label="השוואת מימון בין סוגי הדירות">
-            <table className="w-full min-w-[640px] border-collapse">
-              <thead>
-                <tr>
-                  <th scope="col" className={th}>סוג דירה</th>
-                  <th scope="col" className={th}>מחיר</th>
-                  <th scope="col" className={th}>משכנתה נדרשת</th>
-                  <th scope="col" className={th}>שיעור מימון</th>
-                  <th scope="col" className={th}>החזר ({f.years || "—"} שנה)</th>
-                  <th scope="col" className={th}>מול התקציב</th>
-                </tr>
-              </thead>
-              <tbody>
-                {derived.apartments.map((a) => (
-                  <tr key={a.apt.id}>
-                    <th scope="row" className={`${td} text-start font-bold text-brand-deep`}>{a.title}</th>
-                    <td className={td}><V v={a.effectivePrice} /></td>
-                    <td className={td}><V v={a.funding.requiredMortgage} /></td>
-                    <td className={td}><V v={a.funding.loanToPrice} kind="ratio" /></td>
-                    <td className={`${td} font-bold`}><V v={a.funding.monthlyPayment} /></td>
-                    <td className={td}>{budgetTag(a.funding.monthlyPayment)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </TableScroll>
+          <ul aria-label="סוגי הדירות מול היכולת" className="flex flex-col gap-3" data-testid="which-apartment">
+            {derived.apartments.map((a) => (
+              <li key={a.apt.id} className="rounded-[12px] border border-line p-4">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+                  <h4 className="text-[17px] font-extrabold text-brand-deep">{a.title}</h4>
+                  {a.withinMaxPrice === null ? (
+                    <StatusTag tone="neutral">אין מספיק נתונים</StatusTag>
+                  ) : a.withinMaxPrice ? (
+                    <StatusTag tone="positive">בטווח המחיר המשוער</StatusTag>
+                  ) : (
+                    <StatusTag tone="negative">מעל המחיר המשוער</StatusTag>
+                  )}
+                </div>
+                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[14px] sm:grid-cols-4">
+                  <div>
+                    <dt className="text-[12.5px] text-ink-2">מחיר</dt>
+                    <dd className="font-bold"><V v={a.effectivePrice} /></dd>
+                  </div>
+                  <div>
+                    <dt className="text-[12.5px] text-ink-2">משכנתה נדרשת</dt>
+                    <dd className="font-bold"><V v={a.funding.requiredMortgage} /></dd>
+                  </div>
+                  <div>
+                    <dt className="text-[12.5px] text-ink-2">שיעור מימון</dt>
+                    <dd className="font-bold"><V v={a.funding.loanToPrice} kind="ratio" /></dd>
+                  </div>
+                  <div>
+                    <dt className="text-[12.5px] text-ink-2">החזר ({f.years || "—"} שנה)</dt>
+                    <dd className="font-bold"><V v={a.funding.monthlyPayment} /></dd>
+                  </div>
+                </dl>
+                <div className="mt-2">{budgetTag(a.funding.monthlyPayment)}</div>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+        <p className="mt-4 text-[13px] text-ink-2">{derived.profile.financingVerificationMessage}</p>
+      </section>
     </Chapter>
   );
 }

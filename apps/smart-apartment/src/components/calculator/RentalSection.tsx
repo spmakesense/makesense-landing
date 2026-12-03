@@ -4,9 +4,14 @@ import { D, maybe, type Dec } from "@/engine";
 import { useCalculator } from "@/lib/calculator/store";
 import type { RentalForm } from "@/lib/calculator/state";
 import { fmtILS } from "@/lib/format";
-import { Chapter, Field, Note, NumInput, Panel, StatusTag, TableScroll, td, th, V } from "../ui";
+import { Chapter, Collapsible, Field, Note, NumInput, Panel, RecordCard, StatusTag, TableScroll, td, th, V } from "../ui";
 import { ApartmentPicker } from "./ApartmentPicker";
 import { useDerived } from "./useDerived";
+
+// Compact cells so the scenario table fits a 390px phone (labels and tags may wrap; numbers do not).
+const thc = "bg-page px-1.5 py-2 text-start text-[12px] font-bold text-ink-2 md:px-3 md:text-[13px]";
+const tdc = "border-t border-line px-1.5 py-2 text-[12.5px] leading-snug md:px-3 md:text-[14px]";
+const tdn = `${tdc} tabular whitespace-nowrap`;
 
 const EXPENSES: [keyof RentalForm, string][] = [
   ["maintenance", "תחזוקה"],
@@ -42,9 +47,9 @@ export function RentalSection() {
       title="שווה להשכיר?"
       intro="תשואה ותזרים חודשי למי שמתכננים להשכיר. ההכנסה מתחילה רק אחרי מסירת הדירה."
     >
-      <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
         <Panel title="הנחות להשכרה">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:gap-x-4">
             <Field label="חודשים בשנה בלי שוכר" error={vacancyError}>
               {({ id, describedBy }) => (
                 <NumInput id={id} describedBy={describedBy} unit="חוד׳" value={r.vacantMonths} onChange={(v) => set("vacantMonths", v)} invalid={!!vacancyError} />
@@ -65,9 +70,71 @@ export function RentalSection() {
           <p className="mt-4 text-[13px] text-ink-2">הוצאה שלא הוזנה לא נחשבת כאפס. היא מופיעה בתוצאות כ&quot;לא כולל&quot;.</p>
         </Panel>
 
-        <div className="flex flex-col gap-6">
-          <div>
+        <Panel title="השוואה חזותית: שכירות מול החזר">
+          <figure>
+            <figcaption className="sr-only">
+              {derived.apartments.map((a) => `${a.title}: שכר דירה ${fmtILS(maybe(a.apt.monthlyRent))}, החזר ${fmtILS(a.funding.monthlyPayment)}`).join(". ")}
+            </figcaption>
+            <ul aria-hidden className="flex flex-col gap-4">
+              {derived.apartments.map((a) => (
+                <li key={a.apt.id} className="grid grid-cols-[88px_1fr] items-center gap-3 text-[13px]">
+                  <span className="font-bold text-brand-deep">{a.title}</span>
+                  <div className="flex flex-col gap-1">
+                    <div className="h-3 rounded-[2px] bg-turquoise" style={{ width: `${pct(maybe(a.apt.monthlyRent))}%` }} />
+                    <div className="h-3 rounded-[2px] bg-brand-deep" style={{ width: `${pct(a.funding.monthlyPayment)}%` }} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div aria-hidden className="mt-4 flex flex-wrap gap-5 text-[13px] text-ink-2">
+              <span className="flex items-center gap-2"><span className="inline-block h-3 w-6 rounded-[2px] bg-turquoise" />שכר דירה חודשי</span>
+              <span className="flex items-center gap-2"><span className="inline-block h-3 w-6 rounded-[2px] bg-brand-deep" />החזר משכנתה חודשי</span>
+            </div>
+          </figure>
+        </Panel>
+      </div>
+
+      <div className="mt-8">
             <h3 className="mb-3 text-[20px] font-extrabold text-brand-deep">שכר דירה מול החזר המשכנתה</h3>
+            {/* Narrow screens: one card per apartment type, with the rent input on the card. */}
+            <ul aria-label="תשואה ותזרים לפי סוג דירה" className="grid gap-3 md:grid-cols-2 xl:hidden" data-testid="rental-cards">
+              {derived.apartments.map((a) => {
+                const res = a.rental;
+                const cf = res?.monthlyCashFlow ?? null;
+                return (
+                  <RecordCard
+                    key={a.apt.id}
+                    level={4}
+                    title={a.title}
+                    headlineLabel="תזרים חודשי"
+                    headline={
+                      <span className={cf && cf.isNegative() ? "text-negative" : cf ? "text-positive" : ""}>
+                        <V v={cf} />
+                      </span>
+                    }
+                    fields={[
+                      ["החזר משכנתה", <V key="p" v={a.funding.monthlyPayment} />],
+                      ["תשואה ברוטו", <V key="g" v={res?.grossYield} kind="pct" />],
+                      ["מצב", cfTag(cf)],
+                    ]}
+                    more={[
+                      ["תשואה נטו לפני מימון", <V key="n" v={res?.netYieldBeforeFinancing} kind="pct" />],
+                      ["הכנסה ממוצעת בחודש", <V key="i" v={res?.averageEffectiveMonthlyRent} />],
+                      ["הוצאות בחודש", <V key="e" v={res?.monthlyOperatingExpenses} />],
+                      ["תזרים שנתי", <V key="y" v={res?.annualCashFlow} />],
+                      ["שכר דירה לאיזון", <V key="b" v={res?.breakEvenMonthlyRent} />],
+                    ]}
+                  >
+                    <Field label="שכר דירה חודשי צפוי" className="mt-3">
+                      {({ id }) => (
+                        <NumInput id={id} unit="₪" value={a.apt.monthlyRent} onChange={(v) => setApt(a.apt.id, "monthlyRent", v)} />
+                      )}
+                    </Field>
+                  </RecordCard>
+                );
+              })}
+            </ul>
+            <div className="hidden xl:block">
             <TableScroll label="תשואה ותזרים לפי סוג דירה">
               <table className="w-full min-w-[1060px] border-collapse">
                 <thead>
@@ -111,37 +178,13 @@ export function RentalSection() {
                 </tbody>
               </table>
             </TableScroll>
+            </div>
             <p className="mt-2 text-[13px] text-ink-2">
               תשואה ברוטו = שכר דירה שנתי ÷ מחיר הרכישה. תשואה נטו לפני מימון מתעלמת מהמשכנתה. התזרים החודשי כולל את החזר המשכנתה. לא נכללת עליית ערך עתידית.
             </p>
-          </div>
-
-          <Panel title="השוואה חזותית: שכירות מול החזר">
-            <figure>
-              <figcaption className="sr-only">
-                {derived.apartments.map((a) => `${a.title}: שכר דירה ${fmtILS(maybe(a.apt.monthlyRent))}, החזר ${fmtILS(a.funding.monthlyPayment)}`).join(". ")}
-              </figcaption>
-              <ul aria-hidden className="flex flex-col gap-4">
-                {derived.apartments.map((a) => (
-                  <li key={a.apt.id} className="grid grid-cols-[88px_1fr] items-center gap-3 text-[13px]">
-                    <span className="font-bold text-brand-deep">{a.title}</span>
-                    <div className="flex flex-col gap-1">
-                      <div className="h-3 rounded-[2px] bg-turquoise" style={{ width: `${pct(maybe(a.apt.monthlyRent))}%` }} />
-                      <div className="h-3 rounded-[2px] bg-brand-deep" style={{ width: `${pct(a.funding.monthlyPayment)}%` }} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <div aria-hidden className="mt-4 flex flex-wrap gap-5 text-[13px] text-ink-2">
-                <span className="flex items-center gap-2"><span className="inline-block h-3 w-6 rounded-[2px] bg-turquoise" />שכר דירה חודשי</span>
-                <span className="flex items-center gap-2"><span className="inline-block h-3 w-6 rounded-[2px] bg-brand-deep" />החזר משכנתה חודשי</span>
-              </div>
-            </figure>
-          </Panel>
-        </div>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
         <div className="flex flex-col gap-4">
           <ApartmentPicker label="דירה לבדיקת תרחישים" />
           {sel?.rental ? (
@@ -168,42 +211,41 @@ export function RentalSection() {
             <Note tone="info">כדי לחשב תשואה ותזרים, הזינו שכר דירה חודשי צפוי לסוג הדירה. המחשבון לא מניח מחירי שכירות.</Note>
           )}
         </div>
-        <div>
-          <h3 className="mb-3 text-[20px] font-extrabold text-brand-deep">תרחישים פחות טובים {sel ? `— ${sel.title}` : ""}</h3>
+        <Collapsible title={`ניתוח רגישות: תרחישים פחות טובים${sel ? ` · ${sel.title}` : ""}`} meta="פתיחה" testId="rental-sensitivity">
           {scenarioRows ? (
-            <TableScroll label="תרחישי רגישות לתזרים">
-              <table className="w-full min-w-[560px] border-collapse">
+            <div role="region" aria-label="תרחישי רגישות לתזרים" tabIndex={0} className="relative overflow-x-auto">
+              <table className="w-full border-collapse">
                 <thead>
                   <tr>
-                    <th scope="col" className={th}>תרחיש</th>
-                    <th scope="col" className={th}>תזרים חודשי</th>
-                    <th scope="col" className={th}>השלמה חודשית</th>
-                    <th scope="col" className={th}>מצב</th>
+                    <th scope="col" className={thc}>תרחיש</th>
+                    <th scope="col" className={thc}>תזרים חודשי</th>
+                    <th scope="col" className={thc}>השלמה חודשית</th>
+                    <th scope="col" className={thc}>מצב</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="bg-cyan-light/40">
-                    <th scope="row" className={`${td} text-start font-bold`}>התרחיש הבסיסי</th>
-                    <td className={td}><V v={sel!.rental!.monthlyCashFlow} /></td>
-                    <td className={td}><V v={sel!.rental!.requiredMonthlyContribution} /></td>
-                    <td className={td}>{cfTag(sel!.rental!.monthlyCashFlow)}</td>
+                    <th scope="row" className={`${tdc} text-start font-bold`}>התרחיש הבסיסי</th>
+                    <td className={tdn}><V v={sel!.rental!.monthlyCashFlow} /></td>
+                    <td className={tdn}><V v={sel!.rental!.requiredMonthlyContribution} /></td>
+                    <td className={tdc}>{cfTag(sel!.rental!.monthlyCashFlow)}</td>
                   </tr>
                   {scenarioRows.map((row) => (
                     <tr key={row.label}>
-                      <th scope="row" className={`${td} text-start font-semibold`}>{row.label}</th>
-                      <td className={td}><V v={row.res.monthlyCashFlow} /></td>
-                      <td className={td}><V v={row.res.requiredMonthlyContribution} /></td>
-                      <td className={td}>{cfTag(row.res.monthlyCashFlow)}</td>
+                      <th scope="row" className={`${tdc} text-start font-semibold`}>{row.label}</th>
+                      <td className={tdn}><V v={row.res.monthlyCashFlow} /></td>
+                      <td className={tdn}><V v={row.res.requiredMonthlyContribution} /></td>
+                      <td className={tdc}>{cfTag(row.res.monthlyCashFlow)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </TableScroll>
+            </div>
           ) : (
-            <p className="rounded-[12px] border border-dashed border-line p-5 text-[15px] text-ink-2">התרחישים יוצגו אחרי שתזינו שכר דירה ויהיו מספיק נתונים לחישוב המשכנתה.</p>
+            <p className="text-[15px] text-ink-2">התרחישים יוצגו אחרי שתזינו שכר דירה ויהיו מספיק נתונים לחישוב המשכנתה.</p>
           )}
-          <p className="mt-2 text-[13px] text-ink-2">כל התחזיות הן הנחות להמחשה. מומלץ לבדוק את שכר הדירה מול מקור עדכני לאזור.</p>
-        </div>
+          <p className="mt-3 text-[13px] text-ink-2">כל התחזיות הן הנחות להמחשה. מומלץ לבדוק את שכר הדירה מול מקור עדכני לאזור.</p>
+        </Collapsible>
       </div>
     </Chapter>
   );

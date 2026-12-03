@@ -46,6 +46,11 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
   ];
   if (state.isExample) unverified.unshift("הדוח מבוסס על נתוני דוגמה סינתטיים ולא על נתוני הגרלה אמיתיים.");
   if (p.grantAmount && !p.grantVerified) unverified.push("המענק לא אומת ולכן לא קוזז מהמשכנתה.");
+  const notes = state.notes ?? { notes: "", meetingSummary: "" };
+  const hasNotes = notes.notes.trim() !== "" || notes.meetingSummary.trim() !== "";
+  // Section numbers follow the sections actually shown.
+  let sectionNo = 0;
+  const next = () => String(++sectionNo).padStart(2, "0");
 
   return (
     <article className="min-w-[760px] bg-surface text-ink print:min-w-0" dir="rtl" lang="he">
@@ -89,7 +94,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
 
         {/* 02 Executive summary */}
         <section className="avoid-break">
-          <H n="01">תמונת מצב</H>
+          <H n={next()}>תמונת מצב</H>
           <dl className="grid gap-x-10 sm:grid-cols-2 print:grid-cols-2">
             <KV label="מחיר דירה מרבי משוער" v={prof.maxAffordablePrice} />
             <KV label="הון עצמי זמין כעת" v={maybe(f.availableEquity)} />
@@ -101,11 +106,37 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
             <KV label="הוצאות רכישה" v={maybe(f.acquisitionExpenses)} />
           </dl>
           <p className="mt-3 text-[12.5px] text-ink-2">{prof.financingVerificationMessage} ההערכות מבוססות על הנחות להמחשה ואינן אישור למימון.</p>
+          {derived.apartments.some((a) => a.withinMaxPrice !== null) && (
+            <p className="mt-2 text-[13px]">
+              <span className="font-bold">בטווח המחיר המשוער: </span>
+              {derived.apartments.filter((a) => a.withinMaxPrice).map((a) => a.title).join(", ") || "אף אחד מסוגי הדירות"}
+            </p>
+          )}
         </section>
+
+        {hasNotes && (
+          <section className="avoid-break" data-testid="report-notes">
+            <H n={next()}>הערות וסיכום פגישה</H>
+            <div className="grid gap-6 sm:grid-cols-2 print:grid-cols-2">
+              {notes.notes.trim() && (
+                <div>
+                  <h3 className="text-[14px] font-extrabold text-brand-deep">הערות</h3>
+                  <p className="mt-1 whitespace-pre-line break-words text-[13px] leading-relaxed">{notes.notes}</p>
+                </div>
+              )}
+              {notes.meetingSummary.trim() && (
+                <div>
+                  <h3 className="text-[14px] font-extrabold text-brand-deep">סיכום הפגישה והצעדים הבאים</h3>
+                  <p className="mt-1 whitespace-pre-line break-words text-[13px] leading-relaxed">{notes.meetingSummary}</p>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* 04 Price calculation */}
         <section>
-          <H n="02">חישוב מחיר הדירה</H>
+          <H n={next()}>חישוב מחיר הדירה</H>
           <dl className="grid gap-x-10 sm:grid-cols-2 print:grid-cols-2">
             <KV label="מחיר בסיס למ״ר ללא מע״מ" v={maybe(p.basePriceNet)} />
             <KV label="מחיר עדכני למ״ר ללא מע״מ" v={maybe(p.updatedPriceNet)} />
@@ -148,7 +179,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
 
         {/* 05 Mortgage */}
         <section>
-          <H n="03">ניתוח משכנתה</H>
+          <H n={next()}>ניתוח משכנתה</H>
           <table className="w-full border-collapse avoid-break">
             <thead>
               <tr>
@@ -208,7 +239,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
         {/* 06 Rental */}
         {hasRental && (
           <section className="avoid-break">
-            <H n="04">תשואה ותזרים</H>
+            <H n={next()}>תשואה ותזרים</H>
             <table className="w-full border-collapse">
               <thead>
                 <tr>
@@ -241,7 +272,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
 
         {/* 10 + 12 Checklist & tips */}
         <section className="print-break avoid-break">
-          <H n={hasRental ? "05" : "04"}>מתכוננים ליום הבחירה</H>
+          <H n={next()}>מתכוננים ליום הבחירה</H>
           <div className="grid gap-6 sm:grid-cols-2 print:grid-cols-2">
             <div>
               <p className="whitespace-pre-line text-[13px] font-semibold">{SELECTION_DAY_INTRO}</p>
@@ -277,7 +308,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
 
         {/* 14 Assumptions */}
         <section className="avoid-break">
-          <H n={hasRental ? "06" : "05"}>הנחות ומקורות</H>
+          <H n={next()}>הנחות ומקורות</H>
           <ul className="list-disc ps-4 text-[12px] leading-relaxed text-ink-2">
             {unverified.map((u) => <li key={u}>{u}</li>)}
             <li>תאריך הפקה: {dateText}. גרסת מנוע החישוב: {derived.engineVersion}. כלל תמחור: {derived.ruleId} ({derived.ruleVersion}).</li>

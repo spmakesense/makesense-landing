@@ -105,6 +105,18 @@ export function resolvedAreas(a: ApartmentTypeForm, d: DefaultsForm) {
   };
 }
 
+/** Free-text notes. Stored only in this browser and printed in the report; never sent anywhere. */
+export interface NotesForm {
+  notes: string;
+  meetingSummary: string;
+}
+
+export const NOTES_MAX_LENGTH = 4000;
+
+export function blankNotes(): NotesForm {
+  return { notes: "", meetingSummary: "" };
+}
+
 export interface CalculatorState {
   isExample: boolean;
   project: ProjectForm;
@@ -112,6 +124,7 @@ export interface CalculatorState {
   apartments: ApartmentTypeForm[];
   finance: FinanceForm;
   rental: RentalForm;
+  notes: NotesForm;
   selectedApartmentId: string | null;
 }
 
@@ -202,6 +215,7 @@ export function exampleState(): CalculatorState {
       renovation: "",
       furnishing: "",
     },
+    notes: blankNotes(),
     selectedApartmentId: "ex-4",
   };
 }
@@ -226,6 +240,7 @@ export function emptyState(): CalculatorState {
     apartments: apts,
     finance: { ...(blank(s.finance as unknown as Record<string, unknown>) as unknown as FinanceForm), years: "25", ratePercent: "4.5", financingRatioPercent: "75" },
     rental: { ...(blank(s.rental as unknown as Record<string, unknown>) as unknown as RentalForm), vacantMonths: "1" },
+    notes: blankNotes(),
     selectedApartmentId: apts[1]!.id,
   };
 }

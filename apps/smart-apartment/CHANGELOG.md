@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 0.3.0 (2026-12-03)
+### Added
+- "הערות וסיכום פגישה": two free-text fields (notes; meeting summary and next steps) in the report chapter.
+  Saved in this browser only, printed in the report. Drafts migrated to version 3.
+- "איזו דירה אפשר לקנות?" replaces "כמה דירה אפשר לקנות?": every apartment type is marked within or above the
+  estimated maximum price, with price, mortgage, financing ratio, payment and the budget status.
+### Changed
+- Phone layout: tables with more than 4 columns become one card per apartment below 1280px (price comparison,
+  rent vs. mortgage, with the rent input on the card). Monthly payment by term is shown as 4 tiles.
+- Interest-rate sensitivity and the rental downside scenarios are collapsed by default and fit a 390px screen.
+- The report page and its preview scale to the screen width; printing is unchanged.
+- Rental assumptions use two columns on a phone.
+
 ## 0.2.2 (2026-12-03)
 ### Changed
 - Price chart shows the discount amount (base price − price used for analysis) above each bar, e.g. "270,185 ₪ הנחה".

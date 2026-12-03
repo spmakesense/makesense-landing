@@ -34,9 +34,12 @@ CalculatorState {
     repairsReserve, taxes, other,                     // monthly amounts (engine converts to annual)
     renovation, furnishing                            // one-off
   }
+  notes: NotesForm { notes, meetingSummary }          // free text, max 4,000 chars each; printed in the report
   selectedApartmentId: string | null
 }
 ```
+Notes stay in this browser only and are never sent. Loading the example keeps them; "clear all" clears them.
+The UI asks not to write identifiers (ID or bank account numbers). Drafts from v2 are migrated to v3 with empty notes.
 Area resolution (`resolvedAreas`, `state.ts`): the type's own value if entered, otherwise the shared default
 (main area by `rooms` 3–6). If neither exists, the value is missing and the price is incomplete. It is never treated as 0.
 Persisted drafts from v1 are migrated to v2 with empty defaults, so their existing values remain per-type overrides.

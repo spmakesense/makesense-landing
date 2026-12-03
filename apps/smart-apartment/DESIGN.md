@@ -50,7 +50,17 @@ Heebo is self-hosted through `@fontsource/heebo` (OFL), weights 400–900. It ne
 
 ## Component rules
 - Use a card only to group things. Never put a card inside a card.
-- Wide tables scroll inside their own focusable region (`TableScroll`: `role=region`, `tabIndex=0`, `relative`).
+- **Phone first.** A table with more than 4 columns never needs sideways scrolling:
+  - Per-apartment tables (price comparison, rent vs. mortgage) are shown as one `RecordCard` per apartment
+    below `xl` (1280px): the row header becomes the card title, the key columns become lines, and the rest sits
+    under a collapsed "פירוט מלא". The full table appears from `xl`.
+  - Monthly payment by term is a row of 4 tiles (2×2 on a phone), not a table.
+  - "איזו דירה אפשר לקנות?" is a list: each apartment with price, mortgage, financing ratio, payment and status.
+  - Sensitivity analyses (interest rate, rental downside scenarios) sit in a `Collapsible` that starts closed,
+    with compact cells so the 5-column rate table fits 390px.
+  - The A4 report (page and preview) is scaled to the screen width with `FitToWidth` (CSS `zoom`, never above 1,
+    reset for print), like a PDF viewer.
+- Any remaining wide table scrolls inside its own focusable region (`TableScroll`: `role=region`, `tabIndex=0`, `relative`).
   The page itself never scrolls horizontally.
   **Gotcha:** a scroll container must be `position: relative`. Otherwise absolutely-positioned `sr-only` labels
   inside it escape the clipping and widen the page. Grid children get `min-width: 0` globally.

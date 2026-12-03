@@ -76,6 +76,8 @@ paymentToIncome            = pmt ÷ net income
 maxAffordableMortgage      = inverse(maxMonthlyPayment − existing obligations)
 maxAffordablePrice         = min(maxMortgage + avail + grant, (avail + grant) ÷ (1 − ratio))
 ```
+- "איזו דירה אפשר לקנות?" (`withinMaxPrice`, `derive.ts`): price used for analysis ≤ `maxAffordablePrice`.
+  `null` when either value is missing. Shown as "בטווח המחיר המשוער" / "מעל המחיר המשוער": an estimate, not an approval.
 - Unverified grants are listed as excluded and never deducted.
 - Future equity is shown separately and never counted.
 - The financing ratio (default 75%) is an **illustrative assumption**, not a regulatory rule.

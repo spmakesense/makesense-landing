@@ -47,6 +47,11 @@ export interface ApartmentDerived {
   rentalScenarios: { key: string; label: string; result: RentalResult }[];
   sensitivity: SensitivityCell[][] | null;
   marketValue: Dec | null;
+  /**
+   * Price used for analysis ≤ the household's estimated maximum price (profile.maxAffordablePrice).
+   * null when either value is missing. An estimate only, never a financing approval.
+   */
+  withinMaxPrice: boolean | null;
 }
 
 export interface Derived {
@@ -73,7 +78,7 @@ function monthlyToAnnual(v: string): Dec | null {
   return x === null ? null : x.times(12);
 }
 
-export function deriveCalculator(s: CalculatorState): Derived {
+export function deriveCalculator(s: Omit<CalculatorState, "notes">): Derived {
   const p = s.project;
   const f = s.finance;
   const vatRate = percentToFraction(p.vatPercent);
@@ -201,6 +206,8 @@ export function deriveCalculator(s: CalculatorState): Derived {
       rentalScenarios,
       sensitivity,
       marketValue,
+      withinMaxPrice:
+        eff.amount && profile.maxAffordablePrice ? eff.amount.lte(profile.maxAffordablePrice) : null,
     };
   });
 
