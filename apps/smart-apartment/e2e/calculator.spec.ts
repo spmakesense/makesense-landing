@@ -74,6 +74,11 @@ test("shared area defaults are entered once and update every type", async ({ pag
   await expect(row).toContainText("110 מ״ר");
 });
 
+test("price chart shows the discount amount above each bar", async ({ page }) => {
+  // 4 rooms: base 1,868,780.16 − price 1,598,594.88 = 270,185.28
+  await expect(page.locator("#prices").getByText("270,185 ₪ הנחה")).toBeVisible();
+});
+
 test("missing values are shown as a dash, never as zero", async ({ page }) => {
   const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
   await expect(row).toContainText("—");

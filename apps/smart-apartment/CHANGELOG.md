@@ -2,6 +2,7 @@
 
 ## 0.2.2 (2026-12-03)
 ### Changed
+- Price chart shows the discount amount (base price − price used for analysis) above each bar, e.g. "270,185 ₪ הנחה".
 - Apartment types are now compact rows that start collapsed (name, area, parking, price or "חסרים נתונים").
   A row expands for editing and collapses with "סיום ומזעור". A newly added type opens automatically.
 

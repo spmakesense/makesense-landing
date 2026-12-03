@@ -82,18 +82,31 @@ export function PriceSection() {
           <figure>
             <figcaption className="sr-only">
               {rows
-                .map((r) => `${r.title}: מחיר בסיס ${fmtILS(r.price?.basePrice)}, מחיר לניתוח ${fmtILS(r.effectivePrice)}`)
+                .map((r) => {
+                  const base = r.price?.basePrice ?? null;
+                  const disc = base && r.effectivePrice && base.gt(r.effectivePrice) ? base.minus(r.effectivePrice) : null;
+                  return `${r.title}: מחיר בסיס ${fmtILS(base)}, הנחה ${fmtILS(disc)}, מחיר לניתוח ${fmtILS(r.effectivePrice)}`;
+                })
                 .join(". ")}
             </figcaption>
             <ul aria-hidden className="flex flex-col gap-5">
               {rows.map((r) => {
                 const base = r.price?.basePrice ?? null;
                 const eff = r.effectivePrice;
+                // Discount shown = base price (before discount) − price used for analysis.
+                const discount = base && eff && base.gt(eff) ? base.minus(eff) : null;
                 const pct = (v: Dec | null) => (v && maxPrice.gt(0) ? Number(v.div(maxPrice).times(100).toFixed(2)) : 0);
                 return (
                   <li key={r.apt.id}>
-                    <div className="mb-1.5 flex items-baseline justify-between gap-3 text-[14px]">
-                      <span className="font-bold text-brand-deep">{r.title}</span>
+                    <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-[14px]">
+                      <span className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="font-bold text-brand-deep">{r.title}</span>
+                        {discount && (
+                          <span className="tabular rounded-full bg-positive-bg px-2 py-0.5 text-[13px] font-bold text-positive">
+                            {fmtILS(discount)} הנחה
+                          </span>
+                        )}
+                      </span>
                       <span className="font-bold"><V v={eff} /></span>
                     </div>
                     <div className="relative h-7 rounded-[4px] bg-page">
