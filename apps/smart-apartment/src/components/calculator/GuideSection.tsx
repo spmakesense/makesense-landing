@@ -1,0 +1,63 @@
+import { Check } from "lucide-react";
+import { FAQ, GUIDE, SELECTION_DAY_CHECKLIST, SELECTION_DAY_INTRO } from "@/lib/content/guide";
+import { Chapter } from "../ui";
+
+export function GuideSection() {
+  return (
+    <Chapter
+      id="guide"
+      number="06"
+      title="מדריך קצר לזוכים"
+      intro="עקרונות מעשיים לבחירת דירה, לחוזה ולמימון. בכל מקרה, ההנחיות של היזם ותנאי המכרז הספציפי הם הקובעים."
+    >
+      <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
+        <div className="flex flex-col divide-y divide-line rounded-[12px] border border-line bg-surface shadow-soft">
+          {GUIDE.map((g, i) => (
+            <details key={g.id} className="group" open={i === 0}>
+              <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 px-5 py-3 md:px-6">
+                <span aria-hidden className="w-8 shrink-0 text-[22px] font-black text-turquoise-ink">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[19px] font-extrabold text-brand-deep">{g.title}</span>
+              </summary>
+              <div className="px-5 pb-5 md:ps-[72px] md:pe-6">
+                <p className="mb-3 font-semibold text-ink">{g.lead}</p>
+                <ul className="flex flex-col gap-2.5">
+                  {g.points.map((p) => (
+                    <li key={p} className="flex gap-2.5 text-[16px] leading-relaxed">
+                      <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-turquoise" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <aside aria-labelledby="checklist-title" className="self-start rounded-[12px] bg-brand-deep p-6 text-white shadow-raised">
+          <h3 id="checklist-title" className="text-[22px] font-black">מה להביא ליום הבחירה</h3>
+          <p className="mt-3 whitespace-pre-line text-[16px] text-white/90">{SELECTION_DAY_INTRO}</p>
+          <ul className="mt-4 flex flex-col gap-3">
+            {SELECTION_DAY_CHECKLIST.map((item) => (
+              <li key={item} className="flex gap-3 text-[16px] leading-snug">
+                <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-turquoise-ink" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+
+      <div className="mt-10">
+        <h3 className="mb-4 text-[24px] font-black text-brand-deep">שאלות נפוצות</h3>
+        <dl className="grid gap-x-8 gap-y-5 md:grid-cols-2">
+          {FAQ.map((f) => (
+            <div key={f.q} className="border-t-2 border-line pt-3">
+              <dt className="text-[17px] font-bold text-ink">{f.q}</dt>
+              <dd className="mt-1 text-[16px] text-ink-2">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Chapter>
+  );
+}

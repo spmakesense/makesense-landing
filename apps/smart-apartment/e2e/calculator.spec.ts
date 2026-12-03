@@ -1,0 +1,63 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+// All data used here is the built-in synthetic example. No real client data.
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/calculator");
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("no horizontal page overflow", async ({ page }) => {
+  const { sw, cw } = await page.evaluate(() => ({
+    sw: document.documentElement.scrollWidth,
+    cw: document.documentElement.clientWidth,
+  }));
+  expect(sw).toBeLessThanOrEqual(cw);
+});
+
+test("Example A: 4-room final price is 1,698,595 ₪", async ({ page }) => {
+  const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
+  await expect(row).toContainText("1,698,595");
+});
+
+test("missing values are shown as a dash, never as zero", async ({ page }) => {
+  const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
+  await expect(row).toContainText("—");
+});
+
+test("no serious or critical axe violations", async ({ page }) => {
+  // @axe-core/playwright types target a slightly older Page interface; runtime API is compatible.
+  const results = await new AxeBuilder({ page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"] }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  const bad = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(bad.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+});
+
+test("lead form shows the simulated (not sent) message", async ({ page }) => {
+  await page.locator("#lead-fullName").fill("ישראל ישראלי");
+  await page.locator("#lead-phone").fill("050-0000000");
+  await page.locator("#lead-consentContact").check();
+  await page.locator("#consult button[type=submit]").click();
+  await expect(page.getByText("סביבת הדגמה: הפרטים לא נשלחו")).toBeVisible();
+});
+
+test("lead form requires contact consent", async ({ page }) => {
+  await page.locator("#lead-fullName").fill("ישראל ישראלי");
+  await page.locator("#lead-phone").fill("050-0000000");
+  await page.locator("#consult button[type=submit]").click();
+  await expect(page.locator("#lead-consent-err")).toBeVisible();
+  await expect(page.getByText("סביבת הדגמה: הפרטים לא נשלחו")).toHaveCount(0);
+});
+
+test("report page renders with the price", async ({ page }) => {
+  await page.goto("/calculator/report");
+  await expect(page.getByText("תוכנית אישית לבחירת דירה").first()).toBeVisible();
+  await expect(page.getByText("1,698,595").first()).toBeVisible();
+  const { sw, cw } = await page.evaluate(() => ({
+    sw: document.documentElement.scrollWidth,
+    cw: document.documentElement.clientWidth,
+  }));
+  expect(sw).toBeLessThanOrEqual(cw);
+});

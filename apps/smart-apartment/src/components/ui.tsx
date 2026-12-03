@@ -1,0 +1,410 @@
+"use client";
+
+import { AlertTriangle, CheckCircle2, Info, XCircle } from "lucide-react";
+import { useId, useState, type ReactNode } from "react";
+import type { Dec } from "@/engine";
+import { fmtILS, fmtNum, fmtPct, fmtRatio, fmtSqm, MISSING } from "@/lib/format";
+
+/* ───────────── Form controls ───────────── */
+
+export function Field({
+  label,
+  hint,
+  error,
+  children,
+  htmlFor,
+  className = "",
+}: {
+  label: ReactNode;
+  hint?: ReactNode;
+  error?: string | null;
+  children: (ids: { id: string; describedBy?: string }) => ReactNode;
+  htmlFor?: string;
+  className?: string;
+}) {
+  const auto = useId();
+  const id = htmlFor ?? auto;
+  const hintId = hint ? `${id}-hint` : undefined;
+  const errId = error ? `${id}-err` : undefined;
+  const describedBy = [hintId, errId].filter(Boolean).join(" ") || undefined;
+  return (
+    <div className={`flex flex-col gap-1.5 ${className}`}>
+      <label htmlFor={id} className="text-[15px] font-semibold text-ink">
+        {label}
+      </label>
+      {children({ id, describedBy })}
+      {hint && (
+        <p id={hintId} className="text-[13px] leading-snug text-ink-2">
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p id={errId} className="flex items-start gap-1 text-[13px] font-medium text-negative">
+          <XCircle aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+const controlBase =
+  "h-11 w-full rounded-[8px] border bg-surface px-3 text-[16px] text-ink transition-colors duration-150 " +
+  "placeholder:text-ink-2/60 hover:border-ink-2/50 focus:border-brand focus:outline-none focus-visible:outline-3 focus-visible:outline-turquoise " +
+  "disabled:cursor-not-allowed disabled:bg-page disabled:text-ink-2";
+
+function groupDigits(raw: string): string {
+  if (!/^-?\d+(\.\d+)?$/.test(raw)) return raw;
+  const [i, f] = raw.split(".");
+  const g = i!.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return f !== undefined ? `${g}.${f}` : g;
+}
+
+export function NumInput({
+  id,
+  value,
+  onChange,
+  unit,
+  describedBy,
+  invalid,
+  placeholder,
+  integer,
+  ariaLabel,
+}: {
+  id?: string;
+  value: string;
+  onChange: (v: string) => void;
+  unit?: string;
+  describedBy?: string;
+  invalid?: boolean;
+  placeholder?: string;
+  integer?: boolean;
+  ariaLabel?: string;
+}) {
+  const [focused, setFocused] = useState(false);
+  const shown = focused ? value : groupDigits(value);
+  return (
+    <div className="relative">
+      <input
+        id={id}
+        type="text"
+        inputMode={integer ? "numeric" : "decimal"}
+        autoComplete="off"
+        aria-label={ariaLabel}
+        aria-describedby={describedBy}
+        aria-invalid={invalid || undefined}
+        placeholder={placeholder}
+        value={shown}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        onChange={(e) => {
+          const cleaned = e.target.value.replace(/[,\s₪%]/g, "").replace(/[^\d.\-]/g, "");
+          onChange(cleaned);
+        }}
+        className={`${controlBase} tabular ${unit ? "pl-14" : ""} ${invalid ? "border-negative" : "border-line"}`}
+      />
+      {unit && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 flex w-12 items-center justify-center border-r border-line text-[14px] text-ink-2"
+        >
+          {unit}
+        </span>
+      )}
+    </div>
+  );
+}
+
+export function TextInput({
+  id,
+  value,
+  onChange,
+  describedBy,
+  placeholder,
+  type = "text",
+  autoComplete,
+  invalid,
+  required,
+}: {
+  id?: string;
+  value: string;
+  onChange: (v: string) => void;
+  describedBy?: string;
+  placeholder?: string;
+  type?: string;
+  autoComplete?: string;
+  invalid?: boolean;
+  required?: boolean;
+}) {
+  return (
+    <input
+      id={id}
+      type={type}
+      value={value}
+      required={required}
+      autoComplete={autoComplete}
+      aria-describedby={describedBy}
+      aria-invalid={invalid || undefined}
+      placeholder={placeholder}
+      onChange={(e) => onChange(e.target.value)}
+      className={`${controlBase} ${invalid ? "border-negative" : "border-line"}`}
+    />
+  );
+}
+
+export function Select<T extends string>({
+  id,
+  value,
+  onChange,
+  options,
+  describedBy,
+  ariaLabel,
+}: {
+  id?: string;
+  value: T;
+  onChange: (v: T) => void;
+  options: { value: T; label: string }[];
+  describedBy?: string;
+  ariaLabel?: string;
+}) {
+  return (
+    <select
+      id={id}
+      value={value}
+      aria-label={ariaLabel}
+      aria-describedby={describedBy}
+      onChange={(e) => onChange(e.target.value as T)}
+      className={`${controlBase} border-line appearance-none bg-[length:16px] bg-[left_12px_center] bg-no-repeat pl-9`}
+      style={{
+        backgroundImage:
+          "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526273' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+      }}
+    >
+      {options.map((o) => (
+        <option key={o.value} value={o.value}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+export function Checkbox({
+  checked,
+  onChange,
+  children,
+  id,
+  describedBy,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  children: ReactNode;
+  id?: string;
+  describedBy?: string;
+}) {
+  const auto = useId();
+  const cid = id ?? auto;
+  return (
+    <label htmlFor={cid} className="flex min-h-11 cursor-pointer items-start gap-3 py-2 text-[15px] leading-snug">
+      <input
+        id={cid}
+        type="checkbox"
+        checked={checked}
+        aria-describedby={describedBy}
+        onChange={(e) => onChange(e.target.checked)}
+        className="mt-0.5 size-5 shrink-0 cursor-pointer accent-brand"
+      />
+      <span>{children}</span>
+    </label>
+  );
+}
+
+export function Button({
+  children,
+  onClick,
+  variant = "primary",
+  type = "button",
+  className = "",
+  href,
+  ariaLabel,
+  disabled,
+}: {
+  children: ReactNode;
+  onClick?: () => void;
+  variant?: "primary" | "secondary" | "ghost" | "onDark";
+  type?: "button" | "submit";
+  className?: string;
+  href?: string;
+  ariaLabel?: string;
+  disabled?: boolean;
+}) {
+  const styles = {
+    primary: "bg-brand text-white hover:bg-brand-deep active:bg-brand-deep",
+    secondary: "border border-brand bg-surface text-brand hover:bg-cyan-light",
+    ghost: "text-brand hover:bg-cyan-light",
+    onDark: "bg-white text-brand-deep hover:bg-cyan-light",
+  }[variant];
+  const cls = `inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] px-5 text-[16px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`;
+  if (href)
+    return (
+      <a href={href} className={cls} aria-label={ariaLabel}>
+        {children}
+      </a>
+    );
+  return (
+    <button type={type} onClick={onClick} className={cls} aria-label={ariaLabel} disabled={disabled}>
+      {children}
+    </button>
+  );
+}
+
+/* ───────────── Values ───────────── */
+
+type ValueKind = "ils" | "pct" | "ratio" | "sqm" | "num";
+
+export function V({ v, kind = "ils", digits }: { v: Dec | null | undefined; kind?: ValueKind; digits?: number }) {
+  const text =
+    kind === "ils"
+      ? fmtILS(v)
+      : kind === "pct"
+        ? fmtPct(v, digits ?? 2)
+        : kind === "ratio"
+          ? fmtRatio(v, digits ?? 1)
+          : kind === "sqm"
+            ? fmtSqm(v)
+            : fmtNum(v, digits ?? 2);
+  if (text === MISSING)
+    return (
+      <span className="text-ink-2" title="אין מספיק נתונים לחישוב">
+        <span aria-hidden>{MISSING}</span>
+        <span className="sr-only">אין מספיק נתונים</span>
+      </span>
+    );
+  return (
+    <span className="num" dir="rtl">
+      {text}
+    </span>
+  );
+}
+
+/* ───────────── Notes & status ───────────── */
+
+const noteStyles = {
+  info: { cls: "border-brand/25 bg-cyan-light/60 text-ink", Icon: Info, icon: "text-brand" },
+  warning: { cls: "border-warning/30 bg-warning-bg text-ink", Icon: AlertTriangle, icon: "text-warning" },
+  negative: { cls: "border-negative/30 bg-negative-bg text-ink", Icon: XCircle, icon: "text-negative" },
+  positive: { cls: "border-positive/30 bg-positive-bg text-ink", Icon: CheckCircle2, icon: "text-positive" },
+} as const;
+
+export function Note({
+  tone = "info",
+  title,
+  children,
+  className = "",
+}: {
+  tone?: keyof typeof noteStyles;
+  title?: ReactNode;
+  children?: ReactNode;
+  className?: string;
+}) {
+  const s = noteStyles[tone];
+  return (
+    <div className={`flex gap-3 rounded-[8px] border p-3.5 text-[15px] leading-relaxed ${s.cls} ${className}`}>
+      <s.Icon aria-hidden className={`mt-0.5 size-5 shrink-0 ${s.icon}`} />
+      <div className="min-w-0">
+        {title && <p className="font-semibold">{title}</p>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function StatusTag({ tone, children }: { tone: "positive" | "warning" | "negative" | "neutral"; children: ReactNode }) {
+  const map = {
+    positive: ["text-positive", CheckCircle2],
+    warning: ["text-warning", AlertTriangle],
+    negative: ["text-negative", XCircle],
+    neutral: ["text-ink-2", Info],
+  } as const;
+  const [cls, Icon] = map[tone];
+  return (
+    <span className={`inline-flex items-center gap-1 text-[13px] font-semibold ${cls}`}>
+      <Icon aria-hidden className="size-4" />
+      {children}
+    </span>
+  );
+}
+
+/* ───────────── Layout ───────────── */
+
+export function Chapter({
+  id,
+  number,
+  title,
+  intro,
+  children,
+}: {
+  id: string;
+  number: string;
+  title: string;
+  intro?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 py-12 md:py-16">
+      <div className="mx-auto max-w-[1200px] px-4 md:px-8">
+        <header className="mb-8 grid gap-x-6 gap-y-2 md:grid-cols-[auto_1fr] md:items-end">
+          <span aria-hidden className="text-[56px] font-black leading-none text-turquoise-ink md:text-[72px]">
+            {number}
+          </span>
+          <div className="border-t-4 border-brand pt-3">
+            <h2 id={`${id}-title`} className="text-[28px] font-black text-brand-deep md:text-[36px]">
+              {title}
+            </h2>
+            {intro && <div className="mt-2 max-w-[70ch] text-[17px] text-ink-2">{intro}</div>}
+          </div>
+        </header>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function Panel({ children, className = "", title, as = "div" }: { children: ReactNode; className?: string; title?: ReactNode; as?: "div" | "section" }) {
+  const Tag = as;
+  return (
+    <Tag className={`rounded-[12px] border border-line bg-surface p-5 shadow-soft md:p-6 ${className}`}>
+      {title && <h3 className="mb-4 text-[20px] font-extrabold text-brand-deep">{title}</h3>}
+      {children}
+    </Tag>
+  );
+}
+
+export function TableScroll({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div
+      role="region"
+      aria-label={label}
+      tabIndex={0}
+      className="relative overflow-x-auto rounded-[12px] border border-line bg-surface shadow-soft focus-visible:outline-3"
+    >
+      {children}
+    </div>
+  );
+}
+
+export const th = "sticky top-0 bg-page px-3 py-2.5 text-start text-[13px] font-bold text-ink-2 whitespace-nowrap";
+export const td = "border-t border-line px-3 py-2.5 text-[14px] whitespace-nowrap tabular";
+
+/** Geometric blue/turquoise band (provisional interpretation of the guide's footer treatment). */
+export function GeometricBand({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 1440 64" preserveAspectRatio="none" className={`block h-10 w-full md:h-16 ${className}`}>
+      <rect width="1440" height="64" fill="#00377d" />
+      <polygon points="0,64 0,24 360,64" fill="#20afc2" />
+      <polygon points="300,64 760,0 980,0 560,64" fill="#004aad" />
+      <polygon points="900,64 1180,22 1440,22 1440,64" fill="#20afc2" />
+      <polygon points="1060,0 1440,0 1440,14 1110,14" fill="#ddf3f7" opacity="0.9" />
+    </svg>
+  );
+}

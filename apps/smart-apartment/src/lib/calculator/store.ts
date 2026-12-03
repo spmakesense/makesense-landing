@@ -1,0 +1,83 @@
+"use client";
+
+import { create } from "zustand";
+import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
+import { blankApartment, emptyState, exampleState, type ApartmentTypeForm, type CalculatorState, type FinanceForm, type ProjectForm, type RentalForm } from "./state";
+
+interface Actions {
+  setProject: <K extends keyof ProjectForm>(k: K, v: ProjectForm[K]) => void;
+  setFinance: <K extends keyof FinanceForm>(k: K, v: FinanceForm[K]) => void;
+  setRental: <K extends keyof RentalForm>(k: K, v: RentalForm[K]) => void;
+  setApartment: <K extends keyof ApartmentTypeForm>(id: string, k: K, v: ApartmentTypeForm[K]) => void;
+  addApartment: () => void;
+  removeApartment: (id: string) => void;
+  selectApartment: (id: string) => void;
+  loadExample: () => void;
+  clearAll: () => void;
+}
+
+/** Browser storage is a per-visitor convenience only (draft); it may be unavailable. */
+const safeStorage: StateStorage = {
+  getItem: (k) => {
+    try {
+      return window.localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  },
+  setItem: (k, v) => {
+    try {
+      window.localStorage.setItem(k, v);
+    } catch {
+      /* ignore */
+    }
+  },
+  removeItem: (k) => {
+    try {
+      window.localStorage.removeItem(k);
+    } catch {
+      /* ignore */
+    }
+  },
+};
+
+export const useCalculator = create<CalculatorState & Actions>()(
+  persist(
+    (set) => ({
+      ...exampleState(),
+      setProject: (k, v) => set((s) => ({ project: { ...s.project, [k]: v } })),
+      setFinance: (k, v) => set((s) => ({ finance: { ...s.finance, [k]: v } })),
+      setRental: (k, v) => set((s) => ({ rental: { ...s.rental, [k]: v } })),
+      setApartment: (id, k, v) =>
+        set((s) => ({ apartments: s.apartments.map((a) => (a.id === id ? { ...a, [k]: v } : a)) })),
+      addApartment: () =>
+        set((s) => {
+          const a = blankApartment("", "");
+          return { apartments: [...s.apartments, a] };
+        }),
+      removeApartment: (id) =>
+        set((s) => {
+          const apartments = s.apartments.filter((a) => a.id !== id);
+          const selectedApartmentId = s.selectedApartmentId === id ? (apartments[0]?.id ?? null) : s.selectedApartmentId;
+          return { apartments, selectedApartmentId };
+        }),
+      selectApartment: (id) => set({ selectedApartmentId: id }),
+      loadExample: () => set(exampleState()),
+      clearAll: () => set(emptyState()),
+    }),
+    {
+      name: "makesense-calculator-v1",
+      skipHydration: true,
+      version: 1,
+      storage: createJSONStorage(() => safeStorage),
+      partialize: (s) => ({
+        isExample: s.isExample,
+        project: s.project,
+        apartments: s.apartments,
+        finance: s.finance,
+        rental: s.rental,
+        selectedApartmentId: s.selectedApartmentId,
+      }),
+    },
+  ),
+);

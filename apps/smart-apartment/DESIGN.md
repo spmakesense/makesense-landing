@@ -1,0 +1,71 @@
+# DESIGN.md
+
+> **Provisional.** These tokens come from the brief and from measurements of the MAKE SENSE logo.
+> The reference guide PDF ("משכנתה הפוכה – MAKESENSE") has not been inspected yet.
+> Once it is uploaded to `references/`, compare it page by page and update this file. Copy its visual
+> language only, never its content.
+
+## Direction
+An editorial long-form guide, not a dashboard of icon cards. Each chapter opens with:
+- a large turquoise chapter number ("01")
+- a heavy (900) Hebrew title under a thick brand-blue rule
+- a short lead paragraph
+
+White information surfaces sit on a pale page background, and the sections alternate between page and white.
+The hero and the consultation CTA are deep blue. A geometric blue and turquoise band closes the hero and the report.
+
+## Color tokens (`src/app/globals.css`, `@theme`)
+| Token | Hex | Use |
+|---|---|---|
+| brand | #004AAD | primary actions, rules, key panels (measured from the logo) |
+| brand-deep | #00377D | hero, CTA, headings |
+| turquoise | #20AFC2 | graphics and backgrounds only, or text on deep blue. **Never body text on light backgrounds** |
+| turquoise-ink | #168A9B | large decorative numerals on light surfaces (≥3:1, large text) |
+| teal | #08798B | turquoise-family text on light surfaces (AA) |
+| cyan-light | #DDF3F7 | info notes, highlighted rows |
+| page | #F3F5F8 | page background |
+| surface | #FFFFFF | cards, tables |
+| ink | #17334D | body text |
+| ink-2 | #526273 | secondary text |
+| line | #DCE3EA | borders |
+| positive / warning / negative | #247453 / #946200 / #B42318 | status. Always paired with text and an icon, never color alone |
+
+No gold and no purple.
+
+## Typography
+Heebo is self-hosted through `@fontsource/heebo` (OFL), weights 400–900. It needs no external font requests.
+- Display/H1: clamp(34px→60px), weight 900
+- H2: 28–36px, weight 900
+- Body: 16–18px
+- Tables: 13–15px
+- Money uses `tabular-nums` (`.tabular` / `.num`)
+
+## Spacing, shape, elevation
+- Spacing scale: 4/8/12/16/24/32/48/64.
+- Max width 1200px, with 16px gutters on mobile.
+- Radius: 12px for cards and panels, 8px for inputs and buttons.
+- Touch targets are at least 44px.
+- Shadows: `soft` (0 1px 2px) and `raised` (0 4px 16px), both tinted ink.
+- Motion: 150–200ms, disabled under `prefers-reduced-motion`.
+
+## Component rules
+- Use a card only to group things. Never put a card inside a card.
+- Wide tables scroll inside their own focusable region (`TableScroll`: `role=region`, `tabIndex=0`, `relative`).
+  The page itself never scrolls horizontally.
+  **Gotcha:** a scroll container must be `position: relative`. Otherwise absolutely-positioned `sr-only` labels
+  inside it escape the clipping and widen the page. Grid children get `min-width: 0` globally.
+- Missing values show "—" with the screen-reader text "אין מספיק נתונים".
+- Number inputs use text type with `inputMode="decimal"`. Digits are grouped when the field is not focused.
+  The unit badge sits on the physical left.
+- Status tags always include text.
+- Icons come from lucide-react. Directional icons (arrows) point by RTL meaning.
+- Decorative duplicates (the report preview) are `aria-hidden` and `inert`.
+
+## Imagery
+- `public/brand/advisor-portrait.jpg` is cropped from the advisor photo already on the landing page.
+- Logos are extracted from the landing page's embedded logo.
+- No stock or invented family photos. Approved photos are still an open question.
+
+## Print (A4)
+`@page { size: A4; margin: 14mm 12mm }`. Utility classes: `.no-print`, `.print-break`, `.avoid-break`.
+The report is printed from `/calculator/report` through the browser, which keeps text selectable and RTL correct.

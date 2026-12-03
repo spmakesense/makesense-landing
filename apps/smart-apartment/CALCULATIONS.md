@@ -1,0 +1,96 @@
+# CALCULATIONS.md
+
+Engine version `1.0.0` (`ENGINE_VERSION`, `src/engine/types.ts`). All arithmetic uses decimal.js
+(precision 40, ROUND_HALF_UP). Results are rounded to whole shekels **only for display**.
+
+Every engine function returns:
+- `status`: `complete`, `incomplete` (a required input is missing, or a rule is not defined) or `invalid` (the input is out of range).
+- `issues`: Hebrew messages, each linked to a `field`.
+- `steps`: a Hebrew explanation of each formula and its value.
+
+A missing input is `null` and is never treated as 0.
+
+## 1. VAT (`vat.ts`)
+- `vatRate` is a fraction. The default is `0.18` (`PROVISIONAL_VAT_RATE`), which is **unverified**.
+  The user can edit it, and the UI says to verify it against the tender.
+- `gross = net × (1 + vatRate)` and `net = gross ÷ (1 + vatRate)`.
+- `toGrossPrice(price, vatStatus)`:
+  - `includes` → returned unchanged.
+  - `excludes` → multiplied once.
+  - `unknown` → `null`, with a `vat_status_unknown` error that requires verification.
+- Prices per sqm are entered excluding VAT and converted once.
+
+## 2. Price Target 3.0 reference rule (`pricing/priceTarget.ts`, `pricing/rules.ts`)
+Rule `price-target-3.0-reference` v`1.0.0-reference` is **unverified against tender documents**.
+```
+W (weighted area) = main + min(balcony, 30)·0.3 + storage·0.4 + parking·2
+baseG     = basePricePerSqm(net)    × (1 + vat)
+updG      = updatedPricePerSqm(net) × (1 + vat)
+base      = W · baseG
+updated   = W · updG
+discounted= updated · (1 − d)          d = 0.25 (reference)
+capped    = updated − cap              cap = 500,000 (reference)
+final     = min(base, max(discounted, capped))
+```
+- `bindingConstraint` is `basePrice`, `discountRate` or `discountCap`. A Hebrew explanation is shown.
+- Garden area > 0 with no verified coefficient → **incomplete**.
+- Balcony > 30 sqm with no verified excess rule → **incomplete**. The excess is never silently ignored.
+- Parking also supports a `fixedPrice` method, with its own VAT flag.
+- Other programs (דירה בהנחה, מחיר למשתכן, מחיר מופחת) have no calculated rule. The user enters an official price.
+
+### Acceptance examples (unit-tested)
+| | base/sqm net | updated/sqm net | main | balcony | storage | parking | W | final | binding |
+|---|---|---|---|---|---|---|---|---|---|
+| A | 14,664 | 17,252 | 100 | 12 | 6 | 1 | 108 | **1,698,595** (1,698,594.88) | discount cap |
+| B | 21,176 | 29,422 | (same areas as A) | | | | 108 | **2,287,008** | base price |
+
+Example A is also tested with gross per-sqm prices, with net prices derived as gross ÷ 1.18 without rounding, and end-to-end through the UI.
+
+## 3. Price sources (`pricing/priceSources.ts`)
+- Automatic priority: contract > advisor-confirmed > official G4 > calculated.
+- A source with unknown VAT status is skipped. Its issue is still reported.
+- An official, advisor or contract price is **never** discounted again, and is grossed up at most once.
+- Market estimate and appraisal are rejected as purchase prices.
+- `comparePrices(est, official)`: difference = official − estimated, ratio = difference ÷ official, significant if |ratio| > 1%.
+
+## 4. Mortgage (`mortgage/amortization.ts`)
+Spitzer: `pmt = P·r / (1 − (1+r)^−n)`, where `r` is the annual rate ÷ 12 and `n` is years × 12. At zero interest, `pmt = P/n`.
+- Inverse (mode D): `P = pmt·(1 − (1+r)^−n) / r`.
+- Validation: annual rate 0–25%, term an integer from 1 to 40 years.
+- Illustrative rates 3.5–6% in 0.5% steps. Terms 15/20/25/30.
+- Reference: 1,000,000 at 5% over 30 years = 5,368.22 per month.
+
+## 5. Funding plan (`mortgage/fundingPlan.ts`)
+```
+availableEquityForPurchase = max(0, equity − acquisitionExpenses − reserve)
+fundingGap                 = max(0, acquisitionExpenses + reserve − equity)
+eligibleGrant              = Σ verified grants (deduplicated by id)
+requiredMortgage           = max(0, price − availableEquityForPurchase − eligibleGrant)
+surplusEquity              = max(0, availableEquityForPurchase + eligibleGrant − price)
+loanToPrice                = requiredMortgage ÷ price
+requiredEquity  (if ratio) = price × (1 − ratio)
+equityShortfall (if ratio) = max(0, requiredEquity − availableEquityForPurchase − eligibleGrant)
+paymentToIncome            = pmt ÷ net income
+maxAffordableMortgage      = inverse(maxMonthlyPayment − existing obligations)
+maxAffordablePrice         = min(maxMortgage + avail + grant, (avail + grant) ÷ (1 − ratio))
+```
+- Unverified grants are listed as excluded and never deducted.
+- Future equity is shown separately and never counted.
+- The financing ratio (default 75%) is an **illustrative assumption**, not a regulatory rule.
+- `financingVerification` is always `requires_verification`.
+- Not included in repayments: life and building insurance, file-opening fees, appraisal, construction-index linkage, variable-rate tracks, payments during construction, legal fees and purchase tax.
+
+## 6. Rental (`rental/rental.ts`)
+Expenses are annual. A missing optional expense goes to `excludedCosts` and is shown as "לא כולל", never as 0.
+```
+grossAnnualRent      = rent × 12
+effectiveAnnualRent  = rent × (12 − vacantMonths)
+NOI                  = effectiveAnnualRent − annual opex
+grossYield           = grossAnnualRent ÷ price
+netYieldBeforeFin.   = NOI ÷ (price + acquisition + renovation + furnishing)
+annualCashFlow       = NOI − 12 × mortgage payment
+breakEvenRent        = (12 × payment + opex) ÷ (12 − vacantMonths)
+cashOnCash           = annualCashFlow ÷ cash invested   (only if invested > 0)
+```
+- More than 12 vacant months → invalid. Exactly 12 → no break-even rent.
+- Downside scenarios (computed in `derive.ts`): rent −10%, payment +10%, +1 vacant month, maintenance +25%.

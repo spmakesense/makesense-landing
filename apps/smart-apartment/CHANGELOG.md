@@ -1,0 +1,21 @@
+# CHANGELOG
+
+## 0.1.0 — Milestone 1 (2026-12-03)
+### Added
+- Next.js 15 app `apps/smart-apartment`. The root landing page is unchanged.
+- Engine `1.0.0`:
+  - decimal money helpers
+  - VAT handling with status tracking
+  - Price Target 3.0 reference rule `1.0.0-reference`, with steps and binding-constraint explanation
+  - price-source resolution
+  - Spitzer amortization, inverse and sensitivity matrix
+  - funding plan
+  - rental yield and cash flow
+- Public calculator `/calculator`:
+  - hero
+  - project, apartment types, price comparison, mortgage, rental, guide and checklist, report and consultation
+- Printable A4 report `/calculator/report`.
+- Synthetic example data, localStorage draft and a simulated lead form.
+- Design tokens (provisional), self-hosted Heebo and brand assets extracted from the landing page.
+- Vitest unit tests and Playwright E2E at 390/768/1440 with axe.
+- Security headers (nosniff, Referrer-Policy, X-Frame-Options SAMEORIGIN, Permissions-Policy). The site is `noindex`.

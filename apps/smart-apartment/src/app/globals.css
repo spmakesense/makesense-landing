@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* MAKE SENSE design tokens — see DESIGN.md. Provisional until compared with the original guide. */
+@theme {
+  --color-brand: #004aad;          /* measured from the MAKE SENSE logo */
+  --color-brand-deep: #00377d;
+  --color-turquoise: #20afc2;      /* graphics/backgrounds only, not text on white */
+  --color-teal: #08798b;           /* accessible turquoise for text */
+  --color-turquoise-ink: #168a9b;  /* turquoise for large decorative numerals on light surfaces (>=3:1) */
+  --color-cyan-light: #ddf3f7;
+  --color-page: #f3f5f8;
+  --color-surface: #ffffff;
+  --color-ink: #17334d;
+  --color-ink-2: #526273;
+  --color-line: #dce3ea;
+  --color-positive: #247453;
+  --color-positive-bg: #e6f2ec;
+  --color-warning: #946200;
+  --color-warning-bg: #fbf1dc;
+  --color-negative: #b42318;
+  --color-negative-bg: #fbe9e7;
+
+  --font-sans: "Heebo", system-ui, "Segoe UI", Arial, sans-serif;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
+
+  --shadow-soft: 0 1px 2px rgba(23, 51, 77, 0.06);
+  --shadow-raised: 0 4px 16px rgba(23, 51, 77, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-turquoise);
+    outline-offset: 2px;
+  }
+  /* Grid items must be allowed to shrink so wide tables scroll inside their own containers. */
+  .grid > * {
+    min-width: 0;
+  }
+  ::selection {
+    background: var(--color-cyan-light);
+  }
+  /* Numeric inputs are typed left-to-right but aligned to the reading start. */
+  input[inputmode="decimal"],
+  input[inputmode="numeric"] {
+    direction: ltr;
+    text-align: right;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    unicode-bidi: isolate;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Print: A4, report only */
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+@media print {
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break {
+    break-before: page;
+  }
+  .avoid-break {
+    break-inside: avoid;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
