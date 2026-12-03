@@ -53,6 +53,19 @@ test("number fields: replacing a value and typing digit by digit", async ({ page
   await expect(cap).toHaveValue("750,001");
 });
 
+test("apartment types start collapsed, expand for editing and collapse again", async ({ page }) => {
+  const toggle = page.locator("#apartments").getByRole("button", { name: /^4 חדרים/ });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toContainText("1,598,595");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  const panel = page.locator(`#${await toggle.getAttribute("aria-controls")}`);
+  await expect(panel.getByLabel("חניות")).toBeVisible();
+  await panel.getByRole("button", { name: "סיום ומזעור" }).click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(panel).toBeHidden();
+});
+
 test("shared area defaults are entered once and update every type", async ({ page }) => {
   const area4 = page.getByLabel("שטח דירת 4 חדרים");
   await area4.fill("110");

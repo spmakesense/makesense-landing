@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.2.2 (2026-12-03)
+### Changed
+- Apartment types are now compact rows that start collapsed (name, area, parking, price or "חסרים נתונים").
+  A row expands for editing and collapses with "סיום ומזעור". A newly added type opens automatically.
+
 ## 0.2.1 (2026-12-03)
 ### Changed
 - Discount cap is pre-filled with 600,000 ₪. An empty cap (or discount rate) now shows "יש להזין תקרת הנחה." instead of
