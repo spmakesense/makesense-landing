@@ -146,15 +146,17 @@ td.ty{color:var(--ink-2)}
 .sl-nums span{font-size:8.4pt; color:var(--ink-2)}
 .sl-nums .bad{background:#fdeeee} .sl-nums .bad b{color:#b02a2a}
 .sl-nums i{font-style:normal; font-weight:800; color:var(--teal-d)}
-.sl-grid{display:grid; grid-template-columns:1.25fr 1fr; gap:10px; margin-top:6px; align-items:stretch}
-.sl-tbl{width:100%; border-collapse:collapse; font-size:9.5pt; text-align:center}
-.sl-tbl th{background:var(--blue); color:#fff; font-weight:700; padding:4px 6px; font-size:8.6pt}
-.sl-tbl th:first-child{border-start-start-radius:8px} .sl-tbl th:last-child{border-start-end-radius:8px}
-.sl-tbl td{padding:4px 6px; border-bottom:1px solid var(--line); font-weight:700; color:var(--navy)}
-.sl-tbl td:last-child{color:#b02a2a}
-.sl-win{background:linear-gradient(135deg,#e2f7ec,#d3f1e2); border-radius:12px; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; gap:2px}
-.sl-win span{font-size:8.8pt; color:#1d5b3c; font-weight:600; line-height:1.35}
-.sl-win b{font-size:20pt; font-weight:900; color:#167a45; line-height:1.1}
+.sl-tbl{width:100%; border-collapse:separate; border-spacing:0 3px; font-size:8.8pt; text-align:center}
+.sl-tbl th{background:var(--blue); color:#fff; font-weight:700; padding:4px 6px; font-size:8pt; line-height:1.25}
+.sl-tbl th:first-child{border-start-start-radius:8px; border-end-start-radius:8px} .sl-tbl th:last-child{border-start-end-radius:8px; border-end-end-radius:8px}
+.sl-tbl td{padding:5px 6px; background:#f3f6fb; color:var(--navy); line-height:1.3}
+.sl-tbl td:first-child{font-weight:800; border-start-start-radius:8px; border-end-start-radius:8px; white-space:nowrap}
+.sl-tbl td:last-child{font-weight:900; border-start-end-radius:8px; border-end-end-radius:8px; white-space:nowrap}
+.sl-tbl td:nth-child(2){font-size:8.2pt; color:var(--ink-2)}
+.sl-tbl td:nth-child(3),.sl-tbl td:nth-child(4){font-weight:700; white-space:nowrap}
+.sl-tbl tr.bad td{background:#fdeeee} .sl-tbl tr.bad td:first-child{color:#9a3131}
+.sl-tbl tr.win td{background:#dcf3e6} .sl-tbl tr.win td:first-child,.sl-tbl tr.win td:last-child{color:#167a45}
+.sl-tbl td:last-child{color:#167a45}
 .small-loan small{display:block; margin-top:5px; font-size:7pt; color:var(--ink-3)}
 .two{display:grid; grid-template-columns:1fr 1fr; gap:9px}
 .box{padding:11px 14px}
@@ -310,24 +312,18 @@ td.ty{color:var(--ink-2)}
 
     <div class="small-loan card">
       <div class="sl-head">
-        <h3>הלוואה של 50,000 ₪ מול קיצור המשכנתא</h3>
+        <h3>אותו החזר חודשי, עד כ־231,000 ₪ פחות ריבית</h3>
       </div>
-      <div class="sl-grid">
-        <table class="sl-tbl">
-          <thead><tr><th>תקופת ההלוואה</th><th>החזר חודשי</th><th>סך הריבית</th></tr></thead>
-          <tbody>
-            <tr><td>3 שנים</td><td>1,482 ₪</td><td>3,344 ₪</td></tr>
-            <tr><td>5 שנים</td><td>926 ₪</td><td>5,589 ₪</td></tr>
-            <tr><td>7 שנים</td><td>689 ₪</td><td>7,894 ₪</td></tr>
-          </tbody>
-        </table>
-        <div class="sl-win">
-          <span>ואם הלקוח מוסיף 1,000 ₪ בחודש להחזר המשכנתא, במשך אותן 7 שנים?</span>
-          <b>כ־199,000 ₪</b>
-          <span>חיסכון בריבית, ו־4 שנים ו־4 חודשים פחות משכנתא</span>
-        </div>
-      </div>
-      <small>להמחשה: הלוואה בשפיצר בריבית 4.25%. משכנתא של 1,000,000 ₪ ל־30 שנה בריבית קבועה לא צמודה של 5%; תוספת של 1,000 ₪ לחודש לפירעון הקרן במשך 84 חודשים, עם קיצור תקופה ובלי עמלות פירעון מוקדם.</small>
+      <p>לקוח עם משכנתא של 1,000,000 ₪ צריך 50,000 ₪ מהקרן, ויכול להחזיר 1,482 ₪ בחודש. מה עדיף?</p>
+      <table class="sl-tbl">
+        <thead><tr><th>המסלול</th><th>לאן הולכים 1,482 ₪ בחודש</th><th>סך הריבית (הלוואה + משכנתא)</th><th>המשכנתא מסתיימת</th><th>חיסכון</th></tr></thead>
+        <tbody>
+          <tr class="bad"><td>הלוואה קצרה, 3 שנים</td><td>הכל להלוואה, ואחרי 3 שנים חוזר לעו״ש</td><td>כ־935,900 ₪</td><td>אחרי 30 שנה</td><td>–</td></tr>
+          <tr><td>פריסה ל־7 שנים + קיצור</td><td>689 ₪ להלוואה + 793 ₪ לקיצור המשכנתא, קבוע ל־7 שנים</td><td>כ־777,600 ₪</td><td>אחרי 26.5 שנים</td><td>כ־158,000 ₪</td></tr>
+          <tr class="win"><td>פריסה ל־10 שנים + קיצור</td><td>512 ₪ להלוואה + 970 ₪ לקיצור המשכנתא, קבוע ל־10 שנים</td><td>כ־704,900 ₪</td><td>אחרי 24.5 שנים</td><td>כ־231,000 ₪</td></tr>
+        </tbody>
+      </table>
+      <small>להמחשה: הלוואה מהקרן בשפיצר בריבית 4.25%. משכנתא של 1,000,000 ₪ ל־30 שנה בריבית קבועה לא צמודה של 5%. הקיצור נעשה בפירעון קרן חודשי עם קיצור תקופה, לפני עמלות פירעון מוקדם. החיסכון נוצר מההחזר הקבוע: הכסף שמתפנה הולך למשכנתא ולא לעו״ש.</small>
     </div>
 
     <div class="two">
