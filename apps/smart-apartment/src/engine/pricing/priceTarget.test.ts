@@ -64,6 +64,23 @@ describe("Price Target 3.0 reference — acceptance fixtures", () => {
 });
 
 describe("Price Target 3.0 — configuration and edge cases", () => {
+  it("cross-check: 12,155 / 16,797 net per sqm, cap 600,000 → 1,540,610; plain-language steps", () => {
+    const r = calculatePriceTarget({
+      rule: RULE,
+      basePricePerSqm: { value: "12155", vatStatus: "excludes" },
+      updatedPricePerSqm: { value: "16797", vatStatus: "excludes" },
+      apartment: APT,
+      discountCap: 600000,
+    });
+    expect(r.basePrice!.toDecimalPlaces(0).toString()).toBe("1549033");
+    expect(r.finalPriceRounded!.toString()).toBe("1540610");
+    expect(r.bindingConstraint).toBe("discountCap");
+    expect(r.bindingExplanation).toContain("ועומדת על 0.5%");
+    const area = r.steps.find((s) => s.unit === "sqm")!;
+    expect(area.formula).toBe("100 מ״ר עיקרי + מרפסת 12×0.3 + מחסן 6×0.4 + חניה 1×2");
+    expect(area.formula).not.toContain("min(");
+  });
+
   it("configurable VAT rate changes the gross price per sqm", () => {
     const r = calculatePriceTarget({
       rule: RULE,

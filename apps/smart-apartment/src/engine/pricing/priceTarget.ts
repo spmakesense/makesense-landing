@@ -200,9 +200,10 @@ export function calculatePriceTarget(input: PriceTargetInput): PriceTargetResult
       "מחיר הבסיס נמוך מהמחיר שמתקבל אחרי ההנחה ותקרת ההנחה. לכן המחיר הסופי הוא מחיר הבסיס המלא, ואין הנחה נוספת.";
   } else if (updatedMinusCap.gt(discountedBasePrice)) {
     binding = "discountCap";
+    const actual = basePrice.isZero() ? null : basePrice.minus(adjustedPrice).div(basePrice).times(100).toDecimalPlaces(1);
     explanation = `תקרת ההנחה קבעה את המחיר: המחיר המעודכן פחות התקרה גבוה ממחיר הבסיס אחרי הנחה של ${discountRate!
       .times(100)
-      .toString()}%. לכן ההנחה בפועל קטנה מהאחוז המלא.`;
+      .toString()}%. לכן ההנחה בפועל קטנה מהאחוז המלא${actual ? ` ועומדת על ${actual.toString()}%` : ""}.`;
   } else {
     binding = "discountRate";
     explanation = `אחוז ההנחה קבע את המחיר: הנחה של ${discountRate!
@@ -210,23 +211,29 @@ export function calculatePriceTarget(input: PriceTargetInput): PriceTargetResult
       .toString()}% ממחיר הבסיס, כי הסכום הזה גבוה מהמחיר המעודכן פחות תקרת ההנחה.`;
   }
 
+  const n = (x: Dec) => x.toString();
+  const balconyText = balcony!.gt(threshold)
+    ? `מרפסת ${n(threshold)} (מתוך ${n(balcony!)}; נספרים עד ${n(threshold)} מ״ר)×${c.balcony}`
+    : `מרפסת ${n(balcony!)}×${c.balcony}`;
+  const areaFormula = [
+    `${n(main!)} מ״ר עיקרי`,
+    balcony!.isZero() ? null : balconyText,
+    storage!.isZero() ? null : `מחסן ${n(storage!)}×${c.storage}`,
+    c.parking.method === "equivalentSqm" && !parking!.isZero() ? `חניה ${n(parking!)}×${c.parking.sqmPerSpace}` : null,
+    c.garden !== null && !garden!.isZero() ? `גינה ${n(garden!)}×${c.garden}` : null,
+  ]
+    .filter(Boolean)
+    .join(" + ");
   steps.push(
-    {
-      label: "שטח משוקלל",
-      formula: `${main!.toString()}×${c.main} + min(${balcony!.toString()}, ${threshold.toString()})×${c.balcony} + ${storage!.toString()}×${c.storage}${
-        c.parking.method === "equivalentSqm" ? ` + ${parking!.toString()}×${c.parking.sqmPerSpace}` : ""
-      }`,
-      value: weightedArea,
-      unit: "sqm",
-    },
-    { label: "מחיר בסיס למ״ר כולל מע״מ", value: grossBase, unit: "ILS" },
-    { label: "מחיר עדכני למ״ר כולל מע״מ", value: grossUpd, unit: "ILS" },
-    { label: "מחיר בסיס לדירה", formula: "שטח משוקלל × מחיר בסיס למ״ר", value: basePrice, unit: "ILS" },
-    { label: "מחיר עדכני לדירה (ייחוס)", formula: "שטח משוקלל × מחיר עדכני למ״ר", value: updatedPrice, unit: "ILS" },
-    { label: "מחיר בסיס אחרי אחוז ההנחה", formula: "מחיר בסיס × (1 − אחוז הנחה)", value: discountedBasePrice, unit: "ILS" },
-    { label: "מחיר עדכני פחות תקרת ההנחה", formula: "מחיר עדכני − תקרת הנחה", value: updatedMinusCap, unit: "ILS" },
-    { label: "המחיר המתואם", formula: "הגבוה מבין שני הסכומים הקודמים", value: adjustedPrice, unit: "ILS" },
-    { label: "מחיר לפי הנוסחה", formula: "הנמוך מבין מחיר הבסיס והמחיר המתואם", value: formulaPrice, unit: "ILS" },
+    { label: "שטח לחישוב (שטח משוקלל)", formula: areaFormula, value: weightedArea, unit: "sqm" },
+    { label: "מחיר מטרה למ״ר כולל מע״מ", formula: "המחיר שהוזן בתוספת מע״מ", value: grossBase, unit: "ILS" },
+    { label: "מחיר עדכני (שוק) למ״ר כולל מע״מ", formula: "המחיר שהוזן בתוספת מע״מ", value: grossUpd, unit: "ILS" },
+    { label: "שלב 1 · לפי מחיר המטרה", formula: "שטח לחישוב × מחיר מטרה למ״ר", value: basePrice, unit: "ILS" },
+    { label: "שלב 2 · לפי המחיר העדכני", formula: "שטח לחישוב × מחיר עדכני למ״ר", value: updatedPrice, unit: "ILS" },
+    { label: "שלב 3 · אחרי אחוז ההנחה", formula: `שלב 1 פחות ${discountRate!.times(100).toString()}%`, value: discountedBasePrice, unit: "ILS" },
+    { label: "שלב 4 · לפי תקרת ההנחה", formula: "שלב 2 פחות תקרת ההנחה", value: updatedMinusCap, unit: "ILS" },
+    { label: "שלב 5 · המחיר אחרי הנחה", formula: "הגבוה מבין שלב 3 ושלב 4 (ההנחה לא עוברת את התקרה)", value: adjustedPrice, unit: "ILS" },
+    { label: "שלב 6 · מחיר לפי הנוסחה", formula: "הנמוך מבין שלב 1 ושלב 5", value: formulaPrice, unit: "ILS" },
   );
   if (parkingAddition) steps.push({ label: "תוספת חניה במחיר קבוע", value: parkingAddition, unit: "ILS" });
 

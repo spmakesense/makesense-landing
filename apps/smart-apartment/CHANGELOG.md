@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 0.4.1 (2026-12-03)
+### Changed
+- "איך חושב המחיר?" is written in plain Hebrew steps (שלב 1–6) instead of min/max notation. The weighted area reads
+  e.g. "100 מ״ר עיקרי + מרפסת 12×0.3 + מחסן 6×0.4 + חניה 1×2"; a balcony over 30 sqm says that only 30 count.
+- When the discount cap binds, the explanation states the actual discount (e.g. "ועומדת על 0.5%").
+- Cross-checked against an independent calculator (12,155 / 16,797 net, cap 600,000 → 1,540,610). Unit-tested.
+
 ## 0.4.0 (2026-12-03)
 ### Added
 - Advisor workspace `/advisor` (M2–M4), browser-only with synthetic data: projects, developer-site viewer, G4 import
