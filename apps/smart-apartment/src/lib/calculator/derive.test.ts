@@ -11,6 +11,16 @@ describe("calculator derive layer (UI ↔ engine)", () => {
     expect(four.effectiveKind).toBe("calculated");
   });
 
+  it("discount cap is user-editable and not limited to the reference 500,000", () => {
+    const s = exampleState();
+    s.project.discountCap = "600000";
+    const four = deriveCalculator(s).apartments.find((a) => a.apt.id === "ex-4")!;
+    // final = min(base 1,868,780.16, max(discounted 1,401,585.12, updated 2,198,594.88 − 600,000))
+    expect(four.price!.discountCap!.toString()).toBe("600000");
+    expect(four.price!.finalPriceRounded!.toString()).toBe("1598595");
+    expect(four.price!.bindingConstraint).toBe("discountCap");
+  });
+
   it("an official price takes precedence and is not discounted again", () => {
     const s = exampleState();
     s.apartments[1]!.officialPrice = "1650000";

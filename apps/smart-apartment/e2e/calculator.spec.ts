@@ -23,6 +23,15 @@ test("Example A: 4-room final price is 1,698,595 ₪", async ({ page }) => {
   await expect(row).toContainText("1,698,595");
 });
 
+test("discount cap accepts amounts above the 500,000 reference", async ({ page }) => {
+  const cap = page.getByLabel("תקרת הנחה");
+  await cap.fill("600000");
+  await cap.blur();
+  await expect(cap).toHaveValue("600,000");
+  const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
+  await expect(row).toContainText("1,598,595");
+});
+
 test("missing values are shown as a dash, never as zero", async ({ page }) => {
   const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
   await expect(row).toContainText("—");

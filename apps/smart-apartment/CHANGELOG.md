@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.1.1 (2026-12-03)
+### Changed
+- Discount cap and discount rate hints now state that any value can be entered. The 500,000 ₪ / 25% figures are reference values only, not limits.
+- Added unit and E2E tests: a 600,000 ₪ cap gives 1,598,595 ₪ for the 4-room example.
+
 ## 0.1.0 — Milestone 1 (2026-12-03)
 ### Added
 - Next.js 15 app `apps/smart-apartment`. The root landing page is unchanged.
