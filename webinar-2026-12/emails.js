@@ -4,11 +4,11 @@ const fs = require('fs');
 
 // להחליף בכתובת דף הנחיתה ב-FlowPages אחרי שהדף נוצר
 const LANDING = process.env.LANDING_URL || 'https://post.moneyflow-ai.com/book/73f13f06-117d-4784-817d-d12000ae27a7';
-const BOOK_CALL = 'https://post.moneyflow-ai.com/book/73f13f06-117d-4784-817d-d12000ae27a7/30minutes1on1';
+const BOOK_CALL = 'https://post.moneyflow-ai.com/book/73f13f06-117d-4784-817d-d12000ae27a7/call-lead';
 const WA_SHARE = 'https://wa.me/?text=' + encodeURIComponent(
-  'נרשמתי לוובינר חינמי "משולש ביטחון לגיל השלישי". יום א\' 13.12 ב-20:00, רק 50 מקומות: ' + LANDING);
+  'נרשמתי לוובינר ללא עלות "משולש ביטחון לגיל השלישי". יום א\' 13.12 ב-20:00, רק 50 מקומות: ' + LANDING);
 
-const ROYAL = '#0d21a1', AMBER = '#FF9D00', TEXT = '#141414', SOFT = '#eaf3fb';
+const ROYAL = '#004aad', AMBER = '#30A3D5', TEXT = '#171717', SOFT = '#eaf3fb';
 let n = 0; const id = () => 'b' + (++n);
 const pad = (t, r, b, l) => ({ top: t, right: r, bottom: b, left: l });
 
@@ -18,7 +18,7 @@ const button = (label, href, bg = ROYAL, color = '#ffffff') => ({ id: id(), type
 const divider = () => ({ id: id(), type: 'divider', props: {}, style: { padding: pad(8, 24, 8, 24) } });
 
 const reminderBox = () => text(
-  `<p style="margin:0"><strong>📅 יום ראשון, 13.12.2026 · 20:00</strong><br>וובינר חינמי בחדר הווידאו של MoneyFlow. הקישור לחדר נמצא בזימון שקיבלתם במייל ההרשמה.</p>`,
+  `<p style="margin:0"><strong>📅 יום ראשון, 13.12.2026 · 20:00</strong><br>וובינר ללא עלות, בחדר הווידאו של MoneyFlow. הקישור לחדר נמצא בזימון שקיבלתם במייל ההרשמה.</p>`,
   { backgroundColor: SOFT, padding: pad(16, 24, 16, 24) });
 
 const questions = (qs) => text(
@@ -26,17 +26,17 @@ const questions = (qs) => text(
   { backgroundColor: '#fef4e4', padding: pad(16, 24, 16, 24) });
 
 const inviteFriends = () => [
-  text(`<p style="margin:0"><strong>מכירים מישהו שהנושא הזה חשוב לו?</strong> הורה, אח, חבר שמתקרב לפרישה. נשארו מקומות מעטים מתוך 50, וההרשמה חינמית.</p>`),
+  text(`<p style="margin:0"><strong>מכירים מישהו שהנושא הזה חשוב לו?</strong> הורה, אח, חבר שמתקרב לפרישה. מספר המקומות מוגבל ל-50, וההשתתפות ללא עלות.</p>`),
   button('📲 שתפו בוואטסאפ', WA_SHARE, '#25D366'),
   button('הזמינו חבר/ה לדף ההרשמה', LANDING, AMBER, TEXT),
 ];
 
 const footer = () => [divider(), text(
-  `<p style="margin:0;font-size:13px;color:#666">שיראל פרגר · MAKE SENSE<br>המידע במייל הוא כללי ולימודי, ואינו מהווה ייעוץ פנסיוני, משפטי או מיסויי המותאם לנסיבות האישיות שלכם.</p>`)];
+  `<p style="margin:0;font-size:13px;color:#666">שיראל פרגר · MAKE SENSE<br>אין באמור ייעוץ פיננסי מותאם אישית ואין התחייבות לתוצאה; מומלץ לקבל ליווי אישי המתחשב במצבכם.</p>`)];
 
 const doc = (blocks) => ({
   kind: 'design', use_brand_template: true,
-  document: { bodyBackground: '#f9fafb', contentBackground: '#ffffff', contentWidth: 600, fontFamily: 'Arial, sans-serif', defaultTextColor: TEXT, defaultLinkColor: ROYAL, blocks },
+  document: { bodyBackground: '#f9fafb', contentBackground: '#ffffff', contentWidth: 600, fontFamily: "'Rubik','Helvetica',Arial,sans-serif", defaultTextColor: TEXT, defaultLinkColor: ROYAL, blocks },
 });
 
 const dailyEmail = (subject, dayLabel, title, articleHtml, qs) => ({
@@ -58,7 +58,7 @@ const steps = [
   // 0 – אישור הרשמה
   { kind: 'email', subject: 'נרשמתם! נתראה ביום א\' 13.12 ב-20:00', delay_value: 0, content: doc([
     heading('המקום שלכם שמור ✔'),
-    text(`<p>שלום,</p><p>תודה שנרשמתם לוובינר <strong>"משולש ביטחון לגיל השלישי"</strong>. נדבר על תכנון פרישה, עצמאות כלכלית, מיסוי וירושה, בשפה פשוטה וברורה.</p><p>הזימון עם הקישור לחדר הווידאו נשלח אליכם בנפרד. כדאי לשמור אותו ביומן כבר עכשיו.</p><p>בימים שלפני הוובינר אשלח לכם בכל בוקר מייל קצר: מיני-מאמר על אחד הנושאים ו-3 שאלות שיעזרו לכם להגיע מוכנים. אם תרצו, תוכלו להשיב עליהן.</p>`),
+    text(`<p>שלום,</p><p>תודה שנרשמתם לוובינר <strong>"משולש ביטחון לגיל השלישי"</strong>. נדבר על תכנון פרישה, עצמאות כלכלית, מיסוי וירושה, בשפה פשוטה וברורה.</p><p>הזימון עם הקישור לחדר הווידאו נשלח אליכם בנפרד. כדאי לשמור אותו ביומן.</p><p>בימים שלפני הוובינר אשלח לכם בכל בוקר מייל קצר: מיני-מאמר על אחד הנושאים ו-3 שאלות שיעזרו לכם להגיע מוכנים. אם תרצו, תוכלו להשיב עליהן.</p>`),
     reminderBox(),
     ...inviteFriends(),
     ...footer(),
@@ -77,7 +77,7 @@ const steps = [
   // 2 – 4 ימים לפני
   wait('2026-12-08T09:00'),
   dailyEmail('3 טעויות שעולות כסף בפרישה', 'עוד 4 ימים לוובינר', 'תכנון פרישה: 3 טעויות נפוצות',
-    `<p>הפרישה היא אחת ההחלטות הכלכליות הגדולות בחיים, ורבים מגיעים אליה בלי תוכנית. אלה הטעויות שאני פוגשת הכי הרבה:</p>
+    `<p>הפרישה היא אחת ההחלטות הכלכליות הגדולות בחיים, ורבים מגיעים אליה בלי תוכנית. אלה הטעויות שאני פוגש הכי הרבה:</p>
 <p><strong>לא לדעת כמה תהיה הקצבה.</strong> הדוח השנתי מהקרן מציג קצבה צפויה, אבל היא מבוססת על הנחות. בלי לבדוק, קשה לדעת אם היא תספיק.</p>
 <p><strong>כסף מפוזר במסלולים ישנים.</strong> קופות שנשכחו ממקומות עבודה קודמים, מסלולי השקעה שלא התאימו לגיל ודמי ניהול שאיש לא בדק. הפער מצטבר לאורך שנים.</p>
 <p><strong>למשוך בלי לבדוק את המס.</strong> קצבה, היוון או משיכה הונית, וגם קיבוע זכויות מול רשות המסים: לכל אחת מהאפשרויות יש משמעות מיסויית אחרת. סדר הפעולות חשוב.</p>`,
@@ -128,9 +128,9 @@ const steps = [
 
   // 8 – יום אחרי
   wait('2026-12-14T10:00'),
-  { kind: 'email', subject: 'תודה שהייתם איתנו, ומה עושים עכשיו?', delay_value: 0, content: doc([
+  { kind: 'email', subject: 'תודה שהייתם איתנו, ומה הצעד הבא?', delay_value: 0, content: doc([
     heading('תודה! והצעד הבא'),
-    text(`<p>שלום,</p><p>תודה שהייתם איתנו בוובינר "משולש ביטחון לגיל השלישי". מקווה שיצאתם עם כמה תובנות ועם רשימה של דברים לבדוק.</p><p>הכי חשוב עכשיו: לא להשאיר את זה במגירה. בחרו <strong>צלע אחת</strong> במשולש וטפלו בה החודש.</p><p>אם תרצו שנבדוק יחד איפה אתם עומדים, בתכנון הפרישה, בעזרה להורים או לילדים, או בצוואה ובייפוי כוח מתמשך, אפשר לקבוע שיחת היכרות קצרה:</p>`),
+    text(`<p>שלום,</p><p>תודה שהייתם איתנו בוובינר "משולש ביטחון לגיל השלישי". מקווה שיצאתם עם כמה תובנות ועם רשימה של דברים לבדוק.</p><p>הכי חשוב: לא להשאיר את זה במגירה. בחרו <strong>צלע אחת</strong> במשולש וטפלו בה החודש.</p><p>אם תרצו שנבדוק יחד איפה אתם עומדים, בתכנון הפרישה, בעזרה להורים או לילדים, או בצוואה ובייפוי כוח מתמשך, אפשר לקבוע שיחת היכרות קצרה:</p>`),
     button('לקביעת שיחת היכרות', BOOK_CALL),
     text(`<p>ואם לא הספקתם לענות על השאלון הקצר, השיבו למייל הזה ואשלח לכם אותו שוב.</p>`),
     ...footer(),
