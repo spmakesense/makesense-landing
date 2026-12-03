@@ -7,8 +7,8 @@ export function GuideSection() {
     <Chapter
       id="guide"
       number="06"
-      title="מדריך קצר לזוכים"
-      intro="עקרונות מעשיים לבחירת דירה, לחוזה ולמימון. בכל מקרה, ההנחיות של היזם ותנאי המכרז הספציפי הם הקובעים."
+      title="מה חשוב לדעת לפני הבחירה"
+      intro="עקרונות מעשיים לבחירה, לחוזה ולמימון. בכל מקרה, תנאי המכרז והיזם הם הקובעים."
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="flex flex-col divide-y divide-line rounded-[12px] border border-line bg-surface shadow-soft">

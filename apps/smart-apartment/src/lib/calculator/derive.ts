@@ -26,10 +26,12 @@ import {
   type SensitivityCell,
 } from "@/engine";
 import { d } from "@/engine";
-import type { ApartmentTypeForm, CalculatorState } from "./state";
+import { resolvedAreas, type ApartmentTypeForm, type CalculatorState } from "./state";
 
 export interface ApartmentDerived {
   apt: ApartmentTypeForm;
+  /** Areas used in the calculation: the type's own value, otherwise the shared default. */
+  areas: { mainArea: string; balconyArea: string; storageArea: string };
   title: string;
   price: PriceTargetResult | null;
   /** Government discount actually granted by the formula (basePrice − formula price). */
@@ -105,6 +107,7 @@ export function deriveCalculator(s: CalculatorState): Derived {
   const profile = calculateFundingPlan({ ...financeBase, purchasePrice: null });
 
   const apartments = s.apartments.map((apt, i): ApartmentDerived => {
+    const areas = resolvedAreas(apt, s.defaults);
     const price = usePt3
       ? calculatePriceTarget({
           rule: PRICE_TARGET_3_REFERENCE_V1,
@@ -114,10 +117,10 @@ export function deriveCalculator(s: CalculatorState): Derived {
           discountRate: percentToFraction(p.discountPercent),
           discountCap: p.discountCap,
           apartment: {
-            mainArea: apt.mainArea,
-            balconyArea: apt.balconyArea,
+            mainArea: areas.mainArea,
+            balconyArea: areas.balconyArea,
             gardenArea: apt.gardenArea,
-            storageArea: apt.storageArea,
+            storageArea: areas.storageArea,
             parkingCount: apt.parkingCount,
           },
         })
@@ -184,6 +187,7 @@ export function deriveCalculator(s: CalculatorState): Derived {
 
     return {
       apt,
+      areas,
       title: apartmentTitle(apt, i),
       price,
       discountAmount,

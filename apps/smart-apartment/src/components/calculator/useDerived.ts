@@ -7,14 +7,15 @@ import type { Issue } from "@/engine";
 
 export function useDerived() {
   const project = useCalculator((s) => s.project);
+  const defaults = useCalculator((s) => s.defaults);
   const apartments = useCalculator((s) => s.apartments);
   const finance = useCalculator((s) => s.finance);
   const rental = useCalculator((s) => s.rental);
   const selectedApartmentId = useCalculator((s) => s.selectedApartmentId);
   const isExample = useCalculator((s) => s.isExample);
   return useMemo(
-    () => deriveCalculator({ project, apartments, finance, rental, selectedApartmentId, isExample }),
-    [project, apartments, finance, rental, selectedApartmentId, isExample],
+    () => deriveCalculator({ project, defaults, apartments, finance, rental, selectedApartmentId, isExample }),
+    [project, defaults, apartments, finance, rental, selectedApartmentId, isExample],
   );
 }
 

@@ -68,9 +68,47 @@ export interface RentalForm {
   furnishing: string;
 }
 
+/**
+ * Values entered once for the whole project. Apartment types inherit them
+ * unless a type has its own value (an empty apartment field means "use the default").
+ */
+export interface DefaultsForm {
+  balconyArea: string;
+  storageArea: string;
+  /** Main area by number of rooms. */
+  area3: string;
+  area4: string;
+  area5: string;
+  area6: string;
+}
+
+export const DEFAULT_AREA_ROOMS = ["3", "4", "5", "6"] as const;
+export type DefaultAreaRooms = (typeof DEFAULT_AREA_ROOMS)[number];
+
+export function blankDefaults(): DefaultsForm {
+  return { balconyArea: "", storageArea: "", area3: "", area4: "", area5: "", area6: "" };
+}
+
+/** The default main area for a room count, or "" when there is none. Rooms such as "4.5" have no default. */
+export function defaultAreaFor(d: DefaultsForm, rooms: string): string {
+  const r = rooms.trim();
+  return (DEFAULT_AREA_ROOMS as readonly string[]).includes(r) ? d[`area${r as DefaultAreaRooms}`] : "";
+}
+
+/** Areas actually used for an apartment type: its own value, otherwise the shared default. */
+export function resolvedAreas(a: ApartmentTypeForm, d: DefaultsForm) {
+  const pick = (own: string, fallback: string) => (own.trim() !== "" ? own : fallback);
+  return {
+    mainArea: pick(a.mainArea, defaultAreaFor(d, a.rooms)),
+    balconyArea: pick(a.balconyArea, d.balconyArea),
+    storageArea: pick(a.storageArea, d.storageArea),
+  };
+}
+
 export interface CalculatorState {
   isExample: boolean;
   project: ProjectForm;
+  defaults: DefaultsForm;
   apartments: ApartmentTypeForm[];
   finance: FinanceForm;
   rental: RentalForm;
@@ -89,9 +127,9 @@ export function blankApartment(rooms = "", label = ""): ApartmentTypeForm {
     label,
     rooms,
     mainArea: "",
-    balconyArea: "0",
+    balconyArea: "",
     gardenArea: "0",
-    storageArea: "0",
+    storageArea: "",
     parkingCount: "0",
     officialPrice: "",
     officialPriceVat: "includes",
@@ -130,10 +168,13 @@ export function exampleState(): CalculatorState {
       discountCap: "500000",
       priceSource: "נתוני דוגמה סינתטיים",
     },
+    // Synthetic shared defaults, entered once and inherited by every apartment type.
+    defaults: { balconyArea: "12", storageArea: "6", area3: "80", area4: "100", area5: "120", area6: "140" },
     apartments: [
-      { ...blankApartment("3", "3 חדרים"), id: "ex-3", mainArea: "80", balconyArea: "12", storageArea: "5", parkingCount: "1" },
-      { ...blankApartment("4", "4 חדרים"), id: "ex-4", mainArea: "100", balconyArea: "12", storageArea: "6", parkingCount: "1" },
-      { ...blankApartment("5", "5 חדרים"), id: "ex-5", mainArea: "120", balconyArea: "14", storageArea: "6", parkingCount: "2" },
+      { ...blankApartment("3", "3 חדרים"), id: "ex-3", parkingCount: "1" },
+      { ...blankApartment("4", "4 חדרים"), id: "ex-4", parkingCount: "1" },
+      { ...blankApartment("5", "5 חדרים"), id: "ex-5", parkingCount: "2" },
+      { ...blankApartment("6", "6 חדרים"), id: "ex-6", parkingCount: "2" },
     ],
     finance: {
       availableEquity: "500000",
@@ -169,7 +210,7 @@ export function emptyState(): CalculatorState {
   const s = exampleState();
   const blank = (o: Record<string, unknown>) =>
     Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "string" ? "" : v]));
-  const apts = [blankApartment("3", "3 חדרים"), blankApartment("4", "4 חדרים"), blankApartment("5", "5 חדרים")];
+  const apts = DEFAULT_AREA_ROOMS.map((r) => blankApartment(r, `${r} חדרים`));
   return {
     isExample: false,
     project: {
@@ -181,6 +222,7 @@ export function emptyState(): CalculatorState {
       discountCap: "500000",
       grantVerified: false,
     },
+    defaults: blankDefaults(),
     apartments: apts,
     finance: { ...(blank(s.finance as unknown as Record<string, unknown>) as unknown as FinanceForm), years: "25", ratePercent: "4.5", financingRatioPercent: "75" },
     rental: { ...(blank(s.rental as unknown as Record<string, unknown>) as unknown as RentalForm), vacantMonths: "1" },

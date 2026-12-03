@@ -2,10 +2,11 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
-import { blankApartment, emptyState, exampleState, type ApartmentTypeForm, type CalculatorState, type FinanceForm, type ProjectForm, type RentalForm } from "./state";
+import { blankApartment, blankDefaults, emptyState, exampleState, type ApartmentTypeForm, type CalculatorState, type DefaultsForm, type FinanceForm, type ProjectForm, type RentalForm } from "./state";
 
 interface Actions {
   setProject: <K extends keyof ProjectForm>(k: K, v: ProjectForm[K]) => void;
+  setDefault: <K extends keyof DefaultsForm>(k: K, v: DefaultsForm[K]) => void;
   setFinance: <K extends keyof FinanceForm>(k: K, v: FinanceForm[K]) => void;
   setRental: <K extends keyof RentalForm>(k: K, v: RentalForm[K]) => void;
   setApartment: <K extends keyof ApartmentTypeForm>(id: string, k: K, v: ApartmentTypeForm[K]) => void;
@@ -46,6 +47,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
     (set) => ({
       ...exampleState(),
       setProject: (k, v) => set((s) => ({ project: { ...s.project, [k]: v } })),
+      setDefault: (k, v) => set((s) => ({ defaults: { ...s.defaults, [k]: v } })),
       setFinance: (k, v) => set((s) => ({ finance: { ...s.finance, [k]: v } })),
       setRental: (k, v) => set((s) => ({ rental: { ...s.rental, [k]: v } })),
       setApartment: (id, k, v) =>
@@ -68,11 +70,19 @@ export const useCalculator = create<CalculatorState & Actions>()(
     {
       name: "makesense-calculator-v1",
       skipHydration: true,
-      version: 1,
+      version: 2,
+      // v1 drafts had no shared defaults and stored "0" for an unset balcony/storage. Keep their values as
+      // per-type overrides and add empty defaults, so nothing the visitor entered changes meaning.
+      migrate: (persisted, version) => {
+        const s = (persisted ?? {}) as Partial<CalculatorState>;
+        if (version < 2) return { ...s, defaults: blankDefaults() } as CalculatorState;
+        return s as CalculatorState;
+      },
       storage: createJSONStorage(() => safeStorage),
       partialize: (s) => ({
         isExample: s.isExample,
         project: s.project,
+        defaults: s.defaults,
         apartments: s.apartments,
         finance: s.finance,
         rental: s.rental,

@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.2.0 (2026-12-03)
+### Added
+- Shared project areas, entered once: balcony, storage, and main area for 3/4/5/6 rooms. Apartment types inherit them;
+  a type's own value overrides, and clearing it restores the shared value. The example now includes a 6-room type.
+- Hero live-results card (price, monthly payment, equity, mortgage, financing ratio) computed from the form.
+### Changed
+- Redesigned hero (larger headline, three-step outline, brand geometry) and chapter headers.
+- Shorter, clearer chapter titles and intros.
+- Stored drafts migrated to version 2.
+
 ## 0.1.1 (2026-12-03)
 ### Changed
 - Discount cap and discount rate hints now state that any value can be entered. The 500,000 ₪ / 25% figures are reference values only, not limits.

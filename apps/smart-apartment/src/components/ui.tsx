@@ -351,18 +351,19 @@ export function Chapter({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 py-12 md:py-16">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 py-14 md:py-20">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-        <header className="mb-8 grid gap-x-6 gap-y-2 md:grid-cols-[auto_1fr] md:items-end">
-          <span aria-hidden className="text-[56px] font-black leading-none text-turquoise-ink md:text-[72px]">
-            {number}
-          </span>
-          <div className="border-t-4 border-brand pt-3">
-            <h2 id={`${id}-title`} className="text-[28px] font-black text-brand-deep md:text-[36px]">
-              {title}
-            </h2>
-            {intro && <div className="mt-2 max-w-[70ch] text-[17px] text-ink-2">{intro}</div>}
+        <header className="mb-8 md:mb-10">
+          <div className="flex items-center gap-3">
+            <span aria-hidden className="text-[44px] font-black leading-none tracking-tight text-turquoise-ink md:text-[56px]">
+              {number}
+            </span>
+            <span aria-hidden className="h-1 w-12 rounded-full bg-turquoise md:w-16" />
           </div>
+          <h2 id={`${id}-title`} className="mt-3 text-[30px] font-black leading-[1.1] tracking-tight text-brand-deep md:text-[44px]">
+            {title}
+          </h2>
+          {intro && <div className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2 md:text-[18px]">{intro}</div>}
         </header>
         {children}
       </div>

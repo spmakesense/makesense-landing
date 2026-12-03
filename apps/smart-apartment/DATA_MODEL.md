@@ -16,7 +16,10 @@ CalculatorState {
     basePriceNet, updatedPriceNet                     // per sqm, excluding VAT
     vatPercent, discountPercent, discountCap, priceSource
   }
-  apartments: ApartmentTypeForm[] {
+  defaults: DefaultsForm {                            // entered once for the whole project
+    balconyArea, storageArea, area3, area4, area5, area6   // main area by room count
+  }
+  apartments: ApartmentTypeForm[] {                   // empty mainArea/balconyArea/storageArea = inherit default
     id, label, rooms, mainArea, balconyArea, gardenArea, storageArea, parkingCount,
     officialPrice, officialPriceVat: "includes" | "excludes" | "unknown",
     marketValue, monthlyRent
@@ -34,6 +37,10 @@ CalculatorState {
   selectedApartmentId: string | null
 }
 ```
+Area resolution (`resolvedAreas`, `state.ts`): the type's own value if entered, otherwise the shared default
+(main area by `rooms` 3–6). If neither exists, the value is missing and the price is incomplete. It is never treated as 0.
+Persisted drafts from v1 are migrated to v2 with empty defaults, so their existing values remain per-type overrides.
+
 Derived results are **never stored**. They are recomputed by `deriveCalculator(state)`.
 
 ## Engine types (`src/engine`)

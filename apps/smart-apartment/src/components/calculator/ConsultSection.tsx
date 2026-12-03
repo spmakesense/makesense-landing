@@ -60,7 +60,10 @@ export function ConsultSection() {
     <section id="consult" aria-labelledby="consult-title" className="scroll-mt-20 bg-brand-deep text-white">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 md:grid-cols-[0.9fr_1.1fr] md:px-8 md:py-20">
         <div>
-          <p className="text-[56px] font-black leading-none text-turquoise md:text-[72px]" aria-hidden>08</p>
+          <div aria-hidden className="flex items-center gap-3">
+            <span className="text-[44px] font-black leading-none tracking-tight text-turquoise md:text-[56px]">08</span>
+            <span className="h-1 w-12 rounded-full bg-turquoise md:w-16" />
+          </div>
           <h2 id="consult-title" className="mt-3 text-[30px] font-black leading-tight md:text-[40px]">
             רוצים להגיע ליום הבחירה עם תוכנית מימון ורשימת דירות מסודרת?
           </h2>

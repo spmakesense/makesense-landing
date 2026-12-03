@@ -19,7 +19,7 @@ export function PriceSection() {
       id="prices"
       number="03"
       title="כמה תעלה כל דירה?"
-      intro="המחירים למ״ר מוזנים ללא מע״מ. מחיר הדירה הסופי מוצג כולל מע״מ, וזה המחיר שמשמש לחישובי המשכנתה, ההון העצמי והתשואה."
+      intro="המחיר הסופי כולל מע״מ, וממנו נגזרים המשכנתה, ההון העצמי והתשואה."
     >
       <TableScroll label="השוואת מחירי הדירות">
         <table className="w-full min-w-[980px] border-collapse">
@@ -44,7 +44,7 @@ export function PriceSection() {
               <tr key={r.apt.id} className="align-top">
                 <th scope="row" className={`${td} text-start font-bold text-brand-deep`}>{r.title}</th>
                 <td className={td}>{r.apt.rooms || "—"}</td>
-                <td className={td}><V v={maybe(r.apt.mainArea)} kind="sqm" /></td>
+                <td className={td}><V v={maybe(r.areas.mainArea)} kind="sqm" /></td>
                 <td className={td}><V v={r.price?.weightedArea} kind="sqm" /></td>
                 <td className={td}><V v={r.price?.basePrice} /></td>
                 <td className={td}><V v={r.price?.updatedPrice} /></td>

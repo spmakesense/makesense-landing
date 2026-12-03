@@ -21,6 +21,35 @@ describe("calculator derive layer (UI ↔ engine)", () => {
     expect(four.price!.bindingConstraint).toBe("discountCap");
   });
 
+  it("shared defaults: areas are entered once and inherited by every type", () => {
+    const s = exampleState();
+    s.defaults.area4 = "110";
+    s.defaults.balconyArea = "10";
+    const d = deriveCalculator(s);
+    const four = d.apartments.find((a) => a.apt.id === "ex-4")!;
+    const six = d.apartments.find((a) => a.apt.id === "ex-6")!;
+    expect(four.areas).toEqual({ mainArea: "110", balconyArea: "10", storageArea: "6" });
+    // W = 110 + 10·0.3 + 6·0.4 + 1·2 = 117.4
+    expect(four.price!.weightedArea!.toString()).toBe("117.4");
+    expect(six.areas.mainArea).toBe("140");
+  });
+
+  it("a type's own value overrides the shared default; clearing it restores the default", () => {
+    const s = exampleState();
+    const four = s.apartments.find((a) => a.id === "ex-4")!;
+    four.balconyArea = "20";
+    expect(deriveCalculator(s).apartments.find((a) => a.apt.id === "ex-4")!.areas.balconyArea).toBe("20");
+    four.balconyArea = "";
+    expect(deriveCalculator(s).apartments.find((a) => a.apt.id === "ex-4")!.areas.balconyArea).toBe("12");
+  });
+
+  it("no area anywhere means incomplete, never zero", () => {
+    const s = emptyState();
+    const a = deriveCalculator(s).apartments[0]!;
+    expect(a.areas.mainArea).toBe("");
+    expect(a.effectivePrice).toBeNull();
+  });
+
   it("an official price takes precedence and is not discounted again", () => {
     const s = exampleState();
     s.apartments[1]!.officialPrice = "1650000";

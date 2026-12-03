@@ -32,6 +32,14 @@ test("discount cap accepts amounts above the 500,000 reference", async ({ page }
   await expect(row).toContainText("1,598,595");
 });
 
+test("shared area defaults are entered once and update every type", async ({ page }) => {
+  const area4 = page.getByLabel("שטח דירת 4 חדרים");
+  await area4.fill("110");
+  await area4.blur();
+  const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
+  await expect(row).toContainText("110 מ״ר");
+});
+
 test("missing values are shown as a dash, never as zero", async ({ page }) => {
   const row = page.locator("#prices table tbody tr", { hasText: "4 חדרים" }).first();
   await expect(row).toContainText("—");

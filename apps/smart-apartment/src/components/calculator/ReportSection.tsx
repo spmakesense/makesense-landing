@@ -14,7 +14,7 @@ export function ReportSection() {
       id="report"
       number="07"
       title="הדוח האישי שלכם"
-      intro="כל החישובים מסוכמים בדוח אחד. אפשר לעיין בו כאן, לפתוח אותו בעמוד נפרד ולשמור אותו כקובץ PDF. לא צריך להשאיר פרטים."
+      intro="כל החישובים בדוח אחד, מוכן להדפסה ולשמירה כ-PDF. בלי להשאיר פרטים."
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div
