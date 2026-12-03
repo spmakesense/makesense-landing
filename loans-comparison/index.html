@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>השוואת הלוואות מחסכונות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ──────────────────────────────────────────────────────────────
+   טבלת השוואה ניטרלית – הלוואות כנגד כספי פנסיה, גמל והשתלמות
+   כל הצבעים מוגדרים כאן כטוקנים, כך שקל להלביש מיתוג משלך בהמשך.
+   ────────────────────────────────────────────────────────────── */
+:root{
+  --bg:#f6f7f9;
+  --paper:#ffffff;
+  --ink:#1b1f24;
+  --ink-2:#4b5563;
+  --ink-3:#8a93a0;
+  --line:#e3e6eb;
+  --line-2:#eef0f3;
+  --head:#2b3440;
+  --head-ink:#ffffff;
+  --band:#eef1f5;
+  --accent:#2f5d8a;
+  --chip:#f0f3f7;
+  --chip-on:#2b3440;
+  --chip-on-ink:#ffffff;
+  --liq:#e7f3ec;  --liq-ink:#1f6b3f;
+  --nliq:#fbeeee; --nliq-ink:#9a3434;
+  --both:#eef0f6; --both-ink:#3d4a66;
+  --note:#fff7e6; --note-ink:#7a5410;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121417; --paper:#1a1d21; --ink:#e8eaed; --ink-2:#b4bac3; --ink-3:#7d8590;
+    --line:#2c3138; --line-2:#24282e; --head:#2a313a; --head-ink:#f2f4f6; --band:#22272d;
+    --accent:#7fa8d1; --chip:#23282e; --chip-on:#e8eaed; --chip-on-ink:#15181b;
+    --liq:#173225; --liq-ink:#8fd3a8; --nliq:#3a1f1f; --nliq-ink:#f0a5a5;
+    --both:#242a36; --both-ink:#b6c2dc; --note:#33291a; --note-ink:#f0cf8e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121417; --paper:#1a1d21; --ink:#e8eaed; --ink-2:#b4bac3; --ink-3:#7d8590;
+  --line:#2c3138; --line-2:#24282e; --head:#2a313a; --head-ink:#f2f4f6; --band:#22272d;
+  --accent:#7fa8d1; --chip:#23282e; --chip-on:#e8eaed; --chip-on-ink:#15181b;
+  --liq:#173225; --liq-ink:#8fd3a8; --nliq:#3a1f1f; --nliq-ink:#f0a5a5;
+  --both:#242a36; --both-ink:#b6c2dc; --note:#33291a; --note-ink:#f0cf8e;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Heebo',Arial,sans-serif; font-size:14px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1280px; margin:0 auto; padding:32px 16px 48px}
+
+/* כותרת */
+.doc-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px 24px; margin-bottom:20px}
+.doc-head h1{margin:0; font-size:26px; font-weight:800; letter-spacing:-.01em; text-wrap:balance}
+.doc-head p{margin:4px 0 0; color:var(--ink-2)}
+.asof{font-size:13px; color:var(--ink-2); background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:4px 12px; white-space:nowrap}
+
+/* סינון */
+.controls{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:14px; display:grid; gap:12px; margin-bottom:16px}
+.ctl-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.ctl-label{font-size:12px; font-weight:700; color:var(--ink-3); min-width:72px}
+.chip{
+  font:inherit; font-size:13px; border:1px solid var(--line); background:var(--chip); color:var(--ink);
+  border-radius:999px; padding:4px 12px; cursor:pointer; min-height:32px;
+}
+.chip[aria-pressed="true"]{background:var(--chip-on); color:var(--chip-on-ink); border-color:var(--chip-on)}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.tools{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+input[type="search"]{font:inherit; border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:8px; padding:6px 10px; min-height:34px; width:min(260px,100%)}
+.btn{font:inherit; font-size:13px; font-weight:500; border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:8px; padding:6px 12px; min-height:34px; cursor:pointer}
+.count{font-size:13px; color:var(--ink-2); margin-inline-start:auto}
+
+/* טבלה */
+.table-card{background:var(--paper); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+table{width:100%; border-collapse:collapse}
+thead th{
+  background:var(--head); color:var(--head-ink); font-weight:700; font-size:13px;
+  text-align:start; padding:10px 12px; vertical-align:bottom; position:sticky; top:0; z-index:1;
+}
+thead th small{display:block; font-weight:400; opacity:.75; font-size:11px}
+tbody td{padding:10px 12px; border-top:1px solid var(--line-2); vertical-align:top}
+tbody tr.row:hover td{background:color-mix(in srgb, var(--band) 55%, transparent)}
+tr.band td{
+  background:var(--band); font-weight:800; font-size:15px; padding:8px 12px; border-top:1px solid var(--line);
+}
+tr.band .n{font-weight:500; font-size:12px; color:var(--ink-3); margin-inline-start:8px}
+td.src{font-weight:600; min-width:150px}
+td.max{min-width:170px}
+.tag{display:inline-block; font-size:12px; font-weight:600; border-radius:6px; padding:2px 8px; white-space:nowrap}
+.tag.liq{background:var(--liq); color:var(--liq-ink)}
+.tag.nliq{background:var(--nliq); color:var(--nliq-ink)}
+.tag.both{background:var(--both); color:var(--both-ink)}
+.types{display:flex; flex-wrap:wrap; gap:4px}
+.types span{font-size:12px; background:var(--chip); border:1px solid var(--line); border-radius:6px; padding:1px 7px; white-space:nowrap}
+.muted{color:var(--ink-3)}
+.rates{display:grid; gap:6px; min-width:220px}
+.rate{display:grid; grid-template-columns:auto 1fr; gap:2px 10px; align-items:baseline}
+.rate .k{font-size:12px; color:var(--ink-2); white-space:nowrap}
+.rate .v{font-weight:700; font-variant-numeric:tabular-nums}
+.rate .t{grid-column:1 / -1; font-size:12px; color:var(--ink-3); margin-top:-2px}
+.periods{grid-column:1 / -1; display:grid; grid-template-columns:auto 1fr; gap:1px 10px; font-size:13px}
+.periods .pt{color:var(--ink-2); white-space:nowrap}
+.periods .pv{font-weight:700; font-variant-numeric:tabular-nums}
+bdi.f{direction:ltr; unicode-bidi:isolate; white-space:nowrap}
+.flag{display:block; margin-top:6px; font-size:12px; background:var(--note); color:var(--note-ink); border-radius:6px; padding:3px 8px}
+.empty{padding:32px; text-align:center; color:var(--ink-2)}
+
+/* מקרא והערות */
+.legend{margin-top:16px; display:grid; gap:6px; font-size:13px; color:var(--ink-2)}
+.legend b{color:var(--ink)}
+.disclaimer{margin-top:20px; font-size:12px; color:var(--ink-3); border-top:1px solid var(--line); padding-top:12px; max-width:90ch}
+
+/* מובייל – כל שורה הופכת לכרטיס */
+@media (max-width: 820px){
+  .doc-head h1{font-size:22px}
+  thead{display:none}
+  table,tbody,tr,td{display:block; width:100%}
+  tr.band td{border-radius:0; font-size:16px}
+  tr.row{border-top:1px solid var(--line); padding:10px 0}
+  tbody td{border:0; padding:4px 14px; display:grid; grid-template-columns:96px 1fr; gap:8px}
+  tbody td::before{content:attr(data-label); font-size:12px; color:var(--ink-3); font-weight:600}
+  tr.band td{display:block}
+  td.src,td.max{min-width:0}
+  .rates{min-width:0}
+  .count{margin-inline-start:0; width:100%}
+}
+
+/* הדפסה / PDF */
+@media print{
+  @page{size:A4 landscape; margin:10mm}
+  :root{--bg:#fff; --paper:#fff}
+  body{font-size:10.5px}
+  .wrap{padding:0; max-width:none}
+  .controls,.no-print{display:none !important}
+  .table-card{border:1px solid #ccc; border-radius:0}
+  thead{display:table-header-group}
+  thead th{position:static; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  tr{break-inside:avoid}
+  tr.band td,.tag,.types span,.flag{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  tbody td{padding:5px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-head">
+    <div>
+      <h1>השוואת תנאי הלוואות כנגד חסכונות פנסיוניים</h1>
+      <p>קרנות השתלמות, קופות גמל, גמל להשקעה, קרנות פנסיה, ביטוחי מנהלים ופוליסות חיסכון</p>
+    </div>
+    <span class="asof">נתונים נכונים לינואר 2026</span>
+  </header>
+
+  <section class="controls no-print" aria-label="סינון">
+    <div class="ctl-row" id="f-co"><span class="ctl-label">גוף מנהל</span></div>
+    <div class="ctl-row" id="f-cat"><span class="ctl-label">מקור כספים</span></div>
+    <div class="ctl-row" id="f-liq"><span class="ctl-label">סטטוס</span></div>
+    <div class="ctl-row tools">
+      <span class="ctl-label">כלים</span>
+      <input type="search" id="q" placeholder="חיפוש חופשי (למשל: בלון, מדד, 78%)">
+      <button class="btn" id="reset" type="button">איפוס סינון</button>
+      <button class="btn" id="csv" type="button">ייצוא CSV</button>
+      <button class="btn" id="print" type="button">הדפסה / PDF</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">מקור ההלוואה</th>
+          <th scope="col">סטטוס כספים</th>
+          <th scope="col">סוג הלוואה</th>
+          <th scope="col">שיעור הלוואה מקסימלי<small>מתוך הכספים הצבורים</small></th>
+          <th scope="col">ריבית<small>סוג · שיעור · תקופה</small></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <section class="legend">
+    <div><b>P</b> = ריבית הפריים במשק. לדוגמה, <bdi class="f">P−0.5%</bdi> פירושו פריים פחות חצי אחוז.</div>
+    <div><b>מדד + X%</b> = ריבית קבועה בתוספת הצמדה למדד המחירים לצרכן.</div>
+    <div><b>נזילים / לא נזילים</b> = האם הכספים שמשמשים בטוחה זמינים כבר היום למשיכה. בכספים שאינם נזילים שיעור ההלוואה המרבי נמוך יותר.</div>
+    <div><b>שפיצר</b> = החזר חודשי קבוע של קרן וריבית. <b>בלון</b> = הקרן נפרעת בסוף התקופה. <b>בלון חלקי</b> = חלק מהקרן נפרע בסוף. <b>גרייס</b> = תקופת דחייה בתשלומי הקרן.</div>
+  </section>
+
+  <p class="disclaimer">
+    המידע מבוסס על נתונים ופרסומים של הגופים המנהלים כפי שהיו ידועים בינואר 2026. תנאי ההלוואות, הריביות, ההיקפים והזכאות משתנים מעת לעת
+    ותלויים בהחלטות הגוף המנהל, ברגולציה ובמאפייני החוסך. אין באמור ייעוץ פנסיוני, פיננסי או השקעות, ואין הוא תחליף לייעוץ אישי.
+    לפני קבלת החלטה יש לאמת את התנאים העדכניים מול הגוף המנהל.
+  </p>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   נתונים
+   ────────────────────────────────────────────────────────────────
+   co    – גוף מנהל
+   src   – מקור ההלוואה (כפי שמופיע בתנאי הגוף)
+   cat   – תגיות לסינון: H קרן השתלמות · G קופת גמל · I גמל להשקעה
+           P קרן פנסיה · M ביטוח מנהלים · S פוליסת חיסכון
+   liq   – 'נזילים' | 'לא נזילים' | 'נזילים / לא נזילים'
+   types – סוגי הלוואה (מערך; ריק = לא צוין)
+   max   – שיעור הלוואה מקסימלי
+   rates – [{ k: סוג ריבית, v: שיעור, t?: הערת תקופה, periods?: [[תקופה, שיעור]] }]
+           ערך מסוג [מ, עד] יוצג כטווח.
+   flag  – הערת אימות (פער או כפילות בנתוני המקור)
+   ════════════════════════════════════════════════════════════════ */
+const PRIME_TERM_ANALYST_BALLOON = [['1–3 שנים',['P-0.5%','P+0.5%']],['3–5 שנים',['P-0.4%','P+0.5%']],['5–7 שנים',['P-0.3%','P+0.5%']]];
+const PRIME_TERM_ANALYST_SPITZER = [['1–3 שנים',['P-0.6%','P+0.4%']],['3–5 שנים',['P-0.5%','P+0.4%']],['5–7 שנים',['P-0.4%','P+0.4%']]];
+const PHOENIX_LIQ = [['עד 3 שנים','P-0.5%'],['3–5 שנים','P'],['5–7 שנים','P+0.5%'],['5–7 שנים','P+0.8%']];
+const PHOENIX_FLAG = 'במקור מופיעות שתי ריביות לתקופה של 5–7 שנים (P+0.5% ו־P+0.8%). יש לאמת מול הגוף.';
+const MIGDAL_RATES = (fixed, prime) => [{k:'קבועה צמודה', v:fixed}, {k:'משתנה (פריים)', v:prime}];
+const CLAL_RATES = (fixed, indexed, prime) => [{k:'קבועה', v:fixed}, {k:'קבועה צמודה', v:indexed}, ...(prime ? [{k:'משתנה (פריים)', v:prime}] : [])];
+const HAREL_RATES = (indexed='מדד + 3%') => [{k:'משתנה (פריים)', v:['P-0.5%','P-0.2%']}, {k:'צמודה', v:indexed}];
+
+const DATA = [
+  // ── מור ──
+  {co:'מור', src:'קרן השתלמות / קופת גמל / קופת גמל להשקעה', cat:['H','G','I'], liq:'נזילים / לא נזילים',
+   types:['גרייס','שפיצר'], max:'נזילים: 40%–80% · לא נזילים: 30%–50%',
+   rates:[{k:'פריים', v:'P-0.75%', t:'עד 5 שנים'}, {k:'צמוד מדד', v:'2.75%', t:'עד 5 שנים'}, {k:'צמוד מדד', v:'3.25%', t:'5–7 שנים'}]},
+  {co:'מור', src:'קרן השתלמות / קופת גמל / קופת גמל להשקעה', cat:['H','G','I'], liq:'נזילים',
+   types:['בלון'], max:'נזילים: 40%–60%',
+   rates:[{k:'פריים', v:'P-0.75%'}, {k:'צמוד מדד', v:'2.75%', t:'ריבית מינימלית'}]},
+
+  // ── מגדל ──
+  {co:'מגדל', src:'קרן השתלמות', cat:['H'], liq:'נזילים', types:['בלון','בלון חלקי','שפיצר','גרייס + שפיצר'],
+   max:'מסלול מנייתי: 60% · לא מנייתי: 78%', rates:MIGDAL_RATES('מדד + 3.1%','P-0.45%')},
+  {co:'מגדל', src:'קרן השתלמות', cat:['H'], liq:'לא נזילים', types:['בלון','בלון חלקי','שפיצר','גרייס + שפיצר'],
+   max:'50%', rates:MIGDAL_RATES('מדד + 3.3%','P-0.3%')},
+  {co:'מגדל', src:'קרן פנסיה', cat:['P'], liq:'נזילים', types:['שפיצר','גרייס + שפיצר'],
+   max:'מסלול מנייתי: 60% · לא מנייתי: 78%', rates:MIGDAL_RATES('מדד + 3.1%','P-0.45%')},
+  {co:'מגדל', src:'קרן פנסיה', cat:['P'], liq:'לא נזילים', types:['שפיצר','גרייס + שפיצר'],
+   max:'30%', rates:MIGDAL_RATES('מדד + 3.3%','P+0.5%')},
+  {co:'מגדל', src:'ביטוח מנהלים', cat:['M'], liq:'נזילים', types:['בלון חלקי','שפיצר','גרייס + שפיצר'],
+   max:'מסלול מנייתי: 60% · לא מנייתי: 78%', rates:MIGDAL_RATES('מדד + 3.1%','P-0.45%')},
+  {co:'מגדל', src:'ביטוח מנהלים', cat:['M'], liq:'לא נזילים', types:['שפיצר','גרייס + שפיצר'],
+   max:'30%', rates:MIGDAL_RATES('מדד + 3.3%','P+0.5%')},
+  {co:'מגדל', src:'פוליסת חיסכון', cat:['S'], liq:'נזילים', types:['בלון','בלון חלקי','שפיצר','גרייס + שפיצר'],
+   max:'מסלול מנייתי: 60% · לא מנייתי: 78%', rates:MIGDAL_RATES('מדד + 3.1%','P-0.45%')},
+  {co:'מגדל', src:'קופת גמל', cat:['G'], liq:'נזילים', types:['בלון חלקי','שפיצר','גרייס + שפיצר'],
+   max:'מסלול מנייתי: 60% · לא מנייתי: 78%', rates:MIGDAL_RATES('מדד + 3.1%','P-0.45%')},
+  {co:'מגדל', src:'קופת גמל', cat:['G'], liq:'לא נזילים', types:['בלון חלקי','שפיצר','גרייס + שפיצר'],
+   max:'30%', rates:MIGDAL_RATES('מדד + 3.3%','P+0.5%')},
+  {co:'מגדל', src:'גמל להשקעה', cat:['I'], liq:'נזילים', types:['בלון','בלון חלקי','שפיצר','גרייס + שפיצר'],
+   max:'מסלול מנייתי: 60% · לא מנייתי: 78%', rates:MIGDAL_RATES('מדד + 3.1%','P-0.45%')},
+
+  // ── כלל ──
+  {co:'כלל', src:'קופת גמל / פוליסות מנהלים ותגמולים לעצמאים', cat:['G','M'], liq:'נזילים', types:['שפיצר','בלון חלקי','גרייס'],
+   max:'עד 80% מיתרת התגמולים הנזילה (עד 60% במסלולים מנייתיים)',
+   rates:CLAL_RATES(['4.7%','5.1%'], ['2.1%','2.6%'], ['P-0.5%','P-0.2%'])},
+  {co:'כלל', src:'קופת גמל / פוליסות מנהלים ותגמולים לעצמאים', cat:['G','M'], liq:'לא נזילים', types:['שפיצר','בלון חלקי'],
+   max:'עד 30% מיתרת התגמולים',
+   rates:CLAL_RATES(['5.2%','5.6%'], ['2.6%','3.1%'], ['P','P+0.3%'])},
+  {co:'כלל', src:'קרן השתלמות', cat:['H'], liq:'נזילים', types:['שפיצר','בלון חלקי','בלון','גרייס'],
+   max:'עד 80% מיתרת החיסכון (בבלון מלא, לפי תקופת ההלוואה, עד 70%; עד 60% במסלולים מנייתיים)',
+   rates:CLAL_RATES(['4.7%','5.1%'], ['2.1%','2.6%'], ['P-0.5%','P-0.2%'])},
+  {co:'כלל', src:'קרן השתלמות', cat:['H'], liq:'לא נזילים', types:['שפיצר','בלון חלקי','גרייס'],
+   max:'עד 50% מיתרת החיסכון',
+   rates:CLAL_RATES(['5.2%','5.6%'], ['2.6%','3.1%'], ['P-0.5%','P-0.2%'])},
+  {co:'כלל', src:'פוליסות חיסכון פיננסי', cat:['S'], liq:'נזילים', types:['שפיצר','בלון חלקי','בלון','גרייס'],
+   max:'עד 80% מיתרת החיסכון (בבלון מלא, לפי תקופת ההלוואה, עד 70%; עד 60% במסלולים מנייתיים)',
+   rates:CLAL_RATES(['4.7%','5.1%'], ['2.1%','2.6%'], ['P-0.5%','P-0.2%'])},
+  {co:'כלל', src:'קרן פנסיה', cat:['P'], liq:'לא נזילים', types:['שפיצר','בלון חלקי'],
+   max:'עד 30% מיתרת התגמולים',
+   rates:CLAL_RATES(['5.2%','5.6%'], ['2.6%','3.1%'])},
+
+  // ── אנליסט ──
+  {co:'אנליסט', src:'קופת גמל לחיסכון (רכיב תגמולים בלבד) וקופות גמל להשקעה', cat:['G','I'], liq:'נזילים', types:['בלון'],
+   max:'עד 75% (מסלולים לא מנייתיים), עד 50% (מנייתיים). אין הלוואות ממסלולי עוקבי מדד',
+   rates:[{k:'משתנה (פריים)', periods:PRIME_TERM_ANALYST_BALLOON}]},
+  {co:'אנליסט', src:'קופת גמל לחיסכון (רכיב תגמולים בלבד) וקופות גמל להשקעה', cat:['G','I'], liq:'לא נזילים', types:['בלון'],
+   max:'עד 30% (כל המסלולים). אין הלוואות ממסלולי עוקבי מדד',
+   rates:[{k:'משתנה (פריים)', v:'P+0.5%'}]},
+  {co:'אנליסט', src:'קופת גמל לחיסכון (רכיב תגמולים בלבד) וקופות גמל להשקעה', cat:['G','I'], liq:'נזילים', types:['שפיצר'],
+   max:'עד 75% (מסלולים לא מנייתיים), עד 50% (מנייתיים). אין הלוואות ממסלולי עוקבי מדד',
+   rates:[{k:'משתנה (פריים)', periods:PRIME_TERM_ANALYST_SPITZER}]},
+  {co:'אנליסט', src:'קופת גמל לחיסכון (רכיב תגמולים בלבד) וקופות גמל להשקעה', cat:['G','I'], liq:'לא נזילים', types:['שפיצר'],
+   max:'עד 30% (כל המסלולים). אין הלוואות ממסלולי עוקבי מדד',
+   rates:[{k:'משתנה (פריים)', v:'P+0.5%'}]},
+  {co:'אנליסט', src:'קופת גמל לחיסכון (רכיב תגמולים בלבד) וקופות גמל להשקעה', cat:['G','I'], liq:'נזילים', types:['בלון'],
+   max:'עד 75% (מסלולים לא מנייתיים), עד 50% (מנייתיים)',
+   rates:[{k:'משתנה (פריים)', periods:PRIME_TERM_ANALYST_BALLOON}],
+   flag:'מופיע במקור כמסלול נוסף לאותו מקור כספים, בלי ההחרגה של עוקבי מדד. יש לאמת מול הגוף.'},
+  {co:'אנליסט', src:'קופת גמל לחיסכון (רכיב תגמולים בלבד) וקופות גמל להשקעה', cat:['G','I'], liq:'לא נזילים', types:['בלון'],
+   max:'עד 50% (מסלולים לא מנייתיים), עד 30% (מנייתיים)',
+   rates:[{k:'משתנה (פריים)', v:'P+0.5%'}],
+   flag:'מופיע במקור כמסלול נוסף לאותו מקור כספים. יש לאמת מול הגוף.'},
+  {co:'אנליסט', src:'קופת גמל לחיסכון (רכיב תגמולים בלבד) וקופות גמל להשקעה', cat:['G','I'], liq:'נזילים', types:['שפיצר'],
+   max:'עד 75% (מסלולים לא מנייתיים), עד 50% (מנייתיים)',
+   rates:[{k:'משתנה (פריים)', periods:PRIME_TERM_ANALYST_SPITZER}],
+   flag:'מופיע במקור כמסלול נוסף לאותו מקור כספים, בלי ההחרגה של עוקבי מדד. יש לאמת מול הגוף.'},
+  {co:'אנליסט', src:'קופת גמל לחיסכון (רכיב תגמולים בלבד) וקופות גמל להשקעה', cat:['G','I'], liq:'לא נזילים', types:['שפיצר'],
+   max:'עד 50% (מסלולים לא מנייתיים), עד 30% (מנייתיים)',
+   rates:[{k:'משתנה (פריים)', v:'P+0.5%'}],
+   flag:'מופיע במקור כמסלול נוסף לאותו מקור כספים. יש לאמת מול הגוף.'},
+  {co:'אנליסט', src:'קרן השתלמות', cat:['H'], liq:'נזילים', types:['בלון'], max:'75%',
+   rates:[{k:'משתנה (פריים)', periods:PRIME_TERM_ANALYST_BALLOON}]},
+  {co:'אנליסט', src:'קרן השתלמות', cat:['H'], liq:'לא נזילים', types:['בלון'], max:'50%',
+   rates:[{k:'משתנה (פריים)', v:'P+0.5%'}]},
+  {co:'אנליסט', src:'קרן השתלמות', cat:['H'], liq:'נזילים', types:['שפיצר'], max:'75%',
+   rates:[{k:'משתנה (פריים)', periods:PRIME_TERM_ANALYST_SPITZER}]},
+  {co:'אנליסט', src:'קרן השתלמות', cat:['H'], liq:'לא נזילים', types:['שפיצר'], max:'50%',
+   rates:[{k:'משתנה (פריים)', v:'P+0.5%'}]},
+
+  // ── הפניקס ──
+  {co:'הפניקס', src:'קופת גמל', cat:['G'], liq:'נזילים', types:['שפיצר','גרייס'], max:'עד 75% מהצבירה',
+   rates:[{k:'משתנה (פריים)', periods:PHOENIX_LIQ}], flag:PHOENIX_FLAG},
+  {co:'הפניקס', src:'קופת גמל', cat:['G'], liq:'לא נזילים', types:['שפיצר','גרייס'], max:'עד 30% מהצבירה',
+   rates:[{k:'משתנה (פריים)', periods:[['עד 3 שנים','P+1%'],['3–5 שנים','P+1.5%'],['5–7 שנים','P+2%']]}]},
+  {co:'הפניקס', src:'גמל להשקעה', cat:['I'], liq:'נזילים', types:['שפיצר','גרייס'], max:'עד 75% מהצבירה',
+   rates:[{k:'משתנה (פריים)', periods:PHOENIX_LIQ}], flag:PHOENIX_FLAG},
+  {co:'הפניקס', src:'פוליסת חיסכון פרט', cat:['S'], liq:'נזילים', types:['שפיצר','גרייס'], max:'עד 75% מהצבירה',
+   rates:[{k:'משתנה (פריים)', periods:PHOENIX_LIQ}], flag:PHOENIX_FLAG},
+  {co:'הפניקס', src:'קרן השתלמות', cat:['H'], liq:'נזילים', types:['שפיצר','גרייס'], max:'עד 75% מהצבירה',
+   rates:[{k:'משתנה (פריים)', periods:PHOENIX_LIQ}], flag:PHOENIX_FLAG},
+  {co:'הפניקס', src:'קרן השתלמות', cat:['H'], liq:'לא נזילים', types:['שפיצר','גרייס'], max:'עד 45% מהצבירה',
+   rates:[{k:'משתנה (פריים)', periods:PHOENIX_LIQ}], flag:PHOENIX_FLAG},
+
+  // ── הראל ──
+  {co:'הראל', src:'קופת גמל', cat:['G'], liq:'נזילים', types:['שפיצר','גרייס'], max:'עד 80% מסך היתרה הצבורה', rates:HAREL_RATES()},
+  {co:'הראל', src:'קופת גמל', cat:['G'], liq:'לא נזילים', types:['שפיצר','גרייס'], max:'עד 30% מסך היתרה הצבורה', rates:HAREL_RATES('מדד + 3% או מדד + 4%')},
+  {co:'הראל', src:'קופת גמל להשקעה', cat:['I'], liq:'נזילים', types:['שפיצר','גרייס'], max:'עד 80% מסך היתרה הצבורה', rates:HAREL_RATES()},
+  {co:'הראל', src:'קרן השתלמות', cat:['H'], liq:'נזילים', types:['שפיצר','גרייס'], max:'עד 80% מסך היתרה הצבורה', rates:HAREL_RATES()},
+  {co:'הראל', src:'קרן השתלמות', cat:['H'], liq:'לא נזילים', types:['שפיצר','גרייס'], max:'עד 50% מסך היתרה הצבורה', rates:HAREL_RATES()},
+
+  // ── אלטשולר שחם ──
+  {co:'אלטשולר שחם', src:'קרן השתלמות', cat:['H'], liq:'נזילים', types:[], max:'עד 78% מהיתרה', rates:[{k:'משתנה (פריים)', v:'P-0.5%'}]},
+  {co:'אלטשולר שחם', src:'קופת גמל', cat:['G'], liq:'נזילים', types:[], max:'עד 78% מהיתרה', rates:[{k:'משתנה (פריים)', v:'P-0.5%'}]},
+  {co:'אלטשולר שחם', src:'גמל להשקעה', cat:['I'], liq:'נזילים', types:[], max:'עד 78% מהיתרה', rates:[{k:'משתנה (פריים)', v:'P-0.5%'}]},
+
+  // ── מנורה ──
+  {co:'מנורה', src:'קרן פנסיה (רכיב תגמולים)', cat:['P'], liq:'לא נזילים', types:['שפיצר','גרייס לשנה + שפיצר'],
+   max:'עד 28% מרכיב התגמולים בקרן המקיפה בלבד',
+   rates:[{k:'קבועה צמודה', v:'מדד + 3%'}, {k:'משתנה (פריים)', v:'P+0.5%'}]},
+  {co:'מנורה', src:'קרן השתלמות וגמל להשקעה', cat:['H','I'], liq:'נזילים', types:['גרייס מלא'],
+   max:'עד 78% מיתרת רכיב התגמולים העדכנית (במסלול מנייתי: 48%)', rates:[{k:'משתנה (פריים)', v:'P'}]},
+  {co:'מנורה', src:'קופת גמל וקרן השתלמות', cat:['G','H'], liq:'נזילים', types:['בלון'],
+   max:'עד 78% מיתרת רכיב התגמולים העדכנית (במסלול מנייתי: 48%)', rates:[{k:'משתנה (פריים)', v:'P-0.5%'}]},
+  {co:'מנורה', src:'קופת גמל וקרן השתלמות', cat:['G','H'], liq:'נזילים', types:['שפיצר'],
+   max:'עד 78% מיתרת רכיב התגמולים העדכנית (במסלול מנייתי: 48%)', rates:[{k:'משתנה (פריים)', v:'P-0.5%'}]},
+  {co:'מנורה', src:'קרן השתלמות וגמל להשקעה', cat:['H','I'], liq:'לא נזילים', types:['גרייס מלא'],
+   max:'עד 48% מיתרת החשבון העדכנית', rates:[{k:'משתנה (פריים)', v:'P'}]},
+  {co:'מנורה', src:'קופת גמל וקרן השתלמות', cat:['G','H'], liq:'לא נזילים', types:['בלון'],
+   max:'קופת גמל: עד 28% מיתרת רכיב התגמולים · קרן השתלמות: עד 48% מיתרת החשבון', rates:[{k:'משתנה (פריים)', v:'P-0.5%'}]},
+  {co:'מנורה', src:'קופת גמל וקרן השתלמות', cat:['G','H'], liq:'לא נזילים', types:['שפיצר'],
+   max:'קופת גמל: עד 28% מיתרת רכיב התגמולים · קרן השתלמות: עד 48% מיתרת החשבון', rates:[{k:'משתנה (פריים)', v:'P-0.5%'}]},
+  {co:'מנורה', src:'פוליסת חיסכון פרט', cat:['S'], liq:'נזילים', types:['בלון'], max:'78%',
+   rates:[{k:'משתנה (פריים)', v:'P-0.5%'}, {k:'קבועה צמודה', v:'מדד + 3%'}]},
+  {co:'מנורה', src:'פוליסת חיסכון פרט', cat:['S'], liq:'נזילים', types:['שפיצר'], max:'78%',
+   rates:[{k:'משתנה (פריים)', v:'P-0.5%'}, {k:'קבועה צמודה', v:'מדד + 3%'}]},
+  {co:'מנורה', src:'פוליסת חיסכון פרט', cat:['S'], liq:'נזילים', types:['גרייס (עד 12 חודשים)'], max:'68%',
+   rates:[{k:'משתנה (פריים)', v:'P-0.5%'}, {k:'קבועה צמודה', v:'מדד + 3%'}]},
+
+  // ── מיטב ──
+  {co:'מיטב', src:'קופת גמל להשקעה', cat:['I'], liq:'נזילים', types:['שפיצר','גרייס'], max:'80%', rates:[{k:'משתנה (פריים)', v:['P-0.5%','P+2%']}]},
+  {co:'מיטב', src:'קרן השתלמות', cat:['H'], liq:'נזילים', types:['שפיצר','גרייס'], max:'80%', rates:[{k:'משתנה (פריים)', v:['P-0.5%','P+2%']}]},
+  {co:'מיטב', src:'קופת גמל לתגמולים וחיסכון', cat:['G'], liq:'נזילים', types:['שפיצר','גרייס'], max:'80%', rates:[{k:'משתנה (פריים)', v:['P-0.5%','P+2%']}]},
+  {co:'מיטב', src:'קרן פנסיה', cat:['P'], liq:'לא נזילים', types:['שפיצר'], max:'30%', rates:[{k:'משתנה (פריים)', v:['P+0.6%','P+3%']}]},
+  {co:'מיטב', src:'קופת גמל לתגמולים וחיסכון', cat:['G'], liq:'לא נזילים', types:['שפיצר'], max:'30%', rates:[{k:'משתנה (פריים)', v:['P-0.5%','P+2%']}]},
+  {co:'מיטב', src:'קרן השתלמות', cat:['H'], liq:'לא נזילים', types:['שפיצר','גרייס'], max:'50%', rates:[{k:'משתנה (פריים)', v:['P-0.5%','P+2%']}]},
+];
+
+const CATS = {H:'קרן השתלמות', G:'קופת גמל', I:'גמל להשקעה', P:'קרן פנסיה', M:'ביטוח מנהלים', S:'פוליסת חיסכון'};
+const LIQS = ['נזילים','לא נזילים'];
+
+/* ════════════════ רינדור ════════════════ */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// עוטף ביטויי פריים (P, P-0.5%, P+2%) כך שיוצגו משמאל לימין בתוך טקסט עברי
+const fmt = s => esc(s).replace(/P([+\-][\d.]+%)?/g, m => `<bdi class="f">${m.replace('-', '−')}</bdi>`);
+const val = v => Array.isArray(v) ? `${fmt(v[0])} עד ${fmt(v[1])}` : fmt(v);
+const plain = v => Array.isArray(v) ? `${v[0]} עד ${v[1]}` : v;
+
+const liqTag = l => l === 'נזילים' ? 'liq' : l === 'לא נזילים' ? 'nliq' : 'both';
+
+function rateHTML(r){
+  let h = `<div class="rate"><span class="k">${esc(r.k)}</span>`;
+  if (r.periods){
+    h += `<span></span><div class="periods">${r.periods.map(([t,v]) =>
+      `<span class="pt">${esc(t)}</span><span class="pv">${val(v)}</span>`).join('')}</div>`;
+  } else {
+    h += `<span class="v">${val(r.v)}</span>`;
+    if (r.t) h += `<span class="t">${esc(r.t)}</span>`;
+  }
+  return h + '</div>';
+}
+
+function rowHTML(d){
+  return `<tr class="row">
+    <td class="src" data-label="מקור">${esc(d.src)}</td>
+    <td data-label="סטטוס"><span class="tag ${liqTag(d.liq)}">${esc(d.liq)}</span></td>
+    <td data-label="סוג הלוואה">${d.types.length ? `<div class="types">${d.types.map(t=>`<span>${esc(t)}</span>`).join('')}</div>` : '<span class="muted">לא צוין</span>'}</td>
+    <td class="max" data-label="שיעור מקסימלי">${fmt(d.max)}</td>
+    <td data-label="ריבית"><div class="rates">${d.rates.map(rateHTML).join('')}</div>${d.flag ? `<span class="flag">${fmt(d.flag)}</span>` : ''}</td>
+  </tr>`;
+}
+
+/* ════════════════ סינון ════════════════ */
+const COMPANIES = [...new Set(DATA.map(d => d.co))];
+const state = {co:new Set(), cat:new Set(), liq:new Set(), q:''};
+
+function chips(containerId, items, key, labelOf = x => x){
+  const box = document.getElementById(containerId);
+  items.forEach(it => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = labelOf(it);
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => {
+      state[key].has(it) ? state[key].delete(it) : state[key].add(it);
+      b.setAttribute('aria-pressed', String(state[key].has(it)));
+      render();
+    };
+    box.appendChild(b);
+  });
+}
+
+function searchText(d){
+  return [d.co, d.src, d.liq, d.types.join(' '), d.max,
+          ...d.rates.flatMap(r => [r.k, r.t || '', r.v ? plain(r.v) : '', ...(r.periods || []).flat().map(plain)])].join(' ');
+}
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  return DATA.filter(d =>
+    (!state.co.size  || state.co.has(d.co)) &&
+    (!state.cat.size || d.cat.some(c => state.cat.has(c))) &&
+    (!state.liq.size || [...state.liq].some(l => d.liq.split(' / ').includes(l))) &&
+    (!q || searchText(d).toLowerCase().includes(q))
+  );
+}
+
+function render(){
+  const rows = filtered();
+  const tb = document.getElementById('tbody');
+  if (!rows.length){
+    tb.innerHTML = '<tr><td colspan="5" class="empty">אין מסלולים שתואמים לסינון. אפשר לאפס ולנסות שוב.</td></tr>';
+  } else {
+    tb.innerHTML = COMPANIES.map(co => {
+      const g = rows.filter(d => d.co === co);
+      if (!g.length) return '';
+      return `<tr class="band"><td colspan="5">${esc(co)}<span class="n">${g.length} מסלולים</span></td></tr>` + g.map(rowHTML).join('');
+    }).join('');
+  }
+  document.getElementById('count').textContent = `מוצגים ${rows.length} מתוך ${DATA.length} מסלולים`;
+}
+
+/* ════════════════ ייצוא CSV ════════════════ */
+function toCSV(){
+  const head = ['גוף מנהל','מקור ההלוואה','סטטוס כספים','סוג הלוואה','שיעור הלוואה מקסימלי','סוג ריבית','שיעור ריבית','הערה'];
+  const lines = [head];
+  filtered().forEach(d => d.rates.forEach(r => {
+    const rate = r.periods ? r.periods.map(([t,v]) => `${t}: ${plain(v)}`).join(' | ')
+                           : plain(r.v) + (r.t ? ` (${r.t})` : '');
+    lines.push([d.co, d.src, d.liq, d.types.join(', '), d.max, r.k, rate, d.flag || '']);
+  }));
+  const csv = '﻿' + lines.map(l => l.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = 'loans-comparison-2026-01.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ════════════════ אתחול ════════════════ */
+chips('f-co', COMPANIES, 'co');
+chips('f-cat', Object.keys(CATS), 'cat', k => CATS[k]);
+chips('f-liq', LIQS, 'liq');
+document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
+document.getElementById('reset').onclick = () => {
+  ['co','cat','liq'].forEach(k => state[k].clear());
+  state.q = ''; document.getElementById('q').value = '';
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed','false'));
+  render();
+};
+document.getElementById('csv').onclick = toCSV;
+document.getElementById('print').onclick = () => window.print();
+render();
+</script>
+</body>
+</html>
