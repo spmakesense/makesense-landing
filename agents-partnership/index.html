@@ -128,7 +128,7 @@ td.ty{color:var(--ink-2)}
 /* ══════════════ עמוד 3 – הלוואה הכי זולה ══════════════ */
 .p3 .head{position:absolute; top:9mm; right:16mm; left:16mm}
 .p3 .head h2{font-size:22pt; margin-top:5px}
-.p3 .body{position:absolute; top:41mm; bottom:32mm; gap:7px; right:16mm; left:16mm; display:flex; flex-direction:column; justify-content:space-between}
+.p3 .body{position:absolute; top:41mm; bottom:25mm; gap:7px; right:16mm; left:16mm; display:flex; flex-direction:column; justify-content:space-between}
 .thesis{display:flex; gap:14px; padding:11px 16px; border-inline-start:6px solid var(--teal)}
 .thesis .ic{flex:none; width:12mm; height:12mm; border-radius:14px; background:var(--blue); display:grid; place-items:center; color:#fff}
 .thesis p{margin:0; font-size:10pt; line-height:1.5}
@@ -174,8 +174,12 @@ i.ln,.bar .ln{background:var(--blue)} i.mg,.bar .mg{background:var(--teal)}
 .box li i{flex:none; width:18px; height:18px; border-radius:50%; background:var(--teal); color:#fff; display:grid; place-items:center; font-style:normal; font-size:9pt; font-weight:800; margin-top:1px}
 .box.agent{border-top:5px solid var(--blue)} .box.client{border-top:5px solid var(--teal)}
 .box.agent li i{background:var(--blue)}
+.fee{margin-top:7px; display:flex; align-items:center; justify-content:space-between; gap:8px; background:linear-gradient(120deg,var(--blue-d),var(--blue)); color:#fff; border-radius:10px; padding:6px 12px}
+.fee span{font-size:8.6pt; font-weight:600; color:#d6e3ff}
+.fee b{font-size:12pt; font-weight:900; white-space:nowrap}
+.goal{margin:6px 0 0; font-size:8.8pt; font-weight:700; color:var(--teal-d); line-height:1.4}
 .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
-.steps div{background:var(--teal-l); border-radius:12px; padding:8px 12px}
+.steps div{background:var(--teal-l); border-radius:12px; padding:7px 12px}
 .steps b{font-family:var(--display); font-weight:900; font-size:15pt; color:var(--blue); line-height:1}
 .steps strong{display:block; font-size:10pt; color:var(--navy)}
 .steps span{font-size:8.8pt; color:var(--ink-2); line-height:1.4}
@@ -350,7 +354,7 @@ i.ln,.bar .ln{background:var(--blue)} i.mg,.bar .mg{background:var(--teal)}
           <div class="big"><b>כ־231,000 ₪</b><small>חיסכון בריבית</small></div>
         </div>
       </div>
-      <small>להמחשה: הלוואה מהקרן בשפיצר בריבית 4.25%. משכנתא של 1,000,000 ₪ ל־30 שנה בריבית קבועה לא צמודה של 5%, עם קיצור תקופה ולפני עמלות פירעון מוקדם. החיסכון נוצר מההחזר הקבוע: הכסף שמתפנה הולך למשכנתא ולא לעו״ש.</small>
+      <small>להמחשה: הלוואה מהקרן בשפיצר בריבית 4.25%. משכנתא של 1,000,000 ₪ ל־30 שנה בריבית קבועה לא צמודה של 5%, עם קיצור תקופה ולפני עמלות פירעון מוקדם. החיסכון נוצר מההחזר הקבוע: הכסף שמתפנה הולך למשכנתא ולא לעו״ש. כל המלצה ניתנת לאחר בדיקת נתוני הלקוח, ואין באמור ייעוץ פנסיוני או השקעות.</small>
     </div>
 
     <div class="two">
@@ -366,11 +370,12 @@ i.ln,.bar .ln{background:var(--blue)} i.mg,.bar .mg{background:var(--teal)}
       <div class="box card agent">
         <h3>מה יוצא לכם כסוכנים</h3>
         <ul>
-          <li><i>✓</i><span>הלקוח לא פודה, והצבירה נשארת במקומה או ניתנת לניוד על ידכם לקרן אחרת</span></li>
-          <li><i>✓</i><span>ערך מוסף ללקוח, שמחזק את הקשר שלו איתכם</span></li>
-          <li><i>✓</i><span>עדכון שקוף על כל לקוח שהפניתם</span></li>
-          <li><i>✓</i><span>התיק הפנסיוני והביטוחי נשאר אצלכם</span></li>
+          <li><i>✓</i><span>מפנים לקוח לבדיקת מחזור משכנתא והלוואה שמתאימה לסכום שהוא צריך עכשיו</span></li>
+          <li><i>✓</i><span>הלקוח לא פודה, והצבירה נשארת במקומה או ניתנת לניוד על ידכם</span></li>
+          <li><i>✓</i><span>עדכון שקוף על כל לקוח שהפניתם, והתיק נשאר אצלכם</span></li>
         </ul>
+        <div class="fee"><span>על כל לקוח שנסגר</span><b>זיכוי של 750 ₪ + מע״מ</b></div>
+        <p class="goal">המטרה שלי: מערכות יחסים ארוכות טווח, ופתרונות אמיתיים ללקוחות שלכם.</p>
       </div>
     </div>
 
@@ -392,8 +397,6 @@ i.ln,.bar .ln{background:var(--blue)} i.mg,.bar .mg{background:var(--teal)}
       </div>
     </div>
   </div>
-
-  <p class="disc">הדוגמאות בעמוד זה להמחשה בלבד. כל המלצה ניתנת לאחר בדיקה של הנתונים האישיים של הלקוח ואינה מהווה ייעוץ פנסיוני או השקעות.</p>
 
   <svg class="corner r" viewBox="0 0 16 34" preserveAspectRatio="none" aria-hidden="true"><path d="M16 0V34H0V12Z" fill="#0a47b0"/><path d="M16 14V34H0V24Z" fill="#21b3c9"/></svg>
   <svg class="corner l" viewBox="0 0 16 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V34H16V12Z" fill="#0a47b0"/><path d="M0 14V34H16V24Z" fill="#21b3c9"/></svg>
