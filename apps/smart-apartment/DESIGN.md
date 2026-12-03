@@ -71,6 +71,13 @@ Heebo is self-hosted through `@fontsource/heebo` (OFL), weights 400–900. It ne
 - Icons come from lucide-react. Directional icons (arrows) point by RTL meaning.
 - Decorative duplicates (the report preview) are `aria-hidden` and `inert`.
 
+## Advisor workspace
+- Shell: white header, demo banner (warning tone), right sidebar on lg+, "תפריט" drawer below lg. Max width 1600.
+- Lists become cards below xl (inventory) or md (payment schedule); tables only where they fit.
+- The ranked list shows the top 8 with "הצגת כל N הדירות".
+- Presentation: full-width, deep-blue header with the geometric band, large numbers, sticky bottom navigation;
+  slide tabs only from lg. Keyboard: ←/→, PageUp/PageDown, F (fullscreen); ignored while typing in a field.
+
 ## Imagery
 - `public/brand/advisor-portrait.jpg` is cropped from the advisor photo already on the landing page.
 - Logos are extracted from the landing page's embedded logo.

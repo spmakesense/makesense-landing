@@ -6,8 +6,8 @@ Guidance for AI agents and developers working in this app.
 A platform for Israeli subsidized-housing lottery winners and the mortgage advisor שיראל פרגר (MAKE SENSE).
 Three experiences share one deterministic calculation engine:
 1. Public calculator `/calculator` — **Milestone 1 (built)**
-2. Private advisor workspace `/advisor` — M2–M3 (not built)
-3. Live presentation `/presentation/[id]` — M4 (not built)
+2. Advisor workspace `/advisor` — M2–M3 (built as a browser-only demo, synthetic data)
+3. Live presentation `/presentation/[id]` — M4 (built; allow-listed fields only)
 
 The static landing page at the repo root (`index.html`, `build.js`) is a separate product. Do not modify it.
 
@@ -44,6 +44,8 @@ npm run e2e -- --trace off   # Playwright at 390/768/1440 + axe (builds and serv
 - `src/lib/calculator/` — form state (zustand + localStorage), `derive.ts` (the UI↔engine bridge).
 - `src/components/calculator/` — the page sections. `src/components/ui.tsx` — design-system primitives.
 - `src/components/report/` — the A4 printable report.
+- `src/lib/advisor/` — advisor store (localStorage), G4 parser, `derive.ts`, presentation allow-list model.
+- `src/components/advisor/` — shell, projects, inventory and G4 import, clients, selection day, presentation.
 - `src/content/guide.ts` — guide, approved selection-day checklist text (exact; do not reword) and FAQ.
 
 ## Docs

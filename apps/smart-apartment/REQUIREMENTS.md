@@ -25,6 +25,12 @@ This file records what is implemented, the business rules, and what is still ope
 8. Report: in-page preview, printable A4 report at `/calculator/report`.
 9. Consultation CTA and lead form. The form is a **simulation** and nothing is sent. Contact consent is required. Marketing consent is optional and unchecked by default.
 
+## M2–M4: advisor workspace (`/advisor`) and presentation (`/presentation/[id]`), implemented as a browser-only demo
+- Projects with developer-site viewer, G4 import with review and provenance, inventory with availability.
+- Clients with financial panel, requirements, weights, suitability, ranking, favorites, comparison, notes.
+- Selection day: simulator, shortlist order, taken marking, documents, payment schedule, presentation control.
+- Presentation shows only allow-listed fields; internal notes never appear. Every advisor screen shows the demo banner.
+
 ## Business rules
 - Per-sqm prices are excluding VAT. Final prices include VAT. VAT and discounts are never applied twice.
 - Unknown VAT status requires verification and blocks financing calculations for that price.

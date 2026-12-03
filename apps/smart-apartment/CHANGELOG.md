@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 0.4.0 (2026-12-03)
+### Added
+- Advisor workspace `/advisor` (M2–M4), browser-only with synthetic data: projects, developer-site viewer, G4 import
+  (PDF text layer or paste) with review and reconciliation, inventory, clients with suitability and weighted ranking,
+  favorites comparison, selection-day simulator, shortlist, documents, construction payment schedule.
+- Live presentation `/presentation/[id]` with slide sync from the advisor screen and a field allow-list.
+- Engine: suitability, ranking, payment schedule, selection simulator.
+- Tests: 78 unit, 90 E2E (advisor spec added).
+
 ## 0.3.0 (2026-12-03)
 ### Added
 - "הערות וסיכום פגישה": two free-text fields (notes; meeting summary and next steps) in the report chapter.

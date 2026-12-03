@@ -98,3 +98,27 @@ cashOnCash           = annualCashFlow ÷ cash invested   (only if invested > 0)
 ```
 - More than 12 vacant months → invalid. Exactly 12 → no break-even rent.
 - Downside scenarios (computed in `derive.ts`): rent −10%, payment +10%, +1 vacant month, maintenance +25%.
+
+## 7. Suitability (`suitability/suitability.ts`)
+Per apartment, from its funding plan:
+- `insufficient_data`: no price, no payment, or no maximum payment.
+- `not_suitable`: payment > maximum, or a funding gap, or an equity shortfall under the illustrative financing ratio.
+- `stretch`: payment > desired payment but ≤ maximum.
+- `suitable`: otherwise. Hebrew reasons are returned. Always an estimate; financing needs bank/advisor verification.
+
+## 8. Ranking (`ranking/ranking.ts`)
+Hard requirements filter first (rooms, max price, floor range via `parseFloor` ("קרקע"/"0+1" → 0), main area,
+parking, excluded buildings). Missing data fails a requirement as "חסר נתון לבדיקה" (never treated as 0).
+Score 0–100 over passing units only: min-max normalisation per criterion (price and payment lower-is-better,
+area and floor higher-is-better), weighted by 0–5 weights. A missing value drops that criterion for the unit
+and lowers `coverage`. Ties break by id (deterministic).
+
+## 9. Construction payment schedule (`schedule/schedule.ts`)
+`amount = price × percent`. Equity is used first, then the mortgage; cumulative totals per row. Issues:
+percentages not summing to 100, missing percent, missing equity (warning), no milestones. Linkage to the
+construction-input index is not included; percentages and dates come from the contract.
+
+## 10. Selection simulator (`selection/selection.ts`)
+`stillBeforeYou = position − 1 − already chosen`. Worst case: every earlier chooser takes a unit from the
+shortlist. Next choice = first shortlist unit not marked taken. Risk: comfortable if available > 2 × before,
+tight if available > before, insufficient otherwise, unknown without a position. No prediction of others' choices.

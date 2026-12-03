@@ -7,3 +7,7 @@ export * from "./pricing/priceSources";
 export * from "./mortgage/amortization";
 export * from "./mortgage/fundingPlan";
 export * from "./rental/rental";
+export * from "./suitability/suitability";
+export * from "./ranking/ranking";
+export * from "./schedule/schedule";
+export * from "./selection/selection";

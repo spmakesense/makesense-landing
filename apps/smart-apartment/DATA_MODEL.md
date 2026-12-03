@@ -54,7 +54,20 @@ Derived results are **never stored**. They are recomputed by `deriveCalculator(s
 - `Issue { code, severity, message, field }`
 - `Step { label, formula, value, unit }`
 
-## Planned (M2–M5), see the plan
+## M2–M4 (implemented): advisor store (`src/lib/advisor`)
+zustand + localStorage key `makesense-advisor-v1` (version 1, `skipHydration`). Browser-only; synthetic data.
+Numbers are strings ("" = not entered, never 0). Types in `types.ts`:
+- `AdvisorProject`: name, city, developer, program, lottery/tender numbers, `developerUrl` (https only, validated by
+  `safeHttpsUrl`), pricing method, base/updated per-sqm net prices, VAT, discount, cap, `declaredUnits`, `takenUnitIds`.
+- `InventoryUnit`: plot, building, apartment, floor (text), rooms, main/balcony/garden/storage areas, parking,
+  direction, official price + VAT status, advisor price, `provenance {kind manual|g4_pdf|paste|example, fileName, page, row}`.
+- `AdvisorClient`: label (not a real name), projectId, `finance` (same shape as the calculator), requirements,
+  weights, favorites, ordered shortlist, position, documents checklist, payment-schedule milestones,
+  `internalNotes` (never shown to the client), `clientNotes`, `hiddenSlides`.
+- Effective unit price: advisor-confirmed > official (G4) > calculated from the project rule (`derive.ts`).
+- The presentation reads only `buildPresentationModel` (`presentation.ts`): an allow-list of pre-formatted strings.
+
+## Planned (M5), see the plan
 - Project, SourceDocument, ExtractionField (page, row, bbox, confidence), Apartment
   (key: project + plot + building + apartment; plot and floor stored as strings).
 - Client, Consultation, FinancialProfile, RentalScenario, Override `{original, overridden, reason, by, at}`.

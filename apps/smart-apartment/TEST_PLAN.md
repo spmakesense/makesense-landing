@@ -24,6 +24,17 @@ Projects: `mobile-390`, `tablet-768` and `desktop-1440`. Each runs `e2e/calculat
 - "איזו דירה אפשר לקנות?": 4 rooms within, 5 rooms above the estimated maximum price (synthetic example)
 - notes and meeting summary persist after reload and print in the report
 
+`e2e/advisor.spec.ts` (synthetic example, all three viewports):
+- every advisor page loads with the demo banner, has no page overflow and no serious/critical axe violations
+- inventory room filter narrows the list
+- pasted table: total row skipped, review and reconciliation shown, approval adds the units
+- client ranking shows suitability and toggles a favorite
+- selection day: marking the next choice as taken moves the next choice
+- presentation: no internal note on any slide, client summary and the verification message shown, axe clean
+
+Unit tests also cover suitability, ranking, schedule and selection (`src/engine/advisor.test.ts`) and the G4 parser,
+unit derivation, presentation allow-list and URL validation (`src/lib/advisor/advisor.test.ts`).
+
 ## Manual checks per milestone
 - Screenshots at 390/768/1440. Read them, don't just generate them.
 - Print `/calculator/report` to A4 PDF: RTL is correct, text is selectable, page breaks are sensible.
@@ -32,5 +43,5 @@ Projects: `mobile-390`, `tablet-768` and `desktop-1440`. Each runs `e2e/calculat
 
 ## Not yet covered
 - Screen-reader walkthrough (NVDA/VoiceOver).
-- G4 extraction acceptance tests (M2, against the real document).
+- G4 extraction acceptance tests against the real document (not uploaded yet).
 - Visual regression baselines.

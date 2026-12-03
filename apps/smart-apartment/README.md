@@ -2,8 +2,9 @@
 
 A calculator and advisory platform for winners of Israeli subsidized-housing lotteries.
 
-**Status: Milestone 1.** The public calculator and the shared calculation engine are built.
-All data is synthetic. No server-side storage, no email and no authentication.
+**Status: Milestones 1–4.** The public calculator, the advisor workspace (`/advisor`) and the live presentation
+(`/presentation/[id]`) are built. All data is synthetic and stays in the browser (localStorage).
+No server-side storage, no email and no authentication (M5).
 
 ## Requirements
 Node.js 22+ and npm.
