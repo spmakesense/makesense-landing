@@ -8,121 +8,130 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --primary:#004aad; --primary-d:#00347a; --secondary:#30A3D5; --ink:#171717; --muted:#4b5563;
-    --night:#332B48; --soft:#eef5fc; --cream:#fbf8f3; --line:#e5e7eb; --radius:18px;
-  }
+  :root{--primary:#004aad;--secondary:#30A3D5;--ink:#1f2328;--muted:#555d68;--night:#332B48;
+        --cream:#fbf6ee;--sand:#f3ead9;--paper:#fffdf9;--line:#e8dfcf;--soft:#e9f3fb;--r:22px}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Rubik','Helvetica',Arial,sans-serif;color:var(--ink);background:#fff;font-size:19px;line-height:1.7}
-  a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-  section{padding:72px 0}
+  body{font-family:'Rubik',Arial,sans-serif;color:var(--ink);background:var(--paper);font-size:20px;line-height:1.75}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  section{padding:76px 0}
   h1,h2,h3{line-height:1.25;font-weight:800}
-  h2{font-size:clamp(28px,4vw,40px);color:var(--primary);margin-bottom:14px}
-  .lead{font-size:clamp(19px,2.2vw,22px);color:var(--muted);max-width:720px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:inherit;font-weight:700;font-size:20px;
-       padding:18px 34px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s, box-shadow .15s}
+  h2{font-size:clamp(30px,4vw,42px);color:var(--night);margin-bottom:12px}
+  h2 span{color:var(--primary)}
+  .lead{font-size:clamp(19px,2.2vw,22px);color:var(--muted);max-width:740px}
+  .center{text-align:center}.center .lead{margin:0 auto}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 21px 'Rubik',Arial,sans-serif;
+       padding:19px 38px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s}
   .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 10px 24px rgba(0,74,173,.28)}
-  .btn-ghost{background:#fff;color:var(--primary);border:2px solid var(--primary)}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 12px 28px rgba(0,74,173,.25)}
+  .btn-line{background:transparent;color:var(--primary);border:2px solid var(--primary)}
   .btn-wa{background:#1f9d55;color:#fff}
 
   /* HERO */
-  .hero{background:linear-gradient(160deg,var(--night) 0%,#1f3f86 55%,var(--primary) 100%);color:#fff;padding:64px 0 84px;position:relative;overflow:hidden}
-  .hero:after{content:"";position:absolute;inset:auto -120px -160px auto;width:420px;height:420px;border-radius:50%;background:rgba(48,163,213,.18)}
-  .brand{font-weight:800;letter-spacing:.5px;font-size:18px;opacity:.92;margin-bottom:40px}
-  .brand span{color:var(--secondary)}
-  .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center;position:relative;z-index:1}
-  .kicker{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:8px 18px;border-radius:999px;font-weight:500;font-size:17px;margin-bottom:20px}
-  .hero h1{font-size:clamp(36px,5.6vw,60px);margin-bottom:18px}
-  .hero h1 em{font-style:normal;color:var(--secondary)}
-  .hero p{font-size:clamp(19px,2.3vw,23px);opacity:.92;margin-bottom:30px;max-width:600px}
-  .facts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
-  .fact{background:#fff;color:var(--ink);border-radius:14px;padding:12px 18px;font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
-  .fact b{color:var(--primary)}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:14px}
-  .hero .btn-primary{background:#fff;color:var(--primary)}
-  .tri-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:28px}
-  .tri-card svg{width:100%;height:auto;display:block}
+  .hero{background:var(--cream);padding:40px 0 80px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:var(--sand);left:-180px;top:-120px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px;position:relative}
+  .logo{font-weight:800;font-size:20px;letter-spacing:1px;color:var(--primary)}
+  .logo span{color:var(--secondary)}
+  .top .free{font-weight:600;font-size:16px;color:var(--night);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+  .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;position:relative}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .chip{background:var(--soft);color:var(--primary);font-weight:700;font-size:16px;padding:7px 16px;border-radius:999px}
+  .hero h1{font-size:clamp(40px,6vw,66px);color:var(--night);margin-bottom:10px}
+  .hero h1 em{font-style:normal;color:var(--primary)}
+  .hero .sub{font-size:clamp(21px,2.6vw,27px);font-weight:500;color:var(--ink);margin-bottom:26px}
+  .when{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px}
+  .when div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 20px;font-weight:700;font-size:19px}
+  .when b{color:var(--primary)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .seats-note{font-size:16px;color:var(--muted)}
+  .faces{position:relative;height:440px}
+  .face{position:absolute;border-radius:50%;object-fit:cover;border:8px solid #fff;box-shadow:0 18px 40px rgba(51,43,72,.18);background:#e8eef7}
+  .face.f1{width:250px;height:250px;top:0;right:40px}
+  .face.f2{width:200px;height:200px;top:190px;left:0}
+  .face.f3{width:190px;height:190px;bottom:0;right:0}
+  .tag{position:absolute;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--night);box-shadow:0 6px 16px rgba(0,0,0,.08);white-space:nowrap}
+  .tag.t1{top:225px;right:70px}.tag.t2{top:380px;left:20px}.tag.t3{bottom:-8px;right:10px}
 
-  /* TOPICS */
-  .topics{background:var(--cream)}
-  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;box-shadow:0 6px 18px rgba(17,24,39,.05)}
-  .card .num{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;margin-bottom:16px}
-  .card h3{font-size:22px;margin-bottom:8px;color:var(--ink)}
-  .card p{font-size:17px;color:var(--muted)}
+  /* TWO VIEWS */
+  .views{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+  .view{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px}
+  .view h3{font-size:25px;color:var(--night);margin-bottom:6px}
+  .view .who{font-size:17px;color:var(--muted);margin-bottom:16px}
+  .view ul{list-style:none;display:grid;gap:12px}
+  .view li{background:var(--cream);border-radius:14px;padding:12px 16px;font-size:19px}
+  .view li:before{content:"“";color:var(--secondary);font-weight:800;font-size:26px;line-height:0;margin-left:6px;vertical-align:-6px}
 
-  /* WHO */
-  .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
-  .who{display:flex;gap:16px;align-items:flex-start;background:var(--soft);border-radius:var(--radius);padding:22px}
-  .who .ic{flex:0 0 44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
-  .who p{font-size:18px}
+  /* AGENDA */
+  .agenda{background:var(--cream)}
+  .timeline{margin-top:40px;position:relative;display:grid;gap:16px}
+  .timeline:before{content:"";position:absolute;right:58px;top:10px;bottom:10px;width:3px;background:var(--line)}
+  .slot{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;position:relative}
+  .slot .t{background:var(--primary);color:#fff;font-weight:800;font-size:17px;border-radius:999px;text-align:center;padding:8px 0;position:relative;z-index:1}
+  .slot.alt .t{background:var(--night)}
+  .slot .c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+  .slot h3{font-size:22px;color:var(--night)}
+  .slot .by{font-size:16px;font-weight:700;color:var(--primary);margin:2px 0 6px}
+  .slot p{font-size:18px;color:var(--muted)}
 
-  /* ABOUT */
-  .about{background:var(--cream)}
-  .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
-  .photo{aspect-ratio:4/5;border-radius:24px;background:repeating-linear-gradient(45deg,#e8eef7,#e8eef7 14px,#f3f6fb 14px,#f3f6fb 28px);
-         border:2px dashed #b6c6e0;display:flex;align-items:center;justify-content:center;text-align:center;color:#5b6b85;font-size:17px;padding:20px}
-  .creds{list-style:none;margin-top:20px;display:grid;gap:10px}
-  .creds li{display:flex;gap:12px;align-items:flex-start;font-size:18px}
-  .creds li:before{content:"✓";color:#fff;background:var(--secondary);border-radius:50%;flex:0 0 26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;margin-top:3px}
-  .quote{margin-top:28px;background:#fff;border-right:5px solid var(--secondary);border-radius:14px;padding:20px 24px;font-size:18px;color:#374151}
-  .quote small{display:block;margin-top:8px;color:var(--muted);font-size:15px}
+  /* SPEAKERS */
+  .spk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+  .spk{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;text-align:center}
+  .spk img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:6px solid var(--cream);margin-bottom:14px;background:#e8eef7}
+  .spk h3{font-size:24px;color:var(--night)}
+  .spk .role{font-size:16px;font-weight:700;color:var(--primary);margin:4px 0 12px}
+  .spk .talk{background:var(--cream);border-radius:14px;padding:10px 14px;font-weight:700;font-size:17px;margin-bottom:12px}
+  .spk p{font-size:17px;color:var(--muted);text-align:right}
 
-  .spk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
-  .spk{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 6px 18px rgba(17,24,39,.05)}
-  .spk .photo{aspect-ratio:1/1;margin-bottom:16px;width:100%;height:auto;object-fit:cover;padding:0;border:0;display:block}
-  .spk .role{display:inline-block;background:var(--soft);color:var(--primary);font-weight:700;font-size:15px;border-radius:999px;padding:4px 14px;margin-bottom:8px}
-  .spk h3{font-size:24px;margin-bottom:6px}
-  .spk p{font-size:17px;color:var(--muted)}
+  /* TAKEAWAYS */
+  .take{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+  .tk{border-radius:var(--r);padding:28px;background:var(--soft)}
+  .tk .n{font-size:44px;font-weight:800;color:var(--primary);line-height:1}
+  .tk h3{font-size:21px;color:var(--night);margin:10px 0 6px}
+  .tk p{font-size:17px;color:var(--muted)}
 
   /* REGISTER */
-  .register{background:linear-gradient(160deg,var(--primary) 0%,var(--night) 100%);color:#fff}
-  .reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-  .register h2{color:#fff}
-  .register .lead{color:rgba(255,255,255,.88)}
-  .reg-facts{margin-top:24px;display:grid;gap:12px;font-size:19px}
-  .reg-facts div{display:flex;gap:12px;align-items:center}
-  .form-card{background:#fff;color:var(--ink);border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-  .form-card h3{font-size:24px;margin-bottom:6px;color:var(--primary)}
-  .form-card .sub{font-size:16px;color:var(--muted);margin-bottom:20px}
+  .register{background:var(--night);color:#fff}
+  .reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  .register h2{color:#fff}.register .lead{color:rgba(255,255,255,.85)}
+  .reg-list{list-style:none;margin-top:24px;display:grid;gap:12px;font-size:19px}
+  .form-card{background:#fff;color:var(--ink);border-radius:26px;padding:34px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+  .form-card h3{font-size:26px;color:var(--night)}
+  .form-card .sub{font-size:16px;color:var(--muted);margin-bottom:12px}
   label.f{display:block;font-weight:600;font-size:17px;margin:14px 0 6px}
-  input[type=text],input[type=tel],input[type=email]{width:100%;font-family:inherit;font-size:19px;padding:15px 16px;border:2px solid var(--line);border-radius:12px;background:#fafafa}
+  input[type=text],input[type=tel],input[type=email]{width:100%;font:400 20px 'Rubik',Arial,sans-serif;padding:15px 16px;border:2px solid var(--line);border-radius:14px;background:var(--paper)}
   input:focus{outline:none;border-color:var(--primary);background:#fff}
   .consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--muted);margin:18px 0 22px}
   .consent input{width:22px;height:22px;margin-top:3px;flex:0 0 22px}
   .form-card .btn{width:100%}
-  .seats{margin-top:14px;text-align:center;font-size:15px;color:var(--muted)}
+  .form-card .small{margin-top:12px;text-align:center;font-size:15px;color:var(--muted)}
 
-  /* SHARE */
-  .share{text-align:center}
-  .share .lead{margin:0 auto 26px}
-
-  /* FAQ */
+  /* SHARE + FAQ */
+  .share-box{background:var(--sand);border-radius:28px;padding:44px;text-align:center}
+  .share-box .lead{margin:0 auto 24px}
   .faq{background:var(--cream)}
-  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:12px}
-  summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none}
+  details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-top:12px}
+  summary{cursor:pointer;font-weight:700;font-size:20px;list-style:none}
   summary::-webkit-details-marker{display:none}
   summary:before{content:"+";color:var(--primary);font-weight:800;margin-left:10px}
   details[open] summary:before{content:"–"}
   details p{margin-top:10px;color:var(--muted);font-size:18px}
-
   footer{background:var(--night);color:rgba(255,255,255,.85);padding:34px 0;font-size:15px;text-align:center}
-  footer .disc{max-width:760px;margin:12px auto 0;opacity:.8}
+  footer .disc{max-width:780px;margin:12px auto 0;opacity:.8}
 
-  @media (max-width:900px){
-    .hero-grid,.about-grid,.reg-grid,.who-grid,.spk-grid{grid-template-columns:1fr}
-    .grid4{grid-template-columns:1fr 1fr}
-    .tri-card{max-width:420px}
-    section{padding:56px 0}
+  @media (max-width:920px){
+    .hero-grid,.views,.reg-grid,.spk-grid,.take{grid-template-columns:1fr}
+    .faces{height:360px;max-width:420px;margin:0 auto;width:100%}
+    .face.f1{width:200px;height:200px}.face.f2{width:160px;height:160px;top:150px}.face.f3{width:150px;height:150px}
+    .tag.t1{top:180px}.tag.t2{top:305px}
+    section{padding:58px 0}
   }
   @media (max-width:560px){
-    body{font-size:18px}
-    .grid4{grid-template-columns:1fr}
+    body{font-size:19px}
     .btn{width:100%}
-    .form-card{padding:24px}
+    .slot{grid-template-columns:1fr;gap:8px}.slot .t{width:120px}.timeline:before{display:none}
+    .form-card,.share-box{padding:24px}
+    .top .free{display:none}
   }
 </style>
 </head>
@@ -131,91 +140,121 @@
 <!-- HERO -->
 <header class="hero">
   <div class="wrap">
-    <div class="brand">MAKE <span>SENSE</span> · שיראל פרגר · דורון שמואלי · עו״ד סהר אלון</div>
+    <div class="top">
+      <div class="logo">MAKE <span>SENSE</span></div>
+      <div class="free">ללא עלות · 50 מקומות</div>
+    </div>
     <div class="hero-grid">
       <div>
-        <span class="kicker">וובינר ללא עלות · מספר המקומות מוגבל ל-50</span>
+        <div class="chips"><span class="chip">לבני 60+ ולפני פרישה</span><span class="chip">לילדים של הורים מבוגרים</span></div>
         <h1>משולש ביטחון<br><em>לגיל השלישי</em></h1>
-        <p>ערב אחד שבו נעשה סדר בשלוש השאלות הגדולות: ממה תחיו אחרי הפרישה, איך שומרים על עצמאות כלכלית, ומה יקרה למה שבניתם ביום שאחרי.</p>
-        <div class="facts">
-          <div class="fact">📅 <span>יום ראשון, <b>13.12.2026</b></span></div>
-          <div class="fact">🕗 <span>בשעה <b>20:00</b></span></div>
-          <div class="fact">💻 <span>בחדר וידאו, מהבית</span></div>
+        <p class="sub">הבית, הפנסיה והצוואה: שלושה מומחים, שעה אחת, ותמונה מלאה למשפחה.</p>
+        <div class="when">
+          <div>📅 יום ראשון, <b>13.12.2026</b></div>
+          <div>🕗 <b>20:00–21:00</b></div>
+          <div>💻 בחדר וידאו, מהבית</div>
         </div>
-        <div class="hero-cta">
-          <a href="#register" class="btn btn-primary">לשריון מקום בוובינר</a>
-          <a href="#speakers" class="btn btn-ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)">מי מדבר?</a>
+        <div class="cta-row">
+          <a href="#register" class="btn btn-primary">לשריון מקום</a>
+          <a href="#agenda" class="btn btn-line">מה בתוכנית?</a>
         </div>
       </div>
-      <div class="tri-card" aria-hidden="true">
-        <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg" font-family="Rubik, Arial" text-anchor="middle">
-          <polygon points="200,30 370,320 30,320" fill="rgba(48,163,213,.18)" stroke="#30A3D5" stroke-width="4" stroke-linejoin="round"/>
-          <circle cx="200" cy="30" r="12" fill="#fff"/><circle cx="370" cy="320" r="12" fill="#fff"/><circle cx="30" cy="320" r="12" fill="#fff"/>
-          <text x="200" y="195" fill="#fff" font-size="30" font-weight="800">ביטחון</text>
-          <text x="200" y="228" fill="#fff" font-size="19" opacity=".85">לגיל השלישי</text>
-          <text x="80" y="160" fill="#fff" font-size="19" font-weight="700" transform="rotate(-60 80 160)">הכנסה קבועה</text>
-          <text x="320" y="160" fill="#fff" font-size="19" font-weight="700" transform="rotate(60 320 160)">נכסים וחסכונות</text>
-          <text x="200" y="350" fill="#fff" font-size="19" font-weight="700">הגנה משפטית ומשפחתית</text>
-        </svg>
+      <div class="faces" aria-hidden="true">
+        <img class="face f1" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e8eef7'/%3E%3Ccircle cx='200' cy='160' r='70' fill='%23b6c6e0'/%3E%3Cpath d='M80 360c20-80 70-120 120-120s100 40 120 120z' fill='%23b6c6e0'/%3E%3C/svg%3E" alt="שיראל פרגר">
+        <img class="face f2" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e8eef7'/%3E%3Ccircle cx='200' cy='160' r='70' fill='%23b6c6e0'/%3E%3Cpath d='M80 360c20-80 70-120 120-120s100 40 120 120z' fill='%23b6c6e0'/%3E%3C/svg%3E" alt="דורון שמואלי">
+        <img class="face f3" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e8eef7'/%3E%3Ccircle cx='200' cy='160' r='70' fill='%23b6c6e0'/%3E%3Cpath d='M80 360c20-80 70-120 120-120s100 40 120 120z' fill='%23b6c6e0'/%3E%3C/svg%3E" alt="עו״ד סהר אלון">
+        <span class="tag t1">🏠 שיראל · הבית</span>
+        <span class="tag t2">💼 דורון · הפנסיה</span>
+        <span class="tag t3">📜 עו״ד סהר · הצוואה</span>
       </div>
     </div>
   </div>
 </header>
 
-<!-- TOPICS -->
-<section class="topics" id="topics">
-  <div class="wrap">
-    <h2>על מה נדבר בוובינר</h2>
-    <p class="lead">ארבעה נושאים, בשפה פשוטה ובלי ז׳רגון. בסוף כל חלק תדעו מה לבדוק בבית כבר למחרת.</p>
-    <div class="grid4">
-      <div class="card"><div class="num">1</div><h3>משולש הביטחון</h3><p>הכנסה קבועה, נכסים והגנה משפטית: איך יודעים איזו צלע אצלכם חלשה, לפני שהיא מתגלה ברגע הלא נכון.</p></div>
-      <div class="card"><div class="num">2</div><h3>תכנון פרישה</h3><p>מה באמת כתוב בדוח השנתי, איך מזהים כסף שנשכח בקופות ישנות, ולמה סדר הפעולות במשיכה חשוב. עם דורון שמואלי.</p></div>
-      <div class="card"><div class="num">3</div><h3>עצמאות כלכלית</h3><p>שני המספרים שכל אחד צריך להכיר, והוצאות שמשתנות אחרי הפרישה: בריאות, עזרה לילדים ולנכדים.</p></div>
-      <div class="card"><div class="num">4</div><h3>מיסוי וירושה</h3><p>מוטבים בקופות, דירה בירושה, מתנה בחיים, צוואה וייפוי כוח מתמשך. מה כדאי להסדיר מראש כדי שהמשפחה לא תסתבך. עם עו״ד סהר אלון.</p></div>
+<!-- TWO VIEWS -->
+<section>
+  <div class="wrap center">
+    <h2>שתי נקודות מבט, <span>אותן שאלות</span></h2>
+    <p class="lead">הוובינר נבנה לשני הצדדים של אותה משפחה. לכן מומלץ לצפות בו יחד.</p>
+    <div class="views" style="text-align:right">
+      <div class="view">
+        <h3>לפני פרישה, או כבר בפרישה</h3>
+        <p class="who">בני 60 ומעלה שרוצים לחיות בשקט, בלי להיות תלויים באף אחד</p>
+        <ul>
+          <li>האם הקצבה תספיק לי לכל השנים?</li>
+          <li>הבית שווה הרבה. אפשר להיעזר בו בלי למכור אותו?</li>
+          <li>מה אני חייב לבדוק ולחתום לפני שאני פורש?</li>
+        </ul>
+      </div>
+      <div class="view">
+        <h3>ילדים להורים מבוגרים</h3>
+        <p class="who">שרוצים לעזור להורים, ולא לגלות את הבעיות ביום הכי קשה</p>
+        <ul>
+          <li>איך עוזרים להורים כלכלית בלי לפגוע בעצמנו?</li>
+          <li>מה יקרה אם אבא או אמא לא יוכלו להחליט בעצמם?</li>
+          <li>איך פותחים את השיחה על צוואה בלי שזה יתפרש לא נכון?</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- WHO -->
-<section>
+<!-- AGENDA -->
+<section class="agenda" id="agenda">
   <div class="wrap">
-    <h2>למי הוובינר מתאים</h2>
-    <div class="who-grid">
-      <div class="who"><div class="ic">⏳</div><p><b>מתקרבים לפרישה</b> ורוצים לדעת שהכסף יספיק לכל השנים, בלי להיות תלויים בילדים.</p></div>
-      <div class="who"><div class="ic">🏡</div><p><b>כבר פרשתם</b> ורוצים לבדוק שהחסכונות, הדירה והמסמכים מסודרים כמו שצריך.</p></div>
-      <div class="who"><div class="ic">👨‍👩‍👧</div><p><b>מלווים הורים מבוגרים</b> ורוצים להבין מה צריך לבדוק ולהסדיר איתם בזמן.</p></div>
-      <div class="who"><div class="ic">📝</div><p><b>אין לכם צוואה או ייפוי כוח מתמשך</b>, או שהם לא עודכנו כבר שנים.</p></div>
+    <h2>מה בתוכנית: <span>60 דקות</span></h2>
+    <p class="lead">שלוש הרצאות קצרות ומעשיות. בכל אחת הסבר, מקרה אמיתי מהשטח ומה עושים מחר בבוקר.</p>
+    <div class="timeline">
+      <div class="slot alt"><div class="t">20:00</div><div class="c"><h3>פתיחה: שלוש הבעיות הגדולות</h3><div class="by">שיראל פרגר · 10 דק׳</div><p>עשירים בנכס וחסרים בתזרים, כסף שנשאר על השולחן בפרישה, וואקום משפטי. איפה המשפחה שלכם נמצאת?</p></div></div>
+      <div class="slot"><div class="t">20:10</div><div class="c"><h3>משכנתה הפוכה ופתרונות מימון לגיל השלישי</h3><div class="by">שיראל פרגר · 12 דק׳</div><p>איך זה עובד, מתי זה מתאים ומתי לא, אילו חלופות חובה לבדוק, ו-5 שאלות לשאול לפני שחותמים.</p></div></div>
+      <div class="slot"><div class="t">20:22</div><div class="c"><h3>פרישה נכונה: מיצוי זכויות והטבות מס</h3><div class="by">דורון שמואלי · 12 דק׳</div><p>פרישה מלאה או מדורגת, איתור כספים שנשכחו, בחירת מסלול קצבה, קיבוע זכויות ותיקון 190.</p></div></div>
+      <div class="slot"><div class="t">20:34</div><div class="c"><h3>צוואה, ירושה וייפוי כוח מתמשך</h3><div class="by">עו״ד סהר אלון · 12 דק׳</div><p>מה קורה בלי צוואה, איך כותבים צוואה שעומדת במבחן, ולמה ייפוי כוח מתמשך מגן על כל המשפחה.</p></div></div>
+      <div class="slot alt"><div class="t">20:46</div><div class="c"><h3>סיכום: 3 צעדים לשבוע הקרוב</h3><div class="by">שיראל פרגר · 4 דק׳</div><p>צעד אחד מכל מרצה. יוצאים עם רשימה ברורה.</p></div></div>
+      <div class="slot alt"><div class="t">20:50</div><div class="c"><h3>שאלות ותשובות</h3><div class="by">כל המרצים · 10 דק׳</div><p>אפשר לשלוח שאלות כבר עכשיו, בתשובה למייל אישור ההרשמה.</p></div></div>
     </div>
   </div>
 </section>
 
 <!-- SPEAKERS -->
-<section class="about" id="speakers">
-  <div class="wrap">
-    <h2>מי מדבר בוובינר</h2>
-    <p class="lead">שלושה אנשי מקצוע, שלוש זוויות על אותה שאלה: איך מגיעים לגיל השלישי עם שקט בראש ובכיס.</p>
+<section id="speakers">
+  <div class="wrap center">
+    <h2>המרצים</h2>
+    <p class="lead">כל אחד מומחה בצלע אחת של המשולש. יחד הם נותנים תמונה מלאה.</p>
     <div class="spk-grid">
       <div class="spk">
-        <img class="photo" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e8eef7'/%3E%3Ccircle cx='200' cy='160' r='70' fill='%23b6c6e0'/%3E%3Cpath d='M80 360c20-80 70-120 120-120s100 40 120 120z' fill='%23b6c6e0'/%3E%3C/svg%3E" alt="שיראל פרגר">
-        <div class="role">מנחה · עצמאות כלכלית ומשולש הביטחון</div>
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e8eef7'/%3E%3Ccircle cx='200' cy='160' r='70' fill='%23b6c6e0'/%3E%3Cpath d='M80 360c20-80 70-120 120-120s100 40 120 120z' fill='%23b6c6e0'/%3E%3C/svg%3E" alt="שיראל פרגר">
         <h3>שיראל פרגר</h3>
-        <p>מייסד MAKE SENSE, משרד בוטיק לייעוץ פיננסי וליווי כלכלי. כלכלן ובוגר MBA, חבר בהתאחדות יועצי המשכנתאות בישראל ומשקיע נדל״ן פעיל.</p>
+        <div class="role">כלכלן, יועץ משכנתאות ופתרונות מימון</div>
+        <div class="talk">🏠 משכנתה הפוכה ופתרונות מימון</div>
+        <p>מייסד MAKE SENSE, משרד בוטיק לייעוץ פיננסי וליווי כלכלי. בוגר MBA וחבר בהתאחדות יועצי המשכנתאות בישראל.</p>
       </div>
       <div class="spk">
-        <img class="photo" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e8eef7'/%3E%3Ccircle cx='200' cy='160' r='70' fill='%23b6c6e0'/%3E%3Cpath d='M80 360c20-80 70-120 120-120s100 40 120 120z' fill='%23b6c6e0'/%3E%3C/svg%3E" alt="דורון שמואלי">
-        <div class="role">תכנון פרישה וחיסכון פנסיוני</div>
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e8eef7'/%3E%3Ccircle cx='200' cy='160' r='70' fill='%23b6c6e0'/%3E%3Cpath d='M80 360c20-80 70-120 120-120s100 40 120 120z' fill='%23b6c6e0'/%3E%3C/svg%3E" alt="דורון שמואלי">
         <h3>דורון שמואלי</h3>
-        <p>סוכן ביטוח פנסיוני ומתכנן פרישה מורשה מטעם משרד האוצר מאז 2004, פועל באזור קריית טבעון וחיפה. מלווה לקראת פרישה: מיצוי זכויות, תכנון מס על הקצבה ועל כספי הפיצויים, ואיתור ואיחוד של קרנות וקופות.</p>
+        <div class="role">סוכן ביטוח פנסיוני ומתכנן פרישה</div>
+        <div class="talk">💼 פרישה נכונה והטבות מס</div>
+        <p>סוכן ביטוח פנסיוני ומתכנן פרישה מורשה מטעם משרד האוצר מאז 2004, באזור קריית טבעון וחיפה. מלווה לקראת פרישה: מיצוי זכויות, תכנון מס ואיחוד קרנות וקופות.</p>
       </div>
       <div class="spk">
-        <img class="photo" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e8eef7'/%3E%3Ccircle cx='200' cy='160' r='70' fill='%23b6c6e0'/%3E%3Cpath d='M80 360c20-80 70-120 120-120s100 40 120 120z' fill='%23b6c6e0'/%3E%3C/svg%3E" alt="עו״ד סהר אלון">
-        <div class="role">צוואות, ירושה וייפוי כוח מתמשך</div>
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e8eef7'/%3E%3Ccircle cx='200' cy='160' r='70' fill='%23b6c6e0'/%3E%3Cpath d='M80 360c20-80 70-120 120-120s100 40 120 120z' fill='%23b6c6e0'/%3E%3C/svg%3E" alt="עו״ד סהר אלון">
         <h3>עו״ד סהר אלון</h3>
-        <p>עורך דין המתמחה בדיני מקרקעין, צוואות וירושות וייפוי כוח מתמשך. אחרי שבע שנים במשרד עורכי דין, עוסק כיום כעצמאי ומלווה לקוחות באזור הקריות, נהריה, עכו, כרמיאל, מעלות וחדרה.</p>
+        <div class="role">עורך דין לצוואות, ירושות וייפוי כוח מתמשך</div>
+        <div class="talk">📜 צוואה, ירושה וייפוי כוח מתמשך</div>
+        <p>מתמחה בדיני מקרקעין, צוואות וירושות וייפוי כוח מתמשך. אחרי שבע שנים במשרד עורכי דין, עוסק כעצמאי ומלווה לקוחות באזור הקריות, נהריה, עכו, כרמיאל, מעלות וחדרה.</p>
       </div>
     </div>
-    <div class="quote">״שיראל עשה לי סדר מוחלט בחשבון, ניתח את הכל מהיסוד, ובנה לנו תהליך של שיקום כלכלי אמיתי.״
-      <small>יעל גולן, לקוחה של שיראל · החוויה האישית של הלקוחה, ואינה מעידה על תוצאה במקרים אחרים</small></div>
+  </div>
+</section>
+
+<!-- TAKEAWAYS -->
+<section style="padding-top:0">
+  <div class="wrap center">
+    <h2>עם מה יוצאים <span>מהוובינר</span></h2>
+    <div class="take" style="text-align:right">
+      <div class="tk"><div class="n">1</div><h3>להבין מה הבית יכול לעשות בשבילכם</h3><p>מתי משכנתה הפוכה מתאימה, מה המחיר האמיתי שלה ואילו חלופות כדאי להשוות.</p></div>
+      <div class="tk"><div class="n">2</div><h3>רשימת בדיקה לפני פרישה</h3><p>מה לבדוק בקופות, בקצבה ובמס, כדי לא להשאיר כסף על השולחן.</p></div>
+      <div class="tk"><div class="n">3</div><h3>שקט משפטי למשפחה</h3><p>מה צריך להסדיר בצוואה ובייפוי כוח מתמשך, ואיך מדברים על זה בבית.</p></div>
+    </div>
   </div>
 </section>
 
@@ -223,14 +262,14 @@
 <section class="register" id="register">
   <div class="wrap reg-grid">
     <div>
-      <h2>שריון מקום בוובינר</h2>
-      <p class="lead">ההשתתפות ללא עלות, ומספר המקומות מוגבל ל-50 כדי שיהיה זמן אמיתי לשאלות.</p>
-      <div class="reg-facts">
-        <div>📅 יום ראשון, 13.12.2026</div>
-        <div>🕗 20:00 עד 21:30</div>
-        <div>💻 בחדר וידאו מאובטח. הקישור יישלח אליכם במייל</div>
-        <div>✉️ בימים שלפני הוובינר תקבלו מיילים קצרים להכנה</div>
-      </div>
+      <h2>שריון מקום</h2>
+      <p class="lead">ההשתתפות ללא עלות. מספר המקומות מוגבל ל-50, כדי שיהיה זמן אמיתי לשאלות.</p>
+      <ul class="reg-list">
+        <li>📅 יום ראשון, 13.12.2026</li>
+        <li>🕗 20:00 עד 21:00</li>
+        <li>💻 הקישור לחדר יישלח אליכם במייל</li>
+        <li>👨‍👩‍👧 אפשר ומומלץ לצפות יחד עם בני המשפחה</li>
+      </ul>
     </div>
     <div class="form-card">
       <h3>הפרטים שלכם</h3>
@@ -245,17 +284,19 @@
         <label class="consent"><input type="checkbox" data-mf-consent> <span>אני מאשר/ת לקבל ממייקסנס עדכונים ותוכן מקצועי במייל. אפשר להסיר בכל עת.</span></label>
         <button type="submit" class="btn btn-primary">שריינו לי מקום</button>
       </form>
-      <p class="seats">מוגבל ל-50 משתתפים</p>
+      <p class="small">מוגבל ל-50 משתתפים</p>
     </div>
   </div>
 </section>
 
 <!-- SHARE -->
-<section class="share">
+<section>
   <div class="wrap">
-    <h2>מכירים מישהו שזה חשוב לו?</h2>
-    <p class="lead">הורה, אח או חבר שמתקרב לפרישה. שלחו לו את הדף, ההשתתפות ללא עלות.</p>
-    <a id="share-wa" class="btn btn-wa" href="https://wa.me/?text=" target="_blank" rel="noopener">📲 שיתוף בוואטסאפ</a>
+    <div class="share-box">
+      <h2>הוובינר הזה נכון לכל המשפחה</h2>
+      <p class="lead">שלחו את הדף להורים, לאחים או לחבר שמתקרב לפרישה. ההשתתפות ללא עלות.</p>
+      <a id="share-wa" class="btn btn-wa" href="https://wa.me/?text=" target="_blank" rel="noopener">📲 שיתוף בוואטסאפ</a>
+    </div>
   </div>
 </section>
 
@@ -264,12 +305,12 @@
   <div class="wrap">
     <h2>שאלות נפוצות</h2>
     <details><summary>כמה זה עולה?</summary><p>ההשתתפות ללא עלות. אין צורך בכרטיס אשראי.</p></details>
-    <details><summary>אני לא מסתדר/ת עם מחשבים. זה מסובך?</summary><p>לא. מקבלים קישור במייל, לוחצים עליו וזהו. אפשר להתחבר גם מהטלפון. אם תיתקעו, אפשר לכתוב לי בוואטסאפ.</p></details>
-    <details><summary>האם צריך להכין משהו?</summary><p>לא חובה. אם יש לכם בהישג יד את הדוח השנתי של הפנסיה, הוא יעזור לכם לעקוב.</p></details>
-    <details><summary>האם יציעו לי למכור משהו?</summary><p>הוובינר נועד ללמד ולעשות סדר. מי שירצה לבדוק את המצב האישי שלו לעומק יוכל לקבוע שיחת היכרות, ורק אם ירצה.</p></details>
-    <details><summary>אפשר להירשם עם בן/בת הזוג?</summary><p>כן, ואפילו מומלץ. הרשמה אחת מספיקה אם צופים יחד מאותו מסך.</p></details>
+    <details><summary>אני לא מסתדר/ת עם מחשבים. זה מסובך?</summary><p>לא. מקבלים קישור במייל, לוחצים עליו וזהו. אפשר להתחבר גם מהטלפון. אם תיתקעו, אפשר לכתוב לנו בוואטסאפ.</p></details>
+    <details><summary>אפשר לצפות יחד עם ההורים או עם הילדים?</summary><p>כן, וזה מה שאנחנו ממליצים. מספיקה הרשמה אחת אם צופים יחד מאותו מסך.</p></details>
+    <details><summary>אפשר לשאול על המקרה האישי שלי?</summary><p>בזמן השאלות נענה על שאלות כלליות. למקרה אישי אפשר לקבוע אחרי הוובינר שיחת היכרות עם המרצה הרלוונטי.</p></details>
+    <details><summary>האם ינסו למכור לי משהו?</summary><p>הוובינר נועד ללמד ולעשות סדר. מי שירצה לבדוק את המצב האישי שלו יוכל לקבוע שיחה, ורק אם ירצה.</p></details>
     <div style="margin-top:28px;text-align:center">
-      <a class="btn btn-ghost" data-mf-action="whatsapp" data-mf-phone="0524415395" href="#">יש לי שאלה, לוואטסאפ</a>
+      <a class="btn btn-line" data-mf-action="whatsapp" data-mf-phone="0524415395" href="#">יש לי שאלה, לוואטסאפ</a>
     </div>
   </div>
 </section>
@@ -284,7 +325,7 @@
 <script>
   (function(){
     var url = window.location.href.split('#')[0];
-    var msg = 'נרשמתי לוובינר ללא עלות "משולש ביטחון לגיל השלישי". יום א\' 13.12 ב-20:00, מוגבל ל-50 משתתפים: ' + url;
+    var msg = 'מצאתי וובינר ללא עלות שמתאים למשפחה: "משולש ביטחון לגיל השלישי". הבית, הפנסיה והצוואה, יום א\' 13.12 ב-20:00: ' + url;
     var a = document.getElementById('share-wa');
     if (a) a.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
   })();
