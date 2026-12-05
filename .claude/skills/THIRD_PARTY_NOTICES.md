@@ -12,3 +12,9 @@ Eval fixtures and optimization logs were removed; skill content is otherwise unc
 | frontend-design, canvas-design, theme-factory | https://github.com/anthropics/skills | see LICENSE.txt in each folder |
 | humanize | https://github.com/finestructure-ai/humanizer-multilingual | MIT © Fine Structure |
 | marketing-research | https://github.com/ishwarjha/claude-marketing-research-skill | Apache-2.0 |
+
+## Sales & client-communication skills (added 2026-12)
+
+- `cold-email-coach/` — from https://github.com/MADEVAL/cold-email-coach (MIT, © Yevhen Leonidov). See `cold-email-coach/LICENSE`.
+- `persuasion/` — from https://github.com/atpaawej/persuasion (MIT). See `persuasion/LICENSE`.
+- `sales-followup/` — `skills/sales-followup/SKILL.md` from https://github.com/zubair-trabzada/ai-sales-team-claude (MIT). Frontmatter (name/description) added so it loads standalone. See `sales-followup/LICENSE`.
