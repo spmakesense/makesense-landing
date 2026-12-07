@@ -16,6 +16,19 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // pptxgenjs (client-side PPTX export) references Node built-ins with the "node:" scheme for its Node build.
+  // Its package.json maps them to false in the browser; strip the scheme so webpack can apply that mapping.
+  webpack(config, { isServer, webpack }) {
+    if (!isServer) {
+      config.plugins.push(
+        new webpack.NormalModuleReplacementPlugin(/^node:/, (res: { request: string }) => {
+          res.request = res.request.replace(/^node:/, "");
+        }),
+      );
+      config.resolve.fallback = { ...(config.resolve.fallback ?? {}), fs: false, https: false, os: false, path: false };
+    }
+    return config;
+  },
   async redirects() {
     return [{ source: "/", destination: "/calculator", permanent: false }];
   },

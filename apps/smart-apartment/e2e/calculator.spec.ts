@@ -160,3 +160,13 @@ test("notes and meeting summary are saved in the browser and printed in the repo
   await expect(notes).toContainText("לבדוק כיווני אוויר");
   await expect(notes).toContainText("להביא אישור עקרוני");
 });
+
+test("phone: chapter bar follows the page and the summary bar shows price and payment", async ({ page }, info) => {
+  await expect(page.getByRole("navigation", { name: "פרקי המחשבון" })).toBeVisible();
+  await page.locator("#mortgage").scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-chip="mortgage"]')).toHaveAttribute("aria-current", "location");
+  if (info.project.name === "desktop-1440") return;
+  const bar = page.getByRole("link", { name: /מחיר .*החזר חודשי/ });
+  await expect(bar).toBeVisible();
+  await expect(bar).toContainText("1,598,595");
+});

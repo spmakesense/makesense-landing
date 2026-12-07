@@ -62,7 +62,7 @@ export function Dashboard() {
       <ul className="grid gap-3 sm:grid-cols-3">
         {stats.map((s) => (
           <li key={s.label}>
-            <a href={s.href} className="block rounded-[12px] border border-line bg-surface p-5 shadow-soft hover:border-brand">
+            <a href={s.href} className="block rounded-[18px] border border-line bg-surface p-5 shadow-soft hover:border-brand">
               <span className="block text-[14px] font-semibold text-ink-2">{s.label}</span>
               <span className="text-[36px] font-black text-brand-deep">{s.value}</span>
             </a>
@@ -76,7 +76,7 @@ export function Dashboard() {
           ) : (
             <ul className="flex flex-col gap-2">
               {clients.map((c) => (
-                <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-[8px] border border-line p-3">
+                <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-line p-3">
                   <a href={`/advisor/clients/${c.id}`} className="font-bold text-brand hover:underline">{c.label || "לקוח ללא שם"}</a>
                   <span className="flex gap-3 text-[14px]">
                     <a href={`/advisor/clients/${c.id}/selection`} className="font-semibold text-brand hover:underline">יום הבחירה</a>
@@ -124,7 +124,7 @@ export function ProjectList() {
           {projects.map((p) => {
             const count = units.filter((u) => u.projectId === p.id).length;
             return (
-              <li key={p.id} className="rounded-[12px] border border-line bg-surface p-5 shadow-soft">
+              <li key={p.id} className="rounded-[18px] border border-line bg-surface p-5 shadow-soft">
                 <h2 className="text-[19px] font-extrabold text-brand-deep">
                   <a href={`/advisor/projects/${p.id}`} className="hover:underline">{p.name || "פרויקט ללא שם"}</a>
                 </h2>
@@ -269,7 +269,7 @@ export function DeveloperSite() {
             <Button variant="secondary" onClick={() => void frameBox.current?.requestFullscreen?.()} ariaLabel="מסך מלא">
               <Maximize2 aria-hidden className="size-5" />
             </Button>
-            <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-[8px] bg-brand px-4 font-semibold text-white hover:bg-brand-deep">
+            <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-brand px-4 font-semibold text-white hover:bg-brand-deep">
               <ExternalLink aria-hidden className="size-5" />
               פתיחה בלשונית חדשה
             </a>
@@ -280,7 +280,7 @@ export function DeveloperSite() {
         חלק מאתרי היזמים חוסמים הצגה בתוך אתר אחר. אם האתר לא מוצג כאן, פתחו אותו בלשונית חדשה. לא מועברים לאתר פרטי לקוח.
       </Note>
       {url ? (
-        <div ref={frameBox} className="mt-4 h-[70vh] overflow-hidden rounded-[12px] border border-line bg-surface shadow-soft">
+        <div ref={frameBox} className="mt-4 h-[70vh] overflow-hidden rounded-[18px] border border-line bg-surface shadow-soft">
           <iframe
             key={reloadKey}
             src={url}

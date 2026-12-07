@@ -22,8 +22,8 @@ export function MortgageSection() {
   const desired = maybe(f.desiredPayment);
   const within = derived.apartments.filter((a) => a.withinMaxPrice === true);
 
-  const num = (k: keyof FinanceForm, label: string, unit: string, hint?: string, fieldKey?: string) => (
-    <Field label={label} hint={hint} error={issueFor(issues, fieldKey ?? k)}>
+  const num = (k: keyof FinanceForm, label: string, unit: string, hint?: string, fieldKey?: string, wide = false) => (
+    <Field label={label} hint={hint} error={issueFor(issues, fieldKey ?? k)} className={wide ? "col-span-2 sm:col-span-1" : ""}>
       {({ id, describedBy }) => (
         <NumInput id={id} describedBy={describedBy} unit={unit} value={f[k]} onChange={(v) => set(k, v)} invalid={!!issueFor(issues, fieldKey ?? k)} />
       )}
@@ -45,17 +45,17 @@ export function MortgageSection() {
       title="כמה משכנתה תצטרכו?"
       intro="כמה הון עצמי נשאר אחרי הוצאות וכרית ביטחון, כמה משכנתה תידרש ומה יהיה ההחזר החודשי."
     >
-      <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-[0.85fr_1.15fr]">
         <Panel title="המסגרת הפיננסית שלכם">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {num("availableEquity", "הון עצמי זמין כעת", "₪", "כסף נזיל שזמין כבר היום")}
-            {num("acquisitionExpenses", "הוצאות רכישה", "₪", "עורך דין, שמאות, עמלות ועוד")}
-            {num("financialReserve", "כרית ביטחון", "₪", "סכום שלא נוגעים בו")}
-            {num("monthlyNetIncome", "הכנסה חודשית נטו של משק הבית", "₪")}
-            {num("existingObligations", "החזרי הלוואות קיימים", "₪", "בחודש", "existingMonthlyObligations")}
-            {num("desiredPayment", "החזר חודשי רצוי", "₪", undefined, "desiredMonthlyPayment")}
-            {num("maxPayment", "החזר חודשי מרבי", "₪", "הסכום הגבוה ביותר שתוכלו לשלם לאורך זמן", "maxMonthlyPayment")}
-            {num("ratePercent", "ריבית שנתית משוערת", "%", "הנחה להמחשה, לא הצעה של בנק", "annualRate")}
+          <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:gap-x-4">
+            {num("availableEquity", "הון עצמי זמין כעת", "₪", "כסף נזיל שזמין היום", undefined, true)}
+            {num("acquisitionExpenses", "הוצאות רכישה", "₪", "עו״ד, שמאות, עמלות")}
+            {num("financialReserve", "כרית ביטחון", "₪", "לא נוגעים בו")}
+            {num("monthlyNetIncome", "הכנסה חודשית נטו", "₪", "של כל משק הבית")}
+            {num("existingObligations", "הלוואות קיימות", "₪", "החזר בחודש", "existingMonthlyObligations")}
+            {num("desiredPayment", "החזר רצוי", "₪", "בחודש", "desiredMonthlyPayment")}
+            {num("maxPayment", "החזר מרבי", "₪", "בחודש, לאורך זמן", "maxMonthlyPayment")}
+            {num("ratePercent", "ריבית שנתית", "%", "להמחשה, לא הצעת בנק", "annualRate")}
             <Field label="תקופת המשכנתה" error={issueFor(issues, "years")}>
               {({ id }) => (
                 <Select
@@ -67,10 +67,10 @@ export function MortgageSection() {
               )}
             </Field>
           </div>
-          <details className="mt-5 rounded-[8px] border border-line">
+          <details className="mt-5 rounded-[14px] border border-line">
             <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 font-bold text-brand-deep">הנחות נוספות</summary>
-            <div className="grid gap-4 border-t border-line p-4 sm:grid-cols-2">
-              {num("financingRatioPercent", "שיעור מימון מרבי להמחשה", "%", "הנחה בלבד. השיעור בפועל נקבע לפי כללי בנק ישראל ותנאי הבנק.", "assumedMaxFinancingRatio")}
+            <div className="grid grid-cols-2 gap-3 border-t border-line p-4 md:gap-4">
+              {num("financingRatioPercent", "שיעור מימון להמחשה", "%", "הנחה בלבד. נקבע לפי כללי בנק ישראל והבנק.", "assumedMaxFinancingRatio", true)}
               {num("additionalEquity", "הון עצמי נוסף צפוי", "₪", "לא נספר בחישוב עד שיהיה זמין", "additionalExpectedEquity")}
               <Field label="מועד זמינות ההון הנוסף">
                 {({ id }) => (
@@ -79,7 +79,7 @@ export function MortgageSection() {
                     type="month"
                     value={f.additionalEquityDate}
                     onChange={(e) => set("additionalEquityDate", e.target.value)}
-                    className="h-11 w-full rounded-[8px] border border-line bg-surface px-3 text-[16px]"
+                    className="h-11 w-full rounded-[10px] border border-line bg-surface px-3 text-[16px]"
                   />
                 )}
               </Field>
@@ -87,11 +87,11 @@ export function MortgageSection() {
           </details>
         </Panel>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4 md:gap-6">
           <ApartmentPicker label="דירה לניתוח" />
           {!sel || !fp ? null : (
             <>
-              <div className="rounded-[12px] bg-brand p-5 text-white shadow-raised md:p-6">
+              <div className="rounded-[22px] bg-gradient-to-br from-brand to-brand-deep p-5 text-white shadow-raised md:p-6">
                 <h3 className="text-[18px] font-bold text-cyan-light">{sel.title}</h3>
                 <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-3">
                   {[
@@ -104,7 +104,7 @@ export function MortgageSection() {
                   ].map(([label, v, kind]) => (
                     <div key={label as string}>
                       <dt className="text-[14px] text-white/80">{label as string}</dt>
-                      <dd className="text-[24px] font-black leading-tight md:text-[28px]">
+                      <dd className="text-[22px] font-black leading-tight md:text-[28px]">
                         <V v={v as Dec | null} kind={kind as "ils" | "ratio"} />
                       </dd>
                     </div>
@@ -153,13 +153,13 @@ export function MortgageSection() {
         <div className="mt-8">
           <h3 className="mb-3 text-[20px] font-extrabold text-brand-deep">החזר חודשי לפי תקופה: {sel.title}</h3>
           {fp.termPayments.length === 0 ? (
-            <p className="rounded-[12px] border border-dashed border-line p-5 text-[15px] text-ink-2">אין מספיק נתונים לחישוב.</p>
+            <p className="rounded-[18px] border border-dashed border-line p-5 text-[15px] text-ink-2">אין מספיק נתונים לחישוב.</p>
           ) : (
             <ul aria-label="החזר חודשי לפי תקופה" className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-testid="term-payments">
               {fp.termPayments.map((t) => {
                 const current = String(t.years) === f.years;
                 return (
-                  <li key={t.years} className={`flex flex-col gap-1 rounded-[12px] border bg-surface p-3.5 shadow-soft md:p-4 ${current ? "border-brand ring-1 ring-brand" : "border-line"}`}>
+                  <li key={t.years} className={`flex flex-col gap-1 rounded-[18px] border bg-surface p-3.5 shadow-soft md:p-4 ${current ? "border-brand ring-1 ring-brand" : "border-line"}`}>
                     <p className="flex items-center justify-between gap-2 text-[14px] font-bold text-ink-2">
                       {t.years} שנה
                       {current && <span className="rounded-full bg-cyan-light px-2 py-0.5 text-[12px] text-brand-deep">נבחר</span>}
@@ -227,7 +227,7 @@ export function MortgageSection() {
         </div>
       )}
 
-      <section aria-labelledby="which-apartment-title" className="mt-10 rounded-[12px] border border-line bg-surface p-5 shadow-soft md:p-6">
+      <section aria-labelledby="which-apartment-title" className="mt-10 rounded-[18px] border border-line bg-surface p-5 shadow-soft md:p-6">
         <h3 id="which-apartment-title" className="text-[22px] font-black text-brand-deep md:text-[26px]">איזו דירה אפשר לקנות?</h3>
         <p className="mt-1 text-[15px] text-ink-2">כל סוג דירה מול המחיר המרבי המשוער וההחזר החודשי שהגדרתם.</p>
         <div className="mt-5 grid gap-6 lg:grid-cols-[0.75fr_1.25fr]">
@@ -254,7 +254,7 @@ export function MortgageSection() {
 
           <ul aria-label="סוגי הדירות מול היכולת" className="flex flex-col gap-3" data-testid="which-apartment">
             {derived.apartments.map((a) => (
-              <li key={a.apt.id} className="rounded-[12px] border border-line p-4">
+              <li key={a.apt.id} className="rounded-[18px] border border-line p-4">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
                   <h4 className="text-[17px] font-extrabold text-brand-deep">{a.title}</h4>
                   {a.withinMaxPrice === null ? (

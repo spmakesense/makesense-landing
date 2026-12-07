@@ -10,6 +10,7 @@ import { PriceSection } from "@/components/calculator/PriceSection";
 import { ProjectSection } from "@/components/calculator/ProjectSection";
 import { RentalSection } from "@/components/calculator/RentalSection";
 import { ReportSection } from "@/components/calculator/ReportSection";
+import { MobileSummaryBar } from "@/components/calculator/MobileSummaryBar";
 import { StoreHydrator } from "@/components/calculator/StoreHydrator";
 
 export const metadata: Metadata = {
@@ -27,20 +28,15 @@ export default function CalculatorPage() {
       <main>
         <Hero />
         <ProjectSection />
-        <div className="bg-surface">
-          <ApartmentsSection />
-        </div>
+        <ApartmentsSection />
         <PriceSection />
-        <div className="bg-surface">
-          <MortgageSection />
-        </div>
+        <MortgageSection />
         <RentalSection />
-        <div className="bg-surface">
-          <GuideSection />
-        </div>
+        <GuideSection />
         <ReportSection />
         <ConsultSection />
       </main>
+      <MobileSummaryBar />
       <SiteFooter />
     </>
   );

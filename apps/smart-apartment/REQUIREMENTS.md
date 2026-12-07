@@ -30,6 +30,7 @@ This file records what is implemented, the business rules, and what is still ope
 - Clients with financial panel, requirements, weights, suitability, ranking, favorites, comparison, notes.
 - Selection day: simulator, shortlist order, taken marking, documents, payment schedule, presentation control.
 - Presentation shows only allow-listed fields; internal notes never appear. Every advisor screen shows the demo banner.
+- End of meeting: export the presentation to PDF or PPTX in the browser, allow-listed fields only.
 
 ## Business rules
 - Per-sqm prices are excluding VAT. Final prices include VAT. VAT and discounts are never applied twice.

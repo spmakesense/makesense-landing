@@ -6,6 +6,9 @@
 > language only, never its content.
 
 ## Direction
+Since 0.5.0 the look follows the reference site (mishtaken-hacham.co.il): light and airy, white rounded cards,
+small colored eyebrow chips and numbered step chips. The editorial chapter structure below is kept.
+
 An editorial long-form guide, not a dashboard of icon cards. Each chapter opens with:
 - a large turquoise chapter number ("01")
 - a heavy (900) Hebrew title under a thick brand-blue rule
@@ -28,6 +31,7 @@ The hero and the consultation CTA are deep blue. A geometric blue and turquoise 
 | ink | #17334D | body text |
 | ink-2 | #526273 | secondary text |
 | line | #DCE3EA | borders |
+| sun / sun-bg / sun-ink | #F5B82E / #FFF4D6 / #8A5300 | eyebrow chips and counters (text always sun-ink on sun-bg) |
 | positive / warning / negative | #247453 / #946200 / #B42318 | status. Always paired with text and an icon, never color alone |
 
 No gold and no purple.
@@ -43,7 +47,8 @@ Heebo is self-hosted through `@fontsource/heebo` (OFL), weights 400–900. It ne
 ## Spacing, shape, elevation
 - Spacing scale: 4/8/12/16/24/32/48/64.
 - Max width 1200px, with 16px gutters on mobile.
-- Radius: 12px for cards and panels, 8px for inputs and buttons.
+- Radius: 20px for cards and panels (18px for inner cards), 10–12px for inputs and buttons.
+- Page background #F4F7FB with a faint grid (`.bg-grid`) in the hero; floating pill header on the calculator.
 - Touch targets are at least 44px.
 - Shadows: `soft` (0 1px 2px) and `raised` (0 4px 16px), both tinted ink.
 - Motion: 150–200ms, disabled under `prefers-reduced-motion`.
@@ -72,7 +77,7 @@ Heebo is self-hosted through `@fontsource/heebo` (OFL), weights 400–900. It ne
 - Decorative duplicates (the report preview) are `aria-hidden` and `inert`.
 
 ## Advisor workspace
-- Shell: white header, demo banner (warning tone), right sidebar on lg+, "תפריט" drawer below lg. Max width 1600.
+- Shell: white header, demo banner (warning tone), right sidebar on lg+, fixed bottom navigation (4 items) below lg. Max width 1600.
 - Lists become cards below xl (inventory) or md (payment schedule); tables only where they fit.
 - The ranked list shows the top 8 with "הצגת כל N הדירות".
 - Presentation: full-width, deep-blue header with the geometric band, large numbers, sticky bottom navigation;
@@ -84,5 +89,5 @@ Heebo is self-hosted through `@fontsource/heebo` (OFL), weights 400–900. It ne
 - No stock or invented family photos. Approved photos are still an open question.
 
 ## Print (A4)
-`@page { size: A4; margin: 14mm 12mm }`. Utility classes: `.no-print`, `.print-break`, `.avoid-break`.
+`@page { size: A4; margin: 14mm 12mm }` (report); the presentation PDF deck uses A4 landscape, 10mm. Utility classes: `.no-print`, `.print-break`, `.avoid-break`.
 The report is printed from `/calculator/report` through the browser, which keeps text selectable and RTL correct.

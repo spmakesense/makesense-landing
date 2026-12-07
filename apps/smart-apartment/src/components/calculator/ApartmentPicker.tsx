@@ -16,7 +16,7 @@ export function ApartmentPicker({ label }: { label: string }) {
           return (
             <label
               key={a.apt.id}
-              className={`inline-flex min-h-11 cursor-pointer items-center rounded-[8px] border px-4 text-[15px] font-semibold transition-colors duration-150 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-turquoise ${
+              className={`inline-flex min-h-11 cursor-pointer items-center rounded-[10px] border px-4 text-[15px] font-semibold transition-colors duration-150 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-turquoise ${
                 active ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink hover:border-brand"
               }`}
             >

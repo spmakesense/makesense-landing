@@ -49,7 +49,7 @@ export function Field({
 }
 
 const controlBase =
-  "h-11 w-full rounded-[8px] border bg-surface px-3 text-[16px] text-ink transition-colors duration-150 " +
+  "h-11 w-full rounded-[10px] border bg-surface px-3 text-[16px] text-ink transition-colors duration-150 " +
   "placeholder:text-ink-2/60 hover:border-ink-2/50 focus:border-brand focus:outline-none focus-visible:outline-3 focus-visible:outline-turquoise " +
   "disabled:cursor-not-allowed disabled:bg-page disabled:text-ink-2";
 
@@ -258,12 +258,12 @@ export function Button({
   disabled?: boolean;
 }) {
   const styles = {
-    primary: "bg-brand text-white hover:bg-brand-deep active:bg-brand-deep",
-    secondary: "border border-brand bg-surface text-brand hover:bg-cyan-light",
+    primary: "bg-brand text-white shadow-[0_6px_16px_rgba(0,74,173,0.22)] hover:bg-brand-deep active:bg-brand-deep",
+    secondary: "border border-brand/40 bg-surface text-brand hover:border-brand hover:bg-cyan-light",
     ghost: "text-brand hover:bg-cyan-light",
     onDark: "bg-white text-brand-deep hover:bg-cyan-light",
   }[variant];
-  const cls = `inline-flex min-h-11 items-center justify-center gap-2 rounded-[8px] px-5 text-[16px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`;
+  const cls = `inline-flex min-h-11 items-center justify-center gap-2 rounded-[12px] px-5 text-[16px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`;
   if (href)
     return (
       <a href={href} className={cls} aria-label={ariaLabel}>
@@ -328,7 +328,7 @@ export function Note({
 }) {
   const s = noteStyles[tone];
   return (
-    <div className={`flex gap-3 rounded-[8px] border p-3.5 text-[15px] leading-relaxed ${s.cls} ${className}`}>
+    <div className={`flex gap-3 rounded-[10px] border p-3.5 text-[15px] leading-relaxed ${s.cls} ${className}`}>
       <s.Icon aria-hidden className={`mt-0.5 size-5 shrink-0 ${s.icon}`} />
       <div className="min-w-0">
         {title && <p className="font-semibold">{title}</p>}
@@ -370,19 +370,17 @@ export function Chapter({
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 py-14 md:py-20">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-32 py-10 md:py-16 lg:scroll-mt-24">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-        <header className="mb-8 md:mb-10">
-          <div className="flex items-center gap-3">
-            <span aria-hidden className="text-[44px] font-black leading-none tracking-tight text-turquoise-ink md:text-[56px]">
-              {number}
-            </span>
-            <span aria-hidden className="h-1 w-12 rounded-full bg-turquoise md:w-16" />
-          </div>
-          <h2 id={`${id}-title`} className="mt-3 text-[30px] font-black leading-[1.1] tracking-tight text-brand-deep md:text-[44px]">
+        <header className="mb-6 text-center md:mb-10 md:text-start">
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-bold text-teal shadow-soft">
+            <span className="tabular rounded-full bg-sun-bg px-1.5 text-sun-ink">{number}</span>
+            פרק {Number(number)} מתוך 7
+          </p>
+          <h2 id={`${id}-title`} className="mt-3 text-[28px] font-black leading-[1.12] tracking-tight text-ink md:text-[42px]">
             {title}
           </h2>
-          {intro && <div className="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-ink-2 md:text-[18px]">{intro}</div>}
+          {intro && <div className="mx-auto mt-2 max-w-[60ch] text-[16px] leading-relaxed text-ink-2 md:mx-0 md:mt-3 md:text-[18px]">{intro}</div>}
         </header>
         {children}
       </div>
@@ -393,8 +391,8 @@ export function Chapter({
 export function Panel({ children, className = "", title, as = "div" }: { children: ReactNode; className?: string; title?: ReactNode; as?: "div" | "section" }) {
   const Tag = as;
   return (
-    <Tag className={`rounded-[12px] border border-line bg-surface p-5 shadow-soft md:p-6 ${className}`}>
-      {title && <h3 className="mb-4 text-[20px] font-extrabold text-brand-deep">{title}</h3>}
+    <Tag className={`rounded-[20px] border border-line/80 bg-surface p-4 shadow-soft sm:p-5 md:p-6 ${className}`}>
+      {title && <h3 className="mb-4 text-[19px] font-extrabold text-ink md:text-[20px]">{title}</h3>}
       {children}
     </Tag>
   );
@@ -406,7 +404,7 @@ export function TableScroll({ label, children }: { label: string; children: Reac
       role="region"
       aria-label={label}
       tabIndex={0}
-      className="relative overflow-x-auto rounded-[12px] border border-line bg-surface shadow-soft focus-visible:outline-3"
+      className="relative overflow-x-auto rounded-[18px] border border-line bg-surface shadow-soft focus-visible:outline-3"
     >
       {children}
     </div>
@@ -433,10 +431,10 @@ export function Collapsible({
   testId?: string;
 }) {
   return (
-    <details open={defaultOpen} data-testid={testId} className={`group rounded-[12px] border border-line bg-surface shadow-soft ${className}`}>
+    <details open={defaultOpen} data-testid={testId} className={`group rounded-[20px] border border-line/80 bg-surface shadow-soft ${className}`}>
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 md:px-5 [&::-webkit-details-marker]:hidden">
         <ChevronDown aria-hidden className="size-5 shrink-0 text-brand transition-transform duration-150 group-open:rotate-180" />
-        <span className="text-[17px] font-extrabold leading-tight text-brand-deep md:text-[19px]">{title}</span>
+        <span className="text-[17px] font-extrabold leading-tight text-ink md:text-[19px]">{title}</span>
         {meta && <span className="ms-auto text-[13px] font-medium text-ink-2 group-open:hidden">{meta}</span>}
       </summary>
       <div className="border-t border-line p-4 md:p-5">{children}</div>
@@ -471,7 +469,7 @@ export function RecordCard({
 }) {
   const Heading = level === 4 ? "h4" : "h3";
   return (
-    <li className={`rounded-[12px] border bg-surface p-4 shadow-soft ${highlight ? "border-brand" : "border-line"}`}>
+    <li className={`rounded-[18px] border bg-surface p-4 shadow-soft ${highlight ? "border-brand" : "border-line"}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <Heading className="text-[17px] font-extrabold text-brand-deep">{title}</Heading>
         {headline !== undefined && (
@@ -536,7 +534,7 @@ export function TextArea({
       aria-describedby={describedBy}
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full resize-y rounded-[8px] border border-line bg-surface px-3 py-2.5 text-[16px] leading-relaxed text-ink placeholder:text-ink-2/60 hover:border-ink-2/50 focus:border-brand focus:outline-none focus-visible:outline-3 focus-visible:outline-turquoise"
+      className="w-full resize-y rounded-[10px] border border-line bg-surface px-3 py-2.5 text-[16px] leading-relaxed text-ink placeholder:text-ink-2/60 hover:border-ink-2/50 focus:border-brand focus:outline-none focus-visible:outline-3 focus-visible:outline-turquoise"
     />
   );
 }

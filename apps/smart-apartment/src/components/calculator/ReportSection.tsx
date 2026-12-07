@@ -12,7 +12,7 @@ function NotesPanel() {
   const notes = useCalculator((s) => s.notes);
   const setNotes = useCalculator((s) => s.setNotes);
   return (
-    <section aria-labelledby="notes-title" className="rounded-[12px] border border-line bg-surface p-5 shadow-soft md:p-6">
+    <section aria-labelledby="notes-title" className="rounded-[18px] border border-line bg-surface p-5 shadow-soft md:p-6">
       <h3 id="notes-title" className="text-[22px] font-black text-brand-deep md:text-[26px]">הערות וסיכום פגישה</h3>
       <p className="mt-1 text-[15px] text-ink-2">
         מה חשוב לזכור, מה סוכם ומה הצעדים הבאים. הטקסט נשמר רק בדפדפן במכשיר הזה ומופיע בדוח. הוא לא נשלח לשום מקום.
@@ -64,7 +64,7 @@ export function ReportSection() {
           role="region"
           aria-label="תצוגה מקדימה חזותית של הדוח. לקריאת הדוח המלא השתמשו בכפתור צפייה בדוח."
           tabIndex={0}
-          className="relative h-[460px] overflow-y-auto overflow-x-hidden rounded-[12px] border border-line bg-page p-3 shadow-soft md:h-[560px] md:p-5"
+          className="relative h-[460px] overflow-y-auto overflow-x-hidden rounded-[18px] border border-line bg-page p-3 shadow-soft md:h-[560px] md:p-5"
         >
           {/* Visual duplicate of the full report, scaled to the width: hidden from assistive tech to avoid a second h1 and duplicate content. */}
           <FitToWidth width={760}>

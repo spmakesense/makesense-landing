@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 0.5.0 (2026-12-07)
+### Added
+- End-of-meeting export of the client presentation, built in the browser only (nothing is uploaded):
+  - PDF: a print-only deck (cover + one landscape A4 page per visible slide) saved through the print dialog.
+    "PDF" in the presentation nav prints; on the selection page it opens the presentation with `?print=1`.
+  - PPTX: an editable PowerPoint file (pptxgenjs 4.0.1, loaded on demand), RTL text and right-to-left tables.
+  - Both read only the allow-listed presentation model, so internal notes never reach a file.
+  - File name is ASCII (`MAKE-SENSE-meeting-summary-YYYY-MM-DD.pptx`); the client label is inside the file.
+- Selection page: "סיום פגישה: ייצוא המצגת ללקוח" panel.
+- Calculator: floating header with a chapter chip bar that follows the page; a mobile summary bar (price and
+  monthly payment of the selected apartment) linking to the mortgage chapter.
+- Advisor: bottom navigation on phones and tablets (replaces the drawer).
+### Changed
+- Visual refresh in the style of the reference site: light page with a faint grid, white rounded cards, sun-yellow
+  eyebrow chips ("פרק 2 מתוך 7"), numbered step chips in the hero, softer shadows, larger radii.
+- Phone forms use two columns with shorter labels; grant and project details are collapsed by default.
+- Presentation: swipe between slides, progress bar, slide counter chip.
+### Notes
+- `next.config.ts` strips the `node:` scheme on the client so pptxgenjs uses its browser build; `npm audit` reports
+  `image-size` through pptxgenjs, which is not part of the browser bundle.
+- Tests: 96 E2E (export and phone chapter-bar tests added).
+
 ## 0.4.1 (2026-12-03)
 ### Changed
 - "איך חושב המחיר?" is written in plain Hebrew steps (שלב 1–6) instead of min/max notation. The weighted area reads

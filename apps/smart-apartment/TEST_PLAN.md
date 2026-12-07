@@ -23,6 +23,7 @@ Projects: `mobile-390`, `tablet-768` and `desktop-1440`. Each runs `e2e/calculat
 - sensitivity analyses start collapsed and open on click
 - "איזו דירה אפשר לקנות?": 4 rooms within, 5 rooms above the estimated maximum price (synthetic example)
 - notes and meeting summary persist after reload and print in the report
+- phone: the chapter chip follows the scroll position; the summary bar shows price and monthly payment
 
 `e2e/advisor.spec.ts` (synthetic example, all three viewports):
 - every advisor page loads with the demo banner, has no page overflow and no serious/critical axe violations
@@ -31,6 +32,7 @@ Projects: `mobile-390`, `tablet-768` and `desktop-1440`. Each runs `e2e/calculat
 - client ranking shows suitability and toggles a favorite
 - selection day: marking the next choice as taken moves the next choice
 - presentation: no internal note on any slide, client summary and the verification message shown, axe clean
+- export: PPTX download with an ASCII name; under print media the PDF deck has 8 pages and no internal note
 
 Unit tests also cover suitability, ranking, schedule and selection (`src/engine/advisor.test.ts`) and the G4 parser,
 unit derivation, presentation allow-list and URL validation (`src/lib/advisor/advisor.test.ts`).

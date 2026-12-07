@@ -97,6 +97,22 @@ test("presentation: shows the client summary and never the internal notes", asyn
     if (await next.isDisabled()) break;
     await next.click();
   }
-  await expect(page.getByText("סיכום לדוגמה")).toBeVisible();
-  await expect(page.getByText("נדרשת בדיקת זכאות למימון מול היועץ והבנק.", { exact: false })).toBeVisible();
+  await expect(page.getByText("סיכום לדוגמה").filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("נדרשת בדיקת זכאות למימון מול היועץ והבנק.", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+});
+
+test("end-of-meeting export: PPTX downloads, the PDF print deck has a page per slide and no internal notes", async ({ page }) => {
+  await fresh(page, "/advisor/clients/ex-client/selection");
+  await expect(page.getByTestId("export-panel")).toBeVisible();
+  await page.goto("/presentation/ex-client");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "ייצוא המצגת ל-PowerPoint" }).click()]);
+  expect(dl.suggestedFilename()).toMatch(/^MAKE-SENSE-meeting-summary-\d{4}-\d{2}-\d{2}\.pptx$/);
+  await page.emulateMedia({ media: "print" });
+  const deck = page.locator(".print-deck");
+  await expect(deck).toBeVisible();
+  await expect(deck.locator(".print-slide")).toHaveCount(8); // cover + 7 slides
+  const text = await deck.innerText();
+  expect(text).not.toContain("הערה פנימית");
+  expect(text).toContain("סיכום לדוגמה");
 });

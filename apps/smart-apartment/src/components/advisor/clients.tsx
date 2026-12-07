@@ -69,7 +69,7 @@ export function ClientList() {
       ) : (
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {clients.map((c) => (
-            <li key={c.id} className="rounded-[12px] border border-line bg-surface p-5 shadow-soft">
+            <li key={c.id} className="rounded-[18px] border border-line bg-surface p-5 shadow-soft">
               <h2 className="text-[19px] font-extrabold text-brand-deep">
                 <a href={`/advisor/clients/${c.id}`} className="hover:underline">{c.label || "לקוח ללא שם"}</a>
               </h2>
@@ -182,7 +182,7 @@ export function ClientAnalysisPage() {
               </Field>
             ))}
           </div>
-          <dl className="mt-5 grid grid-cols-1 gap-3 rounded-[12px] bg-brand p-4 text-white sm:grid-cols-3">
+          <dl className="mt-5 grid grid-cols-1 gap-3 rounded-[18px] bg-brand p-4 text-white sm:grid-cols-3">
             {[
               ["מחיר דירה מרבי משוער", prof.maxAffordablePrice],
               ["הון עצמי זמין לרכישה", prof.availableEquityForPurchase],
@@ -245,7 +245,7 @@ export function ClientAnalysisPage() {
             const listed = c.shortlist.includes(r.unit.id);
             const taken = project?.takenUnitIds.includes(r.unit.id);
             return (
-              <li key={r.unit.id} className={`rounded-[12px] border bg-surface p-4 shadow-soft ${r.rank.passes ? "border-line" : "border-dashed border-line opacity-80"}`}>
+              <li key={r.unit.id} className={`rounded-[18px] border bg-surface p-4 shadow-soft ${r.rank.passes ? "border-line" : "border-dashed border-line opacity-80"}`}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-baseline gap-3">
                     {r.rank.passes && <span className="text-[22px] font-black text-turquoise-ink">{i + 1}</span>}
@@ -279,7 +279,7 @@ export function ClientAnalysisPage() {
                     type="button"
                     aria-pressed={fav}
                     onClick={() => patch({ favorites: toggleInList(c.favorites, r.unit.id) })}
-                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-[8px] border px-3 text-[14px] font-semibold ${fav ? "border-warning bg-warning-bg" : "border-line hover:bg-cyan-light"}`}
+                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-[10px] border px-3 text-[14px] font-semibold ${fav ? "border-warning bg-warning-bg" : "border-line hover:bg-cyan-light"}`}
                   >
                     <Star aria-hidden className={`size-4 ${fav ? "fill-warning text-warning" : ""}`} />
                     {fav ? "במועדפים" : "למועדפים"}
@@ -289,7 +289,7 @@ export function ClientAnalysisPage() {
                     type="button"
                     aria-pressed={listed}
                     onClick={() => patch({ shortlist: toggleInList(c.shortlist, r.unit.id) })}
-                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-[8px] border px-3 text-[14px] font-semibold ${listed ? "border-brand bg-cyan-light" : "border-line hover:bg-cyan-light"}`}
+                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-[10px] border px-3 text-[14px] font-semibold ${listed ? "border-brand bg-cyan-light" : "border-line hover:bg-cyan-light"}`}
                   >
                     <ListPlus aria-hidden className="size-4" />
                     {listed ? "ברשימה ליום הבחירה" : "לרשימה ליום הבחירה"}

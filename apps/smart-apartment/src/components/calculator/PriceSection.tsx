@@ -167,7 +167,7 @@ export function PriceSection() {
         <Panel title="איך חושב המחיר?">
           <div className="flex flex-col gap-3">
             {rows.map((r) => (
-              <details key={r.apt.id} className="group rounded-[8px] border border-line">
+              <details key={r.apt.id} className="group rounded-[10px] border border-line">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 text-[16px] font-bold text-brand-deep">
                   {r.title}
                   <span className="text-[14px] font-medium text-ink-2 group-open:hidden">הצגת החישוב</span>

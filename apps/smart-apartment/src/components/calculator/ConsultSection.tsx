@@ -72,7 +72,7 @@ export function ConsultSection() {
           </p>
           <div className="mt-8 flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/advisor-portrait.jpg" alt="" width={440} height={970} className="h-24 w-20 rounded-[8px] bg-white object-cover object-top" />
+            <img src="/brand/advisor-portrait.jpg" alt="" width={440} height={970} className="h-24 w-20 rounded-[10px] bg-white object-cover object-top" />
             <div>
               <p className="text-[20px] font-extrabold">{ADVISOR.name}</p>
               <p className="text-[15px] text-white/80">{ADVISOR.title} · {ADVISOR.brand}</p>
@@ -85,7 +85,7 @@ export function ConsultSection() {
             </Button>
             <a
               href={ADVISOR.phoneHref}
-              className="inline-flex min-h-11 items-center gap-2 rounded-[8px] border border-white/50 px-5 font-semibold transition-colors duration-150 hover:bg-white/10"
+              className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-white/50 px-5 font-semibold transition-colors duration-150 hover:bg-white/10"
             >
               <Phone aria-hidden className="size-5" />
               <span className="num" dir="ltr">{ADVISOR.phoneDisplay}</span>
@@ -93,7 +93,7 @@ export function ConsultSection() {
           </div>
         </div>
 
-        <div className="rounded-[12px] bg-surface p-5 text-ink shadow-raised md:p-7">
+        <div className="rounded-[18px] bg-surface p-5 text-ink shadow-raised md:p-7">
           {submitted ? (
             <div role="status" className="flex flex-col gap-4">
               <h3 className="text-[22px] font-black text-brand-deep">הטופס מולא כראוי</h3>

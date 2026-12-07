@@ -2,7 +2,7 @@ import { ADVISOR } from "@/lib/brand";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-surface">
+    <footer className="border-t border-line bg-surface pb-24 lg:pb-0">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-10 md:flex-row md:items-start md:justify-between md:px-8">
         <div className="max-w-[340px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}

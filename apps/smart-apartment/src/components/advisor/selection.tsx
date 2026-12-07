@@ -6,7 +6,9 @@ import { buildPaymentSchedule, maybe, SELECTION_RISK_LABELS, simulateSelection, 
 import { exampleSchedule, newId, toggleInList, useAdvisor } from "@/lib/advisor/store";
 import { DOCUMENTS, PRESENTATION_SLIDES, type AdvisorClient, type Milestone } from "@/lib/advisor/types";
 import { Button, Checkbox, Field, Note, NumInput, Panel, RecordCard, StatusTag, TableScroll, td, TextInput, th, V } from "../ui";
+import { buildPresentationModel } from "@/lib/advisor/presentation";
 import { ClientNotFound, clientTabs, SuitTag, useClient } from "./clients";
+import { ExportButtons } from "./ExportButtons";
 import { EmptyState, PageHeader, Tabs } from "./shell";
 
 const RISK_TONE: Record<SelectionRisk, "positive" | "warning" | "negative" | "neutral"> = {
@@ -25,6 +27,7 @@ export function SelectionDay() {
   const { client: c, project, analysis } = useClient();
   const update = useAdvisor((s) => s.updateClient);
   const toggleTaken = useAdvisor((s) => s.toggleTaken);
+  const allUnits = useAdvisor((s) => s.units);
   const [schedFor, setSchedFor] = useState<string | null>(null);
   const [slide, setSlide] = useState(0);
   const channel = useRef<BroadcastChannel | null>(null);
@@ -71,7 +74,7 @@ export function SelectionDay() {
               {({ id, describedBy }) => <NumInput id={id} describedBy={describedBy} integer value={c.position} onChange={(v) => patch({ position: v })} />}
             </Field>
             {sim && (
-              <div className="col-span-2 flex flex-col justify-center gap-1 rounded-[12px] bg-cyan-light/60 p-3" role="status" data-testid="selection-status">
+              <div className="col-span-2 flex flex-col justify-center gap-1 rounded-[18px] bg-cyan-light/60 p-3" role="status" data-testid="selection-status">
                 <span className="text-[13px] text-ink-2">הבחירה הבאה מהרשימה</span>
                 <span className="text-[19px] font-black text-brand-deep">{sim.nextChoice ? (analysis.byId.get(sim.nextChoice)?.title ?? "—") : "אין דירה פנויה ברשימה"}</span>
                 <span className="flex flex-wrap items-center gap-2 text-[13px]">
@@ -157,6 +160,13 @@ export function SelectionDay() {
                 ))}
               </div>
             </fieldset>
+            <div className="mt-5 rounded-[16px] bg-cyan-light/50 p-4" data-testid="export-panel">
+              <p className="text-[15px] font-extrabold text-ink">סיום פגישה: ייצוא המצגת ללקוח</p>
+              <p className="mb-3 mt-0.5 text-[13px] text-ink-2">
+                רק השקפים המסומנים, בלי ההערות הפנימיות. הקובץ נוצר בדפדפן ולא נשלח לשום מקום. PDF נשמר דרך חלון ההדפסה (&quot;שמירה כ-PDF&quot;).
+              </p>
+              <ExportButtons model={buildPresentationModel(c, project ?? null, allUnits)} pdf={`/presentation/${c.id}`} />
+            </div>
           </Panel>
         </div>
       </div>
@@ -172,7 +182,7 @@ export function SelectionDay() {
                   id={id}
                   value={target?.unit.id ?? ""}
                   onChange={(e) => setSchedFor(e.target.value || null)}
-                  className="h-11 w-full rounded-[8px] border border-line bg-surface px-3 text-[16px]"
+                  className="h-11 w-full rounded-[10px] border border-line bg-surface px-3 text-[16px]"
                 >
                   {c.shortlist.length === 0 && <option value="">אין דירות ברשימה</option>}
                   {c.shortlist.map((id2) => (

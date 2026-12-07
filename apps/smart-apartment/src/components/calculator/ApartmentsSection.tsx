@@ -52,7 +52,7 @@ export function ApartmentsSection() {
       title="סוגי הדירות בפרויקט"
       intro="מזינים את השטחים פעם אחת, והם חלים על כל סוגי הדירות. אפשר לשנות כל סוג בנפרד. יש מחיר רשמי מטופס ג׳4? הוא יחליף את המחיר המחושב."
     >
-      <section aria-labelledby="defaults-title" className="mb-6 rounded-[12px] border border-brand/25 bg-cyan-light/50 p-5 md:p-6">
+      <section aria-labelledby="defaults-title" className="mb-6 rounded-[18px] border border-brand/25 bg-cyan-light/50 p-5 md:p-6">
         <h3 id="defaults-title" className="text-[20px] font-extrabold text-brand-deep">שטחים לכל הפרויקט</h3>
         <p className="mt-1 text-[15px] text-ink-2">ממלאים פעם אחת. כל סוג דירה מקבל את הערכים האלה, אלא אם הזנתם לו ערך אחר.</p>
         <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
@@ -98,7 +98,7 @@ export function ApartmentsSection() {
           const open = openIds.has(a.id);
           const panelId = `apt-panel-${a.id}`;
           return (
-            <li key={a.id} className={`rounded-[12px] border bg-surface shadow-soft transition-colors duration-150 ${open ? "border-brand/40" : "border-line"}`}>
+            <li key={a.id} className={`rounded-[18px] border bg-surface shadow-soft transition-colors duration-150 ${open ? "border-brand/40" : "border-line"}`}>
               <div className="flex items-center gap-2 pe-2 ps-1">
                 <h3 className="flex-1">
                 <button
@@ -134,7 +134,7 @@ export function ApartmentsSection() {
                   type="button"
                   onClick={() => remove(a.id)}
                   disabled={apartments.length <= 1}
-                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-[8px] text-ink-2 transition-colors duration-150 hover:bg-negative-bg hover:text-negative disabled:opacity-30 disabled:hover:bg-transparent"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-[10px] text-ink-2 transition-colors duration-150 hover:bg-negative-bg hover:text-negative disabled:opacity-30 disabled:hover:bg-transparent"
                   aria-label={`הסרת ${title}`}
                 >
                   <Trash2 aria-hidden className="size-5" />
@@ -181,7 +181,7 @@ export function ApartmentsSection() {
             </li>
           );
         })}
-        <li className="flex min-h-16 items-center justify-center rounded-[12px] border-2 border-dashed border-line">
+        <li className="flex min-h-16 items-center justify-center rounded-[18px] border-2 border-dashed border-line">
           <Button variant="ghost" onClick={addAndOpen}>
             <Plus aria-hidden className="size-5" />
             הוספת סוג דירה

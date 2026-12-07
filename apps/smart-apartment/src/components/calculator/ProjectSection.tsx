@@ -2,7 +2,7 @@
 
 import { HOUSING_PROGRAMS, maybe, netToGross, percentToFraction, type HousingProgramId } from "@/engine";
 import { useCalculator } from "@/lib/calculator/store";
-import { Chapter, Checkbox, Field, Note, NumInput, Panel, Select, TextInput, V, Button } from "../ui";
+import { Chapter, Checkbox, Collapsible, Field, Note, NumInput, Panel, Select, TextInput, V, Button } from "../ui";
 import { issueFor, useDerived } from "./useDerived";
 
 export function ProjectSection() {
@@ -49,10 +49,10 @@ export function ProjectSection() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <Panel title="מחירים ושיטת התמחור">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="סוג התוכנית">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:gap-x-5">
+            <Field label="סוג התוכנית" className="col-span-2 sm:col-span-1">
               {({ id }) => (
                 <Select<HousingProgramId>
                   id={id}
@@ -62,7 +62,7 @@ export function ProjectSection() {
                 />
               )}
             </Field>
-            <Field label="שיטת התמחור" hint={usePt3 ? "נוסחת ייחוס שטרם אומתה מול מסמכי המכרז." : "מזינים את המחיר הרשמי של כל סוג דירה בפרק הבא."}>
+            <Field label="שיטת התמחור" className="col-span-2 sm:col-span-1" hint={usePt3 ? "נוסחת ייחוס שטרם אומתה מול מסמכי המכרז." : "מזינים את המחיר הרשמי של כל סוג דירה בפרק הבא."}>
               {({ id, describedBy }) => (
                 <Select
                   id={id}
@@ -96,7 +96,7 @@ export function ProjectSection() {
                   label="מחיר עדכני למ״ר ללא מע״מ"
                   hint={
                     <>
-                      כולל מע״מ: <V v={grossOf(p.updatedPriceNet)} /> · מחיר ייחוס, לא שמאות
+                      כולל מע״מ: <V v={grossOf(p.updatedPriceNet)} />
                     </>
                   }
                   error={issueFor(firstIssues, "updatedPricePerSqm")}
@@ -105,24 +105,24 @@ export function ProjectSection() {
                     <NumInput id={id} describedBy={describedBy} unit="₪" value={p.updatedPriceNet} onChange={(v) => set("updatedPriceNet", v)} invalid={!!issueFor(firstIssues, "updatedPricePerSqm")} />
                   )}
                 </Field>
-                <Field label="שיעור מע״מ" hint="ברירת מחדל זמנית: 18%. יש לוודא את השיעור החל על המכרז." error={issueFor(firstIssues, "vatRate")}>
+                <Field label="שיעור מע״מ" hint="יש לוודא את השיעור במכרז." error={issueFor(firstIssues, "vatRate")}>
                   {({ id, describedBy }) => (
                     <NumInput id={id} describedBy={describedBy} unit="%" value={p.vatPercent} onChange={(v) => set("vatPercent", v)} invalid={!!issueFor(firstIssues, "vatRate")} />
                   )}
                 </Field>
-                <Field label="אחוז הנחה" hint="אפשר להזין כל אחוז לפי תנאי המכרז. ערך ייחוס: 25%." error={issueFor(firstIssues, "discountRate")}>
+                <Field label="אחוז הנחה" hint="לפי תנאי המכרז." error={issueFor(firstIssues, "discountRate")}>
                   {({ id, describedBy }) => (
                     <NumInput id={id} describedBy={describedBy} unit="%" value={p.discountPercent} onChange={(v) => set("discountPercent", v)} invalid={!!issueFor(firstIssues, "discountRate")} />
                   )}
                 </Field>
-                <Field label="תקרת הנחה" hint="ברירת מחדל: 600,000 ₪, כולל מע״מ. אפשר לשנות לפי תנאי המכרז." error={issueFor(firstIssues, "discountCap")}>
+                <Field label="תקרת הנחה" className="col-span-2 sm:col-span-1" hint="כולל מע״מ, לפי תנאי המכרז." error={issueFor(firstIssues, "discountCap")}>
                   {({ id, describedBy }) => (
                     <NumInput id={id} describedBy={describedBy} unit="₪" value={p.discountCap} onChange={(v) => set("discountCap", v)} invalid={!!issueFor(firstIssues, "discountCap")} />
                   )}
                 </Field>
               </>
             )}
-            <Field label="מקור נתוני המחיר" hint="לדוגמה: אתר ההגרלה, טופס ג׳4, מחירון היזם" className={usePt3 ? "" : "sm:col-span-2"}>
+            <Field label="מקור נתוני המחיר" hint="לדוגמה: אתר ההגרלה, טופס ג׳4, מחירון היזם" className="col-span-2 sm:col-span-1">
               {({ id, describedBy }) => <TextInput id={id} describedBy={describedBy} value={p.priceSource} onChange={(v) => set("priceSource", v)} />}
             </Field>
           </div>
@@ -133,8 +133,8 @@ export function ProjectSection() {
           )}
         </Panel>
 
-        <div className="flex flex-col gap-6">
-          <Panel title="מענק">
+        <div className="flex flex-col gap-4 md:gap-6">
+          <Collapsible title="מענק" meta={maybe(p.grantAmount)?.gt(0) ? (p.grantVerified ? "מקוזז מהמשכנתה" : "לא אומת") : "אם יש"}>
             <div className="grid gap-4">
               <Field label="סכום המענק" hint="רק מענק שזכאותכם אליו אומתה מקוזז מהמשכנתה.">
                 {({ id, describedBy }) => <NumInput id={id} describedBy={describedBy} unit="₪" value={p.grantAmount} onChange={(v) => set("grantAmount", v)} />}
@@ -146,14 +146,10 @@ export function ProjectSection() {
                 <Note tone="info">המענק לא קוזז מהמשכנתה כי הזכאות אליו עדיין לא אומתה.</Note>
               )}
             </div>
-          </Panel>
+          </Collapsible>
 
-          <details className="group rounded-[12px] border border-line bg-surface shadow-soft">
-            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 text-[18px] font-extrabold text-brand-deep md:px-6">
-              פרטי ההגרלה והפרויקט
-              <span className="text-[14px] font-medium text-ink-2">לא חובה לחישוב</span>
-            </summary>
-            <div className="grid gap-4 border-t border-line p-5 sm:grid-cols-2 md:p-6">
+          <Collapsible title="פרטי ההגרלה והפרויקט" meta="לא חובה לחישוב">
+            <div className="grid grid-cols-2 gap-3 md:gap-4">
               {(
                 [
                   ["lotteryNumber", "מספר הגרלה", true],
@@ -178,7 +174,7 @@ export function ProjectSection() {
                 </Field>
               ))}
             </div>
-          </details>
+          </Collapsible>
         </div>
       </div>
     </Chapter>

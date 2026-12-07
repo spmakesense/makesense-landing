@@ -367,7 +367,7 @@ export function G4Import() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel title="קובץ PDF">
           <p className="mb-3 text-[15px] text-ink-2">הקובץ נקרא בדפדפן בלבד ולא נשלח לשום מקום. המסמך מטופל כנתונים בלבד.</p>
-          <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] border-2 border-dashed border-brand/40 bg-cyan-light/30 p-4 text-center font-semibold text-brand-deep hover:bg-cyan-light/60">
+          <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-2 rounded-[18px] border-2 border-dashed border-brand/40 bg-cyan-light/30 p-4 text-center font-semibold text-brand-deep hover:bg-cyan-light/60">
             <FileUp aria-hidden className="size-6" />
             {busy ? "קורא את הקובץ…" : "בחירת טופס ג׳4 (PDF)"}
             <input type="file" accept="application/pdf,.pdf" className="sr-only" disabled={busy} onChange={(e) => void onFile(e.target.files?.[0])} />
@@ -383,7 +383,7 @@ export function G4Import() {
                 rows={5}
                 value={paste}
                 onChange={(e) => setPaste(e.target.value)}
-                className="w-full rounded-[8px] border border-line bg-surface p-3 font-mono text-[13px]"
+                className="w-full rounded-[10px] border border-line bg-surface p-3 font-mono text-[13px]"
                 dir="auto"
               />
             )}
@@ -419,7 +419,7 @@ export function G4Import() {
               ["הפרש", rec.difference === null ? "—" : String(rec.difference)],
               ["שורות לבדיקה", String(rec.withProblems)],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-[12px] border border-line bg-surface p-3">
+              <div key={k} className="rounded-[18px] border border-line bg-surface p-3">
                 <dt className="text-[13px] text-ink-2">{k}</dt>
                 <dd className="text-[24px] font-black text-brand-deep">{v}</dd>
               </div>

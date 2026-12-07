@@ -22,6 +22,7 @@ data only. This replaces the planned local SQLite, so nothing is stored on a ser
 - M4 `/advisor/clients/[id]/selection` and `/presentation/[id]`: selection simulator, "taken" marking, ordered
   shortlist, construction payment schedule, document readiness, a live presentation (BroadcastChannel slide sync,
   storage-event data sync, field allow-list so internal notes never reach the client, per-client hidden slides).
+- 0.5.0: end-of-meeting export of the presentation to PDF (print) and PPTX, in the browser.
 
 **Not done (needs real documents or approval)**
 - G4 parser acceptance against the real G4 (never uploaded). No OCR for scanned PDFs.
