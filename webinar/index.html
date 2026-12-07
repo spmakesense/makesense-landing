@@ -6,490 +6,322 @@
 <title>וובינר: ההורים שלכם עברו 55 — מה חייבים להסדיר? | 13.12.26 · 20:00</title>
 <meta name="description" content="וובינר חינם עם 3 מומחים: משכנתא הפוכה ותכנון נדל״ן, צוואה וייפוי כוח מתמשך, תכנון פרישה והטבות מס. יום א׳ 13.12.26 בשעה 20:00.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--onyx:#141414;--amber:#FF9D00;--amber-d:#e08800;--amber-l:#ffb733;--coral:#E5614A;--coral-l:#fef0ee;--lime:#8BB84A;--lime-l:#f2f7e8;--orange-l:#fef4e4;--g50:#f4f5f7;--g100:#eef0f2;--g200:#dde0e6;--g600:#4b5563;--g800:#1f2937;--r:18px}
+:root{--ink:#141414;--paper:#F4EFE6;--paper2:#EAE3D5;--amber:#FF9D00;--amber-t:#975600;--rust:#B83A1B;--line:#cfc6b3;--mute:#57534a}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,Rubik,sans-serif;font-size:19px;line-height:1.7;color:var(--g800);background:#fff}
-h1,h2,h3,.rk{font-family:Rubik,Arial,sans-serif;line-height:1.2}
+body{font-family:Heebo,Arial,sans-serif;font-size:19px;line-height:1.65;color:var(--ink);background:var(--paper)}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 30px;border:0;border-radius:14px;background:var(--amber);color:var(--onyx);font:700 20px Rubik,Arial;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 8px 24px rgba(255,157,0,.35)}
-.btn:hover{background:var(--amber-l);transform:translateY(-2px)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,label:focus-within{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--coral)}
-.sec-t{font-size:clamp(28px,4vw,40px);font-weight:800;text-align:center;margin-bottom:12px}
-.sec-s{text-align:center;color:var(--g600);max-width:680px;margin:0 auto 44px}
-.skip{position:absolute;inset-inline-start:-999px;top:0;background:#fff;padding:10px;z-index:99}.skip:focus{inset-inline-start:10px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:900;line-height:1.08;letter-spacing:-.5px}
+.serif{font-family:"Frank Ruhl Libre",Georgia,serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border:2px solid var(--ink);border-radius:6px;background:var(--amber);color:var(--ink);font:800 20px Heebo,Arial;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:none;box-shadow:2px 2px 0 var(--ink)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:-999px;background:#fff;padding:10px;z-index:99}.skip:focus{inset-inline-start:10px}
+section{padding:84px 0}
+.lbl{font:800 15px Heebo;letter-spacing:1.5px;color:var(--amber-t);margin-bottom:14px}
 
-/* top bar */
-.bar{position:sticky;top:0;z-index:50;background:rgba(20,20,20,.96);backdrop-filter:blur(8px);color:#fff}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.bar img{height:42px;border-radius:10px;background:#fff;padding:3px 10px}
-.bar .when{font:500 16px Rubik;color:#e5e7eb}
-.bar .btn{min-height:44px;padding:0 20px;font-size:17px}
-@media(max-width:640px){.bar .when{display:none}}
+/* header */
+.top{background:var(--ink);color:#fff;font:500 15px Heebo;text-align:center;padding:8px 12px}
+.top b{color:var(--amber)}
+header.nav{border-bottom:2px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:40}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px}
+header.nav img{height:48px;mix-blend-mode:multiply}
+header.nav .btn{min-height:44px;padding:0 20px;font-size:17px;box-shadow:3px 3px 0 var(--ink)}
 
 /* hero */
-.hero{background:var(--onyx);color:#fff;position:relative;overflow:hidden;padding:64px 0 80px}
-.hero:before,.hero:after{content:"";pointer-events:none;z-index:0;position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 9s ease-in-out infinite}
-.hero:before{width:420px;height:420px;background:var(--amber);inset-block-start:-120px;inset-inline-start:-80px}
-.hero:after{width:360px;height:360px;background:var(--coral);inset-block-end:-140px;inset-inline-end:-60px;animation-delay:-4s}
-@keyframes float{50%{transform:translate(30px,24px)}}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
-.eyebrow{display:inline-block;background:rgba(255,157,0,.16);color:var(--amber-l);border:1px solid rgba(255,157,0,.45);padding:6px 16px;border-radius:99px;font:700 16px Rubik;margin-bottom:18px}
-.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:800;margin-bottom:18px}
-.hero h1 em{font-style:normal;color:var(--amber)}
-.hero p.lead{font-size:21px;color:#e5e7eb;margin-bottom:22px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:8px 16px;border-radius:12px;font:500 17px Rubik}
-.chip svg{color:var(--amber)}
-.avatars{display:flex;margin-top:6px}
-.avatars .av{width:62px;height:62px;border-radius:50%;border:3px solid var(--onyx);margin-inline-start:-14px;background:var(--amber);color:var(--onyx);display:grid;place-items:center;font:800 22px Rubik;overflow:hidden;opacity:0;animation:pop .6s forwards}
-.avatars .av:first-child{margin-inline-start:0}.avatars .av img{width:100%;height:100%;object-fit:cover}
-.avatars .av:nth-child(2){animation-delay:.25s}.avatars .av:nth-child(3){animation-delay:.5s}
-@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
-.trust{display:flex;align-items:center;gap:14px;margin-top:20px;color:#d1d5db;font-size:16px}
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+.hero h1{font-size:clamp(36px,4.5vw,58px);margin-bottom:24px}
+.hero h1 mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 62%,var(--amber) 62%);color:inherit;background-size:0 100%;background-repeat:no-repeat;background-position:right;animation:hl 1s .5s forwards}
+@keyframes hl{to{background-size:100% 100%}}
+.hero .sub{font-size:23px;line-height:1.5;max-width:560px;margin-bottom:26px}
+.learn{list-style:none;border-top:2px solid var(--ink);margin-bottom:28px}
+.learn li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
+.learn b{font-weight:800}
+.learn span{color:var(--mute)}
+.who{display:flex;align-items:center;gap:14px;font-size:16px;color:var(--mute)}
+.who .ph{width:54px;height:54px;border:2px solid var(--ink);background:var(--paper2);display:grid;place-items:center;font:800 16px Heebo;color:var(--ink);overflow:hidden;margin-inline-start:-10px;border-radius:50%}
+.who .ph:first-child{margin-inline-start:0}.who .ph img{width:100%;height:100%;object-fit:cover}
+.who .row{display:flex}
 
-/* form card */
-.card-form{background:#fff;color:var(--g800);border-radius:22px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.card-form h2{font-size:26px;font-weight:800;margin-bottom:4px}
-.card-form .sub{color:var(--g600);font-size:16px;margin-bottom:16px}
-.steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:6px;border-radius:9px;background:var(--g200);transition:background .3s}.steps i.on{background:var(--amber)}
-.fld{margin-bottom:14px}
-.fld label.l{display:block;font:600 17px Rubik;margin-bottom:6px}
-.fld input[type=text],.fld input[type=tel],.fld input[type=email],.fld select,.fld textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--g200);border-radius:12px;font:19px Arial;background:#fff;color:var(--g800)}
-.fld textarea{min-height:84px;resize:vertical}
-.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--amber);outline:0}
-.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 14px;border:2px solid var(--g200);border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:18px;transition:border-color .2s,background .2s}
-.opt:hover{border-color:var(--amber)}.opt:has(input:checked){border-color:var(--amber);background:var(--orange-l)}
-.opt input{width:22px;height:22px;accent-color:var(--amber);flex:none}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--g600);margin:10px 0 16px;line-height:1.5}
-.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--amber);flex:none}
-.card-form .btn{width:100%}
-.err{color:#b91c1c;font-size:15px;margin-top:4px;display:none}.fld.bad .err{display:block}.fld.bad input,.fld.bad select{border-color:#b91c1c}
+/* form */
+.panel{background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);position:sticky;top:90px}
+.pdate{display:grid;grid-template-columns:auto 1fr;border-bottom:2px solid var(--ink)}
+.pdate .d{background:var(--amber);padding:12px 20px;font:900 40px/1 Heebo;border-inline-end:2px solid var(--ink);text-align:center}
+.pdate .d small{display:block;font:700 14px Heebo;letter-spacing:1px}
+.pdate .t{padding:12px 18px;font:700 18px/1.3 Heebo;align-self:center}
+.pbody{padding:22px 24px 24px}
+.pbody h2{font-size:26px;margin-bottom:4px}
+.pbody .s{color:var(--mute);font-size:16px;margin-bottom:14px}
+.fld{margin-bottom:12px}
+.fld label.l,.fld .l{display:block;font:700 16px Heebo;margin-bottom:5px}
+.fld input[type=text],.fld input[type=tel],.fld input[type=email],.fld select,.fld textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--ink);border-radius:0;font:19px Heebo,Arial;background:#fff;color:var(--ink)}
+.fld textarea{min-height:76px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{background:#fff8e8;outline:3px solid var(--amber);outline-offset:0}
+.opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border:2px solid var(--line);margin-bottom:6px;cursor:pointer;font-size:17px}
+.opt:has(input:checked){border-color:var(--ink);background:#fff8e8}
+.opt input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.consent{display:flex;gap:10px;font-size:14px;color:var(--mute);line-height:1.45;margin:6px 0 14px}
+.consent input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin-top:2px}
+.panel .btn{width:100%}
+.err{display:none;color:var(--rust);font-size:14px;margin-top:3px;font-weight:700}.bad .err{display:block}.bad input,.bad select{border-color:var(--rust)}
 .hidden{display:none!important}
-.ok{text-align:center;padding:10px 0}.ok .big{width:72px;height:72px;border-radius:50%;background:var(--lime-l);color:#3f6212;display:grid;place-items:center;margin:0 auto 14px}
-.ok h3{font-size:26px;margin-bottom:8px}
+.stepline{display:flex;gap:4px;margin-bottom:14px}.stepline i{flex:1;height:5px;background:var(--line)}.stepline i.on{background:var(--ink)}
+.ok h3{font-size:28px;margin-bottom:8px}.ok .tick{font:900 44px Heebo;color:var(--amber-t)}
 
-/* countdown */
-.cd{background:var(--amber);color:var(--onyx);padding:26px 0}
-.cd .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px}
-.cd b.rk{font-size:22px}
-.units{display:flex;gap:12px;direction:ltr}
-.u{background:var(--onyx);color:#fff;border-radius:14px;min-width:78px;padding:8px 10px;text-align:center}
-.u span{display:block;font:800 34px Rubik;line-height:1.1}.u small{font-size:14px;color:#d1d5db}
+/* countdown band */
+.band{background:var(--ink);color:#fff;padding:20px 0}
+.band .wrap{display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band .t{font:800 22px Heebo}
+.cdn{display:flex;gap:26px;direction:ltr;font-variant-numeric:tabular-nums}
+.cdn div{text-align:center}.cdn b{display:block;font:900 40px/1 Heebo;color:var(--amber)}.cdn small{font-size:13px;color:#bbb}
 
-/* pains */
-.pains{background:var(--g50)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pain{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--g200);border-top:5px solid var(--coral);box-shadow:0 6px 20px rgba(0,0,0,.05)}
-.pain .ic{width:48px;height:48px;border-radius:14px;background:var(--coral-l);color:var(--coral);display:grid;place-items:center;margin-bottom:12px}
-.pain h3{font-size:21px;margin-bottom:6px}.pain p{font-size:17px;color:var(--g600)}
-
-/* speakers topics */
-.sp{background:#fff;border-radius:var(--r);border:1px solid var(--g200);padding:26px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
-.sp .top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.sp .pic{width:84px;height:84px;border-radius:50%;background:var(--onyx);color:var(--amber);display:grid;place-items:center;font:800 30px Rubik;overflow:hidden;border:3px solid var(--amber);flex:none}
-.sp .pic img{width:100%;height:100%;object-fit:cover}
-.sp h3{font-size:23px}.sp .role{color:var(--amber-d);font:600 16px Rubik}
-.sp ul{list-style:none}.sp li{display:flex;gap:10px;margin-bottom:10px;font-size:18px}
-.sp li:before{content:"";flex:none;width:22px;height:22px;margin-top:5px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
-.sp .disc{font-size:14px;color:var(--g600);border-top:1px dashed var(--g200);padding-top:10px;margin-top:6px}
-
-/* timeline */
-.tl{max-width:760px;margin:56px auto 0;position:relative;padding-inline-start:46px}
-.tl:before{content:"";position:absolute;inset-inline-start:15px;top:6px;bottom:6px;width:4px;border-radius:4px;background:var(--g200)}
-.tl .fill{position:absolute;inset-inline-start:15px;top:6px;width:4px;border-radius:4px;background:var(--amber);height:0;transition:height .15s linear}
-.tl .it{position:relative;margin-bottom:22px;background:#fff;border:1px solid var(--g200);border-radius:14px;padding:14px 18px}
-.tl .it:before{content:"";position:absolute;inset-inline-start:-40px;top:20px;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--amber)}
-.tl .tm{font:700 16px Rubik;color:var(--amber-d)}.tl h3{font-size:20px}.tl p{font-size:17px;color:var(--g600)}
-
-/* infographic */
-.info{background:var(--onyx);color:#fff}
-.info .sec-s{color:#d1d5db}
-.map{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative;margin-top:30px}
-.map:before{content:"";position:absolute;top:44px;inset-inline:8%;height:4px;background:rgba(255,255,255,.15)}
-.map .line{position:absolute;top:44px;inset-inline-start:8%;height:4px;background:var(--amber);width:0;transition:width 1.8s ease-out;box-shadow:0 0 14px var(--amber)}
-.map.in .line{width:84%}
-.node{position:relative;text-align:center;opacity:0;transform:translateY(16px);transition:.6s}
-.map.in .node{opacity:1;transform:none}
-.map.in .node:nth-child(2){transition-delay:.2s}.map.in .node:nth-child(3){transition-delay:.5s}.map.in .node:nth-child(4){transition-delay:.8s}.map.in .node:nth-child(5){transition-delay:1.1s}.map.in .node:nth-child(6){transition-delay:1.4s}.map.in .node:nth-child(7){transition-delay:1.7s}
-.node .dot{width:88px;height:88px;border-radius:50%;margin:0 auto 10px;background:#1f1f1f;border:3px solid var(--amber);display:grid;place-items:center;color:var(--amber)}
-.node b{display:block;font:700 18px Rubik}.node small{color:#d1d5db;font-size:15px;line-height:1.4;display:block}
-.node .who{color:var(--amber-l);font-size:14px}
-@media(max-width:860px){.map{grid-template-columns:1fr 1fr}.map:before,.map .line{display:none}}
-
-/* facts */
-.facts{background:var(--orange-l)}
-.fact{background:#fff;border-radius:var(--r);padding:24px;text-align:center;border:1px solid #f3dfb8}
-.fact .n{font:800 42px Rubik;color:var(--amber-d)}.fact p{font-size:17px}.fact small{display:block;color:var(--g600);font-size:13px;margin-top:6px}
-
-/* experts */
-.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.ex{border-radius:var(--r);overflow:hidden;background:var(--onyx);color:#fff;text-align:center;padding:28px 22px}
-.ex .pic{width:130px;height:130px;border-radius:50%;margin:0 auto 14px;border:4px solid var(--amber);background:#262626;color:var(--amber);display:grid;place-items:center;font:800 44px Rubik;overflow:hidden}
-.ex .pic img{width:100%;height:100%;object-fit:cover}
-.ex h3{font-size:24px}.ex .role{color:var(--amber-l);font:600 17px Rubik;margin-bottom:8px}.ex p{font-size:16px;color:#d1d5db}
-
-/* fit */
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.fit>div{border-radius:var(--r);padding:28px}
-.fit .yes{background:var(--lime-l);border:2px solid var(--lime)}.fit .no{background:var(--coral-l);border:2px solid var(--coral)}
-.fit h3{font-size:24px;margin-bottom:14px}.fit ul{list-style:none}.fit li{display:flex;gap:10px;margin-bottom:10px;font-size:18px}
-.fit li:before{flex:none;font:800 20px Rubik;width:26px}.fit .yes li:before{content:"✓";color:#3f6212}.fit .no li:before{content:"✕";color:#b91c1c}
-
-/* bonus */
-.bonus{background:var(--g50)}
-.bn{background:#fff;border-radius:var(--r);padding:24px;border:2px dashed var(--amber)}
-.bn b{display:block;font:700 20px Rubik;margin-bottom:6px}.bn p{font-size:17px;color:var(--g600)}
-
-/* faq */
-details{border:1px solid var(--g200);border-radius:14px;margin-bottom:12px;background:#fff}
-summary{cursor:pointer;padding:18px 20px;font:700 19px Rubik;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:56px;align-items:center}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:26px;color:var(--amber-d)}details[open] summary:after{content:"–"}
-details p{padding:0 20px 18px;color:var(--g600)}
-
-/* final */
-.final{background:var(--onyx);color:#fff;text-align:center}
-.final .card-form{max-width:520px;margin:28px auto 0;text-align:right}
-
-footer{background:#0b0b0b;color:#9ca3af;font-size:14px;padding:36px 0;line-height:1.7}
-footer a{color:#d1d5db}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-@media(max-width:900px){.hero .wrap,.grid3,.exp,.fit{grid-template-columns:1fr}section{padding:52px 0}.units{gap:8px}.u{min-width:68px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.node,.avatars .av{opacity:1;transform:none}.map .line{width:84%}html{scroll-behavior:auto}}
-
-/* ===== v2: motion + data ===== */
-.prog{position:fixed;top:0;inset-inline:0;height:4px;z-index:60;background:linear-gradient(90deg,var(--amber),var(--coral));transform-origin:right;transform:scaleX(0)}
-.hero h1 .w{display:inline-block;opacity:0;transform:translateY(28px) rotate(2deg);animation:wIn .7s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes wIn{to{opacity:1;transform:none}}
-.hero .eyebrow{animation:pulseB 2.6s ease-in-out infinite}
-@keyframes pulseB{50%{box-shadow:0 0 0 10px rgba(255,157,0,0)}0%{box-shadow:0 0 0 0 rgba(255,157,0,.5)}}
-.fl{position:absolute;z-index:0;color:rgba(255,157,0,.16);pointer-events:none;animation:drift 12s ease-in-out infinite}
-.fl svg{width:100%;height:100%}
-.fl.a{width:90px;height:90px;inset-block-start:14%;inset-inline-start:46%}
-.fl.b{width:64px;height:64px;inset-block-end:12%;inset-inline-start:8%;animation-delay:-4s;color:rgba(229,97,74,.2)}
-.fl.c{width:76px;height:76px;inset-block-start:8%;inset-inline-end:6%;animation-delay:-8s}
-@keyframes drift{50%{transform:translate(18px,-26px) rotate(14deg)}}
-.btn{position:relative;overflow:hidden}
-.btn:after{content:"";position:absolute;inset-block:0;width:60px;inset-inline-start:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
-@keyframes shine{0%,60%{inset-inline-start:-90px}100%{inset-inline-start:130%}}
-.hero .btn[data-next],.card-form .btn{animation:bump 2.8s ease-in-out infinite}
-@keyframes bump{50%{transform:scale(1.025)}}
-.sec-t{position:relative;padding-bottom:16px}
-.sec-t:after{content:"";position:absolute;bottom:0;inset-inline:50%;height:5px;width:0;border-radius:5px;background:linear-gradient(90deg,var(--amber),var(--coral));transform:translateX(50%);transition:width .8s .2s}
-.sec-t.in:after{width:84px}
-.kicker{display:block;text-align:center;font:700 16px Rubik;color:var(--amber-d);letter-spacing:.5px;margin-bottom:6px}
-
-/* ticker */
-.ticker{background:var(--onyx);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;border-block:1px solid #2a2a2a;direction:ltr}
-.tk-in{display:inline-flex;gap:26px;animation:tk 38s linear infinite;font:600 18px Rubik;direction:rtl}
-.tk-in i{color:var(--amber);font-style:normal;font-size:12px;align-self:center}
-@keyframes tk{to{transform:translateX(-50%)}}
+/* quote + pains */
+.quote{font-size:clamp(30px,4.6vw,58px);line-height:1.15;max-width:900px;margin-bottom:12px;font-weight:900}
+.quote em{font-style:normal;color:var(--amber-t)}
+.lead2{font-size:21px;color:var(--mute);max-width:620px;margin-bottom:46px}
+.pains{counter-reset:p;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-top:2px solid var(--ink)}
+.pn{counter-increment:p;display:grid;grid-template-columns:64px 1fr;gap:14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pn:before{content:counter(p,decimal-leading-zero);font:900 38px/1 "Frank Ruhl Libre",serif;color:var(--amber-t)}
+.pn h3{font-size:22px;margin-bottom:4px}.pn p{font-size:17px;color:var(--mute);line-height:1.55}
 
 /* data */
-.data{background:linear-gradient(180deg,#fff,var(--orange-l))}
-.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.dc{position:relative;background:#fff;border:1px solid #f1dcb4;border-radius:22px;padding:26px 24px 20px;text-align:center;box-shadow:0 10px 30px rgba(224,136,0,.09);transition:box-shadow .3s,transform .15s;transform-style:preserve-3d;overflow:hidden}
-.dc:before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:linear-gradient(90deg,var(--amber),var(--coral))}
-.dc:hover{box-shadow:0 20px 44px rgba(224,136,0,.22)}
-.dtag{display:inline-block;background:var(--orange-l);color:var(--amber-d);font:700 14px Rubik;padding:4px 14px;border-radius:99px;margin-bottom:10px}
-.dn{font:800 52px/1.05 Rubik;color:var(--onyx);margin:6px 0 10px}.dn.sm{font-size:22px;color:var(--amber-d)}
-.dc p{font-size:17px;color:var(--g600);line-height:1.6;margin-bottom:12px}
-.src{display:inline-block;font-size:13px;color:#8a5a00;text-decoration:underline;text-underline-offset:3px}
-.donut{width:104px;height:104px;margin:0 auto 4px;display:block;transform:rotate(-90deg)}
-.donut circle{fill:none;stroke-width:12}
-.d-bg{stroke:var(--g100)}.d-fg{stroke:var(--amber);stroke-linecap:round;stroke-dasharray:302;stroke-dashoffset:302;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .2s}.d-fg.c2{stroke:var(--coral)}
-.dc.in .d-fg{stroke-dashoffset:calc(302 - 302 * var(--pct) / 100)}
-.dc .donut+.dn{margin-top:4px}
-.bars{margin:6px 0 10px}.bar-r{display:grid;grid-template-columns:52px 1fr 54px;align-items:center;gap:8px;margin-bottom:8px;font:600 15px Rubik}
-.bt{height:16px;background:var(--g100);border-radius:9px;overflow:hidden}.bt i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--amber),var(--coral));transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s;margin-inline-start:auto}
-.dc.in .bt i{width:var(--w)}
-.bars.v{display:flex;justify-content:center;align-items:flex-end;gap:34px;height:150px;margin-bottom:14px}
-.vb{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font:700 15px Rubik}
-.vb b{font:800 20px Rubik}.vb span{color:var(--g600);font-weight:500}
-.vt{height:90px;width:54px;display:flex;align-items:flex-end;background:var(--g100);border-radius:10px;overflow:hidden}
-.vt i{display:block;width:100%;height:0;background:linear-gradient(0deg,var(--coral),var(--amber));transition:height 1.4s cubic-bezier(.2,.8,.2,1) .3s}
-.dc.in .vt i{height:var(--h)}
-.sub-t{font-size:26px;font-weight:800;text-align:center;margin:56px 0 22px}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.pp{display:flex;gap:14px;background:#fff;border:1px solid var(--g200);border-inline-start:6px solid var(--coral);border-radius:16px;padding:18px 20px;transition:transform .25s,box-shadow .25s}
-.pp:hover{transform:translateX(-6px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
-.pi{flex:none;width:46px;height:46px;border-radius:14px;background:var(--coral-l);color:var(--coral);display:grid;place-items:center;font:800 22px Rubik}
-.pp b{font:700 20px Rubik;display:block;margin-bottom:2px}.pp p{font-size:17px;color:var(--g600);line-height:1.6}
-.dnote{text-align:center;font-size:14px;color:var(--g600);margin-top:22px}
+.data{background:var(--ink);color:#fff}
+.data .lbl{color:var(--amber)}
+.data h2{font-size:clamp(34px,5vw,60px);max-width:760px;margin-bottom:12px}
+.data .lead2{color:#c9c3b6;margin-bottom:40px}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-top:2px solid var(--amber)}
+.st{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid #3a3a3a;align-items:start}
+.num{font:900 54px/1 Heebo;color:var(--amber);font-variant-numeric:tabular-nums;white-space:nowrap}.num small{font-size:26px;margin-inline-start:2px}
+.st p{font-size:17px;color:#e6e1d6;line-height:1.55;margin-bottom:6px}
+.src{font-size:13px;color:#a8a294;text-decoration:underline;text-underline-offset:3px}
+.src:hover{color:var(--amber)}
+.probs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border:2px solid #3a3a3a}
+.pr{padding:22px 20px;border-inline-start:1px solid #3a3a3a}.pr:first-child{border-inline-start:0}
+.pr b{display:block;font:800 20px/1.2 Heebo;margin-bottom:8px;color:#fff}.pr p{font-size:16px;color:#c9c3b6;line-height:1.55}
+.pr .n{font:900 14px Heebo;color:var(--amber);letter-spacing:1px;margin-bottom:8px;display:block}
+.dnote{font-size:13px;color:#8d887b;margin-top:18px}
 
-/* stagger variants */
-.rv:nth-child(2){transition-delay:.08s}.rv:nth-child(3){transition-delay:.16s}.rv:nth-child(4){transition-delay:.08s}.rv:nth-child(5){transition-delay:.16s}.rv:nth-child(6){transition-delay:.24s}
-.pain:hover,.bn:hover,.ex:hover,.sp:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(0,0,0,.12)}
-.pain,.bn,.ex,.sp{transition:transform .3s,box-shadow .3s,opacity .7s}
-.pain .ic{transition:transform .4s}.pain:hover .ic{transform:rotate(-10deg) scale(1.12)}
-.node .dot{animation:glow 3s ease-in-out infinite}.node:nth-child(odd) .dot{animation-delay:-1.5s}
-@keyframes glow{50%{box-shadow:0 0 0 12px rgba(255,157,0,.12),0 0 26px rgba(255,157,0,.45)}}
-.u span{animation:none}.u.flip span{animation:flipN .4s}
-@keyframes flipN{from{transform:translateY(-10px);opacity:.2}to{transform:none;opacity:1}}
+/* speakers */
+.sp{display:grid;grid-template-columns:260px 1fr 150px;gap:36px;padding:36px 0;border-bottom:2px solid var(--ink);align-items:start}
+.sp:first-of-type{border-top:2px solid var(--ink)}
+.sp .pic{aspect-ratio:1;background:var(--paper2);border:2px solid var(--ink);display:grid;place-items:center;font:900 64px "Frank Ruhl Libre",serif;color:var(--amber-t);overflow:hidden}
+.sp .pic img{width:100%;height:100%;object-fit:cover}
+.sp h3{font-size:36px;margin-bottom:2px}.sp .role{font:700 18px Heebo;color:var(--amber-t);margin-bottom:14px}
+.sp ul{list-style:none}.sp li{padding:7px 0 7px 0;border-top:1px solid var(--line);font-size:18px}
+.sp li:before{content:"← ";color:var(--amber-t);font-weight:800}
+.sp .slot{text-align:end;font:800 15px Heebo;color:var(--mute)}.sp .slot b{display:block;font:900 34px/1 Heebo;color:var(--ink)}
+.agenda-note{margin-top:18px;font-size:16px;color:var(--mute)}
 
-/* mobile sticky CTA */
-.mcta{position:fixed;inset-inline:0;bottom:0;z-index:55;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(20,20,20,.96);transform:translateY(110%);transition:transform .4s;display:none}
-.mcta.on{transform:none}.mcta .btn{width:100%;min-height:52px}
-@media(max-width:700px){.mcta{display:block}body{padding-bottom:76px}}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
-@media(max-width:900px){.dgrid,.pgrid{grid-template-columns:1fr}.dn{font-size:46px}.fl{display:none}}
-@media(prefers-reduced-motion:reduce){.hero h1 .w{opacity:1;transform:none}.d-fg{stroke-dashoffset:calc(302 - 302 * var(--pct) / 100)}.bt i{width:var(--w)}.vt i{height:var(--h)}.tk-in{animation:none}.sec-t:after{width:84px}}
+/* fit */
+.fit{background:var(--paper2)}
+.fit .cols{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--ink);background:var(--paper)}
+.fit .cols>div{padding:34px}.fit .cols>div+div{border-inline-start:2px solid var(--ink)}
+.fit h3{font-size:28px;margin-bottom:16px}
+.fit ul{list-style:none}.fit li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:18px}
+.fit .yes li:before{content:"✓";font-weight:900;color:#2f6b12}.fit .no li:before{content:"✕";font-weight:900;color:var(--rust)}
+
+/* after */
+.after .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.after h2{font-size:clamp(32px,4.6vw,56px);margin-bottom:16px}
+.after p{font-size:20px;color:var(--mute)}
+.after ol{list-style:none;counter-reset:a;border-top:2px solid var(--ink)}
+.after li{counter-increment:a;display:grid;grid-template-columns:50px 1fr;padding:16px 0;border-bottom:1px solid var(--line);font-size:19px}
+.after li:before{content:counter(a);font:900 32px/1 "Frank Ruhl Libre",serif;color:var(--amber-t)}
+.after li b{display:block}.after li span{font-size:16px;color:var(--mute)}
+
+/* faq */
+.faq{background:var(--paper2)}
+.faq .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:56px}
+.faq h2{font-size:clamp(32px,4vw,50px)}
+details{border-bottom:1px solid var(--ink)}details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;padding:18px 0;font:800 20px Heebo;display:flex;justify-content:space-between;gap:14px;min-height:60px;align-items:center}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font:500 30px Heebo}details[open] summary:after{content:"–"}
+details p{padding:0 0 18px;color:var(--mute);font-size:18px}
+
+/* final */
+.final{background:var(--amber);border-block:2px solid var(--ink);padding:72px 0}
+.final .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.final h2{font-size:clamp(34px,5.4vw,70px);max-width:760px}
+.final p{font:700 20px Heebo;margin-top:12px}
+.final .btn{background:var(--ink);color:#fff;box-shadow:5px 5px 0 #fff;border-color:var(--ink);min-height:64px;font-size:22px}
+footer{background:var(--ink);color:#a8a294;font-size:14px;padding:34px 0;line-height:1.7}
+footer a{color:#ddd}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.mcta{display:none}
+@media(max-width:900px){
+ section{padding:56px 0}.hero{padding:32px 0 48px}
+ .hero .wrap,.after .wrap,.faq .wrap{grid-template-columns:1fr;gap:34px}
+ .panel{position:static;box-shadow:6px 6px 0 var(--ink)}
+ .pains,.st-grid,.fit .cols{grid-template-columns:1fr}.fit .cols>div+div{border-inline-start:0;border-top:2px solid var(--ink)}
+ .st{grid-template-columns:150px 1fr}.num{font-size:44px}
+ .probs{grid-template-columns:1fr 1fr}.pr:nth-child(3){border-inline-start:0}.pr:nth-child(n+3){border-top:1px solid #3a3a3a}
+ .sp{grid-template-columns:120px 1fr;gap:18px}.sp .slot{grid-column:1/-1;text-align:start}.sp h3{font-size:28px}.sp .pic{font-size:36px}
+ .learn li{grid-template-columns:1fr;gap:0}
+ .cdn{gap:18px}.cdn b{font-size:32px}
+ .mcta{display:block;position:fixed;inset-inline:0;bottom:0;z-index:50;background:var(--ink);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s}
+ .mcta.on{transform:none}.mcta .btn{width:100%;box-shadow:none}
+ body{padding-bottom:78px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 mark{-webkit-box-decoration-break:clone;box-decoration-break:clone;background-size:100% 100%}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="prog" aria-hidden="true"></div>
 <a class="skip" href="#reg">דלגו לטופס ההרשמה</a>
-
-<div class="bar"><div class="wrap">
+<div class="top">וובינר חי וחינמי · <b>יום א׳ 13.12.26 · 20:00</b> · בשידור מהבית</div>
+<header class="nav"><div class="wrap">
   <img src="assets/logo.png" alt="MAKE SENSE">
-  <span class="when">יום א׳ 13.12.26 · 20:00 · אונליין</span>
-  <a class="btn" href="#reg">שמרו לי מקום</a>
-</div></div>
-
-<header class="hero"><div class="fl a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11l9-8 9 8v10H3z"/></svg></div><div class="fl b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="fl c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="wrap">
-  <div>
-    <span class="eyebrow">וובינר חינם · 3 מומחים · יום א׳ 13.12.26</span>
-    <h1>ההורים שלכם עברו 55.<br><em>מה חייבים להסדיר</em> לפני שיהיה מאוחר מדי?</h1>
-    <p class="lead">משכנתא הפוכה ותכנון נדל״ן, צוואה וייפוי כוח מתמשך, הטבות מס ותכנון קצבה. ערב אחד, שלושה מומחים, שפה פשוטה.</p>
-    <div class="chips">
-      <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>13.12.26</span>
-      <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>20:00</span>
-      <span class="chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3l-4 4-4-4"/></svg>מהבית, בלי עלות</span>
-    </div>
-    <div class="avatars" aria-label="המרצים">
-      <div class="av"><img src="assets/shirel.png" alt="שיראל פרגר"></div>
-      <div class="av" aria-hidden="true">ד״ש</div>
-      <div class="av" aria-hidden="true">ס״א</div>
-    </div>
-    <div class="trust">שיראל פרגר · דורון שמואלי · עו״ד סהר אלון</div>
-  </div>
-  <div id="reg"><div class="card-form" data-form>
-    <div data-view="form">
-      <h2>שמרו לי מקום חינם</h2>
-      <p class="sub">שלב <span data-stepn>1</span> מתוך 2 · לוקח פחות מדקה</p>
-      <div class="steps"><i class="on"></i><i></i></div>
-      <form novalidate>
-        <div data-step="1">
-          <div class="fld"><label class="l" for="n1">שם מלא</label><input id="n1" name="name" type="text" autocomplete="name" required><div class="err">נא למלא שם</div></div>
-          <div class="fld"><label class="l" for="p1">נייד (לקבלת קישור ותזכורת)</label><input id="p1" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required><div class="err">נא להזין מספר נייד תקין</div></div>
-          <div class="fld"><label class="l" for="e1">אימייל</label><input id="e1" name="email" type="email" autocomplete="email" required><div class="err">נא להזין אימייל תקין</div></div>
-          <label class="consent"><input type="checkbox" name="consent" required><span>אני מאשר/ת קבלת קישור לוובינר, תזכורות ותכנים מ-MAKE SENSE ושותפיה בדוא״ל ובהודעות. אפשר להסיר בכל עת.</span></label>
-          <div class="fld" data-consent-err><div class="err">נדרש אישור כדי לשלוח לכם את הקישור</div></div>
-          <button type="button" class="btn" data-next>המשך ←</button>
-        </div>
-        <div data-step="2" class="hidden">
-          <p class="sub">5 שאלות קצרות כדי שנתאים את הערב אליכם (לא חובה לענות על הכול).</p>
-          <div class="fld"><span class="l" style="display:block;font:600 17px Rubik;margin-bottom:6px">מי אתם?</span>
-            <label class="opt"><input type="radio" name="who" value="child">בן/בת של הורה 55+</label>
-            <label class="opt"><input type="radio" name="who" value="parent">הורה בגיל 55+</label>
-            <label class="opt"><input type="radio" name="who" value="both">שני המצבים</label></div>
-          <div class="fld"><label class="l" for="age">גיל ההורה (הצעיר/ה)</label><select id="age" name="age"><option value="">בחרו</option><option value="55-64">55–64</option><option value="65-74">65–74</option><option value="75+">75 ומעלה</option></select></div>
-          <div class="fld"><span class="l" style="display:block;font:600 17px Rubik;margin-bottom:6px">מה הכי מטריד? (אפשר כמה)</span>
-            <label class="opt"><input type="checkbox" name="topic" value="income">הכנסה ומימון / משכנתא הפוכה</label>
-            <label class="opt"><input type="checkbox" name="topic" value="will">צוואה וירושה</label>
-            <label class="opt"><input type="checkbox" name="topic" value="poa">ייפוי כוח מתמשך</label>
-            <label class="opt"><input type="checkbox" name="topic" value="tax">הטבות מס ומיסוי</label>
-            <label class="opt"><input type="checkbox" name="topic" value="retire">תכנון פרישה וקצבה</label></div>
-          <div class="fld"><label class="l" for="prop">נכס בבעלות ההורים?</label><select id="prop" name="prop"><option value="">בחרו</option><option value="free">כן, ללא משכנתא</option><option value="mortgage">כן, עם משכנתא</option><option value="no">לא</option><option value="unknown">לא בטוח/ה</option></select></div>
-          <div class="fld"><label class="l" for="meet">בדיקת תיק אישית אחרי הוובינר?</label><select id="meet" name="meet"><option value="">בחרו</option><option value="yes">כן, אשמח</option><option value="maybe">אולי, נראה אחרי הוובינר</option><option value="no">לא כרגע</option></select></div>
-          <div class="fld"><label class="l" for="q">שאלה למומחים (אופציונלי)</label><textarea id="q" name="question"></textarea></div>
-          <button type="submit" class="btn">שמרו לי מקום ✓</button>
-        </div>
-      </form>
-    </div>
-    <div data-view="done" class="hidden ok">
-      <div class="big"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-      <h3>המקום שלכם שמור!</h3>
-      <p>שלחנו אליכם אישור עם הקישור. נתראה ביום א׳ 13.12.26 בשעה 20:00.</p>
-      <p style="margin-top:12px"><a class="btn" style="font-size:17px" data-ics href="#">הוסיפו ליומן</a></p>
-    </div>
-  </div></div>
+  <a class="btn" href="#reg">להרשמה</a>
 </div></header>
 
-<div class="cd"><div class="wrap">
-  <b class="rk">הוובינר מתחיל בעוד:</b>
-  <div class="units" role="timer" aria-live="off">
-    <div class="u"><span id="cd-d">0</span><small>ימים</small></div>
-    <div class="u"><span id="cd-h">0</span><small>שעות</small></div>
-    <div class="u"><span id="cd-m">0</span><small>דקות</small></div>
-    <div class="u"><span id="cd-s">0</span><small>שניות</small></div>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="lbl">לבנים ובנות של הורים בני 55 ומעלה</div>
+    <h1>ההורים שלכם עברו&nbsp;55?<br>הגיע הזמן <mark style="white-space:nowrap">לסדר את&nbsp;זה.</mark></h1>
+    <p class="sub">שלושה מומחים, ערב אחד: כסף, נכסים, צוואה ומס. בשפה פשוטה, לפני שזה הופך לדחוף.</p>
+    <ul class="learn">
+      <li><b>שיראל פרגר</b><span>משכנתא הפוכה, תכנון נדל״ן ותמונת נכסים משפחתית, והפניה למיסוי מקרקעין</span></li>
+      <li><b>עו״ד סהר אלון</b><span>צוואה, חוק הירושה וייפוי כוח מתמשך</span></li>
+      <li><b>דורון שמואלי</b><span>תכנון פרישה, הטבות מס, קיבוע זכויות ותכנון קצבה</span></li>
+    </ul>
+    <div class="who"><div class="row"><div class="ph"><img src="assets/shirel.png" alt="שיראל פרגר"></div><div class="ph">ד״ש</div><div class="ph">ס״א</div></div><span>שיראל פרגר · דורון שמואלי · עו״ד סהר אלון</span></div>
   </div>
+
+  <div class="panel" id="reg" data-form>
+    <div class="pdate"><div class="d"><small>דצמבר</small>13</div><div class="t">יום א׳ בערב, 20:00<br><span style="font-weight:500;color:var(--mute);font-size:15px">אונליין, כ-70 דקות, חינם</span></div></div>
+    <div class="pbody">
+      <div data-view="form">
+        <h2>שמרו לי מקום</h2>
+        <p class="s">שלב <span data-stepn>1</span> מתוך 2. פחות מדקה.</p>
+        <div class="stepline"><i class="on"></i><i></i></div>
+        <form novalidate>
+          <div data-step="1">
+            <div class="fld"><label class="l" for="n1">שם מלא</label><input id="n1" name="name" type="text" autocomplete="name" required><div class="err">נא למלא שם</div></div>
+            <div class="fld"><label class="l" for="p1">נייד, לקבלת הקישור</label><input id="p1" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required><div class="err">נא להזין מספר נייד תקין</div></div>
+            <div class="fld"><label class="l" for="e1">אימייל</label><input id="e1" name="email" type="email" autocomplete="email" required><div class="err">נא להזין אימייל תקין</div></div>
+            <label class="consent"><input type="checkbox" name="consent" required><span>מאשר/ת קבלת קישור, תזכורות ותכנים מ-MAKE SENSE ושותפיה בדוא״ל ובהודעות. אפשר להסיר בכל עת.</span></label>
+            <div class="fld" data-consent-err><div class="err">נדרש אישור כדי לשלוח את הקישור</div></div>
+            <button type="button" class="btn" data-next>המשך ←</button>
+          </div>
+          <div data-step="2" class="hidden">
+            <p class="s">כמה שאלות קצרות כדי להתאים את הערב אליכם. אפשר לדלג.</p>
+            <div class="fld"><span class="l">מי אתם?</span>
+              <label class="opt"><input type="radio" name="who" value="child">בן/בת של הורה 55+</label>
+              <label class="opt"><input type="radio" name="who" value="parent">הורה בגיל 55+</label>
+              <label class="opt"><input type="radio" name="who" value="both">שני המצבים</label></div>
+            <div class="fld"><label class="l" for="age">גיל ההורה (הצעיר/ה)</label><select id="age" name="age"><option value="">בחרו</option><option value="55-64">55–64</option><option value="65-74">65–74</option><option value="75+">75 ומעלה</option></select></div>
+            <div class="fld"><span class="l">מה הכי מטריד? אפשר כמה</span>
+              <label class="opt"><input type="checkbox" name="topic" value="income">הכנסה ומימון / משכנתא הפוכה</label>
+              <label class="opt"><input type="checkbox" name="topic" value="will">צוואה וירושה</label>
+              <label class="opt"><input type="checkbox" name="topic" value="poa">ייפוי כוח מתמשך</label>
+              <label class="opt"><input type="checkbox" name="topic" value="tax">הטבות מס ומיסוי</label>
+              <label class="opt"><input type="checkbox" name="topic" value="retire">תכנון פרישה וקצבה</label></div>
+            <div class="fld"><label class="l" for="prop">נכס בבעלות ההורים?</label><select id="prop" name="prop"><option value="">בחרו</option><option value="free">כן, ללא משכנתא</option><option value="mortgage">כן, עם משכנתא</option><option value="no">לא</option><option value="unknown">לא בטוח/ה</option></select></div>
+            <div class="fld"><label class="l" for="meet">בדיקת תיק אישית אחרי הוובינר?</label><select id="meet" name="meet"><option value="">בחרו</option><option value="yes">כן, אשמח</option><option value="maybe">אולי, נראה אחרי הוובינר</option><option value="no">לא כרגע</option></select></div>
+            <div class="fld"><label class="l" for="q">שאלה למומחים (לא חובה)</label><textarea id="q" name="question"></textarea></div>
+            <button type="submit" class="btn">שמרו לי מקום</button>
+          </div>
+        </form>
+      </div>
+      <div data-view="done" class="hidden ok">
+        <div class="tick">✓</div>
+        <h3>המקום שלכם שמור.</h3>
+        <p>שלחנו אישור עם הקישור. נתראה ביום א׳ 13.12.26 ב-20:00.</p>
+        <p style="margin-top:14px"><a class="btn" data-ics href="#">הוסיפו ליומן</a></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="band"><div class="wrap">
+  <div class="t">מתחילים בעוד</div>
+  <div class="cdn" role="timer" aria-live="off"><div><b id="cd-d">0</b><small>ימים</small></div><div><b id="cd-h">0</b><small>שעות</small></div><div><b id="cd-m">0</b><small>דקות</small></div><div><b id="cd-s">0</b><small>שניות</small></div></div>
 </div></div>
 
-<section class="pains"><div class="wrap">
-  <h2 class="sec-t rv">מכירים את זה?</h2>
-  <p class="sec-s rv">רוב המשפחות מגלות את הפערים רק כשכבר דחוף. הערב הזה נועד לעשות סדר לפני.</p>
-  <div class="grid3">
-    <div class="pain rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg></div><h3>הבית שווה הרבה, החיים צמודים</h3><p>הנכס שווה מיליונים, וההכנסה החודשית לא מרגישה ככה.</p></div>
-    <div class="pain rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><h3>צוואה? לא בטוחים שיש</h3><p>איפה היא, מה כתוב בה, ומה קורה לפי חוק הירושה אם אין.</p></div>
-    <div class="pain rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><h3>מי מחליט אם ההורה לא יוכל?</h3><p>בלי ייפוי כוח מתמשך, גם דברים פשוטים נתקעים בבתי משפט.</p></div>
-    <div class="pain rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l3 3"/></svg></div><h3>הטבות מס שלא מנוצלות</h3><p>הטבות שנדרש לדעת עליהן ולבקש בזמן, אחרת הן פשוט לא קורות.</p></div>
-    <div class="pain rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4zM4 14h16v6H4z"/></svg></div><h3>קצבה, זכויות, ופרטים קטנים</h3><p>קיבוע זכויות, בחירת קצבה, ותיאום בין קרנות, ביטוחים ופנסיה.</p></div>
-    <div class="pain rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>״אצלנו לא מדברים על זה״</h3><p>השיחה המשפחתית שכולם דוחים, ואיך פותחים אותה בלי לריב.</p></div>
-  </div>
-</div></section>
-
 <section><div class="wrap">
-  <h2 class="sec-t rv">מה תקבלו בוובינר</h2>
-  <p class="sec-s rv">שלושה מומחים, שלושה נושאים. כל אחד מציג בשפה פשוטה, עם דוגמאות.</p>
-  <div class="grid3">
-    <div class="sp rv"><div class="top"><div class="pic"><img src="assets/shirel.png" alt=""></div><div><h3>שיראל פרגר</h3><div class="role">יועץ משכנתאות, נדל״ן ומימון</div></div></div>
-      <ul><li>משכנתא הפוכה: מה זה, למי מתאים, ומתי לא</li><li>תכנון נדל״ן ותמונת נכסים משפחתית</li><li>הפניה למיסוי מקרקעין: מה לבדוק לפני כל פעולה בנכס</li></ul></div>
-    <div class="sp rv"><div class="top"><div class="pic">ס״א</div><div><h3>עו״ד סהר אלון</h3><div class="role">עו״ד נדל״ן, צוואות וירושות</div></div></div>
-      <ul><li>צוואה וחוק הירושה: מה קורה עם צוואה ובלעדיה</li><li>ייפוי כוח מתמשך: מה זה, מי ממנה, ואיך מסדירים</li><li>טעויות נפוצות שמייצרות סכסוכים במשפחה</li></ul></div>
-    <div class="sp rv"><div class="top"><div class="pic">ד״ש</div><div><h3>דורון שמואלי</h3><div class="role">מתכנן פרישה, סוכן ביטוח פנסיוני</div></div></div>
-      <ul><li>תכנון פרישה: איך בונים הכנסה לשנים הבאות</li><li>הטבות מס שכדאי להכיר</li><li>קיבוע זכויות ותכנון קצבה לפרישה</li></ul></div>
-  </div>
-  <div class="tl" id="tl"><div class="fill" id="tlf"></div>
-    <div class="it rv"><div class="tm">20:00</div><h3>פתיחה: למה השיחה הזו חשובה</h3></div>
-    <div class="it rv"><div class="tm">20:05</div><h3>שיראל: משכנתא הפוכה, תכנון נדל״ן ומיסוי מקרקעין</h3><p>תמונת נכסים משפחתית ואיך מקבלים החלטה נכונה.</p></div>
-    <div class="it rv"><div class="tm">20:25</div><h3>עו״ד סהר: צוואה, ירושה וייפוי כוח מתמשך</h3><p>מה חייבים לסדר ומה אפשר לדחות.</p></div>
-    <div class="it rv"><div class="tm">20:45</div><h3>דורון: תכנון פרישה, הטבות מס וקצבה</h3><p>קיבוע זכויות ובחירת מסלול.</p></div>
-    <div class="it rv"><div class="tm">21:00</div><h3>שאלות ותשובות חיות</h3><p>מהצ׳אט ומהשאלות שהגשתם בהרשמה.</p></div>
-    <div class="it rv"><div class="tm">21:10</div><h3>הצעד הבא: בדיקת תיק אישית</h3></div>
+  <div class="lbl rv">מכירים?</div>
+  <h2 class="quote serif rv">״אבא, יש לך צוואה?״ <em>השאלה שכל משפחה דוחה.</em></h2>
+  <p class="lead2 rv">רוב המשפחות מגלות את הפערים רק כשכבר דחוף. הערב הזה נועד לעשות סדר לפני.</p>
+  <div class="pains">
+    <div class="pn rv"><div><h3>הבית שווה הרבה, החיים צמודים</h3><p>הנכס שווה מיליונים, וההכנסה החודשית לא מרגישה ככה.</p></div></div>
+    <div class="pn rv"><div><h3>אין לכם מושג אם יש צוואה</h3><p>איפה היא, מה כתוב בה, ומה קורה לפי החוק אם אין.</p></div></div>
+    <div class="pn rv"><div><h3>מי מחליט אם ההורה לא יוכל?</h3><p>בלי ייפוי כוח מתמשך, אפילו דברים פשוטים נתקעים בבית משפט.</p></div></div>
+    <div class="pn rv"><div><h3>הטבות מס שלא מנוצלות</h3><p>יש הטבות שצריך לדעת עליהן ולבקש בזמן. אחרת הן לא קורות.</p></div></div>
+    <div class="pn rv"><div><h3>קצבה, זכויות ופרטים קטנים</h3><p>קיבוע זכויות, בחירת קצבה, ותיאום בין קרנות, ביטוחים ופנסיה.</p></div></div>
+    <div class="pn rv"><div><h3>״אצלנו לא מדברים על זה״</h3><p>איך פותחים את השיחה בלי לריב, ובלי להרגיש שמחלקים ירושה.</p></div></div>
   </div>
 </div></section>
-
-<section class="info"><div class="wrap">
-  <h2 class="sec-t rv">מפת ההחלטות של משפחה עם הורה 55+</h2>
-  <p class="sec-s rv">שש תחנות שמחברות הכול. בוובינר נעבור עליהן לפי הסדר.</p>
-  <div class="map" id="map"><div class="line"></div>
-    <div class="node"><div class="dot"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg></div><b>תמונת נכסים</b><small>מה יש ועל שם מי</small><span class="who">שיראל</span></div>
-    <div class="node"><div class="dot"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><b>מימון והכנסה</b><small>משכנתא הפוכה</small><span class="who">שיראל</span></div>
-    <div class="node"><div class="dot"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10M10 21V4M16 21v-8M22 21H2"/></svg></div><b>קצבה ופרישה</b><small>קיבוע זכויות</small><span class="who">דורון</span></div>
-    <div class="node"><div class="dot"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19M6.5 6.5h.01M17.5 17.5h.01"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div><b>הטבות מס</b><small>ומיסוי מקרקעין</small><span class="who">דורון + שיראל</span></div>
-    <div class="node"><div class="dot"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div><b>צוואה וירושה</b><small>חוק הירושה</small><span class="who">עו״ד סהר</span></div>
-    <div class="node"><div class="dot"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><b>ייפוי כוח מתמשך</b><small>הגנה לבית ולמשפחה</small><span class="who">עו״ד סהר</span></div>
-  </div>
-</div></section>
-
-<div class="ticker" aria-hidden="true"><div class="tk-in"><span>משכנתא הפוכה</span><i>●</i><span>צוואה וחוק הירושה</span><i>●</i><span>ייפוי כוח מתמשך</span><i>●</i><span>קיבוע זכויות</span><i>●</i><span>הטבות מס</span><i>●</i><span>תכנון קצבה</span><i>●</i><span>מיסוי מקרקעין</span><i>●</i><span>תמונת נכסים משפחתית</span><i>●</i><span>משכנתא הפוכה</span><i>●</i><span>צוואה וחוק הירושה</span><i>●</i><span>ייפוי כוח מתמשך</span><i>●</i><span>קיבוע זכויות</span><i>●</i><span>הטבות מס</span><i>●</i><span>תכנון קצבה</span><i>●</i><span>מיסוי מקרקעין</span><i>●</i><span>תמונת נכסים משפחתית</span><i>●</i></div></div>
 
 <section class="data" id="data"><div class="wrap">
-  <span class="kicker rv">במספרים</span>
-  <h2 class="sec-t rv">מה קורה בגיל פרישה בישראל</h2>
-  <p class="sec-s rv">נתונים רשמיים, בקצרה. כל מספר מקושר למקור.</p>
-
-  <div class="dgrid">
-    <article class="dc rv" data-tilt>
-      <div class="dtag">אוכלוסייה</div>
-      <svg class="donut" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" class="d-bg"/><circle cx="60" cy="60" r="48" class="d-fg" style="--pct:13.3"/></svg>
-      <div class="dn"><span data-count="13.3" data-dec="1">13.3</span>%</div>
-      <p>מהאוכלוסייה הם בני 65 ומעלה, כ-1.3 מיליון איש. עד 2045 צפויים להיות יותר משני מיליון (כ-14.7%).</p>
-      <a class="src" href="https://www.cbs.gov.il" target="_blank" rel="noopener">הלמ״ס, נתוני 2025 ותחזית ל-2045</a>
-    </article>
-
-    <article class="dc rv" data-tilt>
-      <div class="dtag">תוחלת חיים</div>
-      <div class="bars">
-        <div class="bar-r"><span>נשים</span><div class="bt"><i style="--w:86%"></i></div><b data-count="85.9" data-dec="1">85.9</b></div>
-        <div class="bar-r"><span>גברים</span><div class="bt"><i style="--w:81.4%"></i></div><b data-count="81.4" data-dec="1">81.4</b></div>
-      </div>
-      <div class="dn sm">שנים רבות אחרי הפרישה</div>
-      <p>תוחלת החיים בלידה ב-2025. ההכנסה בפרישה צריכה להחזיק עשורים, לא שנים בודדות.</p>
-      <a class="src" href="https://www.cbs.gov.il" target="_blank" rel="noopener">הלמ״ס, 2025</a>
-    </article>
-
-    <article class="dc rv" data-tilt>
-      <div class="dtag">הכנסה מעבודה</div>
-      <svg class="donut" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" class="d-bg"/><circle cx="60" cy="60" r="48" class="d-fg c2" style="--pct:21.8"/></svg>
-      <div class="dn"><span data-count="21.8" data-dec="1">21.8</span>%</div>
-      <p>מבני 65+ עדיין משתתפים בכוח העבודה. לרובם ההכנסה מגיעה מקצבאות, פנסיה, חיסכון ונכסים.</p>
-      <a class="src" href="https://www.cbs.gov.il" target="_blank" rel="noopener">הלמ״ס, 2025</a>
-    </article>
-
-    <article class="dc rv" data-tilt>
-      <div class="dtag">ביטוח לאומי</div>
-      <div class="dn"><span data-count="1838">1,838</span> ₪</div>
-      <p>קצבת זקנה בסיסית ליחיד ב-2026 (1,941 ₪ מגיל 80). תוספת ותק: 2% לכל שנת ביטוח, עד 50%.</p>
-      <a class="src" href="https://www.btl.gov.il/About/news/Pages/hadasaidkonkitzva2026.aspx" target="_blank" rel="noopener">המוסד לביטוח לאומי, עדכון קצבאות 2026</a>
-    </article>
-
-    <article class="dc rv" data-tilt>
-      <div class="dtag">הטבת מס</div>
-      <div class="dn"><span data-count="5423">5,423</span> ₪</div>
-      <p>פטור מרבי ממס בחודש על קצבה מזכה ב-2026 (57.5% מתקרה של 9,430 ₪). הפטור לא אוטומטי: מממשים אותו בקיבוע זכויות מול פקיד השומה.</p>
-      <a class="src" href="https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%94%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%9C%D7%A4%D7%95%D7%A8%D7%A9%D7%99%D7%9D_%D7%9C%D7%A4%D7%A0%D7%A1%D7%99%D7%94" target="_blank" rel="noopener">רשות המסים, כל זכות</a>
-    </article>
-
-    <article class="dc rv" data-tilt>
-      <div class="dtag">צוואות</div>
-      <div class="bars v">
-        <div class="vb"><div class="vt"><i style="--h:48%"></i></div><b data-count="8940">8,940</b><span>2013</span></div>
-        <div class="vb"><div class="vt"><i style="--h:100%"></i></div><b data-count="18767">18,767</b><span>2023</span></div>
-      </div>
-      <p>צווי קיום צוואה שהוצאו בשנה. יותר משפחות מסדירות צוואה. השאלה אם זה כבר סודר אצלכם.</p>
-      <a class="src" href="https://www.calcalist.co.il/local_news/article/s1dzex0na" target="_blank" rel="noopener">נתוני רשם הירושות, כלכליסט</a>
-    </article>
+  <div class="lbl rv">במספרים</div>
+  <h2 class="rv">מה קורה בגיל פרישה בישראל</h2>
+  <p class="lead2 rv">נתונים רשמיים, בקצרה. כל מספר מקושר למקור.</p>
+  <div class="st-grid">
+    <div class="st rv"><div class="num"><span data-count="13.3" data-dec="1">13.3</span><small>%</small></div><div><p>מהאוכלוסייה הם בני 65 ומעלה, כ-1.3 מיליון איש. עד 2045 צפויים להיות יותר משני מיליון.</p><a class="src" href="https://www.cbs.gov.il" target="_blank" rel="noopener">הלמ״ס, 2025 ותחזית 2045</a></div></div>
+    <div class="st rv"><div class="num"><span data-count="85.9" data-dec="1">85.9</span></div><div><p>תוחלת החיים של נשים בישראל (81.4 אצל גברים). ההכנסה בפרישה צריכה להחזיק עשורים.</p><a class="src" href="https://www.cbs.gov.il" target="_blank" rel="noopener">הלמ״ס, 2025</a></div></div>
+    <div class="st rv"><div class="num"><span data-count="21.8" data-dec="1">21.8</span><small>%</small></div><div><p>מבני 65+ עדיין בכוח העבודה. לרובם ההכנסה מגיעה מקצבאות, פנסיה, חיסכון ונכסים.</p><a class="src" href="https://www.cbs.gov.il" target="_blank" rel="noopener">הלמ״ס, 2025</a></div></div>
+    <div class="st rv"><div class="num"><span data-count="1838">1,838</span><small>₪</small></div><div><p>קצבת זקנה בסיסית ליחיד ב-2026 (1,941 ₪ מגיל 80). תוספת ותק: 2% לכל שנת ביטוח, עד 50%.</p><a class="src" href="https://www.btl.gov.il/About/news/Pages/hadasaidkonkitzva2026.aspx" target="_blank" rel="noopener">ביטוח לאומי, עדכון קצבאות 2026</a></div></div>
+    <div class="st rv"><div class="num"><span data-count="5423">5,423</span><small>₪</small></div><div><p>פטור מרבי ממס בחודש על קצבה מזכה ב-2026. הפטור לא אוטומטי: מממשים אותו בקיבוע זכויות מול פקיד השומה.</p><a class="src" href="https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%94%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%9C%D7%A4%D7%95%D7%A8%D7%A9%D7%99%D7%9D_%D7%9C%D7%A4%D7%A0%D7%A1%D7%99%D7%94" target="_blank" rel="noopener">רשות המסים, כל זכות</a></div></div>
+    <div class="st rv"><div class="num"><span data-count="18767">18,767</span></div><div><p>צווי קיום צוואה הוצאו ב-2023, לעומת 8,940 ב-2013. יותר משפחות מסדירות. השאלה אם אצלכם זה כבר סודר.</p><a class="src" href="https://www.calcalist.co.il/local_news/article/s1dzex0na" target="_blank" rel="noopener">נתוני רשם הירושות, כלכליסט</a></div></div>
   </div>
-
-  <h3 class="sub-t rv">ובמציאות: בעיות שצצות כשלא מסדירים</h3>
-  <div class="pgrid">
-    <div class="pp rv"><div class="pi">⚖</div><div><b>ירושה בלי צוואה</b><p>חוק הירושה קובע חלוקה קבועה. היא לא בהכרח זו שההורה רצה, והיא עלולה להפוך נכס משפחתי לסכסוך בין אחים.</p></div></div>
-    <div class="pp rv"><div class="pi">✍</div><div><b>בלי ייפוי כוח מתמשך</b><p>כשהורה כבר לא יכול להחליט, ההכרעה עוברת לבית המשפט (אפוטרופסות). בין אמצע 2017 לנובמבר 2020 הופקדו 40,804 בקשות לייפוי כוח מתמשך. <a class="src" href="https://www.gov.il/BlobFolder/dynamiccollectorresultitem/answer2_55/he/repository-of-answers_apac_%D7%9E%D7%9B%D7%AA%D7%91%20%D7%AA%D7%A9%D7%95%D7%91%D7%94%20%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D%20%D7%A1%D7%98%D7%98%D7%99%D7%A1%D7%98%D7%99%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%99%D7%99%D7%A4%D7%95%D7%99%20%D7%9B%D7%95%D7%97%20%D7%9E%D7%AA%D7%9E%D7%A9%D7%9A.pdf" target="_blank" rel="noopener">האפוטרופוס הכללי</a></p></div></div>
-    <div class="pp rv"><div class="pi">₪</div><div><b>נכס שווה, הכנסה צנועה</b><p>משכנתא הפוכה נועדה לבני 60+ בעלי נכס למגורים. הסכום תלוי בגיל ובשווי הנכס ומשתנה בין מעניקים, ולכן חשוב לבדוק לפני שמחליטים.</p></div></div>
-    <div class="pp rv"><div class="pi">%</div><div><b>פטור שלא מנוצל</b><p>הפטור על קצבה מזכה מגיע רק אחרי קיבוע זכויות. מי שלא מגיש בקשה, עלול לשלם מס שאפשר היה לחסוך.</p></div></div>
+  <div class="probs rv">
+    <div class="pr"><span class="n">01</span><b>ירושה בלי צוואה</b><p>חוק הירושה קובע חלוקה קבועה. היא לא בהכרח זו שההורה רצה, והיא עלולה להפוך נכס לסכסוך בין אחים.</p></div>
+    <div class="pr"><span class="n">02</span><b>בלי ייפוי כוח מתמשך</b><p>כשהורה כבר לא יכול להחליט, ההכרעה עוברת לבית המשפט. בין אמצע 2017 ל-11.2020 הופקדו 40,804 בקשות. <a class="src" href="https://www.gov.il/BlobFolder/dynamiccollectorresultitem/answer2_55/he/repository-of-answers_apac_%D7%9E%D7%9B%D7%AA%D7%91%20%D7%AA%D7%A9%D7%95%D7%91%D7%94%20%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D%20%D7%A1%D7%98%D7%98%D7%99%D7%A1%D7%98%D7%99%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%99%D7%99%D7%A4%D7%95%D7%99%20%D7%9B%D7%95%D7%97%20%D7%9E%D7%AA%D7%9E%D7%A9%D7%9A.pdf" target="_blank" rel="noopener">האפוטרופוס הכללי</a></p></div>
+    <div class="pr"><span class="n">03</span><b>נכס שווה, הכנסה צנועה</b><p>משכנתא הפוכה נועדה לבני 60+ בעלי נכס למגורים. הסכום תלוי בגיל ובשווי הנכס ומשתנה בין מעניקים.</p></div>
+    <div class="pr"><span class="n">04</span><b>פטור שלא מנוצל</b><p>הפטור על קצבה מזכה מגיע רק אחרי קיבוע זכויות. מי שלא מגיש בקשה עלול לשלם מס שאפשר היה לחסוך.</p></div>
   </div>
-  <p class="dnote rv">הנתונים נכונים למועד הפרסום ומבוססים על המקורות המצוינים, חלקם כפי שפורסמו בתקשורת. אין בהם ייעוץ אישי.</p>
-</div></section>
-
-
-<section><div class="wrap">
-  <h2 class="sec-t rv">המומחים שלכם לערב</h2>
-  <p class="sec-s rv">&nbsp;</p>
-  <div class="exp">
-    <div class="ex rv"><div class="pic"><img src="assets/shirel.png" alt="שיראל פרגר"></div><h3>שיראל פרגר</h3><div class="role">יועץ משכנתאות, נדל״ן ומימון</div><p>MAKE SENSE · ליווי משפחות במימון, איחוד ומחזור משכנתאות.</p></div>
-    <div class="ex rv"><div class="pic">ס״א</div><h3>עו״ד סהר אלון</h3><div class="role">עו״ד נדל״ן, צוואות וירושות</div><p>ליווי משפחות בהסדרת צוואות, ירושות וייפוי כוח מתמשך.</p></div>
-    <div class="ex rv"><div class="pic">ד״ש</div><h3>דורון שמואלי</h3><div class="role">מתכנן פרישה, סוכן ביטוח פנסיוני</div><p>תכנון פרישה, קצבה והטבות מס לגיל השלישי.</p></div>
-  </div>
-</div></section>
-
-<section class="bonus"><div class="wrap">
-  <h2 class="sec-t rv">מי שנרשם מקבל</h2>
-  <p class="sec-s rv">&nbsp;</p>
-  <div class="grid3">
-    <div class="bn rv"><b>צ׳קליסט משפחתי</b><p>רשימת המסמכים והפרטים שכדאי לאסוף בבית לפני השיחה עם ההורים.</p></div>
-    <div class="bn rv"><b>שאלון מוכנות</b><p>5 דקות שמראות איפה אתם עומדים ומה הכי דחוף.</p></div>
-    <div class="bn rv"><b>בדיקת תיק אישית</b><p>אחרי הוובינר: פגישה קצרה למי שרוצה לבדוק את המצב הספציפי שלו.</p></div>
-  </div>
+  <p class="dnote">הנתונים נכונים למועד הפרסום ומבוססים על המקורות המצוינים, חלקם כפי שפורסמו בתקשורת. אין בהם ייעוץ אישי.</p>
 </div></section>
 
 <section><div class="wrap">
-  <h2 class="sec-t rv">זה בשבילכם? בדקו</h2>
-  <p class="sec-s rv">עדיף שנהיה ישרים מראש.</p>
-  <div class="fit">
-    <div class="yes rv"><h3>הוובינר מתאים לכם אם</h3><ul>
-      <li>יש לכם הורים בני 55 ומעלה ואתם רוצים סדר ושקט</li>
-      <li>אתם הורים 55+ ורוצים להבין את האפשרויות</li>
-      <li>יש נכס, קצבה או חיסכון שצריך לתכנן</li>
-      <li>אתם רוצים למנוע סכסוך ירושה במשפחה</li></ul></div>
-    <div class="no rv"><h3>הוא לא מתאים אם</h3><ul>
-      <li>אתם מחפשים הבטחה לכסף מהיר</li>
-      <li>אתם מצפים לייעוץ אישי מלא בשידור חי (זה קורה בפגישה)</li>
-      <li>אין לכם הורים או נכסים שרלוונטיים לנושאים</li>
-      <li>אתם מחפשים דרך להעלים מס</li></ul></div>
+  <div class="lbl rv">על הפרק</div>
+  <h2 class="rv" style="font-size:clamp(34px,5vw,60px);margin-bottom:34px">שלושה מומחים, ערב אחד, ארבעה נושאים שחייבים לדבר ביניהם.</h2>
+  <div class="sp rv"><div class="pic"><img src="assets/shirel.png" alt="שיראל פרגר"></div>
+    <div><h3>שיראל פרגר</h3><div class="role">יועץ משכנתאות, נדל״ן ומימון</div><ul><li>משכנתא הפוכה: למי מתאימה, ומתי לא</li><li>תכנון נדל״ן ותמונת נכסים משפחתית</li><li>הפניה למיסוי מקרקעין: מה לבדוק לפני כל פעולה בנכס</li></ul></div>
+    <div class="slot">20:05<b>20 דק׳</b></div></div>
+  <div class="sp rv"><div class="pic">ס״א</div>
+    <div><h3>עו״ד סהר אלון</h3><div class="role">עו״ד נדל״ן, צוואות וירושות</div><ul><li>צוואה וחוק הירושה: מה קורה עם צוואה ובלעדיה</li><li>ייפוי כוח מתמשך: מי ממנה, ואיך מסדירים</li><li>הטעויות שמייצרות סכסוכים במשפחה</li></ul></div>
+    <div class="slot">20:25<b>20 דק׳</b></div></div>
+  <div class="sp rv"><div class="pic">ד״ש</div>
+    <div><h3>דורון שמואלי</h3><div class="role">מתכנן פרישה, סוכן ביטוח פנסיוני</div><ul><li>תכנון פרישה: איך בונים הכנסה לשנים הבאות</li><li>הטבות מס שכדאי להכיר</li><li>קיבוע זכויות ותכנון קצבה לפרישה</li></ul></div>
+    <div class="slot">20:45<b>15 דק׳</b></div></div>
+  <p class="agenda-note">20:00 פתיחה · 21:00 שאלות ותשובות חיות · 21:10 הצעד הבא</p>
+</div></section>
+
+<section class="fit"><div class="wrap">
+  <div class="lbl rv">בואו נהיה ישרים</div>
+  <h2 class="rv" style="font-size:clamp(32px,4.6vw,56px);margin-bottom:30px">למי זה מתאים, ולמי לא</h2>
+  <div class="cols rv">
+    <div class="yes"><h3>מתאים אם</h3><ul><li>יש לכם הורים בני 55 ומעלה ואתם רוצים סדר ושקט</li><li>אתם הורים 55+ ורוצים להבין את האפשרויות</li><li>יש נכס, קצבה או חיסכון שצריך לתכנן</li><li>אתם רוצים למנוע סכסוך ירושה במשפחה</li></ul></div>
+    <div class="no"><h3>לא מתאים אם</h3><ul><li>אתם מחפשים הבטחה לכסף מהיר</li><li>אתם מצפים לייעוץ אישי מלא בשידור חי (זה קורה בפגישה)</li><li>אין הורים או נכסים שרלוונטיים לנושאים</li><li>אתם מחפשים דרך להעלים מס</li></ul></div>
   </div>
 </div></section>
 
-<section class="pains"><div class="wrap" style="max-width:820px">
-  <h2 class="sec-t rv">שאלות נפוצות</h2><p class="sec-s">&nbsp;</p>
-  <details><summary>זו מכירה מוסווית?</summary><p>לא. הוובינר חינם ומלמד. בסוף מוצעת בדיקת תיק אישית למי שרוצה, ללא התחייבות.</p></details>
-  <details><summary>ההורים שלי לא ירצו לדבר על זה</summary><p>זו אחת הסיבות לוובינר. נציג דרכים לפתוח את השיחה בלי לחץ ובלי להרגיש שמחלקים את הירושה.</p></details>
-  <details><summary>אני לא טכנולוגי. איך מתחברים?</summary><p>נשלח קישור ותזכורות. מספיק ללחוץ על הקישור, מהנייד או מהמחשב. אפשר להצטרף גם כמה דקות אחרי ההתחלה.</p></details>
-  <details><summary>אין לי זמן. תהיה הקלטה?</summary><p>נעדכן בהרשמה ובמייל האישור אם תהיה הקלטה למשתתפים.</p></details>
-  <details><summary>האם זה ייעוץ אישי?</summary><p>לא. התוכן כללי ולא מהווה ייעוץ משפטי, מס, השקעות או פנסיה פרטני. להתאמה אישית פונים לבדיקת תיק.</p></details>
+<section class="after"><div class="wrap">
+  <div><div class="lbl rv">ואחרי הוובינר</div><h2 class="rv">בדיקת תיק אישית, בלי התחייבות</h2><p class="rv">הוובינר מלמד. מי שרוצה לבדוק את המצב הספציפי של המשפחה שלו, קובע פגישה קצרה עם אחד המומחים.</p></div>
+  <ol class="rv"><li><div><b>צ׳קליסט משפחתי</b><span>המסמכים והפרטים לאסוף בבית לפני השיחה עם ההורים</span></div></li><li><div><b>שאלון מוכנות</b><span>5 דקות שמראות איפה אתם עומדים ומה הכי דחוף</span></div></li><li><div><b>פגישת בדיקת תיק</b><span>לפי הנושא שבחרתם בהרשמה</span></div></li></ol>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2 class="rv">שאלות שמגיעות מהשטח</h2>
+  <div class="rv">
+    <details><summary>זו מכירה מוסווית?</summary><p>לא. הוובינר חינם ומלמד. בסוף מוצעת בדיקת תיק אישית למי שרוצה, ללא התחייבות.</p></details>
+    <details><summary>ההורים שלי לא ירצו לדבר על זה</summary><p>זו אחת הסיבות לוובינר. נציג דרכים לפתוח את השיחה בלי לחץ.</p></details>
+    <details><summary>אני לא טכנולוגי. איך מתחברים?</summary><p>נשלח קישור ותזכורות. מספיק ללחוץ על הקישור מהנייד או מהמחשב. אפשר להצטרף גם כמה דקות אחרי ההתחלה.</p></details>
+    <details><summary>אין לי זמן. תהיה הקלטה?</summary><p>נעדכן בהרשמה ובמייל האישור אם תהיה הקלטה למשתתפים.</p></details>
+    <details><summary>האם זה ייעוץ אישי?</summary><p>לא. התוכן כללי ואינו ייעוץ משפטי, מס, השקעות או פנסיה פרטני. להתאמה אישית פונים לבדיקת תיק.</p></details>
+  </div>
 </div></section>
 
 <section class="final"><div class="wrap">
-  <h2 class="sec-t">נשארו כמה ימים. שמרו מקום עכשיו</h2>
-  <p style="color:#d1d5db">יום א׳ 13.12.26 · 20:00 · אונליין · חינם</p>
-  <p style="margin-top:20px"><a class="btn" href="#reg">לטופס ההרשמה ↑</a></p>
+  <div><h2>השיחה הזו לא נעשית קלה יותר עם הזמן.</h2><p>יום א׳ 13.12.26 · 20:00 · אונליין · חינם</p></div>
+  <a class="btn" href="#reg">שמרו לי מקום</a>
 </div></section>
 
 <footer><div class="wrap">
@@ -498,35 +330,41 @@ footer a{color:#d1d5db}
 </div></footer>
 
 <div class="mcta"><a class="btn" href="#reg">שמרו לי מקום חינם</a></div>
+
 <script>
 (function(){
-  // Countdown to 13.12.2026 20:00 Israel time (UTC+2 in December)
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // countdown: 13.12.2026 20:00 Israel (UTC+2)
   var target=Date.parse('2026-12-13T20:00:00+02:00');
-  function tick(){var d=Math.max(0,target-Date.now()),s=Math.floor(d/1000);
+  function tick(){var s=Math.floor(Math.max(0,target-Date.now())/1000);
     document.getElementById('cd-d').textContent=Math.floor(s/86400);
     document.getElementById('cd-h').textContent=Math.floor(s%86400/3600);
     document.getElementById('cd-m').textContent=Math.floor(s%3600/60);
-    document.getElementById('cd-s').textContent=s%60;}
+    document.getElementById('cd-s').textContent=s%60}
   tick();setInterval(tick,1000);
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  // count-up
+  function count(el){var to=parseFloat(el.getAttribute('data-count')),dec=+(el.getAttribute('data-dec')||0),t0=null;
+    function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1500),v=to*(1-Math.pow(1-p,3));el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)}
+    if(!reduce)requestAnimationFrame(f)}
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(count);io2.unobserve(e.target)}})},{threshold:.5});
+  document.querySelectorAll('.st').forEach(function(c){io2.observe(c)});
+  // sticky mobile CTA
+  var m=document.querySelector('.mcta');
+  new IntersectionObserver(function(es){m.classList.toggle('on',!es[0].isIntersecting)}).observe(document.getElementById('reg'));
 
-  // reveal on scroll
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-  document.querySelectorAll('.rv,#map').forEach(function(el){io.observe(el)});
-
-  // timeline fill
-  var tl=document.getElementById('tl'),f=document.getElementById('tlf');
-  function fill(){var r=tl.getBoundingClientRect(),h=r.height-12,p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/h));f.style.height=(p*h)+'px'}
-  addEventListener('scroll',fill,{passive:true});fill();
-
-  // form (2 steps). Real submission is handled by the MoneyFlow FlowPages form; here: dry-run.
+  // form (2 steps). Dry-run until connected to MoneyFlow FlowPages form.
   var card=document.querySelector('[data-form]'),form=card.querySelector('form');
-  var s1=form.querySelector('[data-step="1"]'),s2=form.querySelector('[data-step="2"]'),bars=card.querySelectorAll('.steps i');
+  var s1=form.querySelector('[data-step="1"]'),s2=form.querySelector('[data-step="2"]'),bars=card.querySelectorAll('.stepline i');
   function bad(el,on){el.closest('.fld').classList.toggle('bad',on)}
   card.querySelector('[data-next]').addEventListener('click',function(){
-    var n=form.name,p=form.phone,e=form.email,c=form.consent,ok=true;
-    var vn=n.value.trim().length>=2,vp=/^0?5\d[-\s]?\d{7}$/.test(p.value.replace(/[\s-]/g,'').replace(/^(\+972|972)/,'0'))||/^0\d{8,9}$/.test(p.value.replace(/[\s-]/g,'')),ve=/^\S+@\S+\.\S+$/.test(e.value);
+    var n=form.name,p=form.phone,e=form.email,c=form.consent;
+    var ph=p.value.replace(/[\s-]/g,'').replace(/^(\+972|972)/,'0');
+    var vn=n.value.trim().length>=2,vp=/^0\d{8,9}$/.test(ph),ve=/^\S+@\S+\.\S+$/.test(e.value);
     bad(n,!vn);bad(p,!vp);bad(e,!ve);
-    var ce=form.querySelector('[data-consent-err]');ce.classList.toggle('bad',!c.checked);
+    form.querySelector('[data-consent-err]').classList.toggle('bad',!c.checked);
     if(!(vn&&vp&&ve&&c.checked))return;
     s1.classList.add('hidden');s2.classList.remove('hidden');bars[1].classList.add('on');card.querySelector('[data-stepn]').textContent='2';
     card.scrollIntoView({behavior:'smooth',block:'start'});
@@ -535,52 +373,12 @@ footer a{color:#d1d5db}
     var data={};new FormData(form).forEach(function(v,k){data[k]=data[k]?data[k]+','+v:v});
     var score='cold';if(data.prop==='free'&&data.age!=='55-64'&&data.meet==='yes')score='hot';else if(data.meet==='yes'||data.meet==='maybe'||data.prop==='free'||data.prop==='mortgage')score='warm';
     data.lead_score=score;data.webinar='2026-12-13T20:00+02:00';
-    console.log('DRY-RUN lead',data); // TODO: replaced by MoneyFlow FlowPages form action
-    card.querySelector('[data-view="form"]').classList.add('hidden');card.querySelector('[data-view="done"]').classList.remove('hidden');window.confetti&&window.confetti();
+    console.log('DRY-RUN lead',data); // TODO: replace with MoneyFlow FlowPages form action
+    card.querySelector('[data-view="form"]').classList.add('hidden');card.querySelector('[data-view="done"]').classList.remove('hidden');
   });
   card.querySelector('[data-ics]').addEventListener('click',function(ev){ev.preventDefault();
     var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:20261213T180000Z\r\nDTEND:20261213T191500Z\r\nSUMMARY:וובינר: ההורים שלכם עברו 55\r\nEND:VEVENT\r\nEND:VCALENDAR';
-    var a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='webinar.ics';a.click();});
-})();
-</script>
-<script>
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  // progress bar
-  var pr=document.querySelector('.prog');
-  function prog(){var h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
-  addEventListener('scroll',prog,{passive:true});prog();
-  // H1 word reveal
-  document.querySelectorAll('.hero h1').forEach(function(h){
-    var i=0;(function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
-      if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){
-        if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}
-        var s=document.createElement('span');s.className='w';s.style.animationDelay=(.15+i++*.09)+'s';s.textContent=t;f.appendChild(s)});c.replaceWith(f)}
-      else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(h)});
-  // count-up
-  function count(el){var to=parseFloat(el.getAttribute('data-count')),dec=+(el.getAttribute('data-dec')||0),t0=null,dur=1600;
-    function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3),v=to*e;
-      el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)}
-    if(reduce){el.textContent=dec?to.toFixed(dec):to.toLocaleString('en-US');return}requestAnimationFrame(f)}
-  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(count);io2.unobserve(e.target)}})},{threshold:.35});
-  document.querySelectorAll('.dc').forEach(function(c){io2.observe(c)});
-  // section title underline
-  var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io3.unobserve(e.target)}})},{threshold:.6});
-  document.querySelectorAll('.sec-t').forEach(function(t){io3.observe(t)});
-  // 3D tilt (desktop)
-  if(!reduce&&matchMedia('(hover:hover)').matches)document.querySelectorAll('[data-tilt]').forEach(function(c){
-    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateY(-4px)'});
-    c.addEventListener('mouseleave',function(){c.style.transform=''})});
-  // timer flip
-  var last={};['cd-s','cd-m'].forEach(function(id){var el=document.getElementById(id);new MutationObserver(function(){el.parentNode.classList.remove('flip');void el.offsetWidth;el.parentNode.classList.add('flip')}).observe(el,{childList:true})});
-  // sticky mobile CTA
-  var m=document.querySelector('.mcta'),reg=document.getElementById('reg');
-  new IntersectionObserver(function(es){m.classList.toggle('on',!es[0].isIntersecting)}).observe(reg);
-  // confetti
-  window.confetti=function(){if(reduce)return;var c=document.createElement('canvas');c.id='confetti';document.body.appendChild(c);var x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
-    var cols=['#FF9D00','#E5614A','#8BB84A','#ffffff','#ffb733'],p=[];for(var i=0;i<140;i++)p.push({x:innerWidth/2,y:innerHeight/2.4,vx:(Math.random()-.5)*16,vy:Math.random()*-14-3,s:5+Math.random()*7,c:cols[i%5],r:Math.random()*6});
-    var t=0;(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.vy+=.35;q.x+=q.vx;q.y+=q.vy;q.r+=.2;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore()});
-      if(++t<130)requestAnimationFrame(f);else c.remove()})()};
+    var a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='webinar.ics';a.click()});
 })();
 </script>
 </body>
