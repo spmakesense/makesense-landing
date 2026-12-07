@@ -39,3 +39,20 @@ table{font-size:32px;color:var(--ink);width:100%}
 .steps.tight .step .n{width:56px;height:56px;font-size:28px}
 .steps.tight .step p{font-size:32px}
 .ltr{direction:ltr;unicode-bidi:isolate}
+.topic h2.th{font-size:64px;margin:0 0 20px}
+.tprob{font-size:36px;font-weight:600;color:var(--ink);margin:0 0 40px}
+.tgrid{gap:32px}
+.tgrid .card{padding:32px 40px}
+.tgrid h3{font-size:36px;margin:0 0 20px}
+.card.plum h3{color:var(--plum)}.card.sky h3{color:var(--sky)}
+.tstat{padding:10px 0;border-top:1px solid rgba(38,32,65,0.12)}
+.tnum{white-space:nowrap;font-size:46px;font-weight:800;color:var(--royal);line-height:1.1}
+.tlab{font-size:24px}
+.tli{font-size:28px;color:var(--ink);padding:14px 0;border-top:1px solid rgba(38,32,65,0.12)}
+.tcase{padding:14px 0;border-top:1px solid rgba(38,32,65,0.12)}
+.tcase p{font-size:27px;color:var(--ink)}
+.tcase p.tag{align-self:flex-end;display:inline-block;font-size:20px;font-weight:700;border-radius:999px;padding:2px 16px;margin-bottom:8px}
+.tcase{display:flex;flex-direction:column}
+.tag.real{background:#DDF1F9;color:#0B6A93}
+.tag.ill{background:var(--warn-bg);color:var(--warn)}
+.tsrc{font-size:22px;color:#6B6680;margin-top:20px}
