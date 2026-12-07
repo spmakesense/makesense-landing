@@ -170,3 +170,21 @@ test("phone: chapter bar follows the page and the summary bar shows price and pa
   await expect(bar).toBeVisible();
   await expect(bar).toContainText("1,598,595");
 });
+
+test("purchase costs by category: the total updates, an empty item is not counted, the report lists the items", async ({ page }) => {
+  const box = page.getByTestId("acquisition");
+  await expect(box).toContainText("25,000");
+  await box.locator("summary").click();
+  const total = page.getByTestId("acquisition-total");
+  await expect(total).toHaveText(/25,000/);
+  await box.getByLabel("שמאות").fill("3500");
+  await expect(total).toHaveText(/26,500/);
+  await box.getByLabel("אחר", { exact: true }).fill("");
+  await expect(total).toHaveText(/23,500/);
+  const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  expect(sw).toBeLessThanOrEqual(cw);
+  await page.goto("/calculator/report");
+  const rep = page.getByTestId("report-acquisition");
+  await expect(rep).toContainText("שמאות");
+  await expect(rep).not.toContainText("אחר");
+});

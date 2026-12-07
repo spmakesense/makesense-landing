@@ -6,6 +6,7 @@ import type { RentalForm } from "@/lib/calculator/state";
 import { fmtILS } from "@/lib/format";
 import { Chapter, Collapsible, Field, Note, NumInput, Panel, RecordCard, StatusTag, TableScroll, td, th, V } from "../ui";
 import { ApartmentPicker } from "./ApartmentPicker";
+import { ExpenseList } from "./ExpenseList";
 import { useDerived } from "./useDerived";
 
 // Compact cells so the scenario table fits a 390px phone (labels and tags may wrap; numbers do not).
@@ -13,14 +14,14 @@ const thc = "bg-page px-1.5 py-2 text-start text-[12px] font-bold text-ink-2 md:
 const tdc = "border-t border-line px-1.5 py-2 text-[12.5px] leading-snug md:px-3 md:text-[14px]";
 const tdn = `${tdc} tabular whitespace-nowrap`;
 
-const EXPENSES: [keyof RentalForm, string][] = [
-  ["maintenance", "תחזוקה"],
-  ["insurance", "ביטוח"],
-  ["management", "ניהול נכס"],
-  ["buildingFees", "ועד בית על הבעלים"],
-  ["repairsReserve", "רזרבה לתיקונים"],
-  ["taxes", "מסים (אם אומתו)"],
-  ["other", "הוצאות אחרות"],
+const EXPENSES: [keyof RentalForm, string, string][] = [
+  ["maintenance", "תחזוקה", ""],
+  ["insurance", "ביטוח", "מבנה וצד ג׳"],
+  ["management", "ניהול נכס", "אם יש"],
+  ["buildingFees", "ועד בית על הבעלים", ""],
+  ["repairsReserve", "רזרבה לתיקונים", ""],
+  ["taxes", "מסים", "רק אם אומתו"],
+  ["other", "הוצאות אחרות", ""],
 ];
 
 export function RentalSection() {
@@ -49,23 +50,28 @@ export function RentalSection() {
     >
       <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
         <Panel title="הנחות להשכרה">
-          <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:gap-x-4">
-            <Field label="חודשים בשנה בלי שוכר" error={vacancyError}>
-              {({ id, describedBy }) => (
+          <Field label="חודשים בשנה בלי שוכר" hint="תקופה ריקה בין שוכרים" error={vacancyError}>
+            {({ id, describedBy }) => (
+              <div className="max-w-[190px]">
                 <NumInput id={id} describedBy={describedBy} unit="חוד׳" value={r.vacantMonths} onChange={(v) => set("vacantMonths", v)} invalid={!!vacancyError} />
-              )}
-            </Field>
-            {EXPENSES.map(([k, label]) => (
-              <Field key={k} label={label} hint="בחודש">
-                {({ id, describedBy }) => <NumInput id={id} describedBy={describedBy} unit="₪" value={r[k]} onChange={(v) => set(k, v)} />}
-              </Field>
-            ))}
-            <Field label="שיפוץ לפני השכרה" hint="חד-פעמי">
-              {({ id, describedBy }) => <NumInput id={id} describedBy={describedBy} unit="₪" value={r.renovation} onChange={(v) => set("renovation", v)} />}
-            </Field>
-            <Field label="ריהוט" hint="חד-פעמי">
-              {({ id, describedBy }) => <NumInput id={id} describedBy={describedBy} unit="₪" value={r.furnishing} onChange={(v) => set("furnishing", v)} />}
-            </Field>
+              </div>
+            )}
+          </Field>
+          <div className="mt-4 flex flex-col gap-4">
+            <ExpenseList
+              title="הוצאות חודשיות (₪ בחודש)"
+              testId="rental-monthly"
+              items={EXPENSES.map(([k, label, hint]) => ({ key: k, label, hint: hint || undefined, value: r[k] }))}
+              onChange={(k, v) => set(k as keyof RentalForm, v)}
+            />
+            <ExpenseList
+              title="הוצאות חד-פעמיות"
+              items={[
+                { key: "renovation", label: "שיפוץ לפני השכרה", value: r.renovation },
+                { key: "furnishing", label: "ריהוט", value: r.furnishing },
+              ]}
+              onChange={(k, v) => set(k as keyof RentalForm, v)}
+            />
           </div>
           <p className="mt-4 text-[13px] text-ink-2">הוצאה שלא הוזנה לא נחשבת כאפס. היא מופיעה בתוצאות כ&quot;לא כולל&quot;.</p>
         </Panel>

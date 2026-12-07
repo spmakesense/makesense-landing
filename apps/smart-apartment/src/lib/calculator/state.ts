@@ -1,5 +1,6 @@
 import type { HousingProgramId } from "@/engine";
 import type { VatStatus } from "@/engine";
+import { ACQUISITION_CATEGORIES, type AcquisitionKey } from "@/engine";
 
 /** Raw form state. Every numeric field is the string the user typed; "" = not entered (never 0). */
 export interface ApartmentTypeForm {
@@ -48,10 +49,19 @@ export interface FinanceForm {
   desiredPayment: string;
   maxPayment: string;
   ratePercent: string;
-  acquisitionExpenses: string;
   financialReserve: string;
   years: string;
   financingRatioPercent: string;
+}
+
+/** Advisor client profiles keep one purchase-costs total. */
+export type ClientFinanceForm = FinanceForm & { acquisitionExpenses: string };
+
+/** Purchase costs by category (one-time). "" = not entered. The total is computed in the engine. */
+export type AcquisitionForm = Record<AcquisitionKey, string>;
+
+export function blankAcquisition(): AcquisitionForm {
+  return Object.fromEntries(ACQUISITION_CATEGORIES.map((c) => [c.key, ""])) as AcquisitionForm;
 }
 
 export interface RentalForm {
@@ -123,6 +133,7 @@ export interface CalculatorState {
   defaults: DefaultsForm;
   apartments: ApartmentTypeForm[];
   finance: FinanceForm;
+  acquisition: AcquisitionForm;
   rental: RentalForm;
   notes: NotesForm;
   selectedApartmentId: string | null;
@@ -198,11 +209,12 @@ export function exampleState(): CalculatorState {
       desiredPayment: "6500",
       maxPayment: "7500",
       ratePercent: "4.5",
-      acquisitionExpenses: "25000",
       financialReserve: "40000",
       years: "25",
       financingRatioPercent: "75",
     },
+    // Synthetic purchase costs, 25,000 in total.
+    acquisition: { ...blankAcquisition(), lawyer: "8000", developerLegal: "5000", appraisal: "2000", bankFees: "1000", advisor: "6000", purchaseTax: "0", other: "3000" },
     rental: {
       vacantMonths: "1",
       maintenance: "",
@@ -239,6 +251,7 @@ export function emptyState(): CalculatorState {
     defaults: blankDefaults(),
     apartments: apts,
     finance: { ...(blank(s.finance as unknown as Record<string, unknown>) as unknown as FinanceForm), years: "25", ratePercent: "4.5", financingRatioPercent: "75" },
+    acquisition: blankAcquisition(),
     rental: { ...(blank(s.rental as unknown as Record<string, unknown>) as unknown as RentalForm), vacantMonths: "1" },
     notes: blankNotes(),
     selectedApartmentId: apts[1]!.id,

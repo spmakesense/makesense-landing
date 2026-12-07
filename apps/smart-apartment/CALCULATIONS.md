@@ -1,5 +1,9 @@
 # CALCULATIONS.md
 
+> Purchase costs (`acquisitionExpenses`) = sum of the entered categories (`src/engine/acquisition`). An empty
+> category is not counted; if no category is entered the total is missing (null), never 0. A negative or
+> non-numeric item is left out and flagged.
+
 Engine version `1.0.0` (`ENGINE_VERSION`, `src/engine/types.ts`). All arithmetic uses decimal.js
 (precision 40, ROUND_HALF_UP). Results are rounded to whole shekels **only for display**.
 

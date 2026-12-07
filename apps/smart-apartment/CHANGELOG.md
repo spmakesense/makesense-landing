@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 0.5.1 (2026-12-07)
+### Changed
+- Purchase costs are entered by category (own lawyer, developer legal fees, appraisal, bank fees, mortgage advice,
+  purchase tax, indexation estimate, upgrades, other) in a collapsible list; the engine sums only entered items
+  (`totalAcquisitionCosts`, null when nothing is entered). The report lists the entered items.
+- Phone-first expense rows (label on the right, compact input on the left) for purchase costs and rental expenses.
+- Calculator drafts migrate to version 4: an old single purchase-costs total moves to "אחר".
+- Advisor client profiles keep one purchase-costs total for now.
+
 ## 0.5.0 (2026-12-07)
 ### Added
 - End-of-meeting export of the client presentation, built in the browser only (nothing is uploaded):

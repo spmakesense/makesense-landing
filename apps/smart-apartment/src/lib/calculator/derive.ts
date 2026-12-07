@@ -11,6 +11,8 @@ import {
   PRICE_TARGET_3_REFERENCE_V1,
   resolveEffectivePrice,
   sensitivityMatrix,
+  totalAcquisitionCosts,
+  type AcquisitionTotal,
   STANDARD_TERMS,
   toGrossPrice,
   type Dec,
@@ -55,6 +57,7 @@ export interface ApartmentDerived {
 }
 
 export interface Derived {
+  acquisition: AcquisitionTotal;
   vatRate: Dec | null;
   programWarning: string | null;
   profile: FundingPlanResult;
@@ -81,6 +84,7 @@ function monthlyToAnnual(v: string): Dec | null {
 export function deriveCalculator(s: Omit<CalculatorState, "notes">): Derived {
   const p = s.project;
   const f = s.finance;
+  const acquisition = totalAcquisitionCosts(s.acquisition);
   const vatRate = percentToFraction(p.vatPercent);
   const usePt3 = p.pricingMethod === "price_target_3_reference";
   const programWarning =
@@ -97,7 +101,7 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes">): Derived {
     additionalExpectedEquity: f.additionalEquity,
     additionalEquityDate: f.additionalEquityDate || null,
     grants,
-    acquisitionExpenses: f.acquisitionExpenses,
+    acquisitionExpenses: acquisition.total,
     financialReserve: f.financialReserve,
     monthlyNetIncome: f.monthlyNetIncome,
     existingMonthlyObligations: f.existingObligations,
@@ -146,7 +150,7 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes">): Derived {
     let rentalScenarios: ApartmentDerived["rentalScenarios"] = [];
     if (maybe(apt.monthlyRent) !== null) {
       const r = s.rental;
-      const acq = maybe(f.acquisitionExpenses);
+      const acq = acquisition.total;
       const reno = maybe(r.renovation);
       const furn = maybe(r.furnishing);
       const invested =
@@ -214,6 +218,7 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes">): Derived {
   const selected = apartments.find((a) => a.apt.id === s.selectedApartmentId) ?? apartments[0] ?? null;
 
   return {
+    acquisition,
     vatRate,
     programWarning,
     profile,

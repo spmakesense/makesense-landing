@@ -1,11 +1,13 @@
 "use client";
 
-import { maybe, type Dec } from "@/engine";
+import { ACQUISITION_CATEGORIES, maybe, type AcquisitionKey, type Dec } from "@/engine";
+import { fmtILS } from "@/lib/format";
 import { useCalculator } from "@/lib/calculator/store";
 import type { FinanceForm } from "@/lib/calculator/state";
 import { Chapter, Collapsible, Field, Note, NumInput, Panel, Select, StatusTag, V } from "../ui";
 import { issueFor, useDerived } from "./useDerived";
 import { ApartmentPicker } from "./ApartmentPicker";
+import { ExpenseList } from "./ExpenseList";
 
 // Compact cells so the 5-column sensitivity table fits a 390px phone without scrolling.
 const thc = "bg-page px-1.5 py-2 text-start text-[12px] font-bold text-ink-2 md:px-3 md:text-[13px]";
@@ -14,12 +16,16 @@ const tdc = "border-t border-line px-1.5 py-2 text-[12.5px] tabular whitespace-n
 export function MortgageSection() {
   const f = useCalculator((s) => s.finance);
   const set = useCalculator((s) => s.setFinance);
+  const acqForm = useCalculator((s) => s.acquisition);
+  const setAcq = useCalculator((s) => s.setAcquisition);
   const derived = useDerived();
   const sel = derived.selected;
   const fp = sel?.funding;
   const issues = fp?.issues ?? derived.profile.issues;
   const maxPmt = maybe(f.maxPayment);
   const desired = maybe(f.desiredPayment);
+  const acq = derived.acquisition;
+  const acqError = acq.invalid ? "יש סכום שאינו תקין (שלילי או לא מספר). הוא לא נספר." : issueFor(issues, "acquisitionExpenses");
   const within = derived.apartments.filter((a) => a.withinMaxPrice === true);
 
   const num = (k: keyof FinanceForm, label: string, unit: string, hint?: string, fieldKey?: string, wide = false) => (
@@ -49,7 +55,6 @@ export function MortgageSection() {
         <Panel title="המסגרת הפיננסית שלכם">
           <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:gap-x-4">
             {num("availableEquity", "הון עצמי זמין כעת", "₪", "כסף נזיל שזמין היום", undefined, true)}
-            {num("acquisitionExpenses", "הוצאות רכישה", "₪", "עו״ד, שמאות, עמלות")}
             {num("financialReserve", "כרית ביטחון", "₪", "לא נוגעים בו")}
             {num("monthlyNetIncome", "הכנסה חודשית נטו", "₪", "של כל משק הבית")}
             {num("existingObligations", "הלוואות קיימות", "₪", "החזר בחודש", "existingMonthlyObligations")}
@@ -67,7 +72,28 @@ export function MortgageSection() {
               )}
             </Field>
           </div>
-          <details className="mt-5 rounded-[14px] border border-line">
+          <Collapsible
+            className="mt-5"
+            testId="acquisition"
+            title="הוצאות רכישה"
+            meta={acq.total ? `${fmtILS(acq.total)} · ${acq.entered} מתוך ${acq.count}` : "לא הוזנו"}
+          >
+            <ExpenseList
+              items={ACQUISITION_CATEGORIES.map((c) => ({ key: c.key, label: c.label, hint: c.hint, value: acqForm[c.key] }))}
+              onChange={(k, v) => setAcq(k as AcquisitionKey, v)}
+            />
+            <div className="mt-2 flex items-center justify-between gap-3 rounded-[14px] bg-cyan-light px-4 py-3" role="status" aria-live="polite">
+              <span className="font-bold text-brand-deep">סה״כ הוצאות רכישה</span>
+              <span className="tabular text-[20px] font-black text-brand-deep" data-testid="acquisition-total">
+                <V v={acq.total} />
+              </span>
+            </div>
+            {acqError && <p className="mt-2 text-[13px] font-semibold text-negative">{acqError}</p>}
+            <p className="mt-2 text-[13px] text-ink-2">
+              הסכום יורד מההון העצמי לפני חישוב המשכנתה. סעיף ריק לא נספר כאפס. הסכומים להמחשה, לבדיקה מול עורך הדין והבנק.
+            </p>
+          </Collapsible>
+          <details className="mt-3 rounded-[14px] border border-line">
             <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 font-bold text-brand-deep">הנחות נוספות</summary>
             <div className="grid grid-cols-2 gap-3 border-t border-line p-4 md:gap-4">
               {num("financingRatioPercent", "שיעור מימון להמחשה", "%", "הנחה בלבד. נקבע לפי כללי בנק ישראל והבנק.", "assumedMaxFinancingRatio", true)}

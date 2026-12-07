@@ -103,8 +103,18 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
             <KV label="החזר חודשי רצוי" v={maybe(f.desiredPayment)} />
             <KV label="החזר חודשי מרבי" v={maybe(f.maxPayment)} />
             <KV label="כרית ביטחון" v={maybe(f.financialReserve)} />
-            <KV label="הוצאות רכישה" v={maybe(f.acquisitionExpenses)} />
+            <KV label="הוצאות רכישה" v={derived.acquisition.total} />
           </dl>
+          {derived.acquisition.lines.length > 0 && (
+            <div className="mt-3" data-testid="report-acquisition">
+              <p className="text-[13px] font-bold">פירוט הוצאות רכישה</p>
+              <dl className="grid gap-x-10 sm:grid-cols-2 print:grid-cols-2">
+                {derived.acquisition.lines.map((l) => (
+                  <KV key={l.key} label={l.label} v={l.amount} />
+                ))}
+              </dl>
+            </div>
+          )}
           <p className="mt-3 text-[12.5px] text-ink-2">{prof.financingVerificationMessage} ההערכות מבוססות על הנחות להמחשה ואינן אישור למימון.</p>
           {derived.apartments.some((a) => a.withinMaxPrice !== null) && (
             <p className="mt-2 text-[13px]">

@@ -3,7 +3,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 import { exampleState } from "../calculator/state";
-import type { FinanceForm } from "../calculator/state";
+import type { ClientFinanceForm } from "../calculator/state";
 import type { AdvisorClient, AdvisorProject, InventoryUnit, Milestone, RankingWeights, Requirements } from "./types";
 
 let seq = 0;
@@ -59,7 +59,7 @@ export function blankRequirements(): Requirements {
   return { minRooms: "", maxRooms: "", maxPrice: "", minFloor: "", maxFloor: "", minMainArea: "", needsParking: false, excludedBuildings: "" };
 }
 
-export function blankFinance(): FinanceForm {
+export function blankFinance(): ClientFinanceForm {
   return {
     availableEquity: "",
     additionalEquity: "",
@@ -144,7 +144,7 @@ export function exampleData(): { projects: AdvisorProject[]; units: InventoryUni
     ...blankClient(p.id),
     id: "ex-client",
     label: "משפחה לדוגמה",
-    finance: { ...calc },
+    finance: { ...calc, acquisitionExpenses: "25000" },
     requirements: { ...blankRequirements(), minRooms: "4", needsParking: true },
     position: "9",
     favorites: ["ex-1-3", "ex-2-7", "ex-1-12"],

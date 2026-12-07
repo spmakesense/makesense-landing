@@ -3,12 +3,14 @@
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 import {
+  blankAcquisition,
   blankApartment,
   blankDefaults,
   blankNotes,
   emptyState,
   exampleState,
   NOTES_MAX_LENGTH,
+  type AcquisitionForm,
   type ApartmentTypeForm,
   type CalculatorState,
   type DefaultsForm,
@@ -23,6 +25,7 @@ interface Actions {
   setProject: <K extends keyof ProjectForm>(k: K, v: ProjectForm[K]) => void;
   setDefault: <K extends keyof DefaultsForm>(k: K, v: DefaultsForm[K]) => void;
   setFinance: <K extends keyof FinanceForm>(k: K, v: FinanceForm[K]) => void;
+  setAcquisition: (k: keyof AcquisitionForm, v: string) => void;
   setRental: <K extends keyof RentalForm>(k: K, v: RentalForm[K]) => void;
   setApartment: <K extends keyof ApartmentTypeForm>(id: string, k: K, v: ApartmentTypeForm[K]) => void;
   addApartment: () => void;
@@ -64,6 +67,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
       setProject: (k, v) => set((s) => ({ project: { ...s.project, [k]: v } })),
       setDefault: (k, v) => set((s) => ({ defaults: { ...s.defaults, [k]: v } })),
       setFinance: (k, v) => set((s) => ({ finance: { ...s.finance, [k]: v } })),
+      setAcquisition: (k, v) => set((s) => ({ acquisition: { ...s.acquisition, [k]: v } })),
       setRental: (k, v) => set((s) => ({ rental: { ...s.rental, [k]: v } })),
       setApartment: (id, k, v) =>
         set((s) => ({ apartments: s.apartments.map((a) => (a.id === id ? { ...a, [k]: v } : a)) })),
@@ -87,14 +91,18 @@ export const useCalculator = create<CalculatorState & Actions>()(
     {
       name: "makesense-calculator-v1",
       skipHydration: true,
-      version: 3,
+      version: 4,
       // v1 drafts had no shared defaults and stored "0" for an unset balcony/storage. Keep their values as
       // per-type overrides and add empty defaults, so nothing the visitor entered changes meaning.
-      // v2 drafts had no notes.
+      // v2 drafts had no notes. v3 drafts had one purchase-costs total: it moves to "other".
       migrate: (persisted, version) => {
         let s = (persisted ?? {}) as Partial<CalculatorState>;
         if (version < 2) s = { ...s, defaults: blankDefaults() };
         if (version < 3) s = { ...s, notes: blankNotes() };
+        if (version < 4) {
+          const old = (s.finance as unknown as { acquisitionExpenses?: string } | undefined)?.acquisitionExpenses ?? "";
+          s = { ...s, acquisition: { ...blankAcquisition(), other: old } };
+        }
         return s as CalculatorState;
       },
       storage: createJSONStorage(() => safeStorage),
@@ -104,6 +112,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
         defaults: s.defaults,
         apartments: s.apartments,
         finance: s.finance,
+        acquisition: s.acquisition,
         rental: s.rental,
         notes: s.notes,
         selectedApartmentId: s.selectedApartmentId,

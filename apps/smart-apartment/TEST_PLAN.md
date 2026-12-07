@@ -23,6 +23,7 @@ Projects: `mobile-390`, `tablet-768` and `desktop-1440`. Each runs `e2e/calculat
 - sensitivity analyses start collapsed and open on click
 - "איזו דירה אפשר לקנות?": 4 rooms within, 5 rooms above the estimated maximum price (synthetic example)
 - notes and meeting summary persist after reload and print in the report
+- purchase costs by category: total updates, an emptied item is not counted, the report lists entered items
 - phone: the chapter chip follows the scroll position; the summary bar shows price and monthly payment
 
 `e2e/advisor.spec.ts` (synthetic example, all three viewports):

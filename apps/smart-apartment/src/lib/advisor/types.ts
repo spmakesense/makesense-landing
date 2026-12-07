@@ -1,5 +1,5 @@
 import type { HousingProgramId, VatStatus } from "@/engine";
-import type { FinanceForm } from "../calculator/state";
+import type { ClientFinanceForm } from "../calculator/state";
 
 /**
  * Advisor workspace data (M2–M4). Stored only in this browser (localStorage) until production
@@ -136,7 +136,7 @@ export interface AdvisorClient {
   /** A label, not a real name, until production security is approved. */
   label: string;
   projectId: string | null;
-  finance: FinanceForm;
+  finance: ClientFinanceForm;
   requirements: Requirements;
   weights: RankingWeights;
   favorites: string[];

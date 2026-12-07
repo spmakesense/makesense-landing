@@ -4,7 +4,7 @@ import { ListPlus, Plus, Star, Trash2 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { maybe, SUITABILITY_LABELS, type SuitabilityStatus } from "@/engine";
-import type { FinanceForm } from "@/lib/calculator/state";
+import type { ClientFinanceForm } from "@/lib/calculator/state";
 import { analyseClient, type ClientUnit } from "@/lib/advisor/derive";
 import { toggleInList, useAdvisor } from "@/lib/advisor/store";
 import type { AdvisorClient, RankingWeights, Requirements } from "@/lib/advisor/types";
@@ -87,7 +87,7 @@ export function ClientList() {
   );
 }
 
-const FIN: [keyof FinanceForm, string, string][] = [
+const FIN: [keyof ClientFinanceForm, string, string][] = [
   ["availableEquity", "הון עצמי זמין", "₪"],
   ["acquisitionExpenses", "הוצאות רכישה", "₪"],
   ["financialReserve", "כרית ביטחון", "₪"],
@@ -126,7 +126,7 @@ export function ClientAnalysisPage() {
   const [expanded, setExpanded] = useState(false);
   if (!c || !analysis) return <ClientNotFound />;
   const patch = (x: Partial<AdvisorClient>) => update(c.id, x);
-  const setFin = (k: keyof FinanceForm, v: string) => patch({ finance: { ...c.finance, [k]: v } });
+  const setFin = (k: keyof ClientFinanceForm, v: string) => patch({ finance: { ...c.finance, [k]: v } });
   const setReq = <K extends keyof Requirements>(k: K, v: Requirements[K]) => patch({ requirements: { ...c.requirements, [k]: v } });
   const prof = analysis.profile;
   const passing = analysis.rows.filter((r) => r.rank.passes);
