@@ -335,9 +335,9 @@ footer a{color:#E3EDF8}
 .btn.ghost{background:#fff;color:var(--ink)}
 .btn.wa{background:#25D366;color:#06210f}
 /* a11y */
-.a11y{position:fixed;inset-inline-start:14px;bottom:86px;z-index:200;font-family:Heebo,Arial,sans-serif}
+.a11y{position:fixed;inset-inline-end:14px;bottom:86px;z-index:200;font-family:Heebo,Arial,sans-serif}
 .a11yb{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px #0B1F3A55}
-.a11yp{position:absolute;bottom:62px;inset-inline-start:0;width:min(330px,calc(100vw - 28px));background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px}
+.a11yp{position:absolute;bottom:62px;inset-inline-end:0;width:min(330px,calc(100vw - 28px));background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px}
 .a11yp[hidden]{display:none}
 .a11yh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:20px}
 .a11yx{border:0;background:none;font-size:22px;cursor:pointer;padding:6px 10px}
@@ -358,6 +358,22 @@ body.nm{scroll-behavior:auto}
 @media(max-width:900px){.bub{grid-template-columns:1fr}.bub li:nth-child(even){transform:none}.th{padding:48px 0}.a11y{bottom:78px}.shr .btn{width:100%}.shb{width:100%}}
 @media(max-width:480px){body{font-size:18px}.wrap{padding:0 18px}.hero .sub{font-size:20px}.a11yb{width:46px;height:46px}.top{font-size:13px;padding:8px 10px}}
 @media(min-width:1500px){.wrap{max-width:1280px}body{font-size:20px}}
+
+/* single registration at bottom */
+.hcard{border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:#fff;align-self:start}
+.hcard .pdate{border-bottom:2px solid var(--ink)}.hc2{padding:22px 24px 26px}.hc2 p{color:var(--mute);font-size:17px;margin-bottom:16px}.hc2 .btn{width:100%}
+.cr{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px}.cr span{font:700 15px Heebo;color:var(--mute)}
+.th .cr span,.goal .cr span,.turn .cr span,.night .cr span{color:#B9CBE0}
+.final .wrap{display:grid;grid-template-columns:1fr minmax(0,460px);gap:56px;align-items:start}
+.final .panel{position:static;box-shadow:10px 10px 0 var(--ink)}
+.final .panel .btn{background:var(--sky);color:var(--ink);box-shadow:5px 5px 0 var(--ink);min-height:0;font-size:inherit}
+.fb{list-style:none;margin-top:26px}.fb li{font:700 19px Heebo;padding:8px 0;display:flex;gap:10px}.fb li:before{content:"✓";font-weight:900}
+.band .btn{white-space:normal}
+@media(max-width:900px){.final .wrap{grid-template-columns:1fr;gap:34px}.final{padding:48px 0}.cr .btn{width:100%}.hcard{box-shadow:6px 6px 0 var(--ink)}}
+.final .panel h2{font-size:26px;max-width:none;line-height:1.2}
+.final .panel .btn{min-height:54px;font-size:19px;padding:12px 20px;height:auto}
+.btn{height:auto;line-height:1.3;padding-block:12px}
+.cr .btn,.hcard .btn,.band .btn{min-height:54px}
 </style>
 </head>
 <body>
@@ -381,7 +397,193 @@ body.nm{scroll-behavior:auto}
     <div class="who"><div class="row"><div class="ph"><img src="assets/shirel.jpg" alt="שיראל פרגר"></div><div class="ph"><img src="assets/doron.jpg" alt="דורון שמואלי"></div><div class="ph"><img src="assets/sahar.jpg" alt="עו״ד סהר אלון"></div></div><span>שיראל פרגר · דורון שמואלי · עו״ד סהר אלון</span></div>
   </div>
 
-  <div class="panel" id="reg" data-form>
+  <aside class="hcard"><div class="pdate"><div class="d"><small>דצמבר</small>13</div><div class="t">יום א׳ בערב, 20:00<br><span style="font-weight:500;color:var(--mute);font-size:15px">אונליין, כ-70 דקות, חינם</span></div></div>
+    <div class="hc2"><p>המקומות בשידור החי נרשמים לפי סדר ההרשמה. זה לוקח פחות מדקה.</p><a class="btn" href="#reg">אני רוצה לישון טוב, שמרו לי מקום</a></div></aside>
+</div></section>
+
+<div class="band"><div class="wrap">
+  <div class="t">מתחילים בעוד</div>
+  <div class="cdn" role="timer" aria-live="off"><div><b id="cd-d">0</b><small>ימים</small></div><div><b id="cd-h">0</b><small>שעות</small></div><div><b id="cd-m">0</b><small>דקות</small></div><div><b id="cd-s">0</b><small>שניות</small></div></div>
+<a class="btn" href="#reg">הספירה רצה, שריינו לי מקום</a></div></div>
+
+<section class="night"><div class="wrap">
+  <div class="lbl rv">תרחיש מוכר</div>
+  <h2 class="serif rv">יום שלישי, 23:40. ואתם כבר לא ישנים.</h2>
+  <div class="scenes"><figure class="sc rv"><svg viewBox="0 0 300 220" role="img" aria-label="טלפון מצלצל בלילה, על המסך כתוב אמא"><rect width="300" height="220" fill="#0F2A4D"/><g class="tw" fill="#E3EDF8"><circle cx="34" cy="32" r="1.8"/><circle cx="96" cy="58" r="1.4"/><circle cx="196" cy="24" r="1.6"/><circle cx="276" cy="120" r="1.4"/><circle cx="60" cy="150" r="1.2"/></g>
+<circle cx="246" cy="42" r="19" fill="#E3EDF8"/><circle cx="254" cy="36" r="17" fill="#0F2A4D"/>
+<text x="24" y="32" direction="ltr" text-anchor="start" fill="#8FD0FF" font-size="15" font-weight="700" font-family="Heebo,Arial">23:40</text>
+<path class="wv w1" d="M104 92 q-16 18 0 36" fill="none" stroke="#8FD0FF" stroke-width="3.5" stroke-linecap="round"/>
+<path class="wv w2" d="M90 80 q-26 30 0 60" fill="none" stroke="#8FD0FF" stroke-width="3.5" stroke-linecap="round"/>
+<path class="wv w1" d="M196 92 q16 18 0 36" fill="none" stroke="#8FD0FF" stroke-width="3.5" stroke-linecap="round"/>
+<path class="wv w2" d="M210 80 q26 30 0 60" fill="none" stroke="#8FD0FF" stroke-width="3.5" stroke-linecap="round"/>
+<g class="ring"><rect x="120" y="52" width="60" height="118" rx="12" fill="#E3EDF8"/><rect x="126" y="64" width="48" height="94" rx="6" fill="#0B1F3A"/>
+<text x="150" y="104" text-anchor="middle" fill="#fff" font-size="17" font-weight="800" font-family="Heebo,Arial">אמא</text>
+<circle cx="150" cy="134" r="11" fill="#5BB8F5"/><path d="M145 134l4 4 7-8" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="40" y="186" width="220" height="6" rx="3" fill="#1B4A7E"/></svg><figcaption>הטלפון מצלצל. אמא בקו.</figcaption></figure><figure class="sc rv"><svg viewBox="0 0 300 220" role="img" aria-label="טופס בבית חולים עם סימן שאלה: מי מחליט"><rect width="300" height="220" fill="#0F2A4D"/><g class="tw" fill="#E3EDF8"><circle cx="34" cy="32" r="1.8"/><circle cx="96" cy="58" r="1.4"/><circle cx="196" cy="24" r="1.6"/><circle cx="276" cy="120" r="1.4"/><circle cx="60" cy="150" r="1.2"/></g>
+<rect x="92" y="34" width="116" height="152" rx="10" fill="#E3EDF8"/><rect x="124" y="24" width="52" height="20" rx="6" fill="#5BB8F5"/>
+<rect x="108" y="58" width="84" height="7" rx="3" fill="#B9CBE0"/><rect x="108" y="74" width="60" height="7" rx="3" fill="#B9CBE0"/><rect x="108" y="90" width="76" height="7" rx="3" fill="#B9CBE0"/>
+<g class="pulse"><circle cx="150" cy="140" r="26" fill="#0B1F3A"/><text x="150" y="152" text-anchor="middle" fill="#8FD0FF" font-size="38" font-weight="900" font-family="Heebo,Arial">?</text></g>
+<path d="M232 66h14M239 59v14" stroke="#8FD0FF" stroke-width="4" stroke-linecap="round"/><rect x="226" y="52" width="26" height="26" rx="5" fill="none" stroke="#8FD0FF" stroke-width="3"/>
+<text class="fq fq1" x="66" y="90" fill="#8FD0FF" font-size="22" font-weight="800" font-family="Heebo,Arial">?</text><text class="fq fq2" x="232" y="150" fill="#8FD0FF" font-size="18" font-weight="800" font-family="Heebo,Arial">?</text></svg><figcaption>אבא בבית חולים. ואתם מנסים להבין מה מגיע לו.</figcaption></figure><figure class="sc rv"><svg viewBox="0 0 300 220" role="img" aria-label="תיק ריק ושאלה: איפה המסמכים"><rect width="300" height="220" fill="#0F2A4D"/><g class="tw" fill="#E3EDF8"><circle cx="34" cy="32" r="1.8"/><circle cx="96" cy="58" r="1.4"/><circle cx="196" cy="24" r="1.6"/><circle cx="276" cy="120" r="1.4"/><circle cx="60" cy="150" r="1.2"/></g>
+<rect x="76" y="70" width="52" height="20" rx="6" fill="#1B4A7E"/><rect x="76" y="82" width="148" height="92" rx="8" fill="#1B4A7E"/>
+<rect class="ghost" x="98" y="38" width="104" height="96" rx="4" fill="none" stroke="#8FD0FF" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M76 100h148v66a8 8 0 01-8 8H84a8 8 0 01-8-8z" fill="#2B6CB0"/>
+<text x="150" y="146" text-anchor="middle" fill="#fff" font-size="19" font-weight="800" font-family="Heebo,Arial">צוואה?</text>
+<text class="fq fq1" x="56" y="70" fill="#8FD0FF" font-size="22" font-weight="800" font-family="Heebo,Arial">?</text><text class="fq fq2" x="232" y="62" fill="#8FD0FF" font-size="26" font-weight="800" font-family="Heebo,Arial">?</text><text class="fq fq3" x="246" y="130" fill="#8FD0FF" font-size="18" font-weight="800" font-family="Heebo,Arial">?</text></svg><figcaption>איפה המסמכים? מה קיים, ומה בכלל לא סודר?</figcaption></figure><figure class="sc rv"><svg viewBox="0 0 300 220" role="img" aria-label="שני אחים שואלים: מה אבא רצה, ואף אחד לא יודע"><rect width="300" height="220" fill="#0F2A4D"/><g class="tw" fill="#E3EDF8"><circle cx="34" cy="32" r="1.8"/><circle cx="96" cy="58" r="1.4"/><circle cx="196" cy="24" r="1.6"/><circle cx="276" cy="120" r="1.4"/><circle cx="60" cy="150" r="1.2"/></g>
+<g class="pop b1"><rect x="22" y="34" width="132" height="58" rx="14" fill="#E3EDF8"/><path d="M52 92l-8 20 26-20z" fill="#E3EDF8"/>
+<text x="88" y="68" text-anchor="middle" fill="#0B1F3A" font-size="16" font-weight="800" font-family="Heebo,Arial">מה אבא רצה?</text></g>
+<g class="pop b2"><rect x="150" y="104" width="130" height="58" rx="14" fill="#5BB8F5"/><path d="M246 162h22l-6 12z" fill="#5BB8F5"/>
+<text x="215" y="138" text-anchor="middle" fill="#0B1F3A" font-size="16" font-weight="800" font-family="Heebo,Arial">אני לא יודע</text></g>
+<circle cx="52" cy="150" r="14" fill="#F3D2B5"/><path d="M26 192a26 22 0 0152 0z" fill="#1859B0"/>
+<circle cx="262" cy="186" r="13" fill="#E8B993"/><path d="M236 226a26 22 0 0152 0z" fill="#5BB8F5"/></svg><figcaption>״מה אבא רצה?״ ואף אחד לא יודע.</figcaption></figure></div>
+  <p class="nl rv">אף אחד לא מתכנן לילה כזה. אבל אפשר לסדר את היום שלפניו.</p>
+  <span class="tag2 rv">תרחיש להמחשה, אינו מקרה של לקוח מסוים.</span>
+  <div class="cr"><a class="btn" href="#reg">גם לי זה קרה, אני רוצה סדר</a><span>חינם · יום א׳ 13.12 · 20:00</span></div>
+</div></section>
+
+<section class="th"><div class="wrap">
+  <div class="lbl rv">3 בלילה, בראש</div>
+  <h2 class="rv">המחשבות שלא נותנות להירדם</h2>
+  <ul class="bub">
+    <li class="rv">״הכסף שלהם יספיק, גם בעוד 20 שנה?״</li>
+    <li class="rv">״אם משהו קורה, מי יודע איפה הכול?״</li>
+    <li class="rv">״אולי מגיע להם משהו, ואף אחד לא בדק.״</li>
+    <li class="rv">״איך בכלל מתחילים לדבר על זה, בלי לפגוע?״</li>
+  </ul>
+  <p class="nl rv">אם אחת מהן הייתה אצלכם השבוע, הוובינר הזה נבנה בשבילכם.</p>
+  <div class="cr"><a class="btn" href="#reg">אני רוצה תשובות, לא עוד לילה ער</a><span>חינם · יום א׳ 13.12 · 20:00</span></div>
+</div></section>
+
+<section class="inf"><div class="wrap">
+  <div class="lbl rv">זה לא רק בראש. זה גם במספרים</div>
+  <h2 class="rv">אחד מכל שמונה. ואצל ההורים שלכם, יודעים?</h2>
+  <div class="igrid">
+    <article class="ic rv"><div class="it">קו העוני בישראל, 2024</div>
+      <div class="ibig"><span data-count="3547">3,547</span><small>₪</small></div>
+      <p class="idesc">לנפש תקנית בחודש. זו מחצית מההכנסה החציונית נטו, ומי שהכנסתו נמוכה ממנה נחשב עני.</p>
+      <svg viewBox="0 0 520 150" direction="ltr" role="img" aria-label="סרגל הכנסה חודשית. קו העוני ב-3,547 שקלים">
+<rect x="20" y="78" width="480" height="12" fill="#E0EDF9"/>
+<rect class="shade" x="20" y="78" width="212.8" height="12" fill="#5BB8F5"/>
+<path d="M20 90v14" stroke="#0B1F3A" stroke-width="2"/><path d="M80 90v8" stroke="#0B1F3A" stroke-width="2"/><path d="M140 90v14" stroke="#0B1F3A" stroke-width="2"/><path d="M200 90v8" stroke="#0B1F3A" stroke-width="2"/><path d="M260 90v14" stroke="#0B1F3A" stroke-width="2"/><path d="M320 90v8" stroke="#0B1F3A" stroke-width="2"/><path d="M380 90v14" stroke="#0B1F3A" stroke-width="2"/><path d="M440 90v8" stroke="#0B1F3A" stroke-width="2"/><path d="M500 90v14" stroke="#0B1F3A" stroke-width="2"/><text x="20" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#475B74" font-family="Heebo,Arial">0</text><text x="140" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#475B74" font-family="Heebo,Arial">2,000</text><text x="260" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#475B74" font-family="Heebo,Arial">4,000</text><text x="380" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#475B74" font-family="Heebo,Arial">6,000</text><text x="500" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#475B74" font-family="Heebo,Arial">8,000</text>
+<g class="mk"><path d="M232.8 48v42" stroke="#0B1F3A" stroke-width="3" stroke-dasharray="5 4"/><circle cx="232.8" cy="44" r="7" fill="#0B1F3A"/>
+<text x="232.8" y="24" text-anchor="middle" font-size="15" font-weight="900" fill="#0B1F3A" font-family="Heebo,Arial">קו העוני</text></g>
+<text x="126" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1859B0" font-family="Heebo,Arial">מתחת לקו</text></svg>
+      <a class="src" style="color:#475B74" href="https://www.btl.gov.il/Publications/oni_report/Documents/dohahoni2024.pdf" target="_blank" rel="noopener">ביטוח לאומי, דוח ממדי העוני והאי-שוויון 2024</a></article>
+    <article class="ic rv"><div class="it">אזרחים ותיקים מתחת לקו העוני, 2024</div>
+      <div class="ibig"><span data-count="12.5" data-dec="1">12.5</span><small>%</small></div>
+      <p class="idesc">כאחד מכל שמונה אזרחים ותיקים, כ-158.7 אלף איש.</p>
+      <svg viewBox="0 0 440 90" role="img" aria-label="שמונה אזרחים ותיקים, אחד מהם מתחת לקו העוני"><g class="pp8"><circle cx="25" cy="22" r="11" fill="#B5DAF5"/><path d="M8 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle cx="79" cy="22" r="11" fill="#B5DAF5"/><path d="M62 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle cx="133" cy="22" r="11" fill="#B5DAF5"/><path d="M116 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle class="halo" cx="187" cy="22" r="22" fill="#5BB8F5" opacity=".45"/><circle cx="187" cy="22" r="11" fill="#0B1F3A"/><path d="M170 78a17 30 0 0134 0z" fill="#0B1F3A"/></g><g class="pp8"><circle cx="241" cy="22" r="11" fill="#B5DAF5"/><path d="M224 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle cx="295" cy="22" r="11" fill="#B5DAF5"/><path d="M278 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle cx="349" cy="22" r="11" fill="#B5DAF5"/><path d="M332 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle cx="403" cy="22" r="11" fill="#B5DAF5"/><path d="M386 78a17 30 0 0134 0z" fill="#B5DAF5"/></g></svg>
+      <div class="mb"><span>גרים לבד</span><div class="tr"><i style="--w:77%"></i></div><b><span data-count="19.3" data-dec="1">19.3</span>%</b></div>
+      <div class="mb b2"><span>גרים עם משפחה</span><div class="tr"><i style="--w:33%"></i></div><b><span data-count="8.2" data-dec="1">8.2</span>%</b></div>
+      <a class="src" style="color:#475B74" href="https://www.btl.gov.il/Publications/oni_report/Documents/dohahoni2024.pdf" target="_blank" rel="noopener">ביטוח לאומי, דוח ממדי העוני והאי-שוויון 2024</a></article>
+  </div>
+  <div class="cr"><a class="btn" href="#reg">בואו נבדוק מה קורה אצל ההורים שלי</a><span>חינם · יום א׳ 13.12 · 20:00</span></div>
+</div></section>
+
+<section class="p3"><div class="wrap">
+  <div class="lbl rv">ומה שמסתתר מאחורי המספרים</div>
+  <h2 class="rv">שלושה דברים שמחזיקים משפחות ערות בלילה</h2>
+  <div class="pcols">
+    <article class="pc rv"><svg class="pi" viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="44" rx="16" ry="6" fill="#1859B0"/><ellipse cx="28" cy="38" rx="16" ry="6" fill="#5BB8F5"/><ellipse cx="28" cy="32" rx="16" ry="6" fill="#1859B0"/><g class="coin"><circle cx="28" cy="12" r="8" fill="#5BB8F5" stroke="#0B1F3A" stroke-width="2.5"/><path d="M28 8v8" stroke="#0B1F3A" stroke-width="2.5"/></g></svg><div class="pt">כאב 1 · ביטחון כלכלי</div><div class="pn3"><span data-count="1838">1,838</span><small>₪</small></div><p class="pd">קצבת זקנה בסיסית ליחיד ב-2026.</p><p class="pq">זה מספיק לחיים שההורים שלכם רגילים אליהם, ולכל השנים הבאות?</p><a class="src" href="https://www.btl.gov.il/About/news/Pages/hadasaidkonkitzva2026.aspx" target="_blank" rel="noopener">ביטוח לאומי, עדכון קצבאות 2026</a></article>
+    <article class="pc rv"><svg class="pi" viewBox="0 0 56 56" aria-hidden="true"><g class="tagw"><path d="M8 8h22l18 18-22 22L8 30z" fill="#5BB8F5" stroke="#0B1F3A" stroke-width="2.5" stroke-linejoin="round"/><circle cx="18" cy="18" r="3.5" fill="#0B1F3A"/><text x="30" y="36" fill="#0B1F3A" font-size="17" font-weight="900" font-family="Heebo,Arial">%</text></g></svg><div class="pt">כאב 2 · הטבות מס</div><div class="pn3"><span data-count="5423">5,423</span><small>₪</small></div><p class="pd">פטור מרבי ממס בחודש על קצבה מזכה ב-2026.</p><p class="pq">ההורים שלכם מקבלים אותו? מישהו בדק?</p><a class="src" href="https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%94%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%9C%D7%A4%D7%95%D7%A8%D7%A9%D7%99%D7%9D_%D7%9C%D7%A4%D7%A0%D7%A1%D7%99%D7%94" target="_blank" rel="noopener">רשות המסים, כל זכות</a></article>
+    <article class="pc rv"><svg class="pi" viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="32" height="42" rx="4" fill="#fff" stroke="#0B1F3A" stroke-width="2.5"/><path class="wl" d="M16 18h20M16 26h20M16 34h12" stroke="#1859B0" stroke-width="3" stroke-linecap="round"/><g class="pen"><path d="M38 52l2-9 14-14 7 7-14 14z" fill="#5BB8F5" stroke="#0B1F3A" stroke-width="2.5" stroke-linejoin="round" transform="translate(-10 -4) scale(.8)"/></g></svg><div class="pt">כאב 3 · מסמכים וסדר</div><div class="pn3"><span data-count="18767">18,767</span></div><p class="pd">צווי קיום צוואה ב-2023, יותר מפי שניים מ-2013 (8,940).</p><p class="pq">והמסמכים של ההורים שלכם מסודרים, או שמחכים לרגע שיהיה דחוף?</p><a class="src" href="https://www.calcalist.co.il/local_news/article/s1dzex0na" target="_blank" rel="noopener">נתוני רשם הירושות, כלכליסט</a></article>
+  </div>
+  <div class="cr"><a class="btn" href="#reg">שלושה כאבים, ערב אחד. אני בפנים</a><span>חינם · יום א׳ 13.12 · 20:00</span></div>
+  <p class="dnote2 rv">נתונים כפי שפורסמו במקורות המצוינים, נכונים למועד הפרסום. אין בהם ייעוץ אישי.</p>
+</div></section>
+
+<section class="qs"><div class="wrap">
+  <div class="lbl rv">השאלות שחוזרות בראש</div>
+  <h2 class="rv">לכל אחת מהן יש תשובה. נענה עליהן ביום א׳ בערב.</h2>
+  <p class="lead2 rv" style="margin-bottom:0">אלה רק חלק מהן. כל מומחה עונה על התחום שלו, בשפה פשוטה ועם דוגמאות.</p>
+  <div class="qcols rv">
+    <div class="qc"><h3>שיראל פרגר</h3><div class="who2">כסף וביטחון כלכלי</div><ul>
+      <li>כמה כסף הורה צריך בגיל השלישי, ולמה?</li>
+      <li>מה הכנסות ומה התחייבויות, ומה באמת נשאר בסוף החודש?</li>
+      <li>אפשר לקבל כסף מהבית בלי למכור אותו?</li>
+      <li>מה ההבדל בין סכום חד פעמי, קצבה חודשית (אנונה) ומשיכה בפעימות?</li>
+      <li>איך מממנים שיפוץ, נגישות או מעבר לדיור מוגן?</li>
+      <li>איך עוזרים לילדים ולנכדים בלי לסכן את ההורים?</li></ul></div>
+    <div class="qc"><h3>עו״ד סהר אלון</h3><div class="who2">צוואה, ירושה וייפוי כוח</div><ul>
+      <li>אם אין צוואה, מי יורש ומה קורה לבית?</li>
+      <li>מה ההבדל בין צוואה לייפוי כוח מתמשך?</li>
+      <li>מי יחליט עבור ההורה אם יפסיק להיות כשיר?</li>
+      <li>איך מונעים מריבה בין אחים?</li>
+      <li>אפשר לשנות צוואה, ומתי כדאי?</li></ul></div>
+    <div class="qc"><h3>דורון שמואלי</h3><div class="who2">פרישה, קצבה והטבות מס</div><ul>
+      <li>איזו קצבה ההורה יקבל בפועל, ומה משפיע עליה?</li>
+      <li>אילו הטבות מס כדאי להכיר, ואיך מבקשים אותן?</li>
+      <li>מה זה קיבוע זכויות, ולמה זה לא קורה אוטומטית?</li>
+      <li>איך בונים תכנון פרישה שמחזיק עשרים שנה?</li>
+      <li>אילו קרנות וביטוחים כבר קיימים, ומתי בדקו אותם בפעם האחרונה?</li></ul></div>
+  </div>
+  <div class="qcta rv"><span>השאלה שלכם לא ברשימה?</span><a class="btn" href="#reg">יש לי שאלה, מצטרפים</a></div>
+</div></section>
+
+<section class="turn"><div class="wrap">
+  <div class="tt">
+    <div class="lbl rv">ועכשיו אותה משפחה</div>
+    <h2 class="rv serif">אחרי ערב אחד של סדר. ישנו עד הבוקר.</h2>
+    <p class="rv">הטלפון עדיין יכול לצלצל. אבל עכשיו יש תיקייה, יש שיחה שכבר התקיימה, ויש תחושה שמישהו סידר את הדברים.</p>
+    <a class="btn rv" href="#reg">אני רוצה לישון בשקט, שמרו לי מקום</a>
+  </div>
+  <div class="tv rv"><svg viewBox="0 0 600 340" role="img" aria-label="משפחה סביב שולחן, תיק מסודר עם סימן וי, וחסות מגן">
+    <rect width="600" height="340" rx="0" fill="#CFE8FB"/>
+    <g class="sun"><circle cx="500" cy="70" r="30" fill="#fff"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M500 22v-12M500 118v12M452 70h-12M548 70h12M466 36l-8-8M534 104l8 8M534 36l8-8M466 104l-8 8"/></g></g>
+    <rect x="40" y="250" width="520" height="90" fill="#B5DAF5"/>
+    <g class="ppl">
+      <g class="h1"><circle cx="190" cy="160" r="26" fill="#F3D2B5"/><path d="M158 232a32 40 0 0164 0z" fill="#1859B0"/></g>
+      <g class="h2"><circle cx="262" cy="148" r="26" fill="#E8B993"/><path d="M230 232a32 46 0 0164 0z" fill="#0B1F3A"/></g>
+      <g class="h3"><circle cx="338" cy="148" r="26" fill="#F3D2B5"/><path d="M306 232a32 46 0 0164 0z" fill="#5BB8F5"/></g>
+      <g class="h4"><circle cx="410" cy="160" r="24" fill="#E8B993"/><path d="M380 232a30 38 0 0160 0z" fill="#1B4A7E"/></g>
+    </g>
+    <rect x="140" y="226" width="320" height="16" rx="8" fill="#0B1F3A"/><rect x="170" y="242" width="10" height="70" fill="#0B1F3A"/><rect x="420" y="242" width="10" height="70" fill="#0B1F3A"/>
+    <g><rect x="272" y="196" width="56" height="30" rx="5" fill="#5BB8F5"/><rect x="272" y="190" width="24" height="10" rx="3" fill="#5BB8F5"/>
+    <path class="chk" d="M286 211l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="shield"><circle class="halo" cx="300" cy="62" r="40" fill="#fff" opacity=".5"/><path d="M300 30l30 11v22c0 20-14 34-30 41-16-7-30-21-30-41V41z" fill="#1859B0"/><path class="chk2" d="M286 66l10 10 19-20" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </svg></div>
+</div></section>
+
+<section class="goal"><div class="wrap">
+  <div class="lbl rv">מי עונה לכם ביום א׳</div>
+  <p class="gt serif rv">לעשות סדר בפעולות שכל אדם צריך לעשות כדי לתכנן את העתיד. כבר היום.</p>
+  <div class="gs rv">
+    <div class="g1"><div class="pic"><img src="assets/shirel.jpg" alt="שיראל פרגר"></div><h3>שיראל פרגר</h3><div class="role">יועץ משכנתאות, נדל״ן ומימון</div><p>ביטחון כלכלי היום ובפרישה</p></div>
+    <div class="g1"><div class="pic"><img src="assets/doron.jpg" alt="דורון שמואלי"></div><h3>דורון שמואלי</h3><div class="role">מתכנן פרישה, סוכן ביטוח פנסיוני</div><p>הטבות מס שלא ידענו</p></div>
+    <div class="g1"><div class="pic"><img src="assets/sahar.jpg" alt="עו״ד סהר אלון"></div><h3>עו״ד סהר אלון</h3><div class="role">עו״ד נדל״ן, צוואות וירושות</div><p>צוואה וייפוי כוח, רק בעת זקנה?</p></div>
+  </div>
+  <p class="gl rv">יום א׳ 13.12.26 · 20:00 · אונליין · חינם · עם שאלות ותשובות חיות</p>
+  <div class="cr"><a class="btn" href="#reg">אני רוצה לשמוע אותם בשידור חי</a><span>חינם · יום א׳ 13.12 · 20:00</span></div>
+</div></section>
+
+<section class="fit"><div class="wrap">
+  <div class="cols rv">
+    <div class="yes"><h3>מתאים לכם אם</h3><ul><li>ההורים שלכם בני 55 ומעלה, או שאתם עצמכם</li><li>רוצים סדר ושקט במקום לדחות</li><li>רוצים להבין לפני שמחליטים</li></ul></div>
+    <div class="no"><h3>לא מתאים אם</h3><ul><li>מחפשים כסף מהיר</li><li>מצפים לייעוץ אישי מלא בשידור חי</li><li>מחפשים דרך להעלים מס</li></ul></div>
+  </div>
+  <div class="cr"><a class="btn" href="#reg">זה מתאים לי. לרישום</a><span>חינם · יום א׳ 13.12 · 20:00</span></div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <h2 class="rv">עוד משהו מעכב אתכם?</h2>
+  <div class="rv">
+    <details><summary>ההורים שלי לא ירצו לדבר על זה</summary><p>הוובינר הוא בשבילכם קודם כול: לדעת מה לשאול ואיך לפתוח את השיחה בנחת. אפשר לצפות לבד ולהעביר להם אחר כך.</p></details>
+    <details><summary>זה באמת חינם? איך נכנסים?</summary><p>חינם. הקישור מגיע במייל ובהודעה, ומספיק ללחוץ עליו. אין צורך בהתקנה.</p></details>
+    <details><summary>תהיה הקלטה?</summary><p>נעדכן בהרשמה ובמייל האישור.</p></details>
+    <details><summary>האם זה ייעוץ אישי?</summary><p>לא. התוכן כללי ואינו ייעוץ משפטי, מס, השקעות או פנסיה פרטני.</p></details>
+  </div>
+  <div class="cr"><a class="btn" href="#reg">אין לי עוד שאלות. שמרו לי כיסא</a><span>חינם · יום א׳ 13.12 · 20:00</span></div>
+</div></section>
+
+<section class="shr"><div class="wrap">
+  <div><h3>מכירים מישהו שמסתובב עם אותן מחשבות?</h3><p>שלחו לו את הדף. לפעמים מספיק שמישהו אחר שואל את השאלה בקול.</p></div>
+  <div class="shb"><a class="btn wa" id="sh-wa" href="#" target="_blank" rel="noopener">שלחו בוואטסאפ</a><button type="button" class="btn ghost" id="sh-cp">העתקת קישור</button></div>
+</div></section>
+
+<section class="final" id="reg"><div class="wrap">
+  <div class="fl"><h2>הלילה הבא יכול להיות שקט יותר. זה מתחיל ביום א׳ ב-20:00.</h2><p>יום א׳ 13.12.26 · 20:00 · אונליין · חינם</p>
+  <ul class="fb"><li>שלושה מומחים, ערב אחד, שפה פשוטה</li><li>הקישור מגיע אליכם במייל ובהודעה</li><li>אפשר לשלוח שאלה מראש</li></ul></div>
+  <div class="panel" data-form>
     <div class="pdate"><div class="d"><small>דצמבר</small>13</div><div class="t">יום א׳ בערב, 20:00<br><span style="font-weight:500;color:var(--mute);font-size:15px">אונליין, כ-70 דקות, חינם</span></div></div>
     <div class="pbody">
       <div data-view="form">
@@ -425,183 +627,6 @@ body.nm{scroll-behavior:auto}
       </div>
     </div>
   </div>
-</div></section>
-
-<div class="band"><div class="wrap">
-  <div class="t">מתחילים בעוד</div>
-  <div class="cdn" role="timer" aria-live="off"><div><b id="cd-d">0</b><small>ימים</small></div><div><b id="cd-h">0</b><small>שעות</small></div><div><b id="cd-m">0</b><small>דקות</small></div><div><b id="cd-s">0</b><small>שניות</small></div></div>
-</div></div>
-
-<section class="night"><div class="wrap">
-  <div class="lbl rv">תרחיש מוכר</div>
-  <h2 class="serif rv">יום שלישי, 23:40. ואתם כבר לא ישנים.</h2>
-  <div class="scenes"><figure class="sc rv"><svg viewBox="0 0 300 220" role="img" aria-label="טלפון מצלצל בלילה, על המסך כתוב אמא"><rect width="300" height="220" fill="#0F2A4D"/><g class="tw" fill="#E3EDF8"><circle cx="34" cy="32" r="1.8"/><circle cx="96" cy="58" r="1.4"/><circle cx="196" cy="24" r="1.6"/><circle cx="276" cy="120" r="1.4"/><circle cx="60" cy="150" r="1.2"/></g>
-<circle cx="246" cy="42" r="19" fill="#E3EDF8"/><circle cx="254" cy="36" r="17" fill="#0F2A4D"/>
-<text x="24" y="32" direction="ltr" text-anchor="start" fill="#8FD0FF" font-size="15" font-weight="700" font-family="Heebo,Arial">23:40</text>
-<path class="wv w1" d="M104 92 q-16 18 0 36" fill="none" stroke="#8FD0FF" stroke-width="3.5" stroke-linecap="round"/>
-<path class="wv w2" d="M90 80 q-26 30 0 60" fill="none" stroke="#8FD0FF" stroke-width="3.5" stroke-linecap="round"/>
-<path class="wv w1" d="M196 92 q16 18 0 36" fill="none" stroke="#8FD0FF" stroke-width="3.5" stroke-linecap="round"/>
-<path class="wv w2" d="M210 80 q26 30 0 60" fill="none" stroke="#8FD0FF" stroke-width="3.5" stroke-linecap="round"/>
-<g class="ring"><rect x="120" y="52" width="60" height="118" rx="12" fill="#E3EDF8"/><rect x="126" y="64" width="48" height="94" rx="6" fill="#0B1F3A"/>
-<text x="150" y="104" text-anchor="middle" fill="#fff" font-size="17" font-weight="800" font-family="Heebo,Arial">אמא</text>
-<circle cx="150" cy="134" r="11" fill="#5BB8F5"/><path d="M145 134l4 4 7-8" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-<rect x="40" y="186" width="220" height="6" rx="3" fill="#1B4A7E"/></svg><figcaption>הטלפון מצלצל. אמא בקו.</figcaption></figure><figure class="sc rv"><svg viewBox="0 0 300 220" role="img" aria-label="טופס בבית חולים עם סימן שאלה: מי מחליט"><rect width="300" height="220" fill="#0F2A4D"/><g class="tw" fill="#E3EDF8"><circle cx="34" cy="32" r="1.8"/><circle cx="96" cy="58" r="1.4"/><circle cx="196" cy="24" r="1.6"/><circle cx="276" cy="120" r="1.4"/><circle cx="60" cy="150" r="1.2"/></g>
-<rect x="92" y="34" width="116" height="152" rx="10" fill="#E3EDF8"/><rect x="124" y="24" width="52" height="20" rx="6" fill="#5BB8F5"/>
-<rect x="108" y="58" width="84" height="7" rx="3" fill="#B9CBE0"/><rect x="108" y="74" width="60" height="7" rx="3" fill="#B9CBE0"/><rect x="108" y="90" width="76" height="7" rx="3" fill="#B9CBE0"/>
-<g class="pulse"><circle cx="150" cy="140" r="26" fill="#0B1F3A"/><text x="150" y="152" text-anchor="middle" fill="#8FD0FF" font-size="38" font-weight="900" font-family="Heebo,Arial">?</text></g>
-<path d="M232 66h14M239 59v14" stroke="#8FD0FF" stroke-width="4" stroke-linecap="round"/><rect x="226" y="52" width="26" height="26" rx="5" fill="none" stroke="#8FD0FF" stroke-width="3"/>
-<text class="fq fq1" x="66" y="90" fill="#8FD0FF" font-size="22" font-weight="800" font-family="Heebo,Arial">?</text><text class="fq fq2" x="232" y="150" fill="#8FD0FF" font-size="18" font-weight="800" font-family="Heebo,Arial">?</text></svg><figcaption>אבא בבית חולים. ואתם מנסים להבין מה מגיע לו.</figcaption></figure><figure class="sc rv"><svg viewBox="0 0 300 220" role="img" aria-label="תיק ריק ושאלה: איפה המסמכים"><rect width="300" height="220" fill="#0F2A4D"/><g class="tw" fill="#E3EDF8"><circle cx="34" cy="32" r="1.8"/><circle cx="96" cy="58" r="1.4"/><circle cx="196" cy="24" r="1.6"/><circle cx="276" cy="120" r="1.4"/><circle cx="60" cy="150" r="1.2"/></g>
-<rect x="76" y="70" width="52" height="20" rx="6" fill="#1B4A7E"/><rect x="76" y="82" width="148" height="92" rx="8" fill="#1B4A7E"/>
-<rect class="ghost" x="98" y="38" width="104" height="96" rx="4" fill="none" stroke="#8FD0FF" stroke-width="2.5" stroke-dasharray="7 6"/>
-<path d="M76 100h148v66a8 8 0 01-8 8H84a8 8 0 01-8-8z" fill="#2B6CB0"/>
-<text x="150" y="146" text-anchor="middle" fill="#fff" font-size="19" font-weight="800" font-family="Heebo,Arial">צוואה?</text>
-<text class="fq fq1" x="56" y="70" fill="#8FD0FF" font-size="22" font-weight="800" font-family="Heebo,Arial">?</text><text class="fq fq2" x="232" y="62" fill="#8FD0FF" font-size="26" font-weight="800" font-family="Heebo,Arial">?</text><text class="fq fq3" x="246" y="130" fill="#8FD0FF" font-size="18" font-weight="800" font-family="Heebo,Arial">?</text></svg><figcaption>איפה המסמכים? מה קיים, ומה בכלל לא סודר?</figcaption></figure><figure class="sc rv"><svg viewBox="0 0 300 220" role="img" aria-label="שני אחים שואלים: מה אבא רצה, ואף אחד לא יודע"><rect width="300" height="220" fill="#0F2A4D"/><g class="tw" fill="#E3EDF8"><circle cx="34" cy="32" r="1.8"/><circle cx="96" cy="58" r="1.4"/><circle cx="196" cy="24" r="1.6"/><circle cx="276" cy="120" r="1.4"/><circle cx="60" cy="150" r="1.2"/></g>
-<g class="pop b1"><rect x="22" y="34" width="132" height="58" rx="14" fill="#E3EDF8"/><path d="M52 92l-8 20 26-20z" fill="#E3EDF8"/>
-<text x="88" y="68" text-anchor="middle" fill="#0B1F3A" font-size="16" font-weight="800" font-family="Heebo,Arial">מה אבא רצה?</text></g>
-<g class="pop b2"><rect x="150" y="104" width="130" height="58" rx="14" fill="#5BB8F5"/><path d="M246 162h22l-6 12z" fill="#5BB8F5"/>
-<text x="215" y="138" text-anchor="middle" fill="#0B1F3A" font-size="16" font-weight="800" font-family="Heebo,Arial">אני לא יודע</text></g>
-<circle cx="52" cy="150" r="14" fill="#F3D2B5"/><path d="M26 192a26 22 0 0152 0z" fill="#1859B0"/>
-<circle cx="262" cy="186" r="13" fill="#E8B993"/><path d="M236 226a26 22 0 0152 0z" fill="#5BB8F5"/></svg><figcaption>״מה אבא רצה?״ ואף אחד לא יודע.</figcaption></figure></div>
-  <p class="nl rv">אף אחד לא מתכנן לילה כזה. אבל אפשר לסדר את היום שלפניו.</p>
-  <span class="tag2 rv">תרחיש להמחשה, אינו מקרה של לקוח מסוים.</span>
-</div></section>
-
-<section class="th"><div class="wrap">
-  <div class="lbl rv">3 בלילה, בראש</div>
-  <h2 class="rv">המחשבות שלא נותנות להירדם</h2>
-  <ul class="bub">
-    <li class="rv">״הכסף שלהם יספיק, גם בעוד 20 שנה?״</li>
-    <li class="rv">״אם משהו קורה, מי יודע איפה הכול?״</li>
-    <li class="rv">״אולי מגיע להם משהו, ואף אחד לא בדק.״</li>
-    <li class="rv">״איך בכלל מתחילים לדבר על זה, בלי לפגוע?״</li>
-  </ul>
-  <p class="nl rv">אם אחת מהן הייתה אצלכם השבוע, הוובינר הזה נבנה בשבילכם.</p>
-</div></section>
-
-<section class="inf"><div class="wrap">
-  <div class="lbl rv">זה לא רק בראש. זה גם במספרים</div>
-  <h2 class="rv">אחד מכל שמונה. ואצל ההורים שלכם, יודעים?</h2>
-  <div class="igrid">
-    <article class="ic rv"><div class="it">קו העוני בישראל, 2024</div>
-      <div class="ibig"><span data-count="3547">3,547</span><small>₪</small></div>
-      <p class="idesc">לנפש תקנית בחודש. זו מחצית מההכנסה החציונית נטו, ומי שהכנסתו נמוכה ממנה נחשב עני.</p>
-      <svg viewBox="0 0 520 150" direction="ltr" role="img" aria-label="סרגל הכנסה חודשית. קו העוני ב-3,547 שקלים">
-<rect x="20" y="78" width="480" height="12" fill="#E0EDF9"/>
-<rect class="shade" x="20" y="78" width="212.8" height="12" fill="#5BB8F5"/>
-<path d="M20 90v14" stroke="#0B1F3A" stroke-width="2"/><path d="M80 90v8" stroke="#0B1F3A" stroke-width="2"/><path d="M140 90v14" stroke="#0B1F3A" stroke-width="2"/><path d="M200 90v8" stroke="#0B1F3A" stroke-width="2"/><path d="M260 90v14" stroke="#0B1F3A" stroke-width="2"/><path d="M320 90v8" stroke="#0B1F3A" stroke-width="2"/><path d="M380 90v14" stroke="#0B1F3A" stroke-width="2"/><path d="M440 90v8" stroke="#0B1F3A" stroke-width="2"/><path d="M500 90v14" stroke="#0B1F3A" stroke-width="2"/><text x="20" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#475B74" font-family="Heebo,Arial">0</text><text x="140" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#475B74" font-family="Heebo,Arial">2,000</text><text x="260" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#475B74" font-family="Heebo,Arial">4,000</text><text x="380" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#475B74" font-family="Heebo,Arial">6,000</text><text x="500" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#475B74" font-family="Heebo,Arial">8,000</text>
-<g class="mk"><path d="M232.8 48v42" stroke="#0B1F3A" stroke-width="3" stroke-dasharray="5 4"/><circle cx="232.8" cy="44" r="7" fill="#0B1F3A"/>
-<text x="232.8" y="24" text-anchor="middle" font-size="15" font-weight="900" fill="#0B1F3A" font-family="Heebo,Arial">קו העוני</text></g>
-<text x="126" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#1859B0" font-family="Heebo,Arial">מתחת לקו</text></svg>
-      <a class="src" style="color:#475B74" href="https://www.btl.gov.il/Publications/oni_report/Documents/dohahoni2024.pdf" target="_blank" rel="noopener">ביטוח לאומי, דוח ממדי העוני והאי-שוויון 2024</a></article>
-    <article class="ic rv"><div class="it">אזרחים ותיקים מתחת לקו העוני, 2024</div>
-      <div class="ibig"><span data-count="12.5" data-dec="1">12.5</span><small>%</small></div>
-      <p class="idesc">כאחד מכל שמונה אזרחים ותיקים, כ-158.7 אלף איש.</p>
-      <svg viewBox="0 0 440 90" role="img" aria-label="שמונה אזרחים ותיקים, אחד מהם מתחת לקו העוני"><g class="pp8"><circle cx="25" cy="22" r="11" fill="#B5DAF5"/><path d="M8 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle cx="79" cy="22" r="11" fill="#B5DAF5"/><path d="M62 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle cx="133" cy="22" r="11" fill="#B5DAF5"/><path d="M116 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle class="halo" cx="187" cy="22" r="22" fill="#5BB8F5" opacity=".45"/><circle cx="187" cy="22" r="11" fill="#0B1F3A"/><path d="M170 78a17 30 0 0134 0z" fill="#0B1F3A"/></g><g class="pp8"><circle cx="241" cy="22" r="11" fill="#B5DAF5"/><path d="M224 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle cx="295" cy="22" r="11" fill="#B5DAF5"/><path d="M278 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle cx="349" cy="22" r="11" fill="#B5DAF5"/><path d="M332 78a17 30 0 0134 0z" fill="#B5DAF5"/></g><g class="pp8"><circle cx="403" cy="22" r="11" fill="#B5DAF5"/><path d="M386 78a17 30 0 0134 0z" fill="#B5DAF5"/></g></svg>
-      <div class="mb"><span>גרים לבד</span><div class="tr"><i style="--w:77%"></i></div><b><span data-count="19.3" data-dec="1">19.3</span>%</b></div>
-      <div class="mb b2"><span>גרים עם משפחה</span><div class="tr"><i style="--w:33%"></i></div><b><span data-count="8.2" data-dec="1">8.2</span>%</b></div>
-      <a class="src" style="color:#475B74" href="https://www.btl.gov.il/Publications/oni_report/Documents/dohahoni2024.pdf" target="_blank" rel="noopener">ביטוח לאומי, דוח ממדי העוני והאי-שוויון 2024</a></article>
-  </div>
-</div></section>
-
-<section class="p3"><div class="wrap">
-  <div class="lbl rv">ומה שמסתתר מאחורי המספרים</div>
-  <h2 class="rv">שלושה דברים שמחזיקים משפחות ערות בלילה</h2>
-  <div class="pcols">
-    <article class="pc rv"><svg class="pi" viewBox="0 0 56 56" aria-hidden="true"><ellipse cx="28" cy="44" rx="16" ry="6" fill="#1859B0"/><ellipse cx="28" cy="38" rx="16" ry="6" fill="#5BB8F5"/><ellipse cx="28" cy="32" rx="16" ry="6" fill="#1859B0"/><g class="coin"><circle cx="28" cy="12" r="8" fill="#5BB8F5" stroke="#0B1F3A" stroke-width="2.5"/><path d="M28 8v8" stroke="#0B1F3A" stroke-width="2.5"/></g></svg><div class="pt">כאב 1 · ביטחון כלכלי</div><div class="pn3"><span data-count="1838">1,838</span><small>₪</small></div><p class="pd">קצבת זקנה בסיסית ליחיד ב-2026.</p><p class="pq">זה מספיק לחיים שההורים שלכם רגילים אליהם, ולכל השנים הבאות?</p><a class="src" href="https://www.btl.gov.il/About/news/Pages/hadasaidkonkitzva2026.aspx" target="_blank" rel="noopener">ביטוח לאומי, עדכון קצבאות 2026</a></article>
-    <article class="pc rv"><svg class="pi" viewBox="0 0 56 56" aria-hidden="true"><g class="tagw"><path d="M8 8h22l18 18-22 22L8 30z" fill="#5BB8F5" stroke="#0B1F3A" stroke-width="2.5" stroke-linejoin="round"/><circle cx="18" cy="18" r="3.5" fill="#0B1F3A"/><text x="30" y="36" fill="#0B1F3A" font-size="17" font-weight="900" font-family="Heebo,Arial">%</text></g></svg><div class="pt">כאב 2 · הטבות מס</div><div class="pn3"><span data-count="5423">5,423</span><small>₪</small></div><p class="pd">פטור מרבי ממס בחודש על קצבה מזכה ב-2026.</p><p class="pq">ההורים שלכם מקבלים אותו? מישהו בדק?</p><a class="src" href="https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%94%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%9C%D7%A4%D7%95%D7%A8%D7%A9%D7%99%D7%9D_%D7%9C%D7%A4%D7%A0%D7%A1%D7%99%D7%94" target="_blank" rel="noopener">רשות המסים, כל זכות</a></article>
-    <article class="pc rv"><svg class="pi" viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="32" height="42" rx="4" fill="#fff" stroke="#0B1F3A" stroke-width="2.5"/><path class="wl" d="M16 18h20M16 26h20M16 34h12" stroke="#1859B0" stroke-width="3" stroke-linecap="round"/><g class="pen"><path d="M38 52l2-9 14-14 7 7-14 14z" fill="#5BB8F5" stroke="#0B1F3A" stroke-width="2.5" stroke-linejoin="round" transform="translate(-10 -4) scale(.8)"/></g></svg><div class="pt">כאב 3 · מסמכים וסדר</div><div class="pn3"><span data-count="18767">18,767</span></div><p class="pd">צווי קיום צוואה ב-2023, יותר מפי שניים מ-2013 (8,940).</p><p class="pq">והמסמכים של ההורים שלכם מסודרים, או שמחכים לרגע שיהיה דחוף?</p><a class="src" href="https://www.calcalist.co.il/local_news/article/s1dzex0na" target="_blank" rel="noopener">נתוני רשם הירושות, כלכליסט</a></article>
-  </div>
-  <p class="dnote2 rv">נתונים כפי שפורסמו במקורות המצוינים, נכונים למועד הפרסום. אין בהם ייעוץ אישי.</p>
-</div></section>
-
-<section class="qs"><div class="wrap">
-  <div class="lbl rv">השאלות שחוזרות בראש</div>
-  <h2 class="rv">לכל אחת מהן יש תשובה. נענה עליהן ביום א׳ בערב.</h2>
-  <p class="lead2 rv" style="margin-bottom:0">אלה רק חלק מהן. כל מומחה עונה על התחום שלו, בשפה פשוטה ועם דוגמאות.</p>
-  <div class="qcols rv">
-    <div class="qc"><h3>שיראל פרגר</h3><div class="who2">כסף וביטחון כלכלי</div><ul>
-      <li>כמה כסף הורה צריך בגיל השלישי, ולמה?</li>
-      <li>מה הכנסות ומה התחייבויות, ומה באמת נשאר בסוף החודש?</li>
-      <li>אפשר לקבל כסף מהבית בלי למכור אותו?</li>
-      <li>מה ההבדל בין סכום חד פעמי, קצבה חודשית (אנונה) ומשיכה בפעימות?</li>
-      <li>איך מממנים שיפוץ, נגישות או מעבר לדיור מוגן?</li>
-      <li>איך עוזרים לילדים ולנכדים בלי לסכן את ההורים?</li></ul></div>
-    <div class="qc"><h3>עו״ד סהר אלון</h3><div class="who2">צוואה, ירושה וייפוי כוח</div><ul>
-      <li>אם אין צוואה, מי יורש ומה קורה לבית?</li>
-      <li>מה ההבדל בין צוואה לייפוי כוח מתמשך?</li>
-      <li>מי יחליט עבור ההורה אם יפסיק להיות כשיר?</li>
-      <li>איך מונעים מריבה בין אחים?</li>
-      <li>אפשר לשנות צוואה, ומתי כדאי?</li></ul></div>
-    <div class="qc"><h3>דורון שמואלי</h3><div class="who2">פרישה, קצבה והטבות מס</div><ul>
-      <li>איזו קצבה ההורה יקבל בפועל, ומה משפיע עליה?</li>
-      <li>אילו הטבות מס כדאי להכיר, ואיך מבקשים אותן?</li>
-      <li>מה זה קיבוע זכויות, ולמה זה לא קורה אוטומטית?</li>
-      <li>איך בונים תכנון פרישה שמחזיק עשרים שנה?</li>
-      <li>אילו קרנות וביטוחים כבר קיימים, ומתי בדקו אותם בפעם האחרונה?</li></ul></div>
-  </div>
-  <div class="qcta rv"><span>השאלה שלכם לא ברשימה?</span><a class="btn" href="#reg">כתבו אותה בהרשמה</a></div>
-</div></section>
-
-<section class="turn"><div class="wrap">
-  <div class="tt">
-    <div class="lbl rv">ועכשיו אותה משפחה</div>
-    <h2 class="rv serif">אחרי ערב אחד של סדר. ישנו עד הבוקר.</h2>
-    <p class="rv">הטלפון עדיין יכול לצלצל. אבל עכשיו יש תיקייה, יש שיחה שכבר התקיימה, ויש תחושה שמישהו סידר את הדברים.</p>
-    <a class="btn rv" href="#reg">אני רוצה לישון בשקט, שמרו לי מקום</a>
-  </div>
-  <div class="tv rv"><svg viewBox="0 0 600 340" role="img" aria-label="משפחה סביב שולחן, תיק מסודר עם סימן וי, וחסות מגן">
-    <rect width="600" height="340" rx="0" fill="#CFE8FB"/>
-    <g class="sun"><circle cx="500" cy="70" r="30" fill="#fff"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M500 22v-12M500 118v12M452 70h-12M548 70h12M466 36l-8-8M534 104l8 8M534 36l8-8M466 104l-8 8"/></g></g>
-    <rect x="40" y="250" width="520" height="90" fill="#B5DAF5"/>
-    <g class="ppl">
-      <g class="h1"><circle cx="190" cy="160" r="26" fill="#F3D2B5"/><path d="M158 232a32 40 0 0164 0z" fill="#1859B0"/></g>
-      <g class="h2"><circle cx="262" cy="148" r="26" fill="#E8B993"/><path d="M230 232a32 46 0 0164 0z" fill="#0B1F3A"/></g>
-      <g class="h3"><circle cx="338" cy="148" r="26" fill="#F3D2B5"/><path d="M306 232a32 46 0 0164 0z" fill="#5BB8F5"/></g>
-      <g class="h4"><circle cx="410" cy="160" r="24" fill="#E8B993"/><path d="M380 232a30 38 0 0160 0z" fill="#1B4A7E"/></g>
-    </g>
-    <rect x="140" y="226" width="320" height="16" rx="8" fill="#0B1F3A"/><rect x="170" y="242" width="10" height="70" fill="#0B1F3A"/><rect x="420" y="242" width="10" height="70" fill="#0B1F3A"/>
-    <g><rect x="272" y="196" width="56" height="30" rx="5" fill="#5BB8F5"/><rect x="272" y="190" width="24" height="10" rx="3" fill="#5BB8F5"/>
-    <path class="chk" d="M286 211l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <g class="shield"><circle class="halo" cx="300" cy="62" r="40" fill="#fff" opacity=".5"/><path d="M300 30l30 11v22c0 20-14 34-30 41-16-7-30-21-30-41V41z" fill="#1859B0"/><path class="chk2" d="M286 66l10 10 19-20" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-  </svg></div>
-</div></section>
-
-<section class="goal"><div class="wrap">
-  <div class="lbl rv">מי עונה לכם ביום א׳</div>
-  <p class="gt serif rv">לעשות סדר בפעולות שכל אדם צריך לעשות כדי לתכנן את העתיד. כבר היום.</p>
-  <div class="gs rv">
-    <div class="g1"><div class="pic"><img src="assets/shirel.jpg" alt="שיראל פרגר"></div><h3>שיראל פרגר</h3><div class="role">יועץ משכנתאות, נדל״ן ומימון</div><p>ביטחון כלכלי היום ובפרישה</p></div>
-    <div class="g1"><div class="pic"><img src="assets/doron.jpg" alt="דורון שמואלי"></div><h3>דורון שמואלי</h3><div class="role">מתכנן פרישה, סוכן ביטוח פנסיוני</div><p>הטבות מס שלא ידענו</p></div>
-    <div class="g1"><div class="pic"><img src="assets/sahar.jpg" alt="עו״ד סהר אלון"></div><h3>עו״ד סהר אלון</h3><div class="role">עו״ד נדל״ן, צוואות וירושות</div><p>צוואה וייפוי כוח, רק בעת זקנה?</p></div>
-  </div>
-  <p class="gl rv">יום א׳ 13.12.26 · 20:00 · אונליין · חינם · עם שאלות ותשובות חיות</p>
-</div></section>
-
-<section class="fit"><div class="wrap">
-  <div class="cols rv">
-    <div class="yes"><h3>מתאים לכם אם</h3><ul><li>ההורים שלכם בני 55 ומעלה, או שאתם עצמכם</li><li>רוצים סדר ושקט במקום לדחות</li><li>רוצים להבין לפני שמחליטים</li></ul></div>
-    <div class="no"><h3>לא מתאים אם</h3><ul><li>מחפשים כסף מהיר</li><li>מצפים לייעוץ אישי מלא בשידור חי</li><li>מחפשים דרך להעלים מס</li></ul></div>
-  </div>
-</div></section>
-
-<section class="faq"><div class="wrap">
-  <h2 class="rv">עוד משהו מעכב אתכם?</h2>
-  <div class="rv">
-    <details><summary>ההורים שלי לא ירצו לדבר על זה</summary><p>הוובינר הוא בשבילכם קודם כול: לדעת מה לשאול ואיך לפתוח את השיחה בנחת. אפשר לצפות לבד ולהעביר להם אחר כך.</p></details>
-    <details><summary>זה באמת חינם? איך נכנסים?</summary><p>חינם. הקישור מגיע במייל ובהודעה, ומספיק ללחוץ עליו. אין צורך בהתקנה.</p></details>
-    <details><summary>תהיה הקלטה?</summary><p>נעדכן בהרשמה ובמייל האישור.</p></details>
-    <details><summary>האם זה ייעוץ אישי?</summary><p>לא. התוכן כללי ואינו ייעוץ משפטי, מס, השקעות או פנסיה פרטני.</p></details>
-  </div>
-</div></section>
-
-<section class="shr"><div class="wrap">
-  <div><h3>מכירים מישהו שמסתובב עם אותן מחשבות?</h3><p>שלחו לו את הדף. לפעמים מספיק שמישהו אחר שואל את השאלה בקול.</p></div>
-  <div class="shb"><a class="btn wa" id="sh-wa" href="#" target="_blank" rel="noopener">שלחו בוואטסאפ</a><button type="button" class="btn ghost" id="sh-cp">העתקת קישור</button></div>
-</div></section>
-
-<section class="final"><div class="wrap">
-  <div><h2>הלילה הבא יכול להיות שקט יותר. זה מתחיל ביום א׳ ב-20:00.</h2><p>יום א׳ 13.12.26 · 20:00 · אונליין · חינם</p></div>
-  <a class="btn" href="#reg">שמרו לי מקום, ושנישן טוב</a>
 </div></section>
 
 <footer><div class="wrap">
