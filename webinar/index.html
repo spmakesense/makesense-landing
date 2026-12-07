@@ -26,7 +26,7 @@ section{padding:72px 0}
 /* top bar */
 .bar{position:sticky;top:0;z-index:50;background:rgba(20,20,20,.96);backdrop-filter:blur(8px);color:#fff}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.bar img{height:38px;border-radius:8px}
+.bar img{height:42px;border-radius:10px;background:#fff;padding:3px 10px}
 .bar .when{font:500 16px Rubik;color:#e5e7eb}
 .bar .btn{min-height:44px;padding:0 20px;font-size:17px}
 @media(max-width:640px){.bar .when{display:none}}
@@ -162,9 +162,88 @@ footer a{color:#d1d5db}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){.hero .wrap,.grid3,.exp,.fit{grid-template-columns:1fr}section{padding:52px 0}.units{gap:8px}.u{min-width:68px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.node,.avatars .av{opacity:1;transform:none}.map .line{width:84%}html{scroll-behavior:auto}}
+
+/* ===== v2: motion + data ===== */
+.prog{position:fixed;top:0;inset-inline:0;height:4px;z-index:60;background:linear-gradient(90deg,var(--amber),var(--coral));transform-origin:right;transform:scaleX(0)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(28px) rotate(2deg);animation:wIn .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wIn{to{opacity:1;transform:none}}
+.hero .eyebrow{animation:pulseB 2.6s ease-in-out infinite}
+@keyframes pulseB{50%{box-shadow:0 0 0 10px rgba(255,157,0,0)}0%{box-shadow:0 0 0 0 rgba(255,157,0,.5)}}
+.fl{position:absolute;z-index:0;color:rgba(255,157,0,.16);pointer-events:none;animation:drift 12s ease-in-out infinite}
+.fl svg{width:100%;height:100%}
+.fl.a{width:90px;height:90px;inset-block-start:14%;inset-inline-start:46%}
+.fl.b{width:64px;height:64px;inset-block-end:12%;inset-inline-start:8%;animation-delay:-4s;color:rgba(229,97,74,.2)}
+.fl.c{width:76px;height:76px;inset-block-start:8%;inset-inline-end:6%;animation-delay:-8s}
+@keyframes drift{50%{transform:translate(18px,-26px) rotate(14deg)}}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset-block:0;width:60px;inset-inline-start:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{inset-inline-start:-90px}100%{inset-inline-start:130%}}
+.hero .btn[data-next],.card-form .btn{animation:bump 2.8s ease-in-out infinite}
+@keyframes bump{50%{transform:scale(1.025)}}
+.sec-t{position:relative;padding-bottom:16px}
+.sec-t:after{content:"";position:absolute;bottom:0;inset-inline:50%;height:5px;width:0;border-radius:5px;background:linear-gradient(90deg,var(--amber),var(--coral));transform:translateX(50%);transition:width .8s .2s}
+.sec-t.in:after{width:84px}
+.kicker{display:block;text-align:center;font:700 16px Rubik;color:var(--amber-d);letter-spacing:.5px;margin-bottom:6px}
+
+/* ticker */
+.ticker{background:var(--onyx);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;border-block:1px solid #2a2a2a;direction:ltr}
+.tk-in{display:inline-flex;gap:26px;animation:tk 38s linear infinite;font:600 18px Rubik;direction:rtl}
+.tk-in i{color:var(--amber);font-style:normal;font-size:12px;align-self:center}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* data */
+.data{background:linear-gradient(180deg,#fff,var(--orange-l))}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dc{position:relative;background:#fff;border:1px solid #f1dcb4;border-radius:22px;padding:26px 24px 20px;text-align:center;box-shadow:0 10px 30px rgba(224,136,0,.09);transition:box-shadow .3s,transform .15s;transform-style:preserve-3d;overflow:hidden}
+.dc:before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:linear-gradient(90deg,var(--amber),var(--coral))}
+.dc:hover{box-shadow:0 20px 44px rgba(224,136,0,.22)}
+.dtag{display:inline-block;background:var(--orange-l);color:var(--amber-d);font:700 14px Rubik;padding:4px 14px;border-radius:99px;margin-bottom:10px}
+.dn{font:800 52px/1.05 Rubik;color:var(--onyx);margin:6px 0 10px}.dn.sm{font-size:22px;color:var(--amber-d)}
+.dc p{font-size:17px;color:var(--g600);line-height:1.6;margin-bottom:12px}
+.src{display:inline-block;font-size:13px;color:#8a5a00;text-decoration:underline;text-underline-offset:3px}
+.donut{width:104px;height:104px;margin:0 auto 4px;display:block;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:12}
+.d-bg{stroke:var(--g100)}.d-fg{stroke:var(--amber);stroke-linecap:round;stroke-dasharray:302;stroke-dashoffset:302;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .2s}.d-fg.c2{stroke:var(--coral)}
+.dc.in .d-fg{stroke-dashoffset:calc(302 - 302 * var(--pct) / 100)}
+.dc .donut+.dn{margin-top:4px}
+.bars{margin:6px 0 10px}.bar-r{display:grid;grid-template-columns:52px 1fr 54px;align-items:center;gap:8px;margin-bottom:8px;font:600 15px Rubik}
+.bt{height:16px;background:var(--g100);border-radius:9px;overflow:hidden}.bt i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--amber),var(--coral));transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s;margin-inline-start:auto}
+.dc.in .bt i{width:var(--w)}
+.bars.v{display:flex;justify-content:center;align-items:flex-end;gap:34px;height:150px;margin-bottom:14px}
+.vb{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font:700 15px Rubik}
+.vb b{font:800 20px Rubik}.vb span{color:var(--g600);font-weight:500}
+.vt{height:90px;width:54px;display:flex;align-items:flex-end;background:var(--g100);border-radius:10px;overflow:hidden}
+.vt i{display:block;width:100%;height:0;background:linear-gradient(0deg,var(--coral),var(--amber));transition:height 1.4s cubic-bezier(.2,.8,.2,1) .3s}
+.dc.in .vt i{height:var(--h)}
+.sub-t{font-size:26px;font-weight:800;text-align:center;margin:56px 0 22px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pp{display:flex;gap:14px;background:#fff;border:1px solid var(--g200);border-inline-start:6px solid var(--coral);border-radius:16px;padding:18px 20px;transition:transform .25s,box-shadow .25s}
+.pp:hover{transform:translateX(-6px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.pi{flex:none;width:46px;height:46px;border-radius:14px;background:var(--coral-l);color:var(--coral);display:grid;place-items:center;font:800 22px Rubik}
+.pp b{font:700 20px Rubik;display:block;margin-bottom:2px}.pp p{font-size:17px;color:var(--g600);line-height:1.6}
+.dnote{text-align:center;font-size:14px;color:var(--g600);margin-top:22px}
+
+/* stagger variants */
+.rv:nth-child(2){transition-delay:.08s}.rv:nth-child(3){transition-delay:.16s}.rv:nth-child(4){transition-delay:.08s}.rv:nth-child(5){transition-delay:.16s}.rv:nth-child(6){transition-delay:.24s}
+.pain:hover,.bn:hover,.ex:hover,.sp:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(0,0,0,.12)}
+.pain,.bn,.ex,.sp{transition:transform .3s,box-shadow .3s,opacity .7s}
+.pain .ic{transition:transform .4s}.pain:hover .ic{transform:rotate(-10deg) scale(1.12)}
+.node .dot{animation:glow 3s ease-in-out infinite}.node:nth-child(odd) .dot{animation-delay:-1.5s}
+@keyframes glow{50%{box-shadow:0 0 0 12px rgba(255,157,0,.12),0 0 26px rgba(255,157,0,.45)}}
+.u span{animation:none}.u.flip span{animation:flipN .4s}
+@keyframes flipN{from{transform:translateY(-10px);opacity:.2}to{transform:none;opacity:1}}
+
+/* mobile sticky CTA */
+.mcta{position:fixed;inset-inline:0;bottom:0;z-index:55;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(20,20,20,.96);transform:translateY(110%);transition:transform .4s;display:none}
+.mcta.on{transform:none}.mcta .btn{width:100%;min-height:52px}
+@media(max-width:700px){.mcta{display:block}body{padding-bottom:76px}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
+@media(max-width:900px){.dgrid,.pgrid{grid-template-columns:1fr}.dn{font-size:46px}.fl{display:none}}
+@media(prefers-reduced-motion:reduce){.hero h1 .w{opacity:1;transform:none}.d-fg{stroke-dashoffset:calc(302 - 302 * var(--pct) / 100)}.bt i{width:var(--w)}.vt i{height:var(--h)}.tk-in{animation:none}.sec-t:after{width:84px}}
 </style>
 </head>
 <body>
+<div class="prog" aria-hidden="true"></div>
 <a class="skip" href="#reg">דלגו לטופס ההרשמה</a>
 
 <div class="bar"><div class="wrap">
@@ -173,7 +252,7 @@ footer a{color:#d1d5db}
   <a class="btn" href="#reg">שמרו לי מקום</a>
 </div></div>
 
-<header class="hero"><div class="wrap">
+<header class="hero"><div class="fl a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11l9-8 9 8v10H3z"/></svg></div><div class="fl b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="fl c" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="wrap">
   <div>
     <span class="eyebrow">וובינר חינם · 3 מומחים · יום א׳ 13.12.26</span>
     <h1>ההורים שלכם עברו 55.<br><em>מה חייבים להסדיר</em> לפני שיהיה מאוחר מדי?</h1>
@@ -290,16 +369,76 @@ footer a{color:#d1d5db}
   </div>
 </div></section>
 
-<!-- FACTS: placeholders, must be verified (see facts-to-verify.md) before publish -->
-<section class="facts"><div class="wrap">
-  <h2 class="sec-t rv">למה דווקא עכשיו</h2>
-  <p class="sec-s rv">ככל שמקדימים, יש יותר אפשרויות ופחות לחץ.</p>
-  <div class="grid3">
-    <div class="fact rv"><div class="n">1</div><p>שיחה אחת בבית משנה את כל מה שיבוא אחריה</p><small>בלי נתון סטטיסטי עד לאימות</small></div>
-    <div class="fact rv"><div class="n">3</div><p>תחומים שחייבים לדבר ביניהם: מימון, משפט ומס</p><small>לכן שלושה מומחים באותו ערב</small></div>
-    <div class="fact rv"><div class="n">0 ₪</div><p>עלות ההשתתפות. בדיקת התיק האישית נעשית אחרי</p><small>ללא התחייבות</small></div>
+<div class="ticker" aria-hidden="true"><div class="tk-in"><span>משכנתא הפוכה</span><i>●</i><span>צוואה וחוק הירושה</span><i>●</i><span>ייפוי כוח מתמשך</span><i>●</i><span>קיבוע זכויות</span><i>●</i><span>הטבות מס</span><i>●</i><span>תכנון קצבה</span><i>●</i><span>מיסוי מקרקעין</span><i>●</i><span>תמונת נכסים משפחתית</span><i>●</i><span>משכנתא הפוכה</span><i>●</i><span>צוואה וחוק הירושה</span><i>●</i><span>ייפוי כוח מתמשך</span><i>●</i><span>קיבוע זכויות</span><i>●</i><span>הטבות מס</span><i>●</i><span>תכנון קצבה</span><i>●</i><span>מיסוי מקרקעין</span><i>●</i><span>תמונת נכסים משפחתית</span><i>●</i></div></div>
+
+<section class="data" id="data"><div class="wrap">
+  <span class="kicker rv">במספרים</span>
+  <h2 class="sec-t rv">מה קורה בגיל פרישה בישראל</h2>
+  <p class="sec-s rv">נתונים רשמיים, בקצרה. כל מספר מקושר למקור.</p>
+
+  <div class="dgrid">
+    <article class="dc rv" data-tilt>
+      <div class="dtag">אוכלוסייה</div>
+      <svg class="donut" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" class="d-bg"/><circle cx="60" cy="60" r="48" class="d-fg" style="--pct:13.3"/></svg>
+      <div class="dn"><span data-count="13.3" data-dec="1">13.3</span>%</div>
+      <p>מהאוכלוסייה הם בני 65 ומעלה, כ-1.3 מיליון איש. עד 2045 צפויים להיות יותר משני מיליון (כ-14.7%).</p>
+      <a class="src" href="https://www.cbs.gov.il" target="_blank" rel="noopener">הלמ״ס, נתוני 2025 ותחזית ל-2045</a>
+    </article>
+
+    <article class="dc rv" data-tilt>
+      <div class="dtag">תוחלת חיים</div>
+      <div class="bars">
+        <div class="bar-r"><span>נשים</span><div class="bt"><i style="--w:86%"></i></div><b data-count="85.9" data-dec="1">85.9</b></div>
+        <div class="bar-r"><span>גברים</span><div class="bt"><i style="--w:81.4%"></i></div><b data-count="81.4" data-dec="1">81.4</b></div>
+      </div>
+      <div class="dn sm">שנים רבות אחרי הפרישה</div>
+      <p>תוחלת החיים בלידה ב-2025. ההכנסה בפרישה צריכה להחזיק עשורים, לא שנים בודדות.</p>
+      <a class="src" href="https://www.cbs.gov.il" target="_blank" rel="noopener">הלמ״ס, 2025</a>
+    </article>
+
+    <article class="dc rv" data-tilt>
+      <div class="dtag">הכנסה מעבודה</div>
+      <svg class="donut" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" class="d-bg"/><circle cx="60" cy="60" r="48" class="d-fg c2" style="--pct:21.8"/></svg>
+      <div class="dn"><span data-count="21.8" data-dec="1">21.8</span>%</div>
+      <p>מבני 65+ עדיין משתתפים בכוח העבודה. לרובם ההכנסה מגיעה מקצבאות, פנסיה, חיסכון ונכסים.</p>
+      <a class="src" href="https://www.cbs.gov.il" target="_blank" rel="noopener">הלמ״ס, 2025</a>
+    </article>
+
+    <article class="dc rv" data-tilt>
+      <div class="dtag">ביטוח לאומי</div>
+      <div class="dn"><span data-count="1838">1,838</span> ₪</div>
+      <p>קצבת זקנה בסיסית ליחיד ב-2026 (1,941 ₪ מגיל 80). תוספת ותק: 2% לכל שנת ביטוח, עד 50%.</p>
+      <a class="src" href="https://www.btl.gov.il/About/news/Pages/hadasaidkonkitzva2026.aspx" target="_blank" rel="noopener">המוסד לביטוח לאומי, עדכון קצבאות 2026</a>
+    </article>
+
+    <article class="dc rv" data-tilt>
+      <div class="dtag">הטבת מס</div>
+      <div class="dn"><span data-count="5423">5,423</span> ₪</div>
+      <p>פטור מרבי ממס בחודש על קצבה מזכה ב-2026 (57.5% מתקרה של 9,430 ₪). הפטור לא אוטומטי: מממשים אותו בקיבוע זכויות מול פקיד השומה.</p>
+      <a class="src" href="https://www.kolzchut.org.il/he/%D7%A1%D7%9C_%D7%94%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%9C%D7%A4%D7%95%D7%A8%D7%A9%D7%99%D7%9D_%D7%9C%D7%A4%D7%A0%D7%A1%D7%99%D7%94" target="_blank" rel="noopener">רשות המסים, כל זכות</a>
+    </article>
+
+    <article class="dc rv" data-tilt>
+      <div class="dtag">צוואות</div>
+      <div class="bars v">
+        <div class="vb"><div class="vt"><i style="--h:48%"></i></div><b data-count="8940">8,940</b><span>2013</span></div>
+        <div class="vb"><div class="vt"><i style="--h:100%"></i></div><b data-count="18767">18,767</b><span>2023</span></div>
+      </div>
+      <p>צווי קיום צוואה שהוצאו בשנה. יותר משפחות מסדירות צוואה. השאלה אם זה כבר סודר אצלכם.</p>
+      <a class="src" href="https://www.calcalist.co.il/local_news/article/s1dzex0na" target="_blank" rel="noopener">נתוני רשם הירושות, כלכליסט</a>
+    </article>
   </div>
+
+  <h3 class="sub-t rv">ובמציאות: בעיות שצצות כשלא מסדירים</h3>
+  <div class="pgrid">
+    <div class="pp rv"><div class="pi">⚖</div><div><b>ירושה בלי צוואה</b><p>חוק הירושה קובע חלוקה קבועה. היא לא בהכרח זו שההורה רצה, והיא עלולה להפוך נכס משפחתי לסכסוך בין אחים.</p></div></div>
+    <div class="pp rv"><div class="pi">✍</div><div><b>בלי ייפוי כוח מתמשך</b><p>כשהורה כבר לא יכול להחליט, ההכרעה עוברת לבית המשפט (אפוטרופסות). בין אמצע 2017 לנובמבר 2020 הופקדו 40,804 בקשות לייפוי כוח מתמשך. <a class="src" href="https://www.gov.il/BlobFolder/dynamiccollectorresultitem/answer2_55/he/repository-of-answers_apac_%D7%9E%D7%9B%D7%AA%D7%91%20%D7%AA%D7%A9%D7%95%D7%91%D7%94%20%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D%20%D7%A1%D7%98%D7%98%D7%99%D7%A1%D7%98%D7%99%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%99%D7%99%D7%A4%D7%95%D7%99%20%D7%9B%D7%95%D7%97%20%D7%9E%D7%AA%D7%9E%D7%A9%D7%9A.pdf" target="_blank" rel="noopener">האפוטרופוס הכללי</a></p></div></div>
+    <div class="pp rv"><div class="pi">₪</div><div><b>נכס שווה, הכנסה צנועה</b><p>משכנתא הפוכה נועדה לבני 60+ בעלי נכס למגורים. הסכום תלוי בגיל ובשווי הנכס ומשתנה בין מעניקים, ולכן חשוב לבדוק לפני שמחליטים.</p></div></div>
+    <div class="pp rv"><div class="pi">%</div><div><b>פטור שלא מנוצל</b><p>הפטור על קצבה מזכה מגיע רק אחרי קיבוע זכויות. מי שלא מגיש בקשה, עלול לשלם מס שאפשר היה לחסוך.</p></div></div>
+  </div>
+  <p class="dnote rv">הנתונים נכונים למועד הפרסום ומבוססים על המקורות המצוינים, חלקם כפי שפורסמו בתקשורת. אין בהם ייעוץ אישי.</p>
 </div></section>
+
 
 <section><div class="wrap">
   <h2 class="sec-t rv">המומחים שלכם לערב</h2>
@@ -358,6 +497,7 @@ footer a{color:#d1d5db}
   <p style="margin-top:10px">מדיניות פרטיות · הצהרת נגישות · הסרה מרשימת תפוצה בכל מייל. [להשלים קישורים]</p>
 </div></footer>
 
+<div class="mcta"><a class="btn" href="#reg">שמרו לי מקום חינם</a></div>
 <script>
 (function(){
   // Countdown to 13.12.2026 20:00 Israel time (UTC+2 in December)
@@ -396,11 +536,51 @@ footer a{color:#d1d5db}
     var score='cold';if(data.prop==='free'&&data.age!=='55-64'&&data.meet==='yes')score='hot';else if(data.meet==='yes'||data.meet==='maybe'||data.prop==='free'||data.prop==='mortgage')score='warm';
     data.lead_score=score;data.webinar='2026-12-13T20:00+02:00';
     console.log('DRY-RUN lead',data); // TODO: replaced by MoneyFlow FlowPages form action
-    card.querySelector('[data-view="form"]').classList.add('hidden');card.querySelector('[data-view="done"]').classList.remove('hidden');
+    card.querySelector('[data-view="form"]').classList.add('hidden');card.querySelector('[data-view="done"]').classList.remove('hidden');window.confetti&&window.confetti();
   });
   card.querySelector('[data-ics]').addEventListener('click',function(ev){ev.preventDefault();
     var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:20261213T180000Z\r\nDTEND:20261213T191500Z\r\nSUMMARY:וובינר: ההורים שלכם עברו 55\r\nEND:VEVENT\r\nEND:VCALENDAR';
     var a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='webinar.ics';a.click();});
+})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // progress bar
+  var pr=document.querySelector('.prog');
+  function prog(){var h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
+  addEventListener('scroll',prog,{passive:true});prog();
+  // H1 word reveal
+  document.querySelectorAll('.hero h1').forEach(function(h){
+    var i=0;(function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){
+        if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(' '));return}
+        var s=document.createElement('span');s.className='w';s.style.animationDelay=(.15+i++*.09)+'s';s.textContent=t;f.appendChild(s)});c.replaceWith(f)}
+      else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(h)});
+  // count-up
+  function count(el){var to=parseFloat(el.getAttribute('data-count')),dec=+(el.getAttribute('data-dec')||0),t0=null,dur=1600;
+    function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-p,3),v=to*e;
+      el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)}
+    if(reduce){el.textContent=dec?to.toFixed(dec):to.toLocaleString('en-US');return}requestAnimationFrame(f)}
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(count);io2.unobserve(e.target)}})},{threshold:.35});
+  document.querySelectorAll('.dc').forEach(function(c){io2.observe(c)});
+  // section title underline
+  var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io3.unobserve(e.target)}})},{threshold:.6});
+  document.querySelectorAll('.sec-t').forEach(function(t){io3.observe(t)});
+  // 3D tilt (desktop)
+  if(!reduce&&matchMedia('(hover:hover)').matches)document.querySelectorAll('[data-tilt]').forEach(function(c){
+    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(700px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateY(-4px)'});
+    c.addEventListener('mouseleave',function(){c.style.transform=''})});
+  // timer flip
+  var last={};['cd-s','cd-m'].forEach(function(id){var el=document.getElementById(id);new MutationObserver(function(){el.parentNode.classList.remove('flip');void el.offsetWidth;el.parentNode.classList.add('flip')}).observe(el,{childList:true})});
+  // sticky mobile CTA
+  var m=document.querySelector('.mcta'),reg=document.getElementById('reg');
+  new IntersectionObserver(function(es){m.classList.toggle('on',!es[0].isIntersecting)}).observe(reg);
+  // confetti
+  window.confetti=function(){if(reduce)return;var c=document.createElement('canvas');c.id='confetti';document.body.appendChild(c);var x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+    var cols=['#FF9D00','#E5614A','#8BB84A','#ffffff','#ffb733'],p=[];for(var i=0;i<140;i++)p.push({x:innerWidth/2,y:innerHeight/2.4,vx:(Math.random()-.5)*16,vy:Math.random()*-14-3,s:5+Math.random()*7,c:cols[i%5],r:Math.random()*6});
+    var t=0;(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.vy+=.35;q.x+=q.vx;q.y+=q.vy;q.r+=.2;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/2,q.s,q.s*.6);x.restore()});
+      if(++t<130)requestAnimationFrame(f);else c.remove()})()};
 })();
 </script>
 </body>
