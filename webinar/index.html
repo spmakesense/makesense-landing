@@ -189,6 +189,35 @@ footer a{color:#E3EDF8}
 .o .fit2{border-top:1px solid #27456B;padding-top:12px;font-size:16px;color:#B9CBE0}.o .fit2 b{color:#fff}
 .onote{font-size:14px;color:#9DB4CF;margin-top:18px;max-width:820px}
 @media(max-width:900px){.ng{grid-template-columns:1fr 1fr}.og{grid-template-columns:1fr}.o{border-inline-start:0;border-top:1px solid #27456B}.o:first-child{border-top:0}}
+
+/* story */
+.story .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.story .lft{position:sticky;top:96px}
+.story h2{font-size:clamp(34px,5vw,64px);line-height:1.05}
+.story .tag{display:inline-block;margin-top:18px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.thread{border-inline-start:4px solid var(--sky);padding-inline-start:30px}
+.thread p{font-size:22px;line-height:1.6;margin-bottom:22px;max-width:640px}
+.thread p b{background:linear-gradient(transparent 60%,#BFE3FB 60%);font-weight:800}
+.thread .big{font:700 30px/1.3 "Frank Ruhl Libre",serif;color:var(--blue);margin:34px 0}
+/* questions */
+.qs{background:var(--paper2)}
+.qs h2{font-size:clamp(32px,4.8vw,58px);max-width:860px;margin-bottom:12px}
+.qcols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink);margin-top:34px}
+.qc{padding:22px 24px 8px;border-inline-start:1px solid var(--line)}.qc:first-child{border-inline-start:0;padding-inline-start:0}.qc:last-child{padding-inline-end:0}
+.qc h3{font-size:24px;margin-bottom:2px}.qc .who2{font:700 15px Heebo;color:var(--blue);margin-bottom:12px}
+.qc ul{list-style:none}.qc li{padding:11px 0;border-top:1px solid var(--line);font-size:18px;line-height:1.45;display:grid;grid-template-columns:22px 1fr;gap:6px}
+.qc li:before{content:"?";font:900 20px/1.2 "Frank Ruhl Libre",serif;color:var(--blue)}
+.qcta{margin-top:30px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;font:700 20px Heebo}
+/* awareness */
+.aw .wrap{max-width:980px}
+.aw h2{font-size:clamp(32px,4.8vw,58px);margin-bottom:30px}
+.al{list-style:none;counter-reset:q;border-top:2px solid var(--ink)}
+.al li{counter-increment:q;display:grid;grid-template-columns:70px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--line);font:800 26px/1.3 Heebo}
+.al li:before{content:counter(q);font:900 44px/1 "Frank Ruhl Libre",serif;color:var(--blue)}
+.al li span{display:block;font:400 17px/1.5 Heebo;color:var(--mute);margin-top:4px}
+.al li em{font-style:normal;color:var(--blue)}
+.awnote{font:700 24px/1.4 "Frank Ruhl Libre",serif;margin-top:26px;color:var(--blue)}
+@media(max-width:900px){.story .wrap{grid-template-columns:1fr;gap:26px}.story .lft{position:static}.thread p{font-size:20px}.qcols{grid-template-columns:1fr}.qc,.qc:first-child,.qc:last-child{border-inline-start:0;padding-inline:0}.qc+.qc{border-top:2px solid var(--ink);margin-top:14px}.al li{grid-template-columns:48px 1fr;font-size:21px}.al li:before{font-size:34px}}
 </style>
 </head>
 <body>
@@ -203,7 +232,7 @@ footer a{color:#E3EDF8}
   <div>
     <div class="lbl">לבנים ובנות של הורים בני 55 ומעלה</div>
     <h1>ההורים שלכם עברו&nbsp;55?<br>הגיע הזמן <mark style="white-space:nowrap">לסדר את&nbsp;זה.</mark></h1>
-    <p class="sub">שלושה מומחים, ערב אחד: כסף, נכסים, צוואה ומס. בשפה פשוטה, לפני שזה הופך לדחוף.</p>
+    <p class="sub">שלושה מומחים עונים על השאלות שכל משפחה שואלת בלילה, ושכמעט אף אחד לא שואל בקול. ערב אחד, בשפה פשוטה, לפני שזה הופך לדחוף.</p>
     <ul class="learn">
       <li><b>שיראל פרגר</b><span>ביטחון כלכלי בגיל השלישי: נתונים, הכנסות והתחייבויות, ופתרונות מימון באמצעות משכנתא הפוכה</span></li>
       <li><b>עו״ד סהר אלון</b><span>צוואה, חוק הירושה וייפוי כוח מתמשך</span></li>
@@ -263,18 +292,62 @@ footer a{color:#E3EDF8}
   <div class="cdn" role="timer" aria-live="off"><div><b id="cd-d">0</b><small>ימים</small></div><div><b id="cd-h">0</b><small>שעות</small></div><div><b id="cd-m">0</b><small>דקות</small></div><div><b id="cd-s">0</b><small>שניות</small></div></div>
 </div></div>
 
-<section><div class="wrap">
-  <div class="lbl rv">מכירים?</div>
-  <h2 class="quote serif rv">״אבא, יש לך צוואה?״ <em>השאלה שכל משפחה דוחה.</em></h2>
-  <p class="lead2 rv">רוב המשפחות מגלות את הפערים רק כשכבר דחוף. הערב הזה נועד לעשות סדר לפני.</p>
-  <div class="pains">
-    <div class="pn rv"><div><h3>הבית שווה הרבה, החיים צמודים</h3><p>הנכס שווה מיליונים, וההכנסה החודשית לא מרגישה ככה.</p></div></div>
-    <div class="pn rv"><div><h3>אין לכם מושג אם יש צוואה</h3><p>איפה היא, מה כתוב בה, ומה קורה לפי החוק אם אין.</p></div></div>
-    <div class="pn rv"><div><h3>מי מחליט אם ההורה לא יוכל?</h3><p>בלי ייפוי כוח מתמשך, אפילו דברים פשוטים נתקעים בבית משפט.</p></div></div>
-    <div class="pn rv"><div><h3>הטבות מס שלא מנוצלות</h3><p>יש הטבות שצריך לדעת עליהן ולבקש בזמן. אחרת הן לא קורות.</p></div></div>
-    <div class="pn rv"><div><h3>קצבה, זכויות ופרטים קטנים</h3><p>קיבוע זכויות, בחירת קצבה, ותיאום בין קרנות, ביטוחים ופנסיה.</p></div></div>
-    <div class="pn rv"><div><h3>״אצלנו לא מדברים על זה״</h3><p>איך פותחים את השיחה בלי לריב, ובלי להרגיש שמחלקים ירושה.</p></div></div>
+<section class="story"><div class="wrap">
+  <div class="lft">
+    <div class="lbl rv">תרחיש שמתרחש בהרבה בתים</div>
+    <h2 class="rv serif">יום שלישי בלילה. הטלפון מצלצל.</h2>
+    <span class="tag rv">תרחיש להמחשה, אינו מקרה של לקוח מסוים.</span>
   </div>
+  <div class="thread">
+    <p class="rv">אמא בקו. אבא נפל במדרגות והוא בבית חולים. הרופאים שואלים <b>מי מחליט בשמו</b>.</p>
+    <p class="rv">אתם מגיעים. מישהו מבקש מסמכים, ואתם לא יודעים איפה הם. מישהו שואל אם יש ייפוי כוח. <b>אין.</b></p>
+    <p class="rv">בדרך חזרה מתחילות השאלות. יש צוואה? על שם מי רשומה הדירה? מאיפה ישולם מטפל, אם יצטרכו? הבית שווה מיליונים והחשבון בבנק <b>לא זז</b>.</p>
+    <p class="rv">אחיכם שואל: ״מה אבא רצה?״ ואף אחד לא יודע. <b>אף פעם לא שאלתם.</b></p>
+    <p class="rv">מה שכואב הכי הרבה הוא התחושה שהיה אפשר לדבר על זה לפני שנים, בשקט, ליד שולחן הארוחה. עכשיו הכול דחוף, וכולם עייפים.</p>
+    <p class="big rv">זה לא סיפור של משפחה אחת. כמעט תמיד הוא מתחיל משאלות שאף אחד לא העז לשאול.</p>
+    <p class="rv">בואו נשאל אותן ביחד, לפני הלילה ההוא.</p>
+  </div>
+</div></section>
+
+<section class="qs"><div class="wrap">
+  <div class="lbl rv">הראש מתמלא שאלות</div>
+  <h2 class="rv">ולכל השאלות האלה יש תשובות. נענה עליהן בוובינר.</h2>
+  <p class="lead2 rv" style="margin-bottom:0">אלה רק חלק מהן. כל מומחה עונה על התחום שלו, בשפה פשוטה ועם דוגמאות.</p>
+  <div class="qcols rv">
+    <div class="qc"><h3>שיראל פרגר</h3><div class="who2">כסף וביטחון כלכלי</div><ul>
+      <li>כמה כסף הורה צריך בגיל השלישי, ולמה?</li>
+      <li>מה הכנסות ומה התחייבויות, ומה באמת נשאר בסוף החודש?</li>
+      <li>אפשר לקבל כסף מהבית בלי למכור אותו?</li>
+      <li>מה ההבדל בין סכום חד פעמי, קצבה חודשית (אנונה) ומשיכה בפעימות?</li>
+      <li>איך מממנים שיפוץ, נגישות או מעבר לדיור מוגן?</li>
+      <li>איך עוזרים לילדים ולנכדים בלי לסכן את ההורים?</li></ul></div>
+    <div class="qc"><h3>עו״ד סהר אלון</h3><div class="who2">צוואה, ירושה וייפוי כוח</div><ul>
+      <li>אם אין צוואה, מי יורש ומה קורה לבית?</li>
+      <li>מה ההבדל בין צוואה לייפוי כוח מתמשך?</li>
+      <li>מי יחליט עבור ההורה אם יפסיק להיות כשיר?</li>
+      <li>איך מונעים מריבה בין אחים?</li>
+      <li>אפשר לשנות צוואה, ומתי כדאי?</li></ul></div>
+    <div class="qc"><h3>דורון שמואלי</h3><div class="who2">פרישה, קצבה והטבות מס</div><ul>
+      <li>איזו קצבה ההורה יקבל בפועל, ומה משפיע עליה?</li>
+      <li>אילו הטבות מס כדאי להכיר, ואיך מבקשים אותן?</li>
+      <li>מה זה קיבוע זכויות, ולמה זה לא קורה אוטומטית?</li>
+      <li>איך בונים תכנון פרישה שמחזיק עשרים שנה?</li>
+      <li>אילו קרנות וביטוחים כבר קיימים, ומתי בדקו אותם בפעם האחרונה?</li></ul></div>
+  </div>
+  <div class="qcta rv"><span>השאלה שלכם לא ברשימה?</span><a class="btn" href="#reg">כתבו אותה בהרשמה</a></div>
+</div></section>
+
+<section class="aw"><div class="wrap">
+  <div class="lbl rv">מה רוב המשפחות לא יודעות</div>
+  <h2 class="rv">״לא ידעתי ש…״</h2>
+  <ol class="al rv">
+    <li><div>בלי צוואה, החוק קובע מי יורש. לא ההורה.<span>והחלוקה הזו לא תמיד דומה למה שההורה היה רוצה.</span></div></li>
+    <li><div>אפשר למנות מראש מי יחליט במקום ההורה.<span>זה ייפוי כוח מתמשך, ומסדירים אותו כשההורה עדיין כשיר.</span></div></li>
+    <li><div>הפטור ממס על קצבה לא מגיע לבד.<span>צריך לבקש אותו, בקיבוע זכויות. מי שלא מבקש עלול לשלם מס שאפשר היה לחסוך.</span></div></li>
+    <li><div>אפשר להפיק מהבית כסף בלי למכור אותו.<span>זו משכנתא הפוכה, והיא לא מתאימה לכולם. לכן חשוב להבין לפני.</span></div></li>
+    <li><div>יש יותר ממבנה אחד של משכנתא הפוכה.<span>סכום חד פעמי, קצבה חודשית או משיכה בפעימות. כל אחד מתאים למטרה אחרת.</span></div></li>
+  </ol>
+  <p class="awnote rv">אם משהו מזה הפתיע אתכם, זה בדיוק הסיבה לוובינר.</p>
 </div></section>
 
 <section class="data" id="data"><div class="wrap">
@@ -367,7 +440,7 @@ footer a{color:#E3EDF8}
 </div></section>
 
 <section class="final"><div class="wrap">
-  <div><h2>השיחה הזו לא נעשית קלה יותר עם הזמן.</h2><p>יום א׳ 13.12.26 · 20:00 · אונליין · חינם</p></div>
+  <div><h2>עדיף לשאול היום, בנחת, מאשר בלילה אחד שבו הכול דחוף.</h2><p>יום א׳ 13.12.26 · 20:00 · אונליין · חינם</p></div>
   <a class="btn" href="#reg">שמרו לי מקום</a>
 </div></section>
 
