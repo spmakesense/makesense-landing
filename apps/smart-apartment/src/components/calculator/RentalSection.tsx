@@ -7,6 +7,7 @@ import { fmtILS } from "@/lib/format";
 import { Chapter, Collapsible, Field, Note, NumInput, Panel, RecordCard, StatusTag, TableScroll, td, th, V } from "../ui";
 import { ApartmentPicker } from "./ApartmentPicker";
 import { ExpenseList } from "./ExpenseList";
+import { SectionLink } from "./SectionLink";
 import { useDerived } from "./useDerived";
 
 // Compact cells so the scenario table fits a 390px phone (labels and tags may wrap; numbers do not).
@@ -24,7 +25,7 @@ const EXPENSES: [keyof RentalForm, string, string][] = [
   ["other", "הוצאות אחרות", ""],
 ];
 
-export function RentalSection() {
+export function RentalSection({ part }: { part: "setup" | "results" }) {
   const r = useCalculator((s) => s.rental);
   const set = useCalculator((s) => s.setRental);
   const setApt = useCalculator((s) => s.setApartment);
@@ -41,15 +42,24 @@ export function RentalSection() {
 
   const scenarioRows = sel && sel.rentalScenarios.length ? sel.rentalScenarios.map((x) => ({ label: x.label, res: x.result })) : null;
 
-  return (
+  if (part === "setup")
+    return (
     <Chapter
-      id="rental"
-      number="06"
-      title="שווה להשכיר?"
-      intro="תשואה ותזרים חודשי למי שמתכננים להשכיר. ההכנסה מתחילה רק אחרי מסירת הדירה."
+      id="rental-setup"
+      number="05"
+      title="הנחות להשכרה"
+      intro="למי שמתכננים להשכיר: שכר דירה צפוי לכל סוג דירה, חודשים בלי שוכר והוצאות. אפשר לדלג אם לא מתכננים להשכיר."
     >
-      <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <Panel title="הנחות להשכרה">
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+        <Panel title="שכר דירה חודשי צפוי">
+          <ExpenseList
+            testId="rental-rents"
+            items={derived.apartments.map((a) => ({ key: a.apt.id, label: a.title, value: a.apt.monthlyRent }))}
+            onChange={(id, v) => setApt(id, "monthlyRent", v)}
+          />
+          <p className="mt-3 text-[13px] text-ink-2">המחשבון לא מניח מחירי שכירות. מומלץ לבדוק מול מקור עדכני לאזור.</p>
+        </Panel>
+        <Panel title="חודשים בלי שוכר והוצאות">
           <Field label="חודשים בשנה בלי שוכר" hint="תקופה ריקה בין שוכרים" error={vacancyError}>
             {({ id, describedBy }) => (
               <div className="max-w-[190px]">
@@ -75,6 +85,18 @@ export function RentalSection() {
           </div>
           <p className="mt-4 text-[13px] text-ink-2">הוצאה שלא הוזנה לא נחשבת כאפס. היא מופיעה בתוצאות כ&quot;לא כולל&quot;.</p>
         </Panel>
+      </div>
+    </Chapter>
+    );
+
+  return (
+    <Chapter
+      id="rental"
+      number="04"
+      title="שווה להשכיר?"
+      intro="תשואה ותזרים חודשי למי שמתכננים להשכיר. ההכנסה מתחילה רק אחרי מסירת הדירה."
+    >
+      <div>
 
         <Panel title="השוואה חזותית: שכירות מול החזר">
           <figure>
@@ -119,6 +141,7 @@ export function RentalSection() {
                       </span>
                     }
                     fields={[
+                      ["שכר דירה צפוי", <V key="r" v={maybe(a.apt.monthlyRent)} />],
                       ["החזר משכנתה", <V key="p" v={a.funding.monthlyPayment} />],
                       ["תשואה ברוטו", <V key="g" v={res?.grossYield} kind="pct" />],
                       ["מצב", cfTag(cf)],
@@ -130,19 +153,13 @@ export function RentalSection() {
                       ["תזרים שנתי", <V key="y" v={res?.annualCashFlow} />],
                       ["שכר דירה לאיזון", <V key="b" v={res?.breakEvenMonthlyRent} />],
                     ]}
-                  >
-                    <Field label="שכר דירה חודשי צפוי" className="mt-3">
-                      {({ id }) => (
-                        <NumInput id={id} unit="₪" value={a.apt.monthlyRent} onChange={(v) => setApt(a.apt.id, "monthlyRent", v)} />
-                      )}
-                    </Field>
-                  </RecordCard>
+                  />
                 );
               })}
             </ul>
             <div className="hidden xl:block">
             <TableScroll label="תשואה ותזרים לפי סוג דירה">
-              <table className="w-full min-w-[1060px] border-collapse">
+              <table className="w-full min-w-[980px] border-collapse">
                 <thead>
                   <tr>
                     <th scope="col" className={th}>סוג דירה</th>
@@ -164,9 +181,7 @@ export function RentalSection() {
                     return (
                       <tr key={a.apt.id}>
                         <th scope="row" className={`${td} text-start font-bold text-brand-deep`}>{a.title}</th>
-                        <td className={`${td} w-40`}>
-                          <NumInput ariaLabel={`שכר דירה חודשי צפוי — ${a.title}`} unit="₪" value={a.apt.monthlyRent} onChange={(v) => setApt(a.apt.id, "monthlyRent", v)} />
-                        </td>
+                        <td className={td}><V v={maybe(a.apt.monthlyRent)} /></td>
                         <td className={td}><V v={res?.grossYield} kind="pct" /></td>
                         <td className={td}><V v={res?.netYieldBeforeFinancing} kind="pct" /></td>
                         <td className={td}><V v={a.funding.monthlyPayment} /></td>
@@ -214,7 +229,10 @@ export function RentalSection() {
               )}
             </>
           ) : (
-            <Note tone="info">כדי לחשב תשואה ותזרים, הזינו שכר דירה חודשי צפוי לסוג הדירה. המחשבון לא מניח מחירי שכירות.</Note>
+            <Note tone="info">
+              כדי לחשב תשואה ותזרים, הזינו שכר דירה חודשי צפוי לסוג הדירה ב
+              <SectionLink to="rental-setup" className="font-semibold text-brand underline underline-offset-2">הנחות להשכרה</SectionLink>. המחשבון לא מניח מחירי שכירות.
+            </Note>
           )}
         </div>
         <Collapsible title={`ניתוח רגישות: תרחישים פחות טובים${sel ? ` · ${sel.title}` : ""}`} meta="פתיחה" testId="rental-sensitivity">

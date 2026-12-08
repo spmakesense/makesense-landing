@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, CheckCircle2, ChevronDown, Info, XCircle } from "lucide-react";
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Dec } from "@/engine";
 import { fmtILS, fmtNum, fmtPct, fmtRatio, fmtSqm, MISSING } from "@/lib/format";
 
@@ -356,6 +356,9 @@ export function StatusTag({ tone, children }: { tone: "positive" | "warning" | "
 
 /* ───────────── Layout ───────────── */
 
+/** Which part of the calculator page a chapter belongs to ("1" or "2"); null outside the two-part page. */
+export const ChapterPart = createContext<string | null>(null);
+
 export function Chapter({
   id,
   number,
@@ -369,6 +372,7 @@ export function Chapter({
   intro?: ReactNode;
   children: ReactNode;
 }) {
+  const partNo = useContext(ChapterPart);
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 py-10 md:py-16 lg:scroll-mt-28">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
@@ -376,7 +380,7 @@ export function Chapter({
         <header className="mb-6 grid grid-cols-[auto_1fr] gap-x-4 border-t border-ink/15 pt-5 md:mb-10 md:gap-x-6 md:pt-7">
           <span aria-hidden className="tabular row-span-2 text-[40px] font-light leading-none text-brand md:text-[64px]">{number}</span>
           <div>
-            <p className="text-[13px] font-semibold tracking-wide text-ink-2 md:text-[14px]">שלב {Number(number)} · עם שיראל</p>
+            <p className="text-[13px] font-semibold tracking-wide text-ink-2 md:text-[14px]">{partNo ? `חלק ${partNo} · שלב ${Number(number)}` : `שלב ${Number(number)} · עם שיראל`}</p>
             <h2 id={`${id}-title`} className="mt-1 text-[26px] font-extrabold leading-[1.15] text-brand-deep md:text-[38px]">
               {title}
             </h2>

@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionLink } from "./SectionLink";
+
 import { ChevronUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import { fmtILS } from "@/lib/format";
@@ -44,8 +46,8 @@ export function MobileSummaryBar() {
       inert={!show}
       className={`no-print pb-safe fixed inset-x-0 bottom-0 z-30 px-2 transition-transform duration-200 lg:hidden ${show ? "translate-y-0" : "translate-y-[120%]"}`}
     >
-      <a
-        href="#mortgage"
+      <SectionLink
+        to="mortgage"
         className="mx-auto flex max-w-[560px] items-center gap-3 rounded-[12px] border border-line/80 bg-surface/95 px-4 py-2.5 shadow-raised backdrop-blur-md"
         aria-label={`${sel.title}: מחיר ${fmtILS(sel.effectivePrice)}, החזר חודשי ${fmtILS(sel.funding?.monthlyPayment)}. מעבר לפרק המשכנתה`}
       >
@@ -58,7 +60,7 @@ export function MobileSummaryBar() {
           <span className="tabular block text-[17px] font-extrabold leading-tight text-ink">{fmtILS(sel.funding?.monthlyPayment)}</span>
         </span>
         <ChevronUp aria-hidden className="size-5 shrink-0 text-brand" />
-      </a>
+      </SectionLink>
     </div>
   );
 }

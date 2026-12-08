@@ -15,12 +15,8 @@ function NotesPanel() {
   const notes = useCalculator((s) => s.notes);
   const setNotes = useCalculator((s) => s.setNotes);
   return (
-    <section aria-labelledby="notes-title" className="rounded-[12px] border border-line bg-surface p-5 shadow-soft md:p-6">
-      <h3 id="notes-title" className="text-[22px] font-black text-brand-deep md:text-[26px]">הערות וסיכום פגישה</h3>
-      <p className="mt-1 text-[15px] text-ink-2">
-        מה חשוב לזכור, מה סוכם ומה הצעדים הבאים. הטקסט נשמר רק בדפדפן במכשיר הזה ומופיע בדוח. הוא לא נשלח לשום מקום.
-      </p>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">
+    <div className="rounded-[12px] border border-line bg-surface p-5 shadow-soft md:p-6">
+      <div className="grid gap-5 md:grid-cols-2">
         <Field label="הערות" hint={`${notes.notes.length.toLocaleString("he-IL")} / ${NOTES_MAX_LENGTH.toLocaleString("he-IL")} תווים`}>
           {({ id, describedBy }) => (
             <TextArea
@@ -47,7 +43,21 @@ function NotesPanel() {
         </Field>
       </div>
       <p className="mt-3 text-[13px] text-ink-2">אל תרשמו כאן פרטים מזהים כמו מספר תעודת זהות או מספר חשבון בנק.</p>
-    </section>
+    </div>
+  );
+}
+
+/** Part 1: notes and meeting summary that go into the report. */
+export function NotesSection() {
+  return (
+    <Chapter
+      id="notes"
+      number="06"
+      title="הערות וסיכום פגישה"
+      intro="מה חשוב לזכור, מה סוכם ומה הצעדים הבאים. הטקסט נשמר רק בדפדפן במכשיר הזה ומופיע בדוח. הוא לא נשלח לשום מקום."
+    >
+      <NotesPanel />
+    </Chapter>
   );
 }
 
@@ -57,12 +67,11 @@ export function ReportSection() {
   return (
     <Chapter
       id="report"
-      number="08"
+      number="06"
       title="הדוח האישי שלכם"
-      intro="רושמים הערות וסיכום פגישה, וכל החישובים נכנסים לדוח אחד שמוכן להדפסה ולשמירה כ-PDF. בלי להשאיר פרטים."
+      intro="כל החישובים וההערות נכנסים לדוח אחד שמוכן להדפסה ולשמירה כ-PDF. בלי להשאיר פרטים."
     >
       <ReportPicker compact />
-      <div className="mt-6"><NotesPanel /></div>
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
         <div
           role="region"

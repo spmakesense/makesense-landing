@@ -3,22 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { ASSET } from "@/lib/assets";
 import { FLOWPAGES } from "@/lib/runtime";
-
-const NAV = [
-  { id: "project", n: "01", label: "פרויקט" },
-  { id: "apartments", n: "02", label: "דירות" },
-  { id: "prices", n: "03", label: "מחירים" },
-  { id: "mortgage", n: "04", label: "משכנתה" },
-  { id: "schedule", n: "05", label: "תשלומים" },
-  { id: "rental", n: "06", label: "תשואה" },
-  { id: "guide", n: "07", label: "מדריך" },
-  { id: "report", n: "08", label: "דוח" },
-];
+import { NAV as ALL_NAV, PARTS } from "@/lib/calculator/parts";
+import { useCalculator } from "@/lib/calculator/store";
+import { goToSection, SectionLink } from "./SectionLink";
 
 /** Advisor header: navy brand bar with the advisor name, and a plain tab row that tracks the chapter on screen. */
 export function SiteHeader() {
   const [active, setActive] = useState<string | null>(null);
   const bar = useRef<HTMLUListElement>(null);
+  const part = useCalculator((s) => s.part);
+  const NAV = ALL_NAV.filter((n) => n.part === part);
 
   useEffect(() => {
     const els = NAV.map((n) => document.getElementById(n.id)).filter((e): e is HTMLElement => !!e);
@@ -31,7 +25,8 @@ export function SiteHeader() {
     );
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [part]);
 
   // Keep the active chip visible inside the horizontally scrolling bar (phones).
   useEffect(() => {
@@ -65,13 +60,32 @@ export function SiteHeader() {
         </div>
       </div>
       <nav aria-label="פרקי המחשבון" className="border-b border-line bg-surface/95 backdrop-blur">
-        <ul ref={bar} className="no-scrollbar mx-auto flex max-w-[1200px] gap-1 overflow-x-auto px-2 md:gap-4 md:px-6">
+        <ul ref={bar} className="no-scrollbar mx-auto flex max-w-[1200px] items-center gap-1 overflow-x-auto px-2 md:gap-3 md:px-6">
+          <li className="shrink-0 py-1.5 pe-1 md:pe-2">
+            {/* Which part of the page is shown; the other part is one tap away. */}
+            <span className="inline-flex rounded-[9px] bg-page p-0.5" data-testid="header-parts">
+              {PARTS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={p.id === part}
+                  onClick={() => goToSection(p.id)}
+                  className={`min-h-9 rounded-[7px] px-2.5 text-[13.5px] font-bold transition-colors duration-150 md:px-3 ${
+                    p.id === part ? "bg-brand-deep text-white" : "text-ink-2 hover:text-brand-deep"
+                  }`}
+                >
+                  <span className="sr-only">חלק {p.n}: </span>
+                  {p.short}
+                </button>
+              ))}
+            </span>
+          </li>
           {NAV.map((n) => {
             const on = active === n.id;
             return (
               <li key={n.id} className="shrink-0">
-                <a
-                  href={`#${n.id}`}
+                <SectionLink
+                  to={n.id}
                   data-chip={n.id}
                   aria-current={on ? "location" : undefined}
                   className={`relative inline-flex min-h-11 items-center px-2.5 text-[14.5px] font-semibold transition-colors duration-150 after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded-t after:transition-colors ${
@@ -79,7 +93,7 @@ export function SiteHeader() {
                   }`}
                 >
                   {n.label}
-                </a>
+                </SectionLink>
               </li>
             );
           })}

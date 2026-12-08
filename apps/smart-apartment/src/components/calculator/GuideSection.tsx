@@ -6,7 +6,7 @@ export function GuideSection() {
   return (
     <Chapter
       id="guide"
-      number="07"
+      number="05"
       title="מה חשוב לדעת לפני הבחירה"
       intro="עקרונות מעשיים לבחירה, לחוזה ולמימון. בכל מקרה, תנאי המכרז והיזם הם הקובעים."
     >

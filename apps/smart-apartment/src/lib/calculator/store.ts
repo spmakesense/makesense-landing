@@ -24,7 +24,12 @@ import {
   type RentalForm,
 } from "./state";
 
+/** The page has two parts: setup (data entry) and results (the report's data). Not persisted. */
+export type PagePart = "setup" | "results";
+
 interface Actions {
+  part: PagePart;
+  setPart: (p: PagePart) => void;
   setNotes: (k: keyof NotesForm, v: string) => void;
   setProject: <K extends keyof ProjectForm>(k: K, v: ProjectForm[K]) => void;
   setDefault: <K extends keyof DefaultsForm>(k: K, v: DefaultsForm[K]) => void;
@@ -70,6 +75,8 @@ export const useCalculator = create<CalculatorState & Actions>()(
   persist(
     (set) => ({
       ...exampleState(),
+      part: "setup" as PagePart,
+      setPart: (part) => set({ part }),
       setProject: (k, v) => set((s) => ({ project: { ...s.project, [k]: v } })),
       setDefault: (k, v) => set((s) => ({ defaults: { ...s.defaults, [k]: v } })),
       setFinance: (k, v) => set((s) => ({ finance: { ...s.finance, [k]: v } })),

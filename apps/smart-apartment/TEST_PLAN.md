@@ -32,6 +32,7 @@ Projects: `mobile-390`, `tablet-768` and `desktop-1440`. Each runs `e2e/calculat
 - pasted table: total row skipped, review and reconciliation shown, approval adds the units
 - client ranking shows suitability and toggles a favorite
 - selection day: marking the next choice as taken moves the next choice
+- two parts: setup shown first, results on request, deep link to a results chapter, end-of-part buttons; axe and overflow checks run in both parts
 - contractor schedule: the first 20% shows "לא צמוד", the total follows the index rate, a missing rate shows a warning, no page overflow
 - report picker: unticked comparisons (schedule, prices) are left out of the report, both pickers stay in sync
 - presentation: no internal note on any slide, client summary and the verification message shown, axe clean

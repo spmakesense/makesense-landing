@@ -12,6 +12,15 @@ an advisor-led hero (photo, name, one quiet diagonal), warm paper background (#F
 "01 / שלב 1 · עם שיראל" under a thin rule. Accent: the advisor's secondary colour sky #30A3D5, on navy only.
 No grid background, no colored eyebrow pills, no step chips.
 
+Since 0.9.0 the calculator page has **two parts**, shown one at a time (store `part`, not persisted):
+1. **אפיון והזנת פרטים** — report picker, project, apartments, financial frame (with purchase costs),
+   payment-schedule assumptions, rental assumptions (rent per type), notes.
+2. **צפייה בנתוני הדוח** — prices, mortgage and affordability, contractor schedule, rental results, guide, report.
+Two large step buttons sit under the hero (`PartTabs`), a compact two-segment switch opens the header's chapter row,
+and each part ends with a button to the other part. Chapter eyebrows read "חלק 2 · שלב 3". Links to a chapter of
+the other part (`SectionLink`, `goToSection`) switch parts first; `#results` or a results chapter id deep-links to part 2.
+Results never contain inputs; each results chapter links back to its assumptions where useful.
+
 An editorial long-form guide, not a dashboard of icon cards. Each chapter opens with:
 - a large turquoise chapter number ("01")
 - a heavy (900) Hebrew title under a thick brand-blue rule

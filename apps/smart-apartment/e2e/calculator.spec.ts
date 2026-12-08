@@ -10,6 +10,16 @@ test.beforeEach(async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
+// The page has two parts: 1 setup (data entry), 2 the report's data. Only one is rendered at a time.
+const results = async (page: import("@playwright/test").Page) => {
+  await page.getByTestId("header-parts").getByRole("button", { name: /נתוני הדוח/ }).click();
+  await expect(page.locator("#prices")).toBeAttached();
+};
+const setup = async (page: import("@playwright/test").Page) => {
+  await page.getByTestId("header-parts").getByRole("button", { name: /הזנת פרטים/ }).click();
+  await expect(page.locator("#project")).toBeAttached();
+};
+
 // The price comparison is a table on wide screens and one card per apartment type on narrow screens.
 const priceRow = (page: import("@playwright/test").Page, title: string) =>
   page.locator("#prices").locator("[data-testid=price-cards] > li, table tbody tr").filter({ hasText: title, visible: true }).first();
@@ -25,10 +35,13 @@ test("no horizontal page overflow", async ({ page }) => {
 test("default 600,000 cap: 4-room price is 1,598,595 ₪; a 500,000 cap reproduces Example A", async ({ page }) => {
   const cap = page.getByLabel("תקרת הנחה");
   await expect(cap).toHaveValue("600,000");
+  await results(page);
   const row = priceRow(page, "4 חדרים");
   await expect(row).toContainText("1,598,595");
+  await setup(page);
   await cap.fill("500000");
   await cap.blur();
+  await results(page);
   await expect(row).toContainText("1,698,595");
 });
 
@@ -36,8 +49,10 @@ test("discount cap accepts any amount, and an empty cap asks for a value", async
   const cap = page.getByLabel("תקרת הנחה");
   await cap.fill("700000");
   await cap.blur();
+  await results(page);
   const row = priceRow(page, "4 חדרים");
   await expect(row).toContainText("1,498,595");
+  await setup(page);
   await cap.fill("");
   await cap.blur();
   await expect(page.getByText("יש להזין תקרת הנחה.").first()).toBeVisible();
@@ -74,25 +89,32 @@ test("shared area defaults are entered once and update every type", async ({ pag
   const area4 = page.getByLabel("שטח דירת 4 חדרים");
   await area4.fill("110");
   await area4.blur();
+  await results(page);
   const row = priceRow(page, "4 חדרים");
   await expect(row).toContainText("110 מ״ר");
 });
 
 test("price chart shows the discount amount above each bar", async ({ page }) => {
+  await results(page);
   // 4 rooms: base 1,868,780.16 − price 1,598,594.88 = 270,185.28
   await expect(page.locator("#prices").getByText("270,185 ₪ הנחה")).toBeVisible();
 });
 
 test("missing values are shown as a dash, never as zero", async ({ page }) => {
+  await results(page);
   const row = priceRow(page, "4 חדרים");
   await expect(row).toContainText("—");
 });
 
-test("no serious or critical axe violations", async ({ page }) => {
+test("no serious or critical axe violations in either part", async ({ page }) => {
   // @axe-core/playwright types target a slightly older Page interface; runtime API is compatible.
-  const results = await new AxeBuilder({ page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"] }).withTags(["wcag2a", "wcag2aa"]).analyze();
-  const bad = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-  expect(bad.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  const scan = async () => {
+    const r = await new AxeBuilder({ page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"] }).withTags(["wcag2a", "wcag2aa"]).analyze();
+    return r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes.length}`);
+  };
+  expect(await scan()).toEqual([]);
+  await results(page);
+  expect(await scan()).toEqual([]);
 });
 
 test("lead form shows the simulated (not sent) message", async ({ page }) => {
@@ -123,17 +145,25 @@ test("report page renders with the price", async ({ page }) => {
 });
 
 test("every table fits its screen without horizontal scrolling (collapsed sections opened)", async ({ page }) => {
-  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
-  const overflowing = await page.evaluate(() =>
-    [...document.querySelectorAll("main table")]
-      .filter((t) => (t as HTMLElement).offsetParent !== null && !t.closest("[inert]"))
-      .filter((t) => (t as HTMLElement).scrollWidth > t.parentElement!.clientWidth + 1)
-      .map((t) => t.closest("[aria-label]")?.getAttribute("aria-label") ?? "table"),
-  );
-  expect(overflowing).toEqual([]);
+  const check = async () => {
+    await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+    const overflowing = await page.evaluate(() =>
+      [...document.querySelectorAll("main table")]
+        .filter((t) => (t as HTMLElement).offsetParent !== null && !t.closest("[inert]"))
+        .filter((t) => (t as HTMLElement).scrollWidth > t.parentElement!.clientWidth + 1)
+        .map((t) => t.closest("[aria-label]")?.getAttribute("aria-label") ?? "table"),
+    );
+    expect(overflowing).toEqual([]);
+    const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+    expect(sw).toBeLessThanOrEqual(cw);
+  };
+  await check();
+  await results(page);
+  await check();
 });
 
 test("sensitivity analyses start collapsed and open on request", async ({ page }) => {
+  await results(page);
   for (const id of ["rate-sensitivity", "rental-sensitivity"]) {
     const box = page.getByTestId(id);
     await expect(box).not.toHaveAttribute("open", "");
@@ -144,6 +174,7 @@ test("sensitivity analyses start collapsed and open on request", async ({ page }
 });
 
 test("which apartment can you buy: each type is compared with the estimated maximum price", async ({ page }) => {
+  await results(page);
   const list = page.getByTestId("which-apartment");
   await expect(page.getByRole("heading", { name: "איזו דירה אפשר לקנות?" })).toBeVisible();
   await expect(list.locator("li", { hasText: "4 חדרים" })).toContainText("בטווח המחיר המשוער");
@@ -163,6 +194,7 @@ test("notes and meeting summary are saved in the browser and printed in the repo
 
 test("phone: chapter bar follows the page and the summary bar shows price and payment", async ({ page }, info) => {
   await expect(page.getByRole("navigation", { name: "פרקי המחשבון" })).toBeVisible();
+  await results(page);
   await page.locator("#mortgage").scrollIntoViewIfNeeded();
   await expect(page.locator('[data-chip="mortgage"]')).toHaveAttribute("aria-current", "location");
   if (info.project.name === "desktop-1440") return;
@@ -190,6 +222,7 @@ test("purchase costs by category: the total updates, an empty item is not counte
 });
 
 test("contractor schedule: the first 20% is not linked, the rest shows indexation that follows the annual index rate", async ({ page }) => {
+  await results(page);
   const sec = page.locator("#schedule");
   await sec.scrollIntoViewIfNeeded();
   const row = (label: string) => sec.locator("[data-testid=schedule-cards] > li, [data-testid=schedule-table] tbody tr").filter({ hasText: label, visible: true }).first();
@@ -197,10 +230,17 @@ test("contractor schedule: the first 20% is not linked, the rest shows indexatio
   await expect(row("פעימה אחרונה")).not.toContainText("לא צמוד");
   const totals = sec.getByTestId("schedule-totals");
   const before = await totals.innerText();
-  await sec.getByLabel("מדד תשומות שנתי משוער").fill("6");
-  await expect(totals).not.toHaveText(before);
-  await sec.getByLabel("מדד תשומות שנתי משוער").fill("");
-  await expect(sec).toContainText("לא הוזן מדד תשומות שנתי משוער");
+  // The assumptions are entered in part 1; the link in the schedule chapter goes there.
+  await sec.getByRole("link", { name: "שינוי ההנחות" }).click();
+  const rate = page.locator("#schedule-setup").getByLabel("מדד תשומות שנתי משוער");
+  await expect(rate).toBeVisible();
+  await rate.fill("6");
+  await results(page);
+  await expect(page.getByTestId("schedule-totals")).not.toHaveText(before);
+  await setup(page);
+  await page.locator("#schedule-setup").getByLabel("מדד תשומות שנתי משוער").fill("");
+  await results(page);
+  await expect(page.locator("#schedule")).toContainText("לא הוזן מדד תשומות שנתי משוער");
   const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   expect(sw).toBeLessThanOrEqual(cw);
 });
@@ -212,9 +252,28 @@ test("report picker: an unticked comparison is left out of the report", async ({
   const picker = page.getByTestId("report-picker");
   await picker.getByLabel("לוח תשלומים והצמדה").uncheck();
   await picker.getByLabel("השוואת מחירים").uncheck();
+  await results(page);
   await expect(page.getByTestId("report-picker-compact").getByLabel("לוח תשלומים והצמדה")).not.toBeChecked();
   await page.goto("/calculator/report");
   await expect(page.getByTestId("report-schedule")).toHaveCount(0);
   await expect(page.getByTestId("report-prices")).toHaveCount(0);
   await expect(page.getByTestId("report-mortgage")).toBeVisible();
+});
+
+test("two parts: setup first, results on request, deep link and the buttons at the end of each part", async ({ page }) => {
+  const tabs = page.getByTestId("part-tabs");
+  await expect(tabs.getByRole("button", { name: /אפיון והזנת פרטים/ })).toHaveAttribute("aria-current", "step");
+  await expect(page.locator("#project")).toBeVisible();
+  await expect(page.locator("#prices")).toHaveCount(0);
+  await page.getByRole("button", { name: "לצפייה בנתוני הדוח" }).click();
+  await expect(tabs.getByRole("button", { name: /צפייה בנתוני הדוח/ })).toHaveAttribute("aria-current", "step");
+  await expect(page.locator("#prices")).toBeVisible();
+  await expect(page.locator("#project")).toHaveCount(0);
+  await page.getByRole("button", { name: "חזרה להזנת הפרטים" }).click();
+  await expect(page.locator("#project")).toBeVisible();
+  // A chapter link of the other part switches parts.
+  await page.getByRole("navigation", { name: "פרקי המחשבון" }).getByRole("button", { name: /נתוני הדוח/ }).click();
+  await expect(page.locator('[data-chip="report"]')).toBeAttached();
+  await page.goto("/calculator#mortgage");
+  await expect(page.locator("#mortgage")).toBeVisible();
 });

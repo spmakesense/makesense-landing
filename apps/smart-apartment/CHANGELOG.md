@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 0.9.0 (2026-12-08)
+### Changed
+- The calculator page is split into two parts: part 1 "אפיון והזנת פרטים" (all inputs) and part 2
+  "צפייה בנתוני הדוח" (all results, the guide and the report). Step buttons under the hero, a part switch in the
+  header, a button at the end of each part, and deep links (`#results`, `#mortgage`, ...).
+- Financial inputs, payment-schedule assumptions, rental assumptions (now with rent per apartment type) and notes
+  moved to part 1 chapters `finance`, `schedule-setup`, `rental-setup`, `notes`. The results tables show rent as a value.
+- Chapter numbers restart in each part; eyebrows read "חלק N · שלב M".
+
 ## 0.8.0 (2026-12-08)
 ### Added
 - Chapter 05 "לוח תשלומים לקבלן": the typical contractor schedule (7% / 13% within 45 days / 5 × 14% / 10%) for the

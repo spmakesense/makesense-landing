@@ -1,16 +1,8 @@
 import { createRoot } from "react-dom/client";
-import { ApartmentsSection } from "@/components/calculator/ApartmentsSection";
 import { SiteFooter } from "@/components/calculator/Footer";
-import { GuideSection } from "@/components/calculator/GuideSection";
 import { SiteHeader } from "@/components/calculator/Header";
 import { Hero } from "@/components/calculator/Hero";
-import { MortgageSection } from "@/components/calculator/MortgageSection";
-import { ReportPicker } from "@/components/calculator/ReportPicker";
-import { ScheduleSection } from "@/components/calculator/ScheduleSection";
-import { PriceSection } from "@/components/calculator/PriceSection";
-import { ProjectSection } from "@/components/calculator/ProjectSection";
-import { RentalSection } from "@/components/calculator/RentalSection";
-import { ReportSection } from "@/components/calculator/ReportSection";
+import { CalculatorParts } from "@/components/calculator/CalculatorParts";
 import { StoreHydrator } from "@/components/calculator/StoreHydrator";
 import { ASSET } from "@/lib/assets";
 
@@ -27,15 +19,7 @@ function Calculator() {
       <SiteHeader />
       <main>
         <Hero />
-        <ReportPicker />
-        <ProjectSection />
-        <ApartmentsSection />
-        <PriceSection />
-        <MortgageSection />
-        <ScheduleSection />
-        <RentalSection />
-        <GuideSection />
-        <ReportSection />
+        <CalculatorParts />
       </main>
     </>
   );

@@ -17,7 +17,7 @@ export function PriceSection() {
   return (
     <Chapter
       id="prices"
-      number="03"
+      number="01"
       title="כמה תעלה כל דירה?"
       intro="המחיר הסופי כולל מע״מ, וממנו נגזרים המשכנתה, ההון העצמי והתשואה."
     >

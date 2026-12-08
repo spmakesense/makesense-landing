@@ -13,7 +13,7 @@ import { ExpenseList } from "./ExpenseList";
 const thc = "bg-page px-1.5 py-2 text-start text-[12px] font-bold text-ink-2 md:px-3 md:text-[13px]";
 const tdc = "border-t border-line px-1.5 py-2 text-[12.5px] tabular whitespace-nowrap md:px-3 md:text-[14px]";
 
-export function MortgageSection() {
+export function MortgageSection({ part }: { part: "setup" | "results" }) {
   const f = useCalculator((s) => s.finance);
   const set = useCalculator((s) => s.setFinance);
   const acqForm = useCalculator((s) => s.acquisition);
@@ -44,16 +44,16 @@ export function MortgageSection() {
     return <StatusTag tone="positive">בתוך התקציב החודשי</StatusTag>;
   };
 
-  return (
+  if (part === "setup")
+    return (
     <Chapter
-      id="mortgage"
-      number="04"
-      title="כמה משכנתה תצטרכו?"
-      intro="כמה הון עצמי נשאר אחרי הוצאות וכרית ביטחון, כמה משכנתה תידרש ומה יהיה ההחזר החודשי."
+      id="finance"
+      number="03"
+      title="המסגרת הפיננסית שלכם"
+      intro="הון עצמי, הכנסה, ההחזר החודשי שנוח לכם והוצאות הרכישה. מכאן מחושבות המשכנתה והדירה שאפשר לקנות."
     >
-      <div className="grid gap-4 md:gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-        <Panel title="המסגרת הפיננסית שלכם">
-          <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:gap-x-4">
+        <Panel>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4 md:gap-x-4">
             {num("availableEquity", "הון עצמי זמין כעת", "₪", "כסף נזיל שזמין היום", undefined, true)}
             {num("financialReserve", "כרית ביטחון", "₪", "לא נוגעים בו")}
             {num("monthlyNetIncome", "הכנסה חודשית נטו", "₪", "של כל משק הבית")}
@@ -112,11 +112,20 @@ export function MortgageSection() {
             </div>
           </details>
         </Panel>
+    </Chapter>
+    );
 
+  return (
+    <Chapter
+      id="mortgage"
+      number="02"
+      title="כמה משכנתה תצטרכו?"
+      intro="כמה הון עצמי נשאר אחרי הוצאות וכרית ביטחון, כמה משכנתה תידרש ומה יהיה ההחזר החודשי."
+    >
         <div className="flex flex-col gap-4 md:gap-6">
           <ApartmentPicker label="דירה לניתוח" />
           {!sel || !fp ? null : (
-            <>
+            <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
               <div className="rounded-[16px] bg-gradient-to-br from-brand to-brand-deep p-5 text-white shadow-raised md:p-6">
                 <h3 className="text-[18px] font-bold text-cyan-light">{sel.title}</h3>
                 <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-3">
@@ -170,10 +179,9 @@ export function MortgageSection() {
                   </Note>
                 )}
               </div>
-            </>
+            </div>
           )}
         </div>
-      </div>
 
       {sel && fp && (
         <div className="mt-8">

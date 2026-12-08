@@ -2,6 +2,7 @@ import { ArrowDown, Check } from "lucide-react";
 import { ADVISOR } from "@/lib/brand";
 import { ASSET } from "@/lib/assets";
 import { HeroPreview } from "./HeroPreview";
+import { SectionLink } from "./SectionLink";
 
 const POINTS = ["כמה הדירה תעלה בפועל, כולל מע״מ", "כמה הון עצמי וכמה משכנתה תצטרכו", "איזה סוג דירה מתאים להחזר החודשי שלכם"];
 
@@ -48,13 +49,13 @@ export function Hero() {
           </ul>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#project"
+            <SectionLink
+              to="project"
               className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-white px-6 text-[17px] font-bold text-brand-deep transition-colors duration-150 hover:bg-cyan-light sm:w-auto"
             >
               מתחילים לחשב
               <ArrowDown aria-hidden className="size-5" />
-            </a>
+            </SectionLink>
             <a
               href="#consult"
               className="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] border border-white/40 px-6 text-[17px] font-semibold text-white transition-colors duration-150 hover:bg-white/10 sm:w-auto"
