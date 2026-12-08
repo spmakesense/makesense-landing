@@ -1,0 +1,31 @@
+.fp-report-print{display:none}
+@media print{body>*:not(.fp-report-print){display:none!important}.fp-report-print{display:block!important}}
+.fp-consult{background:#00377d;color:#fff}
+.fp-wrap{max-width:1200px;margin:0 auto;padding:56px 16px;display:grid;gap:32px}
+@media(min-width:900px){.fp-wrap{grid-template-columns:.9fr 1.1fr;padding:80px 32px}}
+.fp-chip{display:inline-block;border-radius:999px;background:#fff4d6;color:#8a5300;font-weight:700;font-size:14px;padding:4px 12px}
+.fp-consult h2{margin-top:12px;font-size:30px;line-height:1.15;font-weight:900}
+@media(min-width:768px){.fp-consult h2{font-size:40px}}
+.fp-lead{margin-top:14px;font-size:18px;color:rgba(255,255,255,.88);max-width:46ch}
+.fp-list{margin-top:18px;display:grid;gap:8px;font-size:16px;color:rgba(255,255,255,.92)}
+.fp-list li{display:flex;gap:8px}.fp-list li:before{content:"✓";color:#20afc2;font-weight:900}
+.fp-person{margin-top:24px;display:flex;align-items:center;gap:14px}
+.fp-person img{width:64px;height:64px;border-radius:999px;object-fit:cover;object-position:top;background:#ddf3f7}
+.fp-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.fp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;padding:0 20px;font-size:16px;font-weight:700;cursor:pointer;border:0;text-decoration:none}
+.fp-btn-light{background:#fff;color:#00377d}.fp-btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.fp-btn-primary{background:#004aad;color:#fff;width:100%;box-shadow:0 6px 16px rgba(0,74,173,.22)}
+.fp-card{background:#fff;color:#17334d;border-radius:20px;padding:20px;box-shadow:0 4px 16px rgba(23,51,77,.12)}
+@media(min-width:768px){.fp-card{padding:28px}}
+.fp-card h3{font-size:22px;font-weight:900;color:#00377d}
+.fp-card .fp-sub{margin-top:4px;font-size:14px;color:#526273}
+.fp-fields{margin-top:18px;display:grid;gap:14px}
+@media(min-width:640px){.fp-fields{grid-template-columns:1fr 1fr}.fp-fields .fp-full{grid-column:1/-1}}
+.fp-field label{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.fp-field input{width:100%;height:46px;border:1px solid #dfe6ee;border-radius:10px;padding:0 12px;font-size:16px;font-family:inherit;background:#fff;color:#17334d}
+.fp-field input:focus{outline:2px solid #004aad;outline-offset:1px}
+.fp-consent{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#17334d}
+.fp-consent input{margin-top:3px;width:20px;height:20px;flex-shrink:0;accent-color:#004aad}
+.fp-note{margin-top:10px;font-size:13px;color:#526273}
+.fp-cal{margin-top:20px}
+.fp-disclaimer{max-width:1200px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:rgba(255,255,255,.75)}

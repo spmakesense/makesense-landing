@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../ui";
+import { ASSET } from "@/lib/assets";
+import { FLOWPAGES } from "@/lib/runtime";
 
 const NAV = [
   { id: "project", n: "01", label: "פרויקט" },
@@ -42,12 +44,12 @@ export function SiteHeader() {
   }, [active]);
 
   return (
-    <header className="no-print sticky top-0 z-30 px-2 pt-2 md:px-4">
+    <header className={`no-print ${FLOWPAGES ? "relative" : "sticky"} top-0 z-30 px-2 pt-2 md:px-4`}>
       <div className="mx-auto max-w-[1200px] rounded-[18px] border border-line/80 bg-surface/90 shadow-soft backdrop-blur-md">
         <div className="flex h-14 items-center justify-between gap-3 px-3 md:h-16 md:px-5">
           <a href="#top" className="flex shrink-0 items-center" aria-label="MAKE SENSE — לראש העמוד">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo-mark-blue.png" alt="MAKE SENSE" width={1534} height={565} className="h-8 w-auto md:h-9" />
+            <img src={ASSET.logoMarkBlue} alt="MAKE SENSE" width={1534} height={565} className="h-8 w-auto md:h-9" />
           </a>
           <Button href="#consult" className="!min-h-10 !rounded-[12px] !px-4 text-[15px]">
             לתיאום פגישה

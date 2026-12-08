@@ -1,6 +1,8 @@
 "use client";
 
 import { FileDown } from "lucide-react";
+import { createPortal } from "react-dom";
+import { FLOWPAGES } from "@/lib/runtime";
 import { useCalculator } from "@/lib/calculator/store";
 import { NOTES_MAX_LENGTH } from "@/lib/calculator/state";
 import { FitToWidth } from "../report/FitToWidth";
@@ -74,13 +76,35 @@ export function ReportSection() {
           </FitToWidth>
         </div>
         <div className="flex flex-col gap-4">
-          <Button href="/calculator/report" className="w-full">
-            <FileDown aria-hidden className="size-5" />
-            פתיחת הדוח להורדה כ-PDF
-          </Button>
-          <p className="text-[14px] text-ink-2">
-            בעמוד הדוח לוחצים על &quot;שמירה כ-PDF&quot; ובוחרים בחלון ההדפסה &quot;שמירה כ-PDF&quot;. הטקסט בקובץ נשאר ניתן לחיפוש ולהעתקה.
-          </p>
+          {FLOWPAGES ? (
+            <>
+              <Button onClick={() => window.print()} className="w-full">
+                <FileDown aria-hidden className="size-5" />
+                שמירת הדוח כ-PDF
+              </Button>
+              <p className="text-[14px] text-ink-2">
+                בחלון ההדפסה בוחרים &quot;שמירה כ-PDF&quot;. הטקסט בקובץ נשאר ניתן לחיפוש ולהעתקה.
+              </p>
+              {/* Print-only copy of the report: the page's print CSS shows only this. */}
+              {typeof document !== "undefined" &&
+                createPortal(
+                  <div className="fp-report-print" aria-hidden="true">
+                    <ReportDocument state={state} derived={derived} generatedAt={new Date()} />
+                  </div>,
+                  document.body,
+                )}
+            </>
+          ) : (
+            <>
+              <Button href="/calculator/report" className="w-full">
+                <FileDown aria-hidden className="size-5" />
+                פתיחת הדוח להורדה כ-PDF
+              </Button>
+              <p className="text-[14px] text-ink-2">
+                בעמוד הדוח לוחצים על &quot;שמירה כ-PDF&quot; ובוחרים בחלון ההדפסה &quot;שמירה כ-PDF&quot;. הטקסט בקובץ נשאר ניתן לחיפוש ולהעתקה.
+              </p>
+            </>
+          )}
           <Note tone="info">שליחת הדוח במייל תתאפשר בהמשך. כרגע אפשר להוריד אותו ישירות.</Note>
         </div>
       </div>

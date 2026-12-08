@@ -1,6 +1,7 @@
 import { ArrowDown, Sparkles } from "lucide-react";
 import { ADVISOR } from "@/lib/brand";
 import { HeroPreview } from "./HeroPreview";
+import { ASSET } from "@/lib/assets";
 
 const STEPS = [
   { n: "01", title: "מחיר הדירה" },
@@ -55,7 +56,7 @@ export function Hero() {
           <HeroPreview />
           <figure className="mt-3 flex items-center gap-3 rounded-[18px] border border-line/80 bg-surface/90 p-3 shadow-soft">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/advisor-portrait.jpg" alt="" width={440} height={970} className="h-14 w-14 shrink-0 rounded-full bg-cyan-light object-cover object-top" />
+            <img src={ASSET.portrait} alt="" width={440} height={970} className="h-14 w-14 shrink-0 rounded-full bg-cyan-light object-cover object-top" />
             <figcaption>
               <p className="text-[16px] font-extrabold leading-tight text-ink">{ADVISOR.name}</p>
               <p className="text-[14px] text-ink-2">{ADVISOR.title}</p>

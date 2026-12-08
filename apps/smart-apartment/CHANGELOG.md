@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.6.0 (2026-12-08)
+### Added
+- MoneyFlow FlowPages build of the calculator (`npm run flowpages`, `scripts/build-flowpages.mjs`): the same
+  components and engine bundled into `flowpages/public/calculator.{js,css}` (served by jsDelivr from this public
+  repository at a pinned commit) and a small page (`flowpages/src/page.html`) with a plain lead form
+  (name, phone, email, unticked marketing consent), booking/WhatsApp/phone buttons and the booking calendar slot.
+  Calculator inputs never leave the browser; only the form fields become a FlowPages lead.
+- `src/lib/runtime.ts` (`FLOWPAGES` flag) and `src/lib/assets.ts` (brand image paths; data URIs in the FlowPages
+  build). In FlowPages the header is not sticky, there is no fixed summary bar, and the report prints in place.
+
 ## 0.5.1 (2026-12-07)
 ### Changed
 - Purchase costs are entered by category (own lawyer, developer legal fees, appraisal, bank fees, mortgage advice,

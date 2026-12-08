@@ -6,6 +6,7 @@ import type { CalculatorState } from "@/lib/calculator/state";
 import { ADVISOR } from "@/lib/brand";
 import { GUIDE, SELECTION_DAY_CHECKLIST, SELECTION_DAY_INTRO } from "@/lib/content/guide";
 import { GeometricBand, V } from "../ui";
+import { ASSET } from "@/lib/assets";
 
 const tdc = "border-b border-line px-2 py-1.5 text-[12.5px] tabular whitespace-nowrap";
 const thc = "border-b-2 border-brand px-2 py-1.5 text-start text-[12px] font-bold text-brand-deep whitespace-nowrap";
@@ -59,7 +60,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
         <div className="flex items-start justify-between gap-6 bg-brand-deep px-8 py-8 text-white">
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo-mark-white.png" alt="MAKE SENSE" className="h-10 w-auto" />
+            <img src={ASSET.logoMarkWhite} alt="MAKE SENSE" className="h-10 w-auto" />
             <h1 className="mt-6 text-[32px] font-black leading-tight">תוכנית אישית לבחירת דירה</h1>
             <p className="mt-2 text-[15px] text-white/85">דוח מחשבון ציבורי · בוחרים דירה נכון</p>
             <dl className="mt-5 grid grid-cols-2 gap-x-8 gap-y-1 text-[13px]">
@@ -75,7 +76,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
           </div>
           <figure className="hidden w-32 shrink-0 sm:block print:block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/advisor-portrait.jpg" alt="" className="h-40 w-full rounded-t-[8px] bg-white object-cover object-top" />
+            <img src={ASSET.portrait} alt="" className="h-40 w-full rounded-t-[8px] bg-white object-cover object-top" />
             <figcaption className="bg-brand px-2 py-1.5 text-[12px]">
               <span className="block font-bold">{ADVISOR.name}</span>
               <span className="text-white/80">{ADVISOR.title}</span>
@@ -308,7 +309,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
         {/* 13 Advisor */}
         <section className="avoid-break mt-8 flex items-center gap-5 rounded-[12px] bg-brand-deep p-5 text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/advisor-portrait.jpg" alt="" className="h-24 w-20 shrink-0 rounded-[8px] bg-white object-cover object-top" />
+          <img src={ASSET.portrait} alt="" className="h-24 w-20 shrink-0 rounded-[8px] bg-white object-cover object-top" />
           <div>
             <p className="text-[18px] font-black">{ADVISOR.name} · {ADVISOR.title}</p>
             <p className="mt-1 text-[13px] text-white/85">רוצים להגיע ליום הבחירה עם תוכנית מימון ורשימת דירות מסודרת?</p>

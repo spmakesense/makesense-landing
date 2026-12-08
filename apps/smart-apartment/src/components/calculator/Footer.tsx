@@ -1,4 +1,5 @@
 import { ADVISOR } from "@/lib/brand";
+import { ASSET } from "@/lib/assets";
 
 export function SiteFooter() {
   return (
@@ -6,7 +7,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-10 md:flex-row md:items-start md:justify-between md:px-8">
         <div className="max-w-[340px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo-full-blue.png" alt="MAKE SENSE — יעוץ פיננסי וליווי לחופש כלכלי" className="h-20 w-auto" />
+          <img src={ASSET.logoFullBlue} alt="MAKE SENSE — יעוץ פיננסי וליווי לחופש כלכלי" className="h-20 w-auto" />
         </div>
         <div className="max-w-[640px] text-[13px] leading-relaxed text-ink-2">
           <p className="font-semibold text-ink">{ADVISOR.name} · {ADVISOR.title}</p>

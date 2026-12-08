@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ADVISOR } from "@/lib/brand";
 import { useCalculator } from "@/lib/calculator/store";
 import { Button, Checkbox, Field, GeometricBand, Note, Select, TextInput } from "../ui";
+import { ASSET } from "@/lib/assets";
 
 type Contact = "phone" | "whatsapp" | "email";
 
@@ -72,7 +73,7 @@ export function ConsultSection() {
           </p>
           <div className="mt-8 flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/advisor-portrait.jpg" alt="" width={440} height={970} className="h-24 w-20 rounded-[10px] bg-white object-cover object-top" />
+            <img src={ASSET.portrait} alt="" width={440} height={970} className="h-24 w-20 rounded-[10px] bg-white object-cover object-top" />
             <div>
               <p className="text-[20px] font-extrabold">{ADVISOR.name}</p>
               <p className="text-[15px] text-white/80">{ADVISOR.title} · {ADVISOR.brand}</p>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מחשבון דירה בהנחה לזוכי הגרלות | MAKE SENSE · שיראל פרגר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="{{BASE}}/calculator.css" rel="stylesheet">
+</head>
+<body>
+<a href="#project" class="sr-only">דילוג למחשבון</a>
+<div id="fp-app"><noscript><p style="padding:24px;text-align:center">כדי להשתמש במחשבון יש להפעיל JavaScript.</p></noscript></div>
+
+<section id="consult" class="fp-consult" aria-labelledby="consult-title">
+  <div class="fp-wrap">
+    <div>
+      <span class="fp-chip">שיחת ייעוץ ראשונית</span>
+      <h2 id="consult-title">זכיתם בדירה בהנחה? בואו נבנה יחד תוכנית מימון לפני יום הבחירה</h2>
+      <p class="fp-lead">בשיחת ייעוץ ראשונית קצרה (15–20 דקות) אני ממפה איתכם את המצב, המטרה ומה אפשרי, ומסביר מה הצעדים הבאים.</p>
+      <ul class="fp-list">
+        <li>כמה הון עצמי באמת נשאר אחרי הוצאות הרכישה</li>
+        <li>איזה סוג דירה מתאים לתזרים החודשי שלכם</li>
+        <li>מה להכין לקראת יום הבחירה ומול הבנק</li>
+      </ul>
+      <div class="fp-person">
+        <img data-fp-portrait alt="" width="64" height="64">
+        <div><p style="font-size:20px;font-weight:800">שיראל פרגר</p><p style="font-size:15px;color:rgba(255,255,255,.8)">יועץ משכנתאות נדל״ן ומימון · מייקסנס</p></div>
+      </div>
+      <div class="fp-actions">
+        <button type="button" class="fp-btn fp-btn-light" data-mf-action="booking">לתיאום שיחה ביומן</button>
+        <button type="button" class="fp-btn fp-btn-outline" data-mf-action="whatsapp" data-mf-phone="0524415395">וואטסאפ</button>
+        <button type="button" class="fp-btn fp-btn-outline" data-mf-action="phone" data-mf-phone="0524415395">052-441-5395</button>
+      </div>
+    </div>
+    <div class="fp-card">
+      <form aria-labelledby="lead-title">
+        <h3 id="lead-title">השאירו פרטים ואחזור אליכם</h3>
+        <p class="fp-sub">מבקשים רק את מה שצריך כדי לחזור אליכם. נתוני המחשבון לא נשלחים עם הפנייה.</p>
+        <div class="fp-fields">
+          <div class="fp-field fp-full"><label for="lead-name">שם מלא</label><input id="lead-name" name="name" autocomplete="name" required></div>
+          <div class="fp-field"><label for="lead-phone">טלפון</label><input id="lead-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" required></div>
+          <div class="fp-field"><label for="lead-email">מייל</label><input id="lead-email" type="email" name="email" autocomplete="email" required></div>
+        </div>
+        <label class="fp-consent"><input type="checkbox" name="marketing_consent" data-mf-consent> <span>אני מאשר/ת לקבל ממייקסנס (שיראל פרגר) מידע, תכנים ודיוור שיווקי במייל בנושא דירה בהנחה ומימון. אפשר להסיר בכל עת.</span></label>
+        <button type="submit" class="fp-btn fp-btn-primary" style="margin-top:16px">שליחה</button>
+        <p class="fp-note">אין באמור ייעוץ פיננסי מותאם אישית ואין התחייבות לתוצאה; מומלץ לקבל ליווי אישי המתחשב במצבכם.</p>
+      </form>
+      <div class="fp-cal" data-mf-embed="booking"></div>
+    </div>
+  </div>
+</section>
+
+<div id="fp-footer"></div>
+<script src="{{BASE}}/calculator.js" defer></script>
+</body>
+</html>
