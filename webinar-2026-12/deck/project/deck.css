@@ -167,3 +167,34 @@ p,h1,h2,h3,li{direction:rtl}
 .qa-of{display:flex;flex-direction:row-reverse;align-items:center;gap:32px;margin-top:28px;background:var(--cream);border-radius:4px;padding:20px 28px}
 .qa-oh{font-size:40px;font-weight:800;color:var(--royal)}
 .qa-os{font-size:28px;color:var(--ink)}
+
+/* v4: home financing slides */
+.hm-step{flex:1;background:var(--cream);border:1.5px solid #D5DFEA;border-top:6px solid var(--royal);border-radius:4px;padding:36px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.hm-step.hm-last{border-top-color:var(--accent);background:#E3F6F8}
+.hm-step p{text-align:center}
+.hm-n{font-size:88px;font-weight:800;color:var(--royal);line-height:1}
+.hm-t{font-size:48px;font-weight:700;color:var(--ink);line-height:1.15}
+.hm-s{font-size:30px;color:var(--body);line-height:1.3}
+.hm-arr{flex:none;fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.hm-ic{fill:none;stroke:var(--royal);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hm-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:16px;direction:rtl}
+.hm-tile{background:var(--paper);border:1.5px solid #D5DFEA;border-top:6px solid var(--royal);border-radius:4px;padding:36px 24px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.hm-tile p{font-size:40px;font-weight:700;color:var(--ink);text-align:center;line-height:1.2}
+.hm-vs{display:flex;flex-direction:column;border:1.5px solid #D5DFEA;border-radius:4px;background:var(--cream)}
+.hm-vr{gap:0;border-top:1px solid #D5DFEA}
+.hm-vr:first-child{border-top:none}
+.hm-vr p{flex:1;font-size:32px;color:var(--ink);padding:16px 28px;text-align:center}
+.hm-vr p.hm-vl{flex:none;width:280px;text-align:right;font-weight:700;color:var(--royal);background:var(--paper)}
+.hm-vh p{font-size:38px;font-weight:800;color:#fff;background:var(--royal)}
+.hm-vh p.hm-vl{background:var(--royal)}
+.hm-chip{font-size:28px;font-weight:600;color:#fff;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.35);padding:6px 18px;border-radius:2px}
+.rd-bar p.hm-chip{font-size:28px;font-weight:600}
+.hm-li{font-size:40px;font-weight:600;color:var(--ink);background:var(--cream);border:1.5px solid #D5DFEA;border-right:8px solid var(--accent);border-radius:4px;padding:18px 28px}
+.hm-li2{font-size:32px;font-weight:600;color:var(--ink);padding:12px 0;border-top:1px solid #D5DFEA}
+
+.hm-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:24px}
+.hm-tile{padding:52px 24px}.hm-tile p{font-size:44px}
+.hm-step{padding:52px 28px}
+.hm-vr p{font-size:34px;padding:14px 28px}.hm-vh p{font-size:38px}
+.hm-li{font-size:44px;padding:22px 32px}.hm-li2{font-size:38px;padding:16px 0}
+.hm-body .nc p{font-size:34px}
