@@ -54,7 +54,7 @@ await build({
   tsconfig: join(root, "tsconfig.json"),
 });
 
-// 3. CSS: the app's compiled Tailwind output without the self-hosted @font-face rules (Heebo comes from
+// 3. CSS: the app's compiled Tailwind output without the self-hosted @font-face rules (Rubik comes from
 //    Google Fonts), plus the styles of the static consultation section.
 const cssDir = join(root, ".next", "static", "css");
 if (!existsSync(cssDir)) throw new Error("Run `npm run build` first: the compiled CSS is taken from .next/static/css.");

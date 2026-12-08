@@ -117,7 +117,7 @@ export function MortgageSection() {
           <ApartmentPicker label="דירה לניתוח" />
           {!sel || !fp ? null : (
             <>
-              <div className="rounded-[22px] bg-gradient-to-br from-brand to-brand-deep p-5 text-white shadow-raised md:p-6">
+              <div className="rounded-[16px] bg-gradient-to-br from-brand to-brand-deep p-5 text-white shadow-raised md:p-6">
                 <h3 className="text-[18px] font-bold text-cyan-light">{sel.title}</h3>
                 <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-3">
                   {[
@@ -179,13 +179,13 @@ export function MortgageSection() {
         <div className="mt-8">
           <h3 className="mb-3 text-[20px] font-extrabold text-brand-deep">החזר חודשי לפי תקופה: {sel.title}</h3>
           {fp.termPayments.length === 0 ? (
-            <p className="rounded-[18px] border border-dashed border-line p-5 text-[15px] text-ink-2">אין מספיק נתונים לחישוב.</p>
+            <p className="rounded-[12px] border border-dashed border-line p-5 text-[15px] text-ink-2">אין מספיק נתונים לחישוב.</p>
           ) : (
             <ul aria-label="החזר חודשי לפי תקופה" className="grid grid-cols-2 gap-3 lg:grid-cols-4" data-testid="term-payments">
               {fp.termPayments.map((t) => {
                 const current = String(t.years) === f.years;
                 return (
-                  <li key={t.years} className={`flex flex-col gap-1 rounded-[18px] border bg-surface p-3.5 shadow-soft md:p-4 ${current ? "border-brand ring-1 ring-brand" : "border-line"}`}>
+                  <li key={t.years} className={`flex flex-col gap-1 rounded-[12px] border bg-surface p-3.5 shadow-soft md:p-4 ${current ? "border-brand ring-1 ring-brand" : "border-line"}`}>
                     <p className="flex items-center justify-between gap-2 text-[14px] font-bold text-ink-2">
                       {t.years} שנה
                       {current && <span className="rounded-full bg-cyan-light px-2 py-0.5 text-[12px] text-brand-deep">נבחר</span>}
@@ -253,7 +253,7 @@ export function MortgageSection() {
         </div>
       )}
 
-      <section aria-labelledby="which-apartment-title" className="mt-10 rounded-[18px] border border-line bg-surface p-5 shadow-soft md:p-6">
+      <section aria-labelledby="which-apartment-title" className="mt-10 rounded-[12px] border border-line bg-surface p-5 shadow-soft md:p-6">
         <h3 id="which-apartment-title" className="text-[22px] font-black text-brand-deep md:text-[26px]">איזו דירה אפשר לקנות?</h3>
         <p className="mt-1 text-[15px] text-ink-2">כל סוג דירה מול המחיר המרבי המשוער וההחזר החודשי שהגדרתם.</p>
         <div className="mt-5 grid gap-6 lg:grid-cols-[0.75fr_1.25fr]">
@@ -280,7 +280,7 @@ export function MortgageSection() {
 
           <ul aria-label="סוגי הדירות מול היכולת" className="flex flex-col gap-3" data-testid="which-apartment">
             {derived.apartments.map((a) => (
-              <li key={a.apt.id} className="rounded-[18px] border border-line p-4">
+              <li key={a.apt.id} className="rounded-[12px] border border-line p-4">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
                   <h4 className="text-[17px] font-extrabold text-brand-deep">{a.title}</h4>
                   {a.withinMaxPrice === null ? (

@@ -11,7 +11,7 @@ export function GuideSection() {
       intro="עקרונות מעשיים לבחירה, לחוזה ולמימון. בכל מקרה, תנאי המכרז והיזם הם הקובעים."
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-        <div className="flex flex-col divide-y divide-line rounded-[18px] border border-line bg-surface shadow-soft">
+        <div className="flex flex-col divide-y divide-line rounded-[12px] border border-line bg-surface shadow-soft">
           {GUIDE.map((g, i) => (
             <details key={g.id} className="group" open={i === 0}>
               <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 px-5 py-3 md:px-6">
@@ -33,7 +33,7 @@ export function GuideSection() {
           ))}
         </div>
 
-        <aside aria-labelledby="checklist-title" className="self-start rounded-[18px] bg-brand-deep p-6 text-white shadow-raised">
+        <aside aria-labelledby="checklist-title" className="self-start rounded-[12px] bg-brand-deep p-6 text-white shadow-raised">
           <h3 id="checklist-title" className="text-[22px] font-black">מה להביא ליום הבחירה</h3>
           <p className="mt-3 whitespace-pre-line text-[16px] text-white/90">{SELECTION_DAY_INTRO}</p>
           <ul className="mt-4 flex flex-col gap-3">

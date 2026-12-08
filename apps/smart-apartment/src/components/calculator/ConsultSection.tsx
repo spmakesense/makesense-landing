@@ -4,7 +4,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
 import { ADVISOR } from "@/lib/brand";
 import { useCalculator } from "@/lib/calculator/store";
-import { Button, Checkbox, Field, GeometricBand, Note, Select, TextInput } from "../ui";
+import { Button, Checkbox, Field, Note, Select, TextInput } from "../ui";
 import { ASSET } from "@/lib/assets";
 
 type Contact = "phone" | "whatsapp" | "email";
@@ -61,11 +61,11 @@ export function ConsultSection() {
     <section id="consult" aria-labelledby="consult-title" className="scroll-mt-20 bg-brand-deep text-white">
       <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 md:grid-cols-[0.9fr_1.1fr] md:px-8 md:py-20">
         <div>
-          <div aria-hidden className="flex items-center gap-3">
-            <span className="text-[44px] font-black leading-none tracking-tight text-turquoise md:text-[56px]">08</span>
-            <span className="h-1 w-12 rounded-full bg-turquoise md:w-16" />
-          </div>
-          <h2 id="consult-title" className="mt-3 text-[30px] font-black leading-tight md:text-[40px]">
+          <p className="flex items-center gap-2.5 text-[15px] font-bold text-sky">
+            <span aria-hidden className="h-0.5 w-8 bg-sky" />
+            שיחת ייעוץ ראשונית
+          </p>
+          <h2 id="consult-title" className="mt-3 text-[28px] font-extrabold leading-tight md:text-[40px]">
             רוצים להגיע ליום הבחירה עם תוכנית מימון ורשימת דירות מסודרת?
           </h2>
           <p className="mt-4 max-w-[46ch] text-[18px] text-white/85">
@@ -94,7 +94,7 @@ export function ConsultSection() {
           </div>
         </div>
 
-        <div className="rounded-[18px] bg-surface p-5 text-ink shadow-raised md:p-7">
+        <div className="rounded-[12px] bg-surface p-5 text-ink shadow-raised md:p-7">
           {submitted ? (
             <div role="status" className="flex flex-col gap-4">
               <h3 className="text-[22px] font-black text-brand-deep">הטופס מולא כראוי</h3>
@@ -156,7 +156,6 @@ export function ConsultSection() {
           )}
         </div>
       </div>
-      <GeometricBand />
     </section>
   );
 }

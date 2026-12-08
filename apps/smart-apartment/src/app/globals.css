@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
-/* MAKE SENSE design tokens — see DESIGN.md. Provisional until compared with the original guide. */
+/* שיראל פרגר · MAKE SENSE design tokens — see DESIGN.md. Brand colours from the advisor's MoneyFlow profile. */
 @theme {
   --color-brand: #004aad;          /* measured from the MAKE SENSE logo */
-  --color-brand-deep: #00377d;
+  --color-brand-deep: #002a63;    /* header, hero, consultation band */
+  --color-sky: #30a3d5;           /* advisor secondary colour: rules, icons, text on navy only */
   --color-turquoise: #20afc2;      /* graphics/backgrounds only, not text on white */
   --color-teal: #08798b;           /* accessible turquoise for text */
   --color-turquoise-ink: #168a9b;  /* turquoise for large decorative numerals on light surfaces (>=3:1) */
   --color-cyan-light: #ddf3f7;
-  --color-page: #f4f7fb;
+  --color-page: #f6f5f1;          /* warm paper, not a cool blue tint */
   --color-surface: #ffffff;
-  --color-ink: #17334d;
-  --color-ink-2: #526273;
-  --color-line: #dfe6ee;
+  --color-ink: #14263d;
+  --color-ink-2: #55606c;
+  --color-line: #e4e1da;
   --color-positive: #247453;
   --color-positive-bg: #e6f2ec;
   --color-warning: #946200;
   --color-warning-bg: #fbf1dc;
   --color-negative: #b42318;
   --color-negative-bg: #fbe9e7;
-  --color-sun: #f5b82e;            /* warm accent for icon tiles and eyebrows (graphics only) */
-  --color-sun-bg: #fff4d6;
-  --color-sun-ink: #8a5300;        /* warm text on sun-bg / white, AA */
+  --color-sun-bg: #e8f4fb;        /* legacy name: small badges (sky tint) */
+  --color-sun-ink: #0b5a85;        /* legacy name: badge text, AA on sun-bg */
 
-  --font-sans: "Heebo", system-ui, "Segoe UI", Arial, sans-serif;
+  --font-sans: "Rubik", system-ui, "Segoe UI", Arial, sans-serif;
 
-  --radius-card: 20px;
-  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-control: 8px;
 
   --shadow-soft: 0 1px 2px rgba(23, 51, 77, 0.04), 0 6px 20px rgba(23, 51, 77, 0.05);
   --shadow-raised: 0 10px 30px rgba(0, 55, 125, 0.12);
@@ -38,7 +38,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: linear-gradient(180deg, #f3f8fe 0%, #f7f9fc 35%, #f1f6fc 100%) fixed var(--color-page);
+    background: var(--color-page);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 17px;
@@ -68,13 +68,6 @@
 }
 
 @layer utilities {
-  /* Faint blueprint grid used behind hero areas (reference: airy, light, structured). */
-  .bg-grid {
-    background-image:
-      linear-gradient(rgba(0, 74, 173, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 74, 173, 0.045) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
   .pb-safe {
     padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
   }

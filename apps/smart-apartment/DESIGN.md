@@ -6,8 +6,11 @@
 > language only, never its content.
 
 ## Direction
-Since 0.5.0 the look follows the reference site (mishtaken-hacham.co.il): light and airy, white rounded cards,
-small colored eyebrow chips and numbered step chips. The editorial chapter structure below is kept.
+Since 0.7.0 the public calculator has its own identity as **שיראל פרגר, יועץ משכנתאות** (it no longer follows a
+third-party reference site): Rubik (the advisor's MoneyFlow brand font), a navy header bar with the advisor's name,
+an advisor-led hero (photo, name, one quiet diagonal), warm paper background (#F6F5F1), and chapter headings as
+"01 / שלב 1 · עם שיראל" under a thin rule. Accent: the advisor's secondary colour sky #30A3D5, on navy only.
+No grid background, no colored eyebrow pills, no step chips.
 
 An editorial long-form guide, not a dashboard of icon cards. Each chapter opens with:
 - a large turquoise chapter number ("01")

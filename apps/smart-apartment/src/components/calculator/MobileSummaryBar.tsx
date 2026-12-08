@@ -46,7 +46,7 @@ export function MobileSummaryBar() {
     >
       <a
         href="#mortgage"
-        className="mx-auto flex max-w-[560px] items-center gap-3 rounded-[18px] border border-line/80 bg-surface/95 px-4 py-2.5 shadow-raised backdrop-blur-md"
+        className="mx-auto flex max-w-[560px] items-center gap-3 rounded-[12px] border border-line/80 bg-surface/95 px-4 py-2.5 shadow-raised backdrop-blur-md"
         aria-label={`${sel.title}: מחיר ${fmtILS(sel.effectivePrice)}, החזר חודשי ${fmtILS(sel.funding?.monthlyPayment)}. מעבר לפרק המשכנתה`}
       >
         <span className="min-w-0 flex-1">

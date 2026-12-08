@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Button } from "../ui";
 import { ASSET } from "@/lib/assets";
 import { FLOWPAGES } from "@/lib/runtime";
 
@@ -15,7 +14,7 @@ const NAV = [
   { id: "report", n: "07", label: "דוח" },
 ];
 
-/** Floating header. On every width it carries a chapter bar that tracks the chapter on screen. */
+/** Advisor header: navy brand bar with the advisor name, and a plain tab row that tracks the chapter on screen. */
 export function SiteHeader() {
   const [active, setActive] = useState<string | null>(null);
   const bar = useRef<HTMLUListElement>(null);
@@ -44,40 +43,47 @@ export function SiteHeader() {
   }, [active]);
 
   return (
-    <header className={`no-print ${FLOWPAGES ? "relative" : "sticky"} top-0 z-30 px-2 pt-2 md:px-4`}>
-      <div className="mx-auto max-w-[1200px] rounded-[18px] border border-line/80 bg-surface/90 shadow-soft backdrop-blur-md">
-        <div className="flex h-14 items-center justify-between gap-3 px-3 md:h-16 md:px-5">
-          <a href="#top" className="flex shrink-0 items-center" aria-label="MAKE SENSE — לראש העמוד">
+    <header className={`no-print ${FLOWPAGES ? "relative" : "sticky"} top-0 z-30`}>
+      <div className="bg-brand-deep text-white">
+        <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-3 px-4 md:h-16 md:px-8">
+          <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="שיראל פרגר, יועץ משכנתאות — לראש העמוד">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ASSET.logoMarkBlue} alt="MAKE SENSE" width={1534} height={565} className="h-8 w-auto md:h-9" />
+            <img src={ASSET.logoMarkWhite} alt="" width={1534} height={565} className="h-6 w-auto shrink-0 md:h-8" />
+            <span className="h-7 w-px bg-white/25" aria-hidden />
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[15px] font-bold md:text-[16px]">שיראל פרגר</span>
+              <span className="hidden text-[12.5px] text-white/75 sm:block">יועץ משכנתאות · דירה בהנחה</span>
+            </span>
           </a>
-          <Button href="#consult" className="!min-h-10 !rounded-[12px] !px-4 text-[15px]">
-            לתיאום פגישה
-          </Button>
+          <a
+            href="#consult"
+            className="inline-flex min-h-10 shrink-0 items-center rounded-[10px] bg-white px-4 text-[15px] font-bold text-brand-deep transition-colors duration-150 hover:bg-cyan-light"
+          >
+            לשיחה עם שיראל
+          </a>
         </div>
-        <nav aria-label="פרקי המחשבון" className="border-t border-line/70">
-          <ul ref={bar} className="no-scrollbar flex gap-1 overflow-x-auto px-2 py-1.5 md:justify-center">
-            {NAV.map((n) => {
-              const on = active === n.id;
-              return (
-                <li key={n.id} className="shrink-0">
-                  <a
-                    href={`#${n.id}`}
-                    data-chip={n.id}
-                    aria-current={on ? "location" : undefined}
-                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[14px] font-semibold transition-colors duration-150 ${
-                      on ? "bg-brand text-white" : "text-ink-2 hover:bg-cyan-light hover:text-brand-deep"
-                    }`}
-                  >
-                    <span className={`tabular text-[12px] font-bold ${on ? "text-white/80" : "text-teal"}`}>{n.n}</span>
-                    {n.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
       </div>
+      <nav aria-label="פרקי המחשבון" className="border-b border-line bg-surface/95 backdrop-blur">
+        <ul ref={bar} className="no-scrollbar mx-auto flex max-w-[1200px] gap-1 overflow-x-auto px-2 md:gap-4 md:px-6">
+          {NAV.map((n) => {
+            const on = active === n.id;
+            return (
+              <li key={n.id} className="shrink-0">
+                <a
+                  href={`#${n.id}`}
+                  data-chip={n.id}
+                  aria-current={on ? "location" : undefined}
+                  className={`relative inline-flex min-h-11 items-center px-2.5 text-[14.5px] font-semibold transition-colors duration-150 after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:rounded-t after:transition-colors ${
+                    on ? "text-brand-deep after:bg-brand" : "text-ink-2 after:bg-transparent hover:text-brand-deep"
+                  }`}
+                >
+                  {n.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </header>
   );
 }

@@ -16,7 +16,7 @@ export function HeroPreview() {
     { label: "שיעור מימון", value: f?.loanToPrice ? fmtPct(f.loanToPrice.times(100), 1) : MISSING },
   ];
   return (
-    <div className="rounded-[22px] border border-line/80 bg-white p-5 text-ink shadow-raised md:p-6">
+    <div className="rounded-[16px] border border-line/80 bg-white p-5 text-ink shadow-raised md:p-6">
       <div className="flex items-center justify-between gap-3">
         <p className="text-[14px] font-bold text-teal">{sel ? sel.title : "דירה לניתוח"}</p>
         <span className="rounded-full bg-cyan-light px-2.5 py-0.5 text-[12px] font-bold text-brand-deep">

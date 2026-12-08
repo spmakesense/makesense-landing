@@ -1,9 +1,9 @@
 .fp-report-print{display:none}
 @media print{body>*:not(.fp-report-print){display:none!important}.fp-report-print{display:block!important}}
-.fp-consult{background:#00377d;color:#fff}
+.fp-consult{background:#002a63;color:#fff}
 .fp-wrap{max-width:1200px;margin:0 auto;padding:56px 16px;display:grid;gap:32px}
 @media(min-width:900px){.fp-wrap{grid-template-columns:.9fr 1.1fr;padding:80px 32px}}
-.fp-chip{display:inline-block;border-radius:999px;background:#fff4d6;color:#8a5300;font-weight:700;font-size:14px;padding:4px 12px}
+.fp-chip{display:inline-flex;align-items:center;gap:10px;color:#30a3d5;font-weight:700;font-size:15px}.fp-chip:before{content:"";width:32px;height:2px;background:#30a3d5}
 .fp-consult h2{margin-top:12px;font-size:30px;line-height:1.15;font-weight:900}
 @media(min-width:768px){.fp-consult h2{font-size:40px}}
 .fp-lead{margin-top:14px;font-size:18px;color:rgba(255,255,255,.88);max-width:46ch}
@@ -12,10 +12,10 @@
 .fp-person{margin-top:24px;display:flex;align-items:center;gap:14px}
 .fp-person img{width:64px;height:64px;border-radius:999px;object-fit:cover;object-position:top;background:#ddf3f7}
 .fp-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
-.fp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;padding:0 20px;font-size:16px;font-weight:700;cursor:pointer;border:0;text-decoration:none}
+.fp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;padding:0 20px;font-size:16px;font-weight:700;cursor:pointer;border:0;text-decoration:none}
 .fp-btn-light{background:#fff;color:#00377d}.fp-btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
 .fp-btn-primary{background:#004aad;color:#fff;width:100%;box-shadow:0 6px 16px rgba(0,74,173,.22)}
-.fp-card{background:#fff;color:#17334d;border-radius:20px;padding:20px;box-shadow:0 4px 16px rgba(23,51,77,.12)}
+.fp-card{background:#fff;color:#17334d;border-radius:14px;padding:20px;box-shadow:0 4px 16px rgba(23,51,77,.12)}
 @media(min-width:768px){.fp-card{padding:28px}}
 .fp-card h3{font-size:22px;font-weight:900;color:#00377d}
 .fp-card .fp-sub{margin-top:4px;font-size:14px;color:#526273}

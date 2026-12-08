@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.7.0 (2026-12-08)
+### Changed
+- Own visual identity for the advisor, distinct from third-party sites: Rubik font, navy header with
+  "שיראל פרגר · יועץ משכנתאות" and a plain tab row, advisor-led navy hero with photo and live price preview,
+  warm paper background, chapter headings "01 · שלב 1 · עם שיראל", smaller radii, no grid or chips.
+- Tokens: brand-deep #002A63, new sky #30A3D5 (advisor secondary colour), page #F6F5F1, line #E4E1DA.
+- FlowPages page uses Rubik and the same consultation styling.
+
 ## 0.6.0 (2026-12-08)
 ### Added
 - MoneyFlow FlowPages build of the calculator (`npm run flowpages`, `scripts/build-flowpages.mjs`): the same
