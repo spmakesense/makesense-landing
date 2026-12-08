@@ -113,6 +113,12 @@ input[type=range]:focus-visible{outline:2px solid var(--royal);outline-offset:3p
 .kpi{border-radius:12px}
 .gap{border-radius:var(--r-md) var(--r-md) var(--r-md) 4px;border-inline-start:5px solid var(--amber)}
 @media(min-width:981px){.grid>section.card:first-child{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+#yearT tr.tot td{font-weight:800;background:var(--g100);border-top:2px solid var(--royal)}
+.ysum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 12px}
+.ysum>div{background:var(--g50);border-radius:12px;padding:8px 10px;border-inline-start:4px solid var(--royal)}
+.ysum small{display:block;color:var(--g500);font-size:12px}.ysum b{font-family:Rubik,Arial;font-size:clamp(14px,1.8vw,18px);white-space:nowrap}
+.barwrap{padding-bottom:4px;direction:ltr}.barwrap svg{display:block}
+@media(max-width:700px){.ysum{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -213,6 +219,16 @@ input[type=range]:focus-visible{outline:2px solid var(--royal);outline-offset:3p
 
   <div class="card">
     <h2>פירוט שנה אחר שנה</h2>
+    <div class="chips" role="group" aria-label="בחירת תרחיש"><button type="button" class="chip" id="scB" aria-pressed="true">עם הלוואה</button><button type="button" class="chip" id="scA" aria-pressed="false">ללא הלוואה</button></div>
+    <div class="ysum" id="ysum"></div>
+    <div class="tw barwrap"><svg id="bars" role="img" aria-label="גרף עמודות שנתי: הפקדות, רווח ריבית, קצבאות נטו ומס"></svg></div>
+    <div class="legend">
+      <span><i style="background:#0d21a1"></i>הפקדות</span>
+      <span><i style="background:#16a34a"></i>רווח ריבית על הקרן</span>
+      <span><i style="background:#FF9D00"></i>קצבאות נטו</span>
+      <span><i style="background:#dc2626"></i>מס ששולם</span>
+    </div>
+    <h3>טבלת נתונים</h3>
     <div class="chips" id="chips" role="group" aria-label="בחירת עמודות להצגה"></div>
     <div class="tw"><table id="yearT"></table></div>
   </div>
@@ -250,18 +266,18 @@ function schedule(L,method,pct,i,n){
 
 function sim(o,method,withLoan,early){
   const N=o.years*12,rm=Math.pow((1+o.ret)*(1-o.fee),1/12)-1;
-  let B=o.P,basis=o.P,dep=o.P,withdrawn=0,annG=0,annT=0,annN=0,firstNet=0,firstTax=0,depleted=0,pocket=0,interest=0,loanBal=0,repaid=false,fundBefore=null,fundAfter=null;
+  let B=o.P,basis=o.P,dep=o.P,withdrawn=0,wtax=0,annG=0,annT=0,annN=0,firstNet=0,firstTax=0,depleted=0,pocket=0,interest=0,loanBal=0,repaid=false,fundBefore=null,fundAfter=null;
   const withdraw=W=>{
     const gf=B>0?Math.max(0,B-basis)/B:0;
     const G=Math.min(B,W/(1-o.tax*gf));
-    basis-=G*(1-gf);B-=G;withdrawn+=G;return G;
+    basis-=G*(1-gf);B-=G;withdrawn+=G;wtax+=Math.max(0,G-W);return G;
   };
   let sc=null;
   if(withLoan&&o.L>0){
     sc=schedule(o.L,method,o.pct,o.lr/12,o.n);loanBal=o.L;
     if(!o.keep)withdraw(o.L);
   }
-  const rows=[{y:0,fund:B,bal:loanBal,int:0,dep,wd:withdrawn,an:0}];
+  const rows=[{y:0,fund:B,bal:loanBal,int:0,dep,wd:withdrawn,an:0,tx:0,ag:0}];
   for(let m=1;m<=N;m++){
     B=B*(1+rm)+o.M;basis+=o.M;dep+=o.M;
     if(sc&&!repaid&&m<=sc.n){
@@ -280,7 +296,7 @@ function sim(o,method,withLoan,early){
       if(firstNet===0){firstNet=G-t;firstTax=t}
       if(B<=0.005&&!depleted)depleted=m;
     }
-    if(m%12===0)rows.push({y:m/12,fund:B,bal:loanBal,int:interest,dep,wd:withdrawn,an:annN});
+    if(m%12===0)rows.push({y:m/12,fund:B,bal:loanBal,int:interest,dep,wd:withdrawn,an:annN,tx:annT+wtax,ag:annG});
   }
   const fundNet=B-o.tax*Math.max(0,B-basis);
   const wealth=fundNet+annN+(sc?o.L:0)-loanBal-pocket;
@@ -314,22 +330,21 @@ function drawChart(){
   $('chart').setAttribute('viewBox',`0 0 ${W} ${c.H}`);$('chart').innerHTML=c.svg;
 }
 const COLS=[
- {k:'dA',t:'הפקדות מצטברות',v:(a,b)=>a.dep,on:1},
- {k:'fA',t:'חיסכון ללא הלוואה',v:(a,b)=>a.fund,on:1},
- {k:'pA',t:'רווח ללא הלוואה',v:(a,b)=>a.fund-a.dep,on:1},
- {k:'fB',t:'חיסכון עם הלוואה',v:(a,b)=>b.fund,on:1},
- {k:'nB',t:'הפקדות נטו (עם הלוואה)',v:(a,b)=>b.dep-b.wd,on:0},
- {k:'pB',t:'רווח עם הלוואה',v:(a,b)=>b.fund-(b.dep-b.wd),on:0},
- {k:'bal',t:'יתרת הלוואה',v:(a,b)=>b.bal,on:1},
- {k:'int',t:'ריבית מצטברת',v:(a,b)=>b.int,on:1},
- {k:'aN',t:'קצבאות נטו מצטברות',v:(a,b)=>a.an,on:1,ann:1}
+ {k:'dep',t:'הפקדות בשנה',v:r=>r.dep,on:1},
+ {k:'int',t:'רווח ריבית על הקרן',v:r=>r.int,on:1},
+ {k:'an',t:'קצבאות נטו',v:r=>r.an,on:1},
+ {k:'tax',t:'מס ששולם',v:r=>r.tax,on:1},
+ {k:'fund',t:'יתרת קרן בסוף שנה',v:r=>r.fund,on:1,end:1},
+ {k:'ag',t:'קצבה ברוטו',v:r=>r.ag,on:0},
+ {k:'bal',t:'יתרת הלוואה',v:r=>r.bal,on:0,end:1},
+ {k:'li',t:'ריבית הלוואה ששולמה',v:r=>r.li,on:0}
 ];
-let annOn=false;
+let scen='B';
 let shown=new Set(COLS.filter(c=>c.on).map(c=>c.k));
-try{const sv=JSON.parse(localStorage.getItem('calcCols2')||'null');if(Array.isArray(sv)&&sv.length)shown=new Set(sv.filter(k=>COLS.some(c=>c.k===k)))}catch(e){}
-function saveCols(){try{localStorage.setItem('calcCols2',JSON.stringify([...shown]))}catch(e){}}
+try{const sv=JSON.parse(localStorage.getItem('calcCols3')||'null');if(Array.isArray(sv)&&sv.length)shown=new Set(sv.filter(k=>COLS.some(c=>c.k===k)))}catch(e){}
+function saveCols(){try{localStorage.setItem('calcCols3',JSON.stringify([...shown]))}catch(e){}}
 function drawChips(){
-  $('chips').innerHTML=COLS.filter(c=>!c.ann||annOn).map(c=>`<button type="button" class="chip" data-k="${c.k}" aria-pressed="${shown.has(c.k)}">${c.t}</button>`).join('')+
+  $('chips').innerHTML=COLS.map(c=>`<button type="button" class="chip" data-k="${c.k}" aria-pressed="${shown.has(c.k)}">${c.t}</button>`).join('')+
     '<button type="button" class="chip ghost" data-all="1">הכל</button><button type="button" class="chip ghost" data-reset="1">ברירת מחדל</button>';
 }
 $('chips').addEventListener('click',e=>{
@@ -339,12 +354,46 @@ $('chips').addEventListener('click',e=>{
   else if(b.dataset.k){shown.has(b.dataset.k)?shown.delete(b.dataset.k):shown.add(b.dataset.k)}
   saveCols();drawChips();drawYears();
 });
+for(const id of ['scA','scB'])$(id).addEventListener('click',()=>{scen=id==='scA'?'A':'B';drawYears()});
+function yearly(S){
+  const out=[{y:0,dep:S[0].dep,int:0,an:0,tax:0,ag:0,li:0,fund:S[0].fund,bal:S[0].bal}];
+  const ci=r=>r.fund+r.wd-r.dep;
+  for(let i=1;i<S.length;i++){const d=S[i],p=S[i-1];
+    out.push({y:i,dep:d.dep-p.dep,int:ci(d)-ci(p),an:d.an-p.an,tax:d.tx-p.tx,ag:d.ag-p.ag,li:d.int-p.int,fund:d.fund,bal:d.bal});}
+  return out;
+}
+function drawBars(rows){
+  const keys=[['dep','#0d21a1','הפקדות'],['int','#16a34a','רווח ריבית'],['an','#FF9D00','קצבאות נטו'],['tax','#dc2626','מס']];
+  const slot=54,pl=48,pt=12,pb=26,H=250,bw=11;
+  const W=Math.max(Math.floor($('bars').parentElement.clientWidth)-2,pl+rows.length*slot+10);
+  const mx=Math.max(0,...rows.slice(1).flatMap(r=>keys.map(k=>r[k[0]]))),max=(mx>0?mx:Math.max(1,...rows.flatMap(r=>keys.map(k=>r[k[0]]))))*1.12;
+  const yv=v=>H-pb-(H-pt-pb)*Math.min(1.04,Math.max(0,v)/max);
+  let g='';
+  for(let t=0;t<=4;t++){const v=max*t/4;g+=`<line x1="${pl}" x2="${W-4}" y1="${yv(v)}" y2="${yv(v)}" stroke="#e3e6ee"/><text x="${pl-6}" y="${yv(v)+4}" text-anchor="end" font-size="11" fill="#6b7280">${nf.format(Math.round(v/1000))}K</text>`}
+  rows.forEach((r,i)=>{
+    const x0=pl+i*slot+(slot-keys.length*bw-3*2)/2;
+    keys.forEach((k,j)=>{const x=x0+j*(bw+2),h=yv(0)-yv(r[k[0]]);
+      if(r[k[0]]>max*1.04)g+=`<text x="${x+bw/2}" y="${pt+8}" text-anchor="middle" font-size="10" font-weight="700" fill="${k[1]}">${nf.format(Math.round(r[k[0]]/1000))}K ▲</text>`;
+      if(h>0.3)g+=`<rect x="${x}" y="${yv(r[k[0]])}" width="${bw}" height="${h}" rx="2" fill="${k[1]}"><title>שנה ${r.y} · ${k[2]}: ${fmt(r[k[0]])}</title></rect>`});
+    g+=`<text x="${pl+i*slot+slot/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#6b7280">${r.y}</text>`;
+  });
+  const el=$('bars');el.setAttribute('width',W);el.setAttribute('height',H);el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  el.innerHTML=`<g direction="ltr">${g}</g>`;
+}
 function drawYears(){
   if(!yr)return;
-  const cs=COLS.filter(c=>shown.has(c.k)&&(!c.ann||annOn));
+  $('scA').setAttribute('aria-pressed',scen==='A');$('scB').setAttribute('aria-pressed',scen==='B');
+  const rows=yearly(scen==='A'?yr.A:yr.B);
+  const sum=k=>rows.reduce((a,r)=>a+r[k],0);
+  $('ysum').innerHTML=[['סה"כ הפקדות','dep','#0d21a1'],['רווח ריבית שנוצר','int','#16a34a'],['קצבאות נטו שהתקבלו','an','#FF9D00'],['מס ששולם','tax','#dc2626']]
+    .map(x=>`<div style="border-color:${x[2]}"><small>${x[0]}</small><b>${fmt(sum(x[1]))}</b></div>`).join('');
+  drawBars(rows);
+  const cs=COLS.filter(c=>shown.has(c.k));
   if(!cs.length){$('yearT').innerHTML='<tr><td>בחרו לפחות עמודה אחת להצגה</td></tr>';return}
   let h='<tr><th>שנה</th>'+cs.map(c=>`<th>${c.t}</th>`).join('')+'</tr>';
-  for(let i=1;i<yr.A.length;i++)h+=`<tr><td>${i}</td>`+cs.map(c=>`<td>${fmt(c.v(yr.A[i],yr.B[i]))}</td>`).join('')+'</tr>';
+  for(const r of rows)h+=`<tr><td>${r.y===0?'התחלה':r.y}</td>`+cs.map(c=>`<td>${fmt(c.v(r))}</td>`).join('')+'</tr>';
+  const last=rows[rows.length-1];
+  h+='<tr class="tot"><td>סה"כ</td>'+cs.map(c=>`<td>${c.end?fmt(c.v(last)):fmt(rows.reduce((a,r)=>a+c.v(r),0))}</td>`).join('')+'</tr>';
   $('yearT').innerHTML=h;
 }
 function render(){
@@ -365,7 +414,7 @@ function render(){
   const sumRows=[['חיסכון מלא בסוף התקופה',A.fundGross,B.fundGross,'big'],['רווח',A.fundGross-A.netDep,B.fundGross-B.netDep,'big g'],['הפקדות נטו',A.netDep,B.netDep,'big']];
   if(o.tax>0)sumRows.push(['שווי אחרי מס',A.fundNet,B.fundNet,'big']);
   if(o.aa>0){sumRows.push(['קצבאות נטו שהתקבלו',A.annN,B.annN,'big g'],['מס ששולם על הקצבאות',A.annT,B.annT,'big']);}
-  const wasOn=annOn;annOn=o.aa>0;if(wasOn!==annOn)drawChips();
+
   $('sum').innerHTML='<div class="h"></div><div class="h">ללא הלוואה</div><div class="h">עם הלוואה</div>'+sumRows.map(r=>`<div class="l">${r[0]}</div><div class="${r[3]} a">${fmt(r[1])}</div><div class="${r[3]} b">${fmt(r[2])}</div>`).join('');
   $('sumNote').textContent='הפקדות נטו = כל מה שהופקד פחות כספים שנמשכו מהקרן (לפירעון הלוואה או למשיכת ההלוואה עצמה). רווח = חיסכון בסוף פחות הפקדות נטו (קצבאות ומשיכות נכללות במשיכות), לפני מס. בקצבה: המס מחושב לפי חלק הרווח ביתרה ברגע המשיכה, אלא אם נבחר "כל הסכום".';
   if(o.aa>0){
@@ -433,7 +482,7 @@ $('barBtn').addEventListener('click',()=>$('results').scrollIntoView({behavior:'
 if('IntersectionObserver' in window){
   new IntersectionObserver(es=>{const vis=es[0].isIntersecting;$('bar').classList.toggle('show',!vis)},{threshold:0}).observe($('results'));
 }else $('bar').classList.add('show');
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawChart,120)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawChart();drawYears()},120)});
 render();
 </script>
 </body>
