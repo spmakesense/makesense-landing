@@ -157,6 +157,18 @@ input[type=range]:focus-visible{outline:2px solid var(--royal);outline-offset:3p
   <h3>פירעון יתרת ההלוואה מהקרן</h3>
   <label class="chk"><input type="checkbox" id="earlyOn"><span>לפרוע את יתרת ההלוואה מקרן החיסכון</span></label>
   <div class="f" id="earlyBox" hidden><label for="ey">בעוד</label><div class="inp"><input id="ey" inputmode="numeric" value="5"><span class="u">שנים</span></div></div>
+
+  <h2 style="margin-top:22px">משיכת קצבה חודשית מהקרן</h2>
+  <div class="f"><label for="annAmt">סכום קצבה חודשי (ברוטו, נמשך מהיתרה)</label><div class="inp"><input id="annAmt" inputmode="decimal" value="0"><span class="u">₪</span></div></div>
+  <div class="two">
+    <div class="f"><label for="annStart">מתחילה בעוד</label><div class="inp"><input id="annStart" inputmode="numeric" value="0"><span class="u">שנים</span></div></div>
+    <div class="f"><label for="annDur">משך (0 = עד הסוף)</label><div class="inp"><input id="annDur" inputmode="numeric" value="0"><span class="u">שנים</span></div></div>
+  </div>
+  <div class="two">
+    <div class="f"><label for="annTax">מס על הקצבה</label><div class="inp"><input id="annTax" inputmode="decimal" value="25"><span class="u">%</span></div></div>
+    <div class="f"><label for="annMode">המס חל על</label><div class="inp"><select id="annMode"><option value="gain">הרווח בלבד</option><option value="all">כל הסכום</option></select></div></div>
+  </div>
+  <div class="hint" id="annInfo">הזינו סכום כדי לראות את הקצבה נטו ואת השפעתה על יתרת הקרן.</div>
 </section>
 
 <section class="stack" aria-live="polite" id="results">
@@ -238,7 +250,7 @@ function schedule(L,method,pct,i,n){
 
 function sim(o,method,withLoan,early){
   const N=o.years*12,rm=Math.pow((1+o.ret)*(1-o.fee),1/12)-1;
-  let B=o.P,basis=o.P,dep=o.P,withdrawn=0,pocket=0,interest=0,loanBal=0,repaid=false,fundBefore=null,fundAfter=null;
+  let B=o.P,basis=o.P,dep=o.P,withdrawn=0,annG=0,annT=0,annN=0,firstNet=0,firstTax=0,depleted=0,pocket=0,interest=0,loanBal=0,repaid=false,fundBefore=null,fundAfter=null;
   const withdraw=W=>{
     const gf=B>0?Math.max(0,B-basis)/B:0;
     const G=Math.min(B,W/(1-o.tax*gf));
@@ -249,7 +261,7 @@ function sim(o,method,withLoan,early){
     sc=schedule(o.L,method,o.pct,o.lr/12,o.n);loanBal=o.L;
     if(!o.keep)withdraw(o.L);
   }
-  const rows=[{y:0,fund:B,bal:loanBal,int:0,dep,wd:withdrawn}];
+  const rows=[{y:0,fund:B,bal:loanBal,int:0,dep,wd:withdrawn,an:0}];
   for(let m=1;m<=N;m++){
     B=B*(1+rm)+o.M;basis+=o.M;dep+=o.M;
     if(sc&&!repaid&&m<=sc.n){
@@ -262,17 +274,23 @@ function sim(o,method,withLoan,early){
     if(sc&&early&&!repaid&&m===12*o.ey&&loanBal>0.005){
       fundBefore=B;withdraw(loanBal);fundAfter=B;loanBal=0;repaid=true;
     }
-    if(m%12===0)rows.push({y:m/12,fund:B,bal:loanBal,int:interest,dep,wd:withdrawn});
+    if(o.aa>0&&m>o.as*12&&(o.ad===0||m<=(o.as+o.ad)*12)&&B>0.005){
+      const gf=Math.max(0,B-basis)/B,G=Math.min(B,o.aa),t=o.at*(o.amode==='all'?G:G*gf);
+      basis-=G*(1-gf);B-=G;withdrawn+=G;annG+=G;annT+=t;annN+=G-t;
+      if(firstNet===0){firstNet=G-t;firstTax=t}
+      if(B<=0.005&&!depleted)depleted=m;
+    }
+    if(m%12===0)rows.push({y:m/12,fund:B,bal:loanBal,int:interest,dep,wd:withdrawn,an:annN});
   }
   const fundNet=B-o.tax*Math.max(0,B-basis);
-  const wealth=fundNet+(sc?o.L:0)-loanBal-pocket;
-  return{rows,dep,withdrawn,netDep:dep-withdrawn,fundGross:B,fundNet,wealth,interest,pocket,open:loanBal,sc,fundBefore,fundAfter};
+  const wealth=fundNet+annN+(sc?o.L:0)-loanBal-pocket;
+  return{rows,dep,withdrawn,annG,annT,annN,firstNet,firstTax,depleted,netDep:dep-withdrawn,fundGross:B,fundNet,wealth,interest,pocket,open:loanBal,sc,fundBefore,fundAfter};
 }
 
 function readOpts(){
   return{P:num('P'),M:num('M'),ret:num('ret')/100,fee:num('fee')/100,years:Math.max(1,Math.min(60,Math.round(num('years')))),
     tax:Math.min(num('tax'),100)/100,L:num('L'),lr:num('lr')/100,n:Math.max(1,Math.round(num('n'))),
-    pct:num('pct')/100,keep:$('keep').checked,src:$('src').checked,ey:Math.max(1,Math.round(num('ey')))};
+    pct:num('pct')/100,aa:num('annAmt'),as:Math.round(num('annStart')),ad:Math.round(num('annDur')),at:Math.min(num('annTax'),100)/100,amode:$('annMode').value,keep:$('keep').checked,src:$('src').checked,ey:Math.max(1,Math.round(num('ey')))};
 }
 
 function chart(rA,rB,N,W){
@@ -303,13 +321,15 @@ const COLS=[
  {k:'nB',t:'הפקדות נטו (עם הלוואה)',v:(a,b)=>b.dep-b.wd,on:0},
  {k:'pB',t:'רווח עם הלוואה',v:(a,b)=>b.fund-(b.dep-b.wd),on:0},
  {k:'bal',t:'יתרת הלוואה',v:(a,b)=>b.bal,on:1},
- {k:'int',t:'ריבית מצטברת',v:(a,b)=>b.int,on:1}
+ {k:'int',t:'ריבית מצטברת',v:(a,b)=>b.int,on:1},
+ {k:'aN',t:'קצבאות נטו מצטברות',v:(a,b)=>a.an,on:1,ann:1}
 ];
+let annOn=false;
 let shown=new Set(COLS.filter(c=>c.on).map(c=>c.k));
-try{const sv=JSON.parse(localStorage.getItem('calcCols')||'null');if(Array.isArray(sv)&&sv.length)shown=new Set(sv.filter(k=>COLS.some(c=>c.k===k)))}catch(e){}
-function saveCols(){try{localStorage.setItem('calcCols',JSON.stringify([...shown]))}catch(e){}}
+try{const sv=JSON.parse(localStorage.getItem('calcCols2')||'null');if(Array.isArray(sv)&&sv.length)shown=new Set(sv.filter(k=>COLS.some(c=>c.k===k)))}catch(e){}
+function saveCols(){try{localStorage.setItem('calcCols2',JSON.stringify([...shown]))}catch(e){}}
 function drawChips(){
-  $('chips').innerHTML=COLS.map(c=>`<button type="button" class="chip" data-k="${c.k}" aria-pressed="${shown.has(c.k)}">${c.t}</button>`).join('')+
+  $('chips').innerHTML=COLS.filter(c=>!c.ann||annOn).map(c=>`<button type="button" class="chip" data-k="${c.k}" aria-pressed="${shown.has(c.k)}">${c.t}</button>`).join('')+
     '<button type="button" class="chip ghost" data-all="1">הכל</button><button type="button" class="chip ghost" data-reset="1">ברירת מחדל</button>';
 }
 $('chips').addEventListener('click',e=>{
@@ -321,7 +341,7 @@ $('chips').addEventListener('click',e=>{
 });
 function drawYears(){
   if(!yr)return;
-  const cs=COLS.filter(c=>shown.has(c.k));
+  const cs=COLS.filter(c=>shown.has(c.k)&&(!c.ann||annOn));
   if(!cs.length){$('yearT').innerHTML='<tr><td>בחרו לפחות עמודה אחת להצגה</td></tr>';return}
   let h='<tr><th>שנה</th>'+cs.map(c=>`<th>${c.t}</th>`).join('')+'</tr>';
   for(let i=1;i<yr.A.length;i++)h+=`<tr><td>${i}</td>`+cs.map(c=>`<td>${fmt(c.v(yr.A[i],yr.B[i]))}</td>`).join('')+'</tr>';
@@ -335,7 +355,7 @@ function render(){
   const Bn=sim(o,method,true,false);
   const Be=early?sim(o,method,true,true):null;
   const B=Be||Bn;
-  const profit=A.fundGross-A.dep;
+  const profit=A.fundGross-A.netDep;
   const gap=A.wealth-B.wealth;
   const pm=B.sc?B.sc.pay[0]:0;
 
@@ -344,8 +364,16 @@ function render(){
 
   const sumRows=[['חיסכון מלא בסוף התקופה',A.fundGross,B.fundGross,'big'],['רווח',A.fundGross-A.netDep,B.fundGross-B.netDep,'big g'],['הפקדות נטו',A.netDep,B.netDep,'big']];
   if(o.tax>0)sumRows.push(['שווי אחרי מס',A.fundNet,B.fundNet,'big']);
+  if(o.aa>0){sumRows.push(['קצבאות נטו שהתקבלו',A.annN,B.annN,'big g'],['מס ששולם על הקצבאות',A.annT,B.annT,'big']);}
+  const wasOn=annOn;annOn=o.aa>0;if(wasOn!==annOn)drawChips();
   $('sum').innerHTML='<div class="h"></div><div class="h">ללא הלוואה</div><div class="h">עם הלוואה</div>'+sumRows.map(r=>`<div class="l">${r[0]}</div><div class="${r[3]} a">${fmt(r[1])}</div><div class="${r[3]} b">${fmt(r[2])}</div>`).join('');
-  $('sumNote').textContent='הפקדות נטו = כל מה שהופקד פחות כספים שנמשכו מהקרן (לפירעון הלוואה או למשיכת ההלוואה עצמה). רווח = חיסכון בסוף פחות הפקדות נטו, לפני מס.';
+  $('sumNote').textContent='הפקדות נטו = כל מה שהופקד פחות כספים שנמשכו מהקרן (לפירעון הלוואה או למשיכת ההלוואה עצמה). רווח = חיסכון בסוף פחות הפקדות נטו (קצבאות ומשיכות נכללות במשיכות), לפני מס. בקצבה: המס מחושב לפי חלק הרווח ביתרה ברגע המשיכה, אלא אם נבחר "כל הסכום".';
+  if(o.aa>0){
+    const f=A.firstNet?`קצבה ראשונה: ${fmt(o.aa)} ברוטו, מס ${fmt(A.firstTax)}, נטו ${fmt(A.firstNet)} לחודש.`:'הקצבה עדיין לא התחילה בטווח שנבחר.';
+    let lo=0,hi=1e6;for(let i=0;i<40;i++){const mid=(lo+hi)/2;sim({...o,aa:mid},method,false,false).depleted?hi=mid:lo=mid}
+    const dep=(r,n)=>r.depleted?` ${n}: הקרן מתרוקנת אחרי ${Math.floor(r.depleted/12)} שנים ו-${r.depleted%12} חודשים.`:'';
+    $('annInfo').textContent=f+dep(A,'ללא הלוואה')+dep(B,'עם הלוואה')+` קצבה ברוטו מקסימלית שלא מרוקנת את הקרן עד סוף הטווח (ללא הלוואה): ${fmt(lo)} לחודש.`;
+  }else $('annInfo').textContent='הזינו סכום כדי לראות את הקצבה נטו ואת השפעתה על יתרת הקרן.';
   $('barF').textContent=fmt(B.fundGross);$('barG').textContent=fmt(gap);
   $('kDep').textContent=fmt(A.dep);
   $('kProfit').textContent=fmt(profit);
@@ -385,7 +413,7 @@ function render(){
   yr={A:A.rows,B:B.rows};drawYears();
 }
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));
-const SL={P:[0,5e6,1e4],M:[0,2e4,100],ret:[0,15,.1],fee:[0,3,.05],years:[1,40,1],tax:[0,35,1],L:[0,2e6,5e3],lr:[0,15,.1],n:[6,360,6],ey:[1,40,1]};
+const SL={P:[0,5e6,1e4],M:[0,2e4,100],ret:[0,15,.1],fee:[0,3,.05],years:[1,40,1],tax:[0,35,1],L:[0,2e6,5e3],lr:[0,15,.1],n:[6,360,6],ey:[1,40,1],annAmt:[0,5e4,100],annStart:[0,40,1],annDur:[0,40,1],annTax:[0,35,1]};
 const rgs={};
 for(const id in SL){
   const inp=$(id),f=inp.closest('.f'),r=document.createElement('input');
