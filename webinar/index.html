@@ -403,6 +403,7 @@ body.nm .dnr{stroke-dashoffset:216!important}
 .mb.hl b,.mb.hl span:first-child{color:var(--blue)}.mb.hl .tr i{background:#0B1F3A}
 .fn{font-size:14px;color:var(--mute);margin:10px 0 4px}.ic .dw{margin:12px 0}
 @media(max-width:900px){.mb.w{grid-template-columns:104px 1fr 62px}}
+.cal{background:var(--paper2);border-bottom:2px solid var(--ink);padding:14px 0}.cal .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}.cal b{font:800 18px Heebo}.cb{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font:800 16px Heebo,Arial;text-decoration:none;cursor:pointer}.cb:hover{background:var(--sky)}
 </style>
 </head>
 <body>
@@ -429,6 +430,10 @@ body.nm .dnr{stroke-dashoffset:216!important}
   <div class="t">מתחילים בעוד</div>
   <div class="cdn" role="timer" aria-live="off"><div><b id="cd-d">0</b><small>ימים</small></div><div><b id="cd-h">0</b><small>שעות</small></div><div><b id="cd-m">0</b><small>דקות</small></div><div><b id="cd-s">0</b><small>שניות</small></div></div>
 <a class="btn" href="#reg">הספירה רצה, שריינו לי מקום</a></div></div>
+
+<div class="cal"><div class="wrap"><b>שמרו את המועד ביומן:</b>
+<a class="cb" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D7%95%D7%95%D7%91%D7%99%D7%A0%D7%A8%3A%20%D7%94%D7%94%D7%95%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9B%D7%9D%20%D7%A2%D7%91%D7%A8%D7%95%2055&amp;dates=20261213T180000Z%2F20261213T200000Z&amp;details=%D7%95%D7%95%D7%91%D7%99%D7%A0%D7%A8%20MAKE%20SENSE%3A%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%20%D7%94%D7%91%D7%99%D7%98%D7%97%D7%95%D7%9F%20%D7%A9%D7%9C%20%D7%94%D7%92%D7%99%D7%9C%20%D7%94%D7%A9%D7%9C%D7%99%D7%A9%D7%99.%20%D7%A7%D7%99%D7%A9%D7%95%D7%A8%20%D7%94%D7%9B%D7%A0%D7%99%D7%A1%D7%94%20%D7%A0%D7%A9%D7%9C%D7%97%20%D7%91%D7%9E%D7%99%D7%99%D7%9C%20%D7%94%D7%94%D7%A8%D7%A9%D7%9E%D7%94.&amp;ctz=Asia%2FJerusalem" target="_blank" rel="noopener">יומן גוגל</a>
+<a class="cb" data-ics href="#">יומן אפל / Outlook (קובץ)</a></div></div>
 
 <section class="tri"><div class="wrap">
   <div class="lbl rv">משולש הביטחון של הגיל השלישי</div>
@@ -710,9 +715,6 @@ body.nm .dnr{stroke-dashoffset:216!important}
     console.log('DRY-RUN lead',data); // TODO: replace with MoneyFlow FlowPages form action
     card.querySelector('[data-view="form"]').classList.add('hidden');card.querySelector('[data-view="done"]').classList.remove('hidden');
   });
-  card.querySelector('[data-ics]').addEventListener('click',function(ev){ev.preventDefault();
-    var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:20261213T180000Z\r\nDTEND:20261213T191500Z\r\nSUMMARY:וובינר: ההורים שלכם עברו 55\r\nEND:VEVENT\r\nEND:VCALENDAR';
-    var a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='webinar.ics';a.click()});
   // share
   (function(){var u=location.href.split('#')[0],t='ההורים שלכם עברו 55? וובינר חינם על ביטחון כלכלי, שקט משפחתי ואיכות חיים, יום א׳ 13.12.26 ב-20:00: ';
     var wa=document.getElementById('sh-wa');wa.href='https://wa.me/?text='+encodeURIComponent(t+u);
@@ -736,6 +738,11 @@ body.nm .dnr{stroke-dashoffset:216!important}
       if(a==='fs+')st.fs=Math.min(3,st.fs+1);else if(a==='fs-')st.fs=Math.max(0,st.fs-1);else if(a==='reset')st={fs:0,hc:0,gs:0,ul:0,rd:0,nm:0};else st[a]=st[a]?0:1;apply()})});
     apply()})();
 })();
+
+// calendar (.ics for Apple / Outlook)
+(function(){var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MAKE SENSE//Webinar//HE','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:webinar-131226@makesense','DTSTAMP:20261201T080000Z','DTSTART:20261213T180000Z','DTEND:20261213T200000Z','SUMMARY:וובינר: ההורים שלכם עברו 55','DESCRIPTION:וובינר MAKE SENSE: משולש הביטחון של הגיל השלישי. קישור הכניסה נשלח במייל ההרשמה.','BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:הוובינר מתחיל בעוד 15 דקות','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ics]'),function(el){el.addEventListener('click',function(ev){ev.preventDefault();
+    var b=new Blob([ics],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='webinar-13-12-26.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500)})})})();
 </script>
 </body>
 </html>
