@@ -9,9 +9,10 @@ const NAV = [
   { id: "apartments", n: "02", label: "דירות" },
   { id: "prices", n: "03", label: "מחירים" },
   { id: "mortgage", n: "04", label: "משכנתה" },
-  { id: "rental", n: "05", label: "תשואה" },
-  { id: "guide", n: "06", label: "מדריך" },
-  { id: "report", n: "07", label: "דוח" },
+  { id: "schedule", n: "05", label: "תשלומים" },
+  { id: "rental", n: "06", label: "תשואה" },
+  { id: "guide", n: "07", label: "מדריך" },
+  { id: "report", n: "08", label: "דוח" },
 ];
 
 /** Advisor header: navy brand bar with the advisor name, and a plain tab row that tracks the chapter on screen. */

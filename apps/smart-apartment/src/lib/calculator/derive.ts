@@ -12,6 +12,8 @@ import {
   resolveEffectivePrice,
   sensitivityMatrix,
   totalAcquisitionCosts,
+  buildContractorSchedule,
+  type ContractorScheduleResult,
   type AcquisitionTotal,
   STANDARD_TERMS,
   toGrossPrice,
@@ -57,6 +59,8 @@ export interface ApartmentDerived {
 }
 
 export interface Derived {
+  /** Contractor payment schedule for the selected apartment. */
+  contractor: ContractorScheduleResult;
   acquisition: AcquisitionTotal;
   vatRate: Dec | null;
   programWarning: string | null;
@@ -81,7 +85,7 @@ function monthlyToAnnual(v: string): Dec | null {
   return x === null ? null : x.times(12);
 }
 
-export function deriveCalculator(s: Omit<CalculatorState, "notes">): Derived {
+export function deriveCalculator(s: Omit<CalculatorState, "notes" | "reportOptions">): Derived {
   const p = s.project;
   const f = s.finance;
   const acquisition = totalAcquisitionCosts(s.acquisition);
@@ -217,7 +221,15 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes">): Derived {
 
   const selected = apartments.find((a) => a.apt.id === s.selectedApartmentId) ?? apartments[0] ?? null;
 
+  const contractor = buildContractorSchedule({
+    price: selected?.effectivePrice ?? null,
+    equityForPurchase: selected?.funding.availableEquityForPurchase ?? null,
+    annualIndexRate: percentToFraction(s.schedule.indexRatePercent),
+    monthsToDelivery: s.schedule.monthsToDelivery,
+  });
+
   return {
+    contractor,
     acquisition,
     vatRate,
     programWarning,

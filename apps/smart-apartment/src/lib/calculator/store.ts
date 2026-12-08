@@ -4,6 +4,8 @@ import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 import {
   blankAcquisition,
+  blankSchedule,
+  defaultReportOptions,
   blankApartment,
   blankDefaults,
   blankNotes,
@@ -11,6 +13,8 @@ import {
   exampleState,
   NOTES_MAX_LENGTH,
   type AcquisitionForm,
+  type ReportPart,
+  type ScheduleForm,
   type ApartmentTypeForm,
   type CalculatorState,
   type DefaultsForm,
@@ -26,6 +30,8 @@ interface Actions {
   setDefault: <K extends keyof DefaultsForm>(k: K, v: DefaultsForm[K]) => void;
   setFinance: <K extends keyof FinanceForm>(k: K, v: FinanceForm[K]) => void;
   setAcquisition: (k: keyof AcquisitionForm, v: string) => void;
+  setSchedule: (k: keyof ScheduleForm, v: string) => void;
+  setReportPart: (k: ReportPart, on: boolean) => void;
   setRental: <K extends keyof RentalForm>(k: K, v: RentalForm[K]) => void;
   setApartment: <K extends keyof ApartmentTypeForm>(id: string, k: K, v: ApartmentTypeForm[K]) => void;
   addApartment: () => void;
@@ -67,6 +73,8 @@ export const useCalculator = create<CalculatorState & Actions>()(
       setProject: (k, v) => set((s) => ({ project: { ...s.project, [k]: v } })),
       setDefault: (k, v) => set((s) => ({ defaults: { ...s.defaults, [k]: v } })),
       setFinance: (k, v) => set((s) => ({ finance: { ...s.finance, [k]: v } })),
+      setSchedule: (k, v) => set((s) => ({ schedule: { ...s.schedule, [k]: v } })),
+      setReportPart: (k, on) => set((s) => ({ reportOptions: { ...s.reportOptions, [k]: on } })),
       setAcquisition: (k, v) => set((s) => ({ acquisition: { ...s.acquisition, [k]: v } })),
       setRental: (k, v) => set((s) => ({ rental: { ...s.rental, [k]: v } })),
       setApartment: (id, k, v) =>
@@ -91,7 +99,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
     {
       name: "makesense-calculator-v1",
       skipHydration: true,
-      version: 4,
+      version: 5,
       // v1 drafts had no shared defaults and stored "0" for an unset balcony/storage. Keep their values as
       // per-type overrides and add empty defaults, so nothing the visitor entered changes meaning.
       // v2 drafts had no notes. v3 drafts had one purchase-costs total: it moves to "other".
@@ -103,6 +111,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
           const old = (s.finance as unknown as { acquisitionExpenses?: string } | undefined)?.acquisitionExpenses ?? "";
           s = { ...s, acquisition: { ...blankAcquisition(), other: old } };
         }
+        if (version < 5) s = { ...s, schedule: blankSchedule(), reportOptions: defaultReportOptions() };
         return s as CalculatorState;
       },
       storage: createJSONStorage(() => safeStorage),
@@ -113,6 +122,8 @@ export const useCalculator = create<CalculatorState & Actions>()(
         apartments: s.apartments,
         finance: s.finance,
         acquisition: s.acquisition,
+        schedule: s.schedule,
+        reportOptions: s.reportOptions,
         rental: s.rental,
         notes: s.notes,
         selectedApartmentId: s.selectedApartmentId,

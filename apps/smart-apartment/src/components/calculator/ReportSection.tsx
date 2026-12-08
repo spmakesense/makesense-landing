@@ -8,6 +8,7 @@ import { NOTES_MAX_LENGTH } from "@/lib/calculator/state";
 import { FitToWidth } from "../report/FitToWidth";
 import { ReportDocument } from "../report/ReportDocument";
 import { Button, Chapter, Field, Note, TextArea } from "../ui";
+import { ReportPicker } from "./ReportPicker";
 import { useDerived } from "./useDerived";
 
 function NotesPanel() {
@@ -56,11 +57,12 @@ export function ReportSection() {
   return (
     <Chapter
       id="report"
-      number="07"
+      number="08"
       title="הדוח האישי שלכם"
       intro="רושמים הערות וסיכום פגישה, וכל החישובים נכנסים לדוח אחד שמוכן להדפסה ולשמירה כ-PDF. בלי להשאיר פרטים."
     >
-      <NotesPanel />
+      <ReportPicker compact />
+      <div className="mt-6"><NotesPanel /></div>
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
         <div
           role="region"

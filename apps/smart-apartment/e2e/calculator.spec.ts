@@ -188,3 +188,33 @@ test("purchase costs by category: the total updates, an empty item is not counte
   await expect(rep).toContainText("שמאות");
   await expect(rep).not.toContainText("אחר");
 });
+
+test("contractor schedule: the first 20% is not linked, the rest shows indexation that follows the annual index rate", async ({ page }) => {
+  const sec = page.locator("#schedule");
+  await sec.scrollIntoViewIfNeeded();
+  const row = (label: string) => sec.locator("[data-testid=schedule-cards] > li, [data-testid=schedule-table] tbody tr").filter({ hasText: label, visible: true }).first();
+  await expect(row("תוך 45 יום")).toContainText("לא צמוד");
+  await expect(row("פעימה אחרונה")).not.toContainText("לא צמוד");
+  const totals = sec.getByTestId("schedule-totals");
+  const before = await totals.innerText();
+  await sec.getByLabel("מדד תשומות שנתי משוער").fill("6");
+  await expect(totals).not.toHaveText(before);
+  await sec.getByLabel("מדד תשומות שנתי משוער").fill("");
+  await expect(sec).toContainText("לא הוזן מדד תשומות שנתי משוער");
+  const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  expect(sw).toBeLessThanOrEqual(cw);
+});
+
+test("report picker: an unticked comparison is left out of the report", async ({ page }) => {
+  await page.goto("/calculator/report");
+  await expect(page.getByTestId("report-schedule")).toBeVisible();
+  await page.goto("/calculator");
+  const picker = page.getByTestId("report-picker");
+  await picker.getByLabel("לוח תשלומים והצמדה").uncheck();
+  await picker.getByLabel("השוואת מחירים").uncheck();
+  await expect(page.getByTestId("report-picker-compact").getByLabel("לוח תשלומים והצמדה")).not.toBeChecked();
+  await page.goto("/calculator/report");
+  await expect(page.getByTestId("report-schedule")).toHaveCount(0);
+  await expect(page.getByTestId("report-prices")).toHaveCount(0);
+  await expect(page.getByTestId("report-mortgage")).toBeVisible();
+});

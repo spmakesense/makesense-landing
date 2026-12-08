@@ -2,7 +2,8 @@
 
 import { HOUSING_PROGRAMS, maybe, PRICE_SOURCE_LABELS, PRICE_TARGET_3_REFERENCE_V1 as RULE, type Dec } from "@/engine";
 import type { Derived } from "@/lib/calculator/derive";
-import type { CalculatorState } from "@/lib/calculator/state";
+import { defaultReportOptions, type CalculatorState } from "@/lib/calculator/state";
+import { fmtNum } from "@/lib/format";
 import { ADVISOR } from "@/lib/brand";
 import { GUIDE, SELECTION_DAY_CHECKLIST, SELECTION_DAY_INTRO } from "@/lib/content/guide";
 import { GeometricBand, V } from "../ui";
@@ -48,7 +49,9 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
   if (state.isExample) unverified.unshift("הדוח מבוסס על נתוני דוגמה סינתטיים ולא על נתוני הגרלה אמיתיים.");
   if (p.grantAmount && !p.grantVerified) unverified.push("המענק לא אומת ולכן לא קוזז מהמשכנתה.");
   const notes = state.notes ?? { notes: "", meetingSummary: "" };
-  const hasNotes = notes.notes.trim() !== "" || notes.meetingSummary.trim() !== "";
+  const show = { ...defaultReportOptions(), ...(state.reportOptions ?? {}) };
+  const hasNotes = show.notes && (notes.notes.trim() !== "" || notes.meetingSummary.trim() !== "");
+  const c = derived.contractor;
   // Section numbers follow the sections actually shown.
   let sectionNo = 0;
   const next = () => String(++sectionNo).padStart(2, "0");
@@ -97,10 +100,8 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
         <section className="avoid-break">
           <H n={next()}>תמונת מצב</H>
           <dl className="grid gap-x-10 sm:grid-cols-2 print:grid-cols-2">
-            <KV label="מחיר דירה מרבי משוער" v={prof.maxAffordablePrice} />
             <KV label="הון עצמי זמין כעת" v={maybe(f.availableEquity)} />
             <KV label="הון עצמי זמין לרכישה" v={prof.availableEquityForPurchase} />
-            <KV label="משכנתה מרבית לפי ההחזר" v={prof.maxAffordableMortgage} />
             <KV label="החזר חודשי רצוי" v={maybe(f.desiredPayment)} />
             <KV label="החזר חודשי מרבי" v={maybe(f.maxPayment)} />
             <KV label="כרית ביטחון" v={maybe(f.financialReserve)} />
@@ -117,12 +118,6 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
             </div>
           )}
           <p className="mt-3 text-[12.5px] text-ink-2">{prof.financingVerificationMessage} ההערכות מבוססות על הנחות להמחשה ואינן אישור למימון.</p>
-          {derived.apartments.some((a) => a.withinMaxPrice !== null) && (
-            <p className="mt-2 text-[13px]">
-              <span className="font-bold">בטווח המחיר המשוער: </span>
-              {derived.apartments.filter((a) => a.withinMaxPrice).map((a) => a.title).join(", ") || "אף אחד מסוגי הדירות"}
-            </p>
-          )}
         </section>
 
         {hasNotes && (
@@ -145,8 +140,9 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
           </section>
         )}
 
-        {/* 04 Price calculation */}
-        <section>
+        {/* Price calculation */}
+        {show.prices && (
+        <section data-testid="report-prices">
           <H n={next()}>חישוב מחיר הדירה</H>
           <dl className="grid gap-x-10 sm:grid-cols-2 print:grid-cols-2">
             <KV label="מחיר בסיס למ״ר ללא מע״מ" v={maybe(p.basePriceNet)} />
@@ -187,9 +183,11 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
             </tbody>
           </table>
         </section>
+        )}
 
-        {/* 05 Mortgage */}
-        <section>
+        {/* Mortgage */}
+        {show.mortgage && (
+        <section data-testid="report-mortgage">
           <H n={next()}>ניתוח משכנתה</H>
           <table className="w-full border-collapse avoid-break">
             <thead>
@@ -246,9 +244,71 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
             </div>
           )}
         </section>
+        )}
+
+        {/* Affordability */}
+        {show.affordability && (
+          <section className="avoid-break" data-testid="report-affordability">
+            <H n={next()}>איזו דירה אפשר לקנות</H>
+            <dl className="grid gap-x-10 sm:grid-cols-2 print:grid-cols-2">
+              <KV label="מחיר דירה מרבי משוער" v={prof.maxAffordablePrice} />
+              <KV label="משכנתה מרבית לפי ההחזר" v={prof.maxAffordableMortgage} />
+            </dl>
+            {derived.apartments.some((a) => a.withinMaxPrice !== null) && (
+              <p className="mt-2 text-[13px]">
+                <span className="font-bold">בטווח המחיר המשוער: </span>
+                {derived.apartments.filter((a) => a.withinMaxPrice).map((a) => a.title).join(", ") || "אף אחד מסוגי הדירות"}
+              </p>
+            )}
+            <p className="mt-2 text-[12px] text-ink-2">{prof.financingVerificationMessage}</p>
+          </section>
+        )}
+
+        {/* Contractor payment schedule */}
+        {show.schedule && sel && c.totals.amount !== null && (
+          <section className="avoid-break" data-testid="report-schedule">
+            <H n={next()}>לוח תשלומים לקבלן — {sel.title}</H>
+            <table className="w-full border-collapse">
+              <thead>
+                <tr>
+                  {["תשלום", "אחוז", "מועד משוער", "סכום", "מהון עצמי", "ממשכנתה", "הצמדה משוערת", "סה״כ עם הצמדה"].map((h) => (
+                    <th key={h} className={thc}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {c.rows.map((r) => (
+                  <tr key={r.id}>
+                    <td className={`${tdc} font-bold`}>{r.label}</td>
+                    <td className={tdc}>{fmtNum(r.percent, 0)}%</td>
+                    <td className={tdc}>{r.month === null ? "—" : r.month.isZero() ? "בחתימה" : `חודש ${fmtNum(r.month, 1)}`}</td>
+                    <td className={tdc}><V v={r.amount} /></td>
+                    <td className={tdc}><V v={r.fromEquity} /></td>
+                    <td className={tdc}><V v={r.fromMortgage} /></td>
+                    <td className={tdc}>{r.linked ? <V v={r.indexation} /> : "לא צמוד"}</td>
+                    <td className={tdc}><V v={r.totalWithIndexation} /></td>
+                  </tr>
+                ))}
+                <tr className="font-bold">
+                  <td className={tdc}>סה״כ</td>
+                  <td className={tdc}>100%</td>
+                  <td className={tdc} />
+                  <td className={tdc}><V v={c.totals.amount} /></td>
+                  <td className={tdc}><V v={c.totals.fromEquity} /></td>
+                  <td className={tdc}><V v={c.totals.fromMortgage} /></td>
+                  <td className={tdc}><V v={c.totals.indexation} /></td>
+                  <td className={tdc}><V v={c.totals.withIndexation} /></td>
+                </tr>
+              </tbody>
+            </table>
+            <p className="mt-2 text-[12px] text-ink-2">
+              מדד תשומות שנתי משוער {state.schedule?.indexRatePercent || "—"}%, מסירה בעוד {state.schedule?.monthsToDelivery || "—"} חודשים. 20% הראשונים לא צמודים, היתר צמוד ב-50%. ההצמדה היא הערכה, מתווספת למחיר ואינה כלולה במשכנתה. המועדים להמחשה בלבד; התנאים נקבעים בחוזה.
+            </p>
+          </section>
+        )}
 
         {/* 06 Rental */}
-        {hasRental && (
+        {show.rental && hasRental && (
           <section className="avoid-break">
             <H n={next()}>תשואה ותזרים</H>
             <table className="w-full border-collapse">
@@ -281,8 +341,9 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
           </section>
         )}
 
-        {/* 10 + 12 Checklist & tips */}
-        <section className="print-break avoid-break">
+        {/* Checklist & tips */}
+        {show.checklist && (
+        <section className="print-break avoid-break" data-testid="report-checklist">
           <H n={next()}>מתכוננים ליום הבחירה</H>
           <div className="grid gap-6 sm:grid-cols-2 print:grid-cols-2">
             <div>
@@ -305,8 +366,9 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
             </div>
           </div>
         </section>
+        )}
 
-        {/* 13 Advisor */}
+        {/* Advisor */}
         <section className="avoid-break mt-8 flex items-center gap-5 rounded-[12px] bg-brand-deep p-5 text-white">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={ASSET.portrait} alt="" className="h-24 w-20 shrink-0 rounded-[8px] bg-white object-cover object-top" />

@@ -44,7 +44,7 @@ export function RentalSection() {
   return (
     <Chapter
       id="rental"
-      number="05"
+      number="06"
       title="שווה להשכיר?"
       intro="תשואה ותזרים חודשי למי שמתכננים להשכיר. ההכנסה מתחילה רק אחרי מסירת הדירה."
     >

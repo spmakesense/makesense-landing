@@ -11,12 +11,13 @@ export function useDerived() {
   const apartments = useCalculator((s) => s.apartments);
   const finance = useCalculator((s) => s.finance);
   const acquisition = useCalculator((s) => s.acquisition);
+  const schedule = useCalculator((s) => s.schedule);
   const rental = useCalculator((s) => s.rental);
   const selectedApartmentId = useCalculator((s) => s.selectedApartmentId);
   const isExample = useCalculator((s) => s.isExample);
   return useMemo(
-    () => deriveCalculator({ project, defaults, apartments, finance, acquisition, rental, selectedApartmentId, isExample }),
-    [project, defaults, apartments, finance, acquisition, rental, selectedApartmentId, isExample],
+    () => deriveCalculator({ project, defaults, apartments, finance, acquisition, schedule, rental, selectedApartmentId, isExample }),
+    [project, defaults, apartments, finance, acquisition, schedule, rental, selectedApartmentId, isExample],
   );
 }
 

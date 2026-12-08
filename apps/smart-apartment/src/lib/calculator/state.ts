@@ -64,6 +64,34 @@ export function blankAcquisition(): AcquisitionForm {
   return Object.fromEntries(ACQUISITION_CATEGORIES.map((c) => [c.key, ""])) as AcquisitionForm;
 }
 
+/** Contractor payment schedule inputs (illustration). */
+export interface ScheduleForm {
+  /** Estimated annual construction-input index change, in percent. "" = not entered. */
+  indexRatePercent: string;
+  monthsToDelivery: string;
+}
+
+export function blankSchedule(): ScheduleForm {
+  return { indexRatePercent: "", monthsToDelivery: "36" };
+}
+
+/** Which comparisons go into the summary report. The cover, summary, advisor and assumptions are always included. */
+export const REPORT_PARTS = [
+  { key: "prices", label: "השוואת מחירים" },
+  { key: "mortgage", label: "משכנתה והחזר חודשי" },
+  { key: "affordability", label: "איזו דירה אפשר לקנות" },
+  { key: "schedule", label: "לוח תשלומים והצמדה" },
+  { key: "rental", label: "תשואה ושכירות" },
+  { key: "checklist", label: "הכנה ליום הבחירה" },
+  { key: "notes", label: "הערות וסיכום פגישה" },
+] as const;
+export type ReportPart = (typeof REPORT_PARTS)[number]["key"];
+export type ReportOptions = Record<ReportPart, boolean>;
+
+export function defaultReportOptions(): ReportOptions {
+  return Object.fromEntries(REPORT_PARTS.map((p) => [p.key, true])) as ReportOptions;
+}
+
 export interface RentalForm {
   vacantMonths: string;
   /** Monthly amounts in the UI; converted to annual for the engine. */
@@ -134,6 +162,8 @@ export interface CalculatorState {
   apartments: ApartmentTypeForm[];
   finance: FinanceForm;
   acquisition: AcquisitionForm;
+  schedule: ScheduleForm;
+  reportOptions: ReportOptions;
   rental: RentalForm;
   notes: NotesForm;
   selectedApartmentId: string | null;
@@ -213,6 +243,9 @@ export function exampleState(): CalculatorState {
       years: "25",
       financingRatioPercent: "75",
     },
+    // Synthetic assumption: 3% a year, 36 months to delivery.
+    schedule: { indexRatePercent: "3", monthsToDelivery: "36" },
+    reportOptions: defaultReportOptions(),
     // Synthetic purchase costs, 25,000 in total.
     acquisition: { ...blankAcquisition(), lawyer: "8000", developerLegal: "5000", appraisal: "2000", bankFees: "1000", advisor: "6000", purchaseTax: "0", other: "3000" },
     rental: {
@@ -252,6 +285,8 @@ export function emptyState(): CalculatorState {
     apartments: apts,
     finance: { ...(blank(s.finance as unknown as Record<string, unknown>) as unknown as FinanceForm), years: "25", ratePercent: "4.5", financingRatioPercent: "75" },
     acquisition: blankAcquisition(),
+    schedule: blankSchedule(),
+    reportOptions: defaultReportOptions(),
     rental: { ...(blank(s.rental as unknown as Record<string, unknown>) as unknown as RentalForm), vacantMonths: "1" },
     notes: blankNotes(),
     selectedApartmentId: apts[1]!.id,

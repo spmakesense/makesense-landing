@@ -126,3 +126,13 @@ construction-input index is not included; percentages and dates come from the co
 `stillBeforeYou = position − 1 − already chosen`. Worst case: every earlier chooser takes a unit from the
 shortlist. Next choice = first shortlist unit not marked taken. Risk: comfortable if available > 2 × before,
 tight if available > before, insufficient otherwise, unknown without a position. No prediction of others' choices.
+
+## 11. Contractor payment schedule with index linkage (`schedule/contractor.ts`)
+Public calculator, selected apartment (3/4/5/6 rooms). Fixed typical schedule: 7% at signing (month 0),
+13% within 45 days (month 1.5), five payments of 14% and a final 10% evenly spaced to delivery
+(`month_k = T × k / 6`, k = 1..6, T = months to delivery, 3–120).
+- `amount = price × percent`. Equity available for the purchase pays first, then the mortgage.
+- The first 20% is not linked (indexation 0). Every later payment is linked on 50% of its amount:
+  `indexation = amount × 0.5 × ((1 + r)^(month / 12) − 1)`, r = estimated annual construction-input index (−50%..50%).
+- Indexation is an estimate added on top of the price; it is not part of the calculated mortgage.
+- Missing rate or months → indexation `null` with a warning; missing price → error; out-of-range → invalid.

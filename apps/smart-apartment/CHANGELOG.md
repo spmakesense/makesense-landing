@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 0.8.0 (2026-12-08)
+### Added
+- Chapter 05 "לוח תשלומים לקבלן": the typical contractor schedule (7% / 13% within 45 days / 5 × 14% / 10%) for the
+  selected apartment, with the split between equity and mortgage and the estimated construction-input indexation per
+  payment (first 20% not linked, the rest linked on 50%). Inputs: estimated annual index and months to delivery.
+  Table on desktop, one card per payment on phones. Engine: `schedule/contractor.ts` (CALCULATIONS.md §11).
+- Report picker at the top of the page (and above the report): choose which comparisons the summary report includes
+  (prices, mortgage, affordability, schedule, rental, selection-day checklist, notes). Cover, summary, advisor and
+  assumptions are always included. New report section for the contractor schedule and for affordability.
+### Changed
+- Chapters renumbered: rental 06, guide 07, report 08. Store version 5 (adds schedule and report options).
+
 ## 0.7.0 (2026-12-08)
 ### Changed
 - Own visual identity for the advisor, distinct from third-party sites: Rubik font, navy header with

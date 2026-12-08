@@ -32,6 +32,8 @@ Projects: `mobile-390`, `tablet-768` and `desktop-1440`. Each runs `e2e/calculat
 - pasted table: total row skipped, review and reconciliation shown, approval adds the units
 - client ranking shows suitability and toggles a favorite
 - selection day: marking the next choice as taken moves the next choice
+- contractor schedule: the first 20% shows "לא צמוד", the total follows the index rate, a missing rate shows a warning, no page overflow
+- report picker: unticked comparisons (schedule, prices) are left out of the report, both pickers stay in sync
 - presentation: no internal note on any slide, client summary and the verification message shown, axe clean
 - export: PPTX download with an ASCII name; under print media the PDF deck has 8 pages and no internal note
 

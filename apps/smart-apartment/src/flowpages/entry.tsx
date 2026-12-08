@@ -5,6 +5,8 @@ import { GuideSection } from "@/components/calculator/GuideSection";
 import { SiteHeader } from "@/components/calculator/Header";
 import { Hero } from "@/components/calculator/Hero";
 import { MortgageSection } from "@/components/calculator/MortgageSection";
+import { ReportPicker } from "@/components/calculator/ReportPicker";
+import { ScheduleSection } from "@/components/calculator/ScheduleSection";
 import { PriceSection } from "@/components/calculator/PriceSection";
 import { ProjectSection } from "@/components/calculator/ProjectSection";
 import { RentalSection } from "@/components/calculator/RentalSection";
@@ -25,10 +27,12 @@ function Calculator() {
       <SiteHeader />
       <main>
         <Hero />
+        <ReportPicker />
         <ProjectSection />
         <ApartmentsSection />
         <PriceSection />
         <MortgageSection />
+        <ScheduleSection />
         <RentalSection />
         <GuideSection />
         <ReportSection />
