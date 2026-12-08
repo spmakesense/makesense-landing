@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מפת הדרך אחרי הוובינר</title>
-<meta name="claude:search" content="רשימת פעולות בעברית לצופי וובינר על ביטחון כלכלי בגיל השלישי: 20 צעדים מסודרים לפי זמן, מהשבוע הראשון ועד הבדיקה השנתית. מסמנים כל צעד שבוצע, ומשולש בראש הדף מתמלא לפי שלוש הצלעות: הבית, הפנסיה והצוואה. מפת דרכים, צ'קליסט ותוכנית פעולה.">
+<meta name="claude:search" content="רשימת פעולות בעברית לצופי וובינר על ביטחון כלכלי בגיל השלישי: צעדים מסודרים לפי זמן, רשימת נכסים ומטלטלין, מדריך פנסיה ופרישה, ומחשבון של הכנסות, הוצאות, חובות וצפי הכנסה בפרישה. מסמנים כל צעד שבוצע, ומשולש בראש הדף מתמלא לפי הבית, הפנסיה והצוואה. מפת דרכים, צ'קליסט ותוכנית פעולה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
 <style>
@@ -74,6 +74,55 @@ li.done .d,li.done .go{opacity:.6}
 h2{font-size:clamp(26px,3vw,32px);line-height:1.15;margin:0 0 8px}
 .note{font-size:16px;color:var(--mute);margin:18px 0 0;max-width:62em}
 .warn{border-inline-start:4px solid var(--turq);background:var(--card);padding:14px 18px;margin-top:20px;font-size:17px;color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0 0 20px}
+.nav a{font-size:16px;font-weight:700;text-decoration:none;color:var(--p-ink);background:var(--p-bg);padding:8px 14px;border-radius:4px;min-height:40px;display:inline-flex;align-items:center}
+.nav a.cta{background:var(--royal);color:#fff}
+.sec{padding-block:40px 8px;border-top:2px solid var(--ink);margin-top:40px}
+.sec>.sub{color:var(--body);margin:0 0 20px;max-width:46em}
+.inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.ic{background:var(--card);border:1.5px solid var(--line);border-radius:4px;padding:16px 18px}
+.ic h3{font-size:20px;margin:0 0 8px;color:var(--p-ink)}
+.ii{padding:8px 0;border-top:1px solid var(--line)}
+.ii label{display:flex;gap:12px;align-items:center;cursor:pointer;font-weight:500}
+.ii .chk{width:26px;height:26px;margin:0;flex:none}
+.ii input.nt{margin-top:6px;width:100%;font:16px 'Heebo',Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;min-height:40px}
+.ii.done>label span{color:var(--mute)}
+.guide{counter-reset:g}
+.gs{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.gs .no{width:44px;height:44px;border-radius:4px;background:var(--royal);color:#fff;font-weight:800;font-size:20px;display:grid;place-content:center}
+.gs.done .no{background:var(--turq)}
+.gs h3{font-size:20px;margin:0}
+.gs p{margin:4px 0 0;color:var(--body);font-size:17px}
+.gs .how{color:var(--ink)}
+.gs .how b{color:var(--p-ink)}
+.gs label{display:inline-flex;gap:10px;align-items:center;margin-top:8px;font-size:16px;font-weight:700;color:var(--mute);cursor:pointer}
+.gs label .chk{width:26px;height:26px;margin:0}
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.fg{border:1.5px solid var(--line);border-radius:4px;padding:16px 18px;margin:0 0 16px;background:var(--card)}
+.fg legend{font-size:20px;font-weight:800;padding:0 6px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;padding:5px 0}
+.fr label{font-size:17px}
+.fr input{width:100%;font:500 17px 'Heebo',Arial,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:4px;padding:8px 10px;min-height:44px;text-align:right}
+.fr input:focus-visible,.ii input.nt:focus-visible{outline:3px solid var(--turq);outline-offset:1px}
+.fsum{display:flex;justify-content:space-between;font-weight:800;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.res{position:sticky;top:16px;background:var(--band);color:#fff;border-radius:4px;padding:22px 24px}
+.res .rl{font-size:16px;color:#bfe9f0;margin:0}
+.res .big{font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.1;margin:2px 0 14px;white-space:nowrap}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(255,255,255,.2);font-size:17px}
+.res .row b{white-space:nowrap}
+.bars{margin:14px 0 4px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar i{display:block;height:18px;border-radius:2px}
+.res .ex{font-size:14px;color:#bfe9f0;margin:12px 0 0}
+.calc .btns{display:flex;flex-wrap:wrap;gap:10px}
+.offer{background:var(--band);color:#fff;border-radius:4px;padding:clamp(24px,4vw,44px);margin-top:44px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.offer h2{color:#fff;font-size:clamp(28px,3.4vw,40px)}
+.offer p{color:#e4eef9;margin:0}
+.offer .acts{display:flex;flex-direction:column;gap:12px}
+.offer .acts a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:4px;font-weight:800;font-size:18px;text-decoration:none;padding:10px 18px}
+.offer .a1{background:#fff;color:#004aad}.offer .a2{background:#19b3c6;color:#0b0f1a}.offer .a3{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}.offer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr) 120px}}
 @media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}.tri{max-width:340px;grid-row:2}.meter{grid-row:3}.stage{grid-template-columns:minmax(0,1fr);gap:16px}.who{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){body{font-size:17px}.t{font-size:19px}li label{padding:14px 14px;gap:12px;grid-template-columns:30px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.tri .side{transition:none}}
@@ -85,7 +134,7 @@ h2{font-size:clamp(26px,3vw,32px);line-height:1.15;margin:0 0 8px}
   <div class="wrap">
     <div>
       <p class="kick">משולש ביטחון לגיל השלישי · וובינר 13.12.2026</p>
-      <h1>מפת הדרך אחרי הוובינר: 20 צעדים לסגור את המשולש</h1>
+      <h1>מפת הדרך אחרי הוובינר: כל הצעדים לסגור את המשולש</h1>
       <p class="lead">הבית, הפנסיה והצוואה. כל צעד כתוב כפעולה אחת, לפי הסדר. מסמנים V, והמשולש מתמלא.</p>
       <div class="meter" id="meter"></div>
     </div>
@@ -95,11 +144,45 @@ h2{font-size:clamp(26px,3vw,32px);line-height:1.15;margin:0 0 8px}
 
 <main class="band">
   <div class="wrap">
-    <div class="howto">
+    <nav class="nav" aria-label="חלקי הדף"><a href="#steps">הצעדים לפי זמן</a><a href="#assets">רשימת הנכסים</a><a href="#pension">פנסיה ופרישה: מה ואיך</a><a href="#money">תמונת הכסף</a><a class="cta" href="#offer">לתיאום פגישה</a></nav>
+    <div class="howto" id="steps">
       <p>לוחצים על צעד כדי לסמן שבוצע. הסימון נשמר בדפדפן הזה בלבד.</p>
       <button class="btn" id="reset" type="button">ניקוי כל הסימונים</button>
     </div>
     <div id="stages"></div>
+
+    <section class="sec" id="assets">
+      <h2>רשימת הנכסים והמטלטלין</h2>
+      <p class="sub">כל מה שבבעלותכם, וכל מה שאתם חייבים. לכל פריט רושמים: על שם מי, איפה המסמך, שווי משוער, ולמי תרצו שיעבור. את הרשימה הזו מביאים לפגישה עם עורך הדין ולשיחה המשפחתית. <b id="invCnt"></b></p>
+      <div class="inv" id="inv"></div>
+    </section>
+
+    <section class="sec" id="pension">
+      <h2>פנסיה ופרישה: מה עושים, ואיך</h2>
+      <p class="sub">עשרה צעדים לפי הסדר. כל צעד: מה עושים, ואיך עושים בפועל. מומלץ להתחיל כשנה לפני מועד הפרישה. <b id="gCnt"></b></p>
+      <div class="guide" id="guide"></div>
+    </section>
+
+    <section class="sec" id="money">
+      <h2>תמונת הכסף: כמה נכנס, כמה יוצא, כמה חובות, ומה צפוי בפרישה</h2>
+      <p class="sub">סכומים חודשיים בשקלים, לפי החשבון בפועל. החישוב נשמר בדפדפן הזה בלבד ולא נשלח לשום מקום.</p>
+      <div class="calc">
+        <div id="form"></div>
+        <aside class="res" id="res" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <section class="offer" id="offer">
+      <div>
+        <h2>רוצים שנעשה את זה איתכם ועבורכם?</h2>
+        <p>רשימת הנכסים, תמונת הכסף ותחזית הפרישה, בפגישה אחת: הבית, הפנסיה והצוואה סביב שולחן אחד, עם שיראל פרגר, דורון שמואלי ועו״ד סהר אלון. לתיאום פגישה צרו קשר.</p>
+      </div>
+      <div class="acts">
+        <a class="a1" href="https://post.moneyflow-ai.com/book/73f13f06-117d-4784-817d-d12000ae27a7/call-lead" target="_blank" rel="noopener">לתיאום פגישה</a>
+        <a class="a2" href="https://wa.me/972524415395" target="_blank" rel="noopener">הודעה בוואטסאפ</a>
+        <a class="a3" href="tel:0524415395">שיחה:&nbsp;<span dir="ltr">052-441-5395</span></a>
+      </div>
+    </section>
 
     <section style="padding-top:36px">
       <h2>למי פונים בכל צלע</h2>
@@ -126,11 +209,12 @@ const STAGES=[
 const STEPS=[
  ['s1','p','a1','לאתר כסף שנשכח בהר הכסף','חיפוש לפי תעודת זהות: חסכונות פנסיוניים, חשבונות בנק ופיקדונות ללא תנועה. אפשר לחפש גם על שם הורה שנפטר.','itur.mof.gov.il'],
  ['s1','p','a2','להוריד את רשימת הפוליסות מהר הביטוח','כל הביטוחים הפעילים על שמכם: חיים, בריאות וסיעוד. מסמנים מה כפול ומה לא ברור.','harb.cma.gov.il'],
- ['s1','p','a3','לאסוף את הדוחות השנתיים','הדוח השנתי האחרון מכל קופת פנסיה, ביטוח מנהלים וקרן השתלמות, ופירוט שנות הביטוח באזור האישי של ביטוח לאומי.'],
+ ['s1','p','a3','לאסוף את הדוחות השנתיים','הדוח השנתי האחרון מכל קופת פנסיה, ביטוח מנהלים וקרן השתלמות, ופירוט שנות הביטוח באזור האישי של ביטוח לאומי.','#pension','איך קוראים את הדוח, ומה עושים איתו'],
  ['s1','h','a4','לבדוק כמה הבית שווה','עסקאות אמיתיות ברחוב ובשכונה, באתר מידע נדל״ן של רשות המסים. זו הערכה ראשונה, לא שמאות.','nadlan.gov.il'],
  ['s1','w','a5','לרשום מה קיים היום','יש צוואה? מאיזו שנה, ואיפה המקור? יש ייפוי כוח מתמשך? כותבים בדף אחד מה יש ומה חסר.'],
+ ['s1','w','a7','לרשום את כל הנכסים והמטלטלין','דירות, חשבונות, קופות, רכב, תכשיטים, הלוואות שנתתם וחובות. על שם מי, איפה המסמך ולמי יעבור.','#assets','לרשימת הנכסים המלאה'],
  ['s1','w','a6','לקבוע תאריך לשיחה משפחתית','ביומן, עם כל המשפחה. נעזרים במדריך השיחה המשפחתית: שאלות פתיחה, ומה לומר ומה לא.'],
- ['s2','h','b1','לחשב את הפער החודשי','הכנסות מול הוצאות, לפי החשבון בפועל. כמה חסר בכל חודש, וכמה זה מצטבר לאורך כ-20 שנה.'],
+ ['s2','h','b1','לחשב את הפער החודשי','הכנסות מול הוצאות, לפי החשבון בפועל. כמה חסר בכל חודש, וכמה זה מצטבר לאורך כ-20 שנה.','#money','למחשבון: נכנס, יוצא, חובות וצפי בפרישה'],
  ['s2','p','b2','לבקש את מה שמגיע מביטוח לאומי','תוספת ותק, השלמת הכנסה ותוספות נוספות. חלק מהן לא ניתנות אוטומטית וצריך להגיש בקשה. על איחור משלמים בדרך כלל רטרואקטיבית רק עד 12 חודשים.','www2.btl.gov.il/sites/Hovrot/ezrachVatik/index.html','חוברת הזכויות לאזרח הוותיק, ביטוח לאומי'],
  ['s2','p','b3','להגיש טופס 161ד, בגרסה המלאה','קיבוע זכויות קובע כמה מהקצבה פטור ממס, והפטור לא אוטומטי. סדר הבדיקה: מענקים, פריסה, היוון, קיבוע. ממלאים עם יועץ פרישה או רואה חשבון.'],
  ['s2','p','b4','לבדוק את המוטבים בכל קופה ופוליסה','כספי פנסיה וביטוח עוברים לפי רשימת המוטבים, לא לפי הצוואה. מוודאים שהשמות מעודכנים ושהם תואמים לצוואה.'],
@@ -153,7 +237,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
 const stagesEl=document.getElementById('stages');
 stagesEl.innerHTML=STAGES.map(s=>{
   const items=STEPS.filter(x=>x[0]===s.id);
-  return `<section class="stage" aria-labelledby="h-${s.id}"><div class="sh"><p class="when" id="h-${s.id}">${s.when}</p><p class="what">${s.what}</p><span class="cnt" data-stage="${s.id}"></span></div><ol>${items.map(([,ln,id,t,d,url,lab])=>`<li id="li-${id}"><label><input class="chk" type="checkbox" id="${id}"><span><span class="row1"><span class="t">${t}</span><span class="lane ${ln}">${LANES[ln]}</span></span><p class="d">${d}</p>${url?`<a class="go" href="https://${url}" target="_blank" rel="noopener">${lab?lab:`<span dir="ltr">${url}</span>`}</a>`:''}</span></label></li>`).join('')}</ol></section>`;
+  return `<section class="stage" aria-labelledby="h-${s.id}"><div class="sh"><p class="when" id="h-${s.id}">${s.when}</p><p class="what">${s.what}</p><span class="cnt" data-stage="${s.id}"></span></div><ol>${items.map(([,ln,id,t,d,url,lab])=>`<li id="li-${id}"><label><input class="chk" type="checkbox" id="${id}"><span><span class="row1"><span class="t">${t}</span><span class="lane ${ln}">${LANES[ln]}</span></span><p class="d">${d}</p>${url?`<a class="go" href="${url[0]==='#'?url:'https://'+url}"${url[0]==='#'?'':' target="_blank" rel="noopener"'}>${lab?lab:`<span dir="ltr">${url}</span>`}</a>`:''}</span></label></li>`).join('')}</ol></section>`;
 }).join('');
 
 const tri=document.getElementById('tri');
@@ -195,8 +279,90 @@ stagesEl.addEventListener('change',e=>{
   if(cb.checked)done[cb.id]=1;else delete done[cb.id];
   save();update();
 });
-document.getElementById('reset').addEventListener('click',()=>{done={};save();update();});
-update();
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DKEY='ms-roadmap-2026-12-data';
+let data={notes:{},money:null};
+try{const d=JSON.parse(localStorage.getItem(DKEY)||'null');if(d)data=Object.assign(data,d)}catch(e){}
+const saveData=()=>{try{localStorage.setItem(DKEY,JSON.stringify(data))}catch(e){}};
+
+const INV=[
+ ['נדל״ן',['דירת המגורים','דירות או נכסים נוספים, בארץ ובחו״ל','מגרש, נחלה או משק','חלק בירושה שעדיין לא חולקה','חנות, משרד או נכס מסחרי']],
+ ['כסף וחסכונות',['חשבונות עו״ש ופיקדונות, בכל הבנקים','תיק ניירות ערך','קרן השתלמות, קופת גמל, פוליסת חיסכון','קרן פנסיה וביטוח מנהלים','כספת בבנק','חשבון או מטבע חוץ, ומטבעות דיגיטליים']],
+ ['מטלטלין',['רכב','תכשיטים, זהב ושעונים','אמנות, עתיקות ואוספים','רהיטים ותכולת בית בעלי ערך','ציוד מקצועי או כלי נגינה']],
+ ['עסקים וזכויות',['מניות בחברה או שותפות בעסק','הלוואות שנתתם לילדים או לאחרים, ויש מסמך?','כספים שמגיעים לכם: פיצויים, ירושה, החזרים']],
+ ['חובות והתחייבויות',['משכנתה','הלוואות מהבנק או מגופים אחרים','חוב בכרטיסי אשראי או במסגרת','ערבויות שחתמתם עליהן']]
+];
+const invEl=document.getElementById('inv');
+let k=0;const INVIDS=[];
+invEl.innerHTML=INV.map(([cat,items])=>`<div class="ic"><h3>${cat}</h3>${items.map(t=>{const id='i'+(++k);INVIDS.push(id);return `<div class="ii" id="li-${id}"><label><input class="chk inv-c" type="checkbox" id="${id}"><span>${t}</span></label><input class="nt" type="text" dir="auto" data-n="${id}" aria-label="פרטים: ${t}" placeholder="על שם מי · איפה המסמך · שווי · למי יעבור"></div>`}).join('')}</div>`).join('');
+for(const el of invEl.querySelectorAll('input.nt')){el.value=data.notes[el.dataset.n]||''}
+invEl.addEventListener('input',e=>{const n=e.target.dataset.n;if(!n)return;data.notes[n]=e.target.value;saveData()});
+
+const BTL='https://www2.btl.gov.il/sites/Hovrot/ezrachVatik/index.html';
+const GUIDE=[
+ ['מרכזים את כל החסכונות במקום אחד','<b>איך:</b> הר הכסף מאתר קופות וחשבונות שנשכחו. את הרשימה המלאה של המוצרים הפנסיוניים על שמכם מקבלים דרך המסלקה הפנסיונית, באמצעות סוכן או יועץ פנסיוני.'],
+ ['רושמים 5 נתונים לכל קופה','<b>איך:</b> מהדוח השנתי: סוג המוצר (קרן פנסיה, ביטוח מנהלים, גמל, השתלמות), הצבירה, דמי הניהול מהצבירה ומההפקדה, מסלול ההשקעה, והמוטבים.'],
+ ['מחשבים את הקצבה הצפויה','<b>איך:</b> בדוח השנתי של קרן הפנסיה מופיעה תחזית קצבה חודשית בגיל הפרישה. מחברים את כל הקופות, ומוסיפים את קצבת הזקנה הצפויה לפי הסימולטור באתר ביטוח לאומי. את הסכום מזינים במחשבון למטה.'],
+ ['בודקים את גיל הזכאות','<b>איך:</b> גיל הזכאות לקצבת זקנה תלוי בשנת הלידה, ואצל נשים הוא עולה בהדרגה. בודקים באתר ביטוח לאומי, ומתכננים לפיו את מועד הפרישה.'],
+ ['מוזילים דמי ניהול','<b>איך:</b> משווים את דמי הניהול בכל קופה לממוצע בשוק, ומבקשים הנחה מהגוף המנהל או דרך הסוכן. כל אחוז מהצבירה מצטבר לאורך שנים.'],
+ ['מחליטים מה עושים עם כספי הפיצויים','<b>איך:</b> שלוש אפשרויות: למשוך, לפרוס את המס על פני כמה שנים, או להשאיר ברצף קצבה. ההחלטה נרשמת בטפסים 161 ו-161א, ומשפיעה על המס ועל הפטור בהמשך. בודקים לפני שמסיימים לעבוד.'],
+ ['בוחרים מסלול קצבה','<b>איך:</b> מחליטים על מספר השנים המובטחות ועל אחוז הקצבה שיעבור לבן או לבת הזוג. ברוב המקרים אי אפשר לשנות אחרי שהקצבה התחילה, לכן בודקים עם יועץ לפני החתימה.'],
+ ['מגישים טופס 161ד, בגרסה המלאה','<b>איך:</b> קיבוע זכויות ברשות המסים, אחרי גיל הזכאות. הטופס קובע כמה מהקצבה פטור ממס, והפטור לא ניתן אוטומטית. סדר הבדיקה: מענקים, פריסה, היוון, קיבוע.'],
+ ['מגישים תביעות לביטוח לאומי','<b>איך:</b> קצבת זקנה, תוספת ותק והשלמת הכנסה. חלק מהזכויות צריך לבקש, ועל איחור משלמים בדרך כלל רטרואקטיבית רק עד 12 חודשים. הפירוט המלא בחוברת הזכויות לאזרח הוותיק.',BTL],
+ ['מתאמים מוטבים וצוואה','<b>איך:</b> כספי פנסיה וביטוח עוברים לפי המוטבים ולא לפי הצוואה. מעדכנים את המוטבים בכל קופה, ומוודאים עם עורך הדין שהם תואמים לצוואה.']
+];
+const guideEl=document.getElementById('guide');
+const GIDS=GUIDE.map((_,i)=>'g'+(i+1));
+guideEl.innerHTML=GUIDE.map(([t,h,u],i)=>`<div class="gs" id="li-g${i+1}"><span class="no">${i+1}</span><div><h3>${t}</h3><p class="how">${h}</p>${u?`<a class="go" href="${u}" target="_blank" rel="noopener">חוברת הזכויות לאזרח הוותיק, ביטוח לאומי</a><br>`:''}<label><input class="chk" type="checkbox" id="g${i+1}">בוצע</label></div></div>`).join('');
+
+const F=[
+ ['in','כמה נכנס היום',[['i_pen','קצבאות ופנסיה'],['i_work','עבודה'],['i_rent','שכירות'],['i_oth','אחר: ריבית, דיבידנד, עזרה מהילדים']]],
+ ['out','כמה יוצא היום',[['o_home','דיור: ארנונה, ועד, חשמל, מים'],['o_food','מזון ומשק בית'],['o_health','בריאות ותרופות'],['o_ins','ביטוחים'],['o_care','עזרה בבית או מטפל'],['o_car','תחבורה'],['o_kids','עזרה לילדים ולנכדים'],['o_fun','פנאי ואחר']]],
+ ['debt','חובות',[['d_bal','יתרת כל החובות (סכום כולל)'],['d_pay','החזר חודשי על כל החובות']]],
+ ['ret','צפי הכנסה בפרישה (בחודש)',[['r_pen','פנסיה צפויה, מכל הקופות'],['r_btl','קצבת זקנה צפויה מביטוח לאומי'],['r_oth','שכירות או הכנסה אחרת']]]
+];
+const EX={i_pen:7200,o_home:2300,o_food:2600,o_health:1200,o_ins:700,o_care:1200,o_car:600,o_fun:900,r_pen:5362,r_btl:1838};
+let isEx=!data.money;
+let M=data.money||Object.assign({},EX);
+const formEl=document.getElementById('form');
+formEl.innerHTML=F.map(([g,l,rows])=>`<fieldset class="fg"><legend>${l}</legend>${rows.map(([id,lb])=>`<div class="fr"><label for="${id}">${lb}</label><input id="${id}" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>`).join('')}${g==='debt'?'':`<p class="fsum"><span>סה״כ</span><span id="sum-${g}"></span></p>`}</fieldset>`).join('')+`<div class="btns"><button class="btn" type="button" id="clr">ניקוי והזנה שלי</button><button class="btn" type="button" id="ex">טעינת הדוגמה</button></div>`;
+const fmt=n=>Math.round(Math.abs(n)).toLocaleString('he-IL')+' ₪';
+const num=v=>{const x=parseFloat(String(v||'').replace(/[^\d.]/g,''));return isFinite(x)?x:0};
+function fill(){for(const [,,rows] of F)for(const [id] of rows){const el=document.getElementById(id);el.value=M[id]?Number(M[id]).toLocaleString('he-IL'):''}}
+function calc(){
+  const sum=g=>F.find(f=>f[0]===g)[2].reduce((a,[id])=>a+num(M[id]),0);
+  const inc=sum('in'),out=sum('out'),pay=num(M.d_pay),bal=num(M.d_bal),ret=sum('ret');
+  document.getElementById('sum-in').textContent=fmt(inc);
+  document.getElementById('sum-out').textContent=fmt(out);
+  document.getElementById('sum-ret').textContent=fmt(ret);
+  const spend=out+pay,now=inc-spend,gap=ret-spend,mx=Math.max(ret,spend,1);
+  const sign=v=>v<0?'חסר '+fmt(v):(v>0?'עודף '+fmt(v):'מאוזן');
+  document.getElementById('res').innerHTML=`<p class="rl">בפרישה, בכל חודש</p><p class="big">${esc(sign(gap))}</p>
+  <div class="bars"><div class="bar"><span>הכנסה צפויה</span><i style="width:${ret/mx*100}%;background:#19b3c6"></i></div><div class="bar"><span>הוצאות והחזרים</span><i style="width:${spend/mx*100}%;background:#fff"></i></div></div>
+  <div class="row"><span>נכנס היום</span><b>${fmt(inc)}</b></div>
+  <div class="row"><span>יוצא היום, כולל החזרי חובות</span><b>${fmt(spend)}</b></div>
+  <div class="row"><span>המאזן החודשי היום</span><b>${esc(sign(now))}</b></div>
+  <div class="row"><span>יתרת החובות</span><b>${fmt(bal)}</b></div>
+  <div class="row"><span>צפי הכנסה בפרישה</span><b>${fmt(ret)}</b></div>
+  ${gap<0?`<div class="row"><span>הפער לאורך כ-20 שנה</span><b>${fmt(gap*240)}</b></div>`:''}
+  <p class="ex">${isEx?'מוצגת דוגמה להמחשה (משפחת לוי מהוובינר). לחצו על ״ניקוי והזנה שלי״ כדי להזין את הנתונים שלכם.':'החישוב לפי הנתונים שהזנתם, בלי הצמדה, ריבית ומס.'}</p>`;
+}
+formEl.addEventListener('input',e=>{if(!e.target.id)return;M[e.target.id]=num(e.target.value);isEx=false;data.money=M;saveData();calc()});
+formEl.addEventListener('change',e=>{if(e.target.matches('input'))fill()});
+document.getElementById('clr').addEventListener('click',()=>{M={};isEx=false;data.money=M;saveData();fill();calc()});
+document.getElementById('ex').addEventListener('click',()=>{M=Object.assign({},EX);isEx=true;data.money=null;saveData();fill();calc()});
+fill();calc();
+
+const EXTRA=[...INVIDS,...GIDS];
+function updExtra(){
+  for(const id of EXTRA){const cb=document.getElementById(id);cb.checked=!!done[id];document.getElementById('li-'+id).classList.toggle('done',!!done[id])}
+  document.getElementById('invCnt').textContent=INVIDS.filter(i=>done[i]).length+' מתוך '+INVIDS.length+' נרשמו.';
+  document.getElementById('gCnt').textContent=GIDS.filter(i=>done[i]).length+' מתוך '+GIDS.length+' בוצעו.';
+}
+for(const el of [invEl,guideEl])el.addEventListener('change',e=>{const cb=e.target.closest('.chk');if(!cb)return;if(cb.checked)done[cb.id]=1;else delete done[cb.id];save();updExtra()});
+document.getElementById('reset').addEventListener('click',()=>{done={};save();update();updExtra();});
+update();updExtra();
 }
 </script>
 </body>
