@@ -16,13 +16,15 @@
 body{margin:0;overflow-x:hidden;font-family:Arial,Helvetica,sans-serif;background:var(--g50);color:var(--onyx);direction:rtl;text-align:right;line-height:1.5}
 h1,h2,h3{font-family:Rubik,Arial,sans-serif;margin:0}
 .wrap{max-width:1140px;margin:0 auto;padding:0 16px}
-header.hero{background:linear-gradient(135deg,var(--royal-d),var(--royal));color:#fff;padding:36px 0 56px}
+header.hero{background:radial-gradient(circle at 8% 130%,rgba(255,157,0,.28),transparent 42%),linear-gradient(135deg,var(--royal-d),var(--royal));color:#fff;padding:26px 0 50px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--amber);border:1px solid rgba(255,157,0,.5);border-radius:6px;padding:3px 10px;margin-bottom:10px}
 header.hero h1{font-size:clamp(26px,4vw,40px);font-weight:800}
 header.hero p{margin:10px 0 0;opacity:.9;max-width:680px}
 main{margin-top:-32px;padding-bottom:48px}
 .grid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:20px;align-items:start}
 .card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh);padding:22px}
-.card h2{font-size:19px;margin-bottom:14px;color:var(--royal)}
+.card h2{font-size:19px;margin-bottom:14px;color:var(--royal);display:flex;align-items:center;gap:8px}
+.card h2::before{content:'';width:4px;height:18px;border-radius:2px;background:var(--amber);flex:none}
 .card h3{font-size:16px;margin:18px 0 8px;color:var(--royal)}
 .f{margin-bottom:8px}.rg{display:block;width:100%;height:22px;margin:4px 0 0;accent-color:var(--amber)}
 .f label{display:block;font-size:14px;font-weight:700;margin-bottom:4px;color:var(--g700)}
@@ -100,10 +102,22 @@ details summary{cursor:pointer;font-weight:700;color:var(--royal);padding:6px 0}
  #cmpT td:first-child::before{content:none}
  .cta{flex-direction:column;align-items:stretch;text-align:center}.btn{text-align:center}
 }
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to left,var(--amber) var(--p,50%),var(--g200) var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to left,var(--amber) var(--p,50%),var(--g200) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--royal);margin-top:-7px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--royal);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+input[type=range]:focus-visible{outline:2px solid var(--royal);outline-offset:3px;border-radius:4px}
+.sum .h:nth-child(2)::before,.sum .h:nth-child(3)::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;background:var(--royal)}
+.sum .h:nth-child(3)::before{background:var(--amber)}
+.kpi{border-radius:12px}
+.gap{border-radius:var(--r-md) var(--r-md) var(--r-md) 4px;border-inline-start:5px solid var(--amber)}
+@media(min-width:981px){.grid>section.card:first-child{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
+  <span class="eyebrow">MAKE SENSE · סימולטור</span>
   <h1>חיסכון מול הלוואה מהחיסכון</h1>
   <p>הזינו את נתוני הפוליסה וההלוואה, וראו כמה הצטבר, כמה ריבית שולמה, ומה הפער בין שמירת החיסכון לבין לקיחת הלוואה, לפי מסלול ההחזר.</p>
 </div></header>
@@ -266,11 +280,12 @@ function chart(rA,rB,N,W){
   const max=Math.max(1,...rA.map(r=>r.fund),...rB.map(r=>r.fund),...rB.map(r=>r.bal))*1.05;
   const x=y=>pl+(W-pl-pr)*y/N, yv=v=>H-pb-(H-pt-pb)*v/max;
   const line=(rows,key,c,dash)=>`<polyline fill="none" stroke="${c}" stroke-width="3" ${dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round" points="${rows.map(r=>x(r.y).toFixed(1)+','+yv(r[key]).toFixed(1)).join(' ')}"/>`;
+  const endLbl=(rows,dy,c)=>{const r=rows[rows.length-1];return `<circle cx="${x(r.y)}" cy="${yv(r.fund)}" r="4" fill="${c}"/><text x="${x(r.y)-6}" y="${yv(r.fund)+dy}" text-anchor="end" font-size="${fs+1}" font-weight="700" fill="${c}">${nf.format(Math.round(r.fund/1000))}K</text>`};
   let g='';
   for(let t=0;t<=4;t++){const v=max*t/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${yv(v)}" y2="${yv(v)}" stroke="#e3e6ee"/><text x="${pl-6}" y="${yv(v)+4}" text-anchor="end" font-size="${fs}" fill="#6b7280">${nf.format(Math.round(v/1000))}K</text>`}
   const step=Math.max(1,Math.ceil(N/8));
   for(let y=0;y<=N;y+=step)g+=`<text x="${x(y)}" y="${H-10}" text-anchor="middle" font-size="${fs}" fill="#6b7280">${y}</text>`;
-  return {H,svg:`<g direction="ltr">${g}${line(rA,'fund','#0d21a1')}${line(rB,'fund','#FF9D00')}${line(rB,'bal','#dc2626',true)}</g>`};
+  return {H,svg:`<g direction="ltr">${g}${line(rA,'fund','#0d21a1')}${line(rB,'fund','#FF9D00')}${line(rB,'bal','#dc2626',true)}${endLbl(rA,-8,'#0d21a1')}${endLbl(rB,15,'#b86e00')}</g>`};
 }
 
 let last=null,yr=null;
@@ -382,6 +397,9 @@ for(const id in SL){
 }
 function syncEy(){rgs.ey.max=Math.max(1,Math.round(num('years')))}
 $('years').addEventListener('input',syncEy);rgs.years.addEventListener('input',syncEy);syncEy();
+function setP(r){const p=Math.max(0,Math.min(100,(r.value-r.min)/(r.max-r.min)*100));r.style.setProperty('--p',p+'%')}
+const allRg=()=>document.querySelectorAll('input[type=range]');
+document.addEventListener('input',()=>allRg().forEach(setP));allRg().forEach(setP);
 drawChips();
 $('barBtn').addEventListener('click',()=>$('results').scrollIntoView({behavior:'smooth',block:'start'}));
 if('IntersectionObserver' in window){
