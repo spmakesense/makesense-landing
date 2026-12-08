@@ -73,7 +73,7 @@ table{font-size:32px;color:var(--ink);width:100%}
 .sh-note{margin-top:auto;padding-top:16px;border-top:1px solid rgba(11,15,26,0.14);color:var(--ink);font-weight:600}
 
 /* baniyan */
-h1,h2,h3,.tnum,.sh-big,.sh-age,.sh-c,.step .n{font-family:'Frank Ruhl Libre',Georgia,serif;letter-spacing:0}
+h1,h2,h3,.tnum,.sh-big,.sh-age,.sh-c,.step .n{font-family:'Heebo',Arial,sans-serif;letter-spacing:0}
 h2,.part h1{line-height:1.15}
 .eyebrow{color:var(--accent)}
 h3{color:var(--royal)}
@@ -94,3 +94,44 @@ h3{color:var(--royal)}
 .sh-c.l0{background:#E6F4F7;color:var(--ink)}.sh-c.l1{background:#BFE7EE;color:var(--ink)}.sh-c.l2{background:#6FCFDC;color:var(--ink)}
 .sh-c.l3{background:#1FA8BC;color:#fff}.sh-c.l4{background:#004AAD;color:#fff}.sh-c.l5{background:#0B0F1A;color:#fff}
 .foot,.pg,.small,.tsrc{color:#5B6473}
+
+/* v2: RTL, infographics, big questions */
+p,h1,h2,h3,li{direction:rtl}
+.n-eb{font-size:28px;font-weight:600;color:var(--accent);margin:0 0 10px}
+.n-h2{font-size:60px;font-weight:700;line-height:1.15;margin:0 0 24px;color:var(--ink)}
+.rrow{display:flex;flex-direction:row-reverse;gap:24px;align-items:stretch}
+.ccol{display:flex;flex-direction:column}
+.f1{flex:1}.f2{flex:2}
+.nc{background:var(--paper);border:1.5px solid #D5DFEA;border-top:6px solid var(--royal);border-radius:4px;padding:24px 28px;display:flex;flex-direction:column;gap:10px}
+.nc.acc{border-top-color:var(--accent)}.nc.sky{border-top-color:var(--turq)}
+.alt .nc{background:var(--cream)}
+.nc h3{font-size:36px;margin:0;color:var(--royal);font-family:'Heebo',Arial,sans-serif}
+.nc p{font-size:28px;color:var(--ink);line-height:1.3}
+.n-num{font-family:'Heebo',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1.05;color:var(--accent)}
+.n-lab{font-size:26px;line-height:1.3;color:var(--body)}
+.nc .n-lab{color:var(--body)}
+.n-src{font-size:24px;color:#5B6473}
+.n-tag{font-size:24px;font-weight:700;color:var(--cream);background:var(--ink);padding:4px 18px;border-radius:2px;align-self:center}
+.n-time{font-family:'Heebo',Arial,sans-serif;font-size:36px;font-weight:700;color:var(--accent)}
+.n-tl{font-size:28px;color:var(--ink)}
+.n-corner{position:absolute;font-size:36px;font-weight:700;text-align:center;color:var(--ink);font-family:'Heebo',Arial,sans-serif}
+.n-chip{font-size:28px;font-weight:600;color:var(--ink);background:var(--cream);border:1.5px solid #D5DFEA;padding:12px 16px;text-align:center}
+.n-url{font-size:30px;font-weight:700;color:var(--warn);direction:ltr;text-align:right}
+.nc .n-url{font-size:30px;color:var(--warn)}
+.n-do{font-size:26px;font-weight:600;color:var(--cream);background:var(--ink);padding:10px 18px;line-height:1.3}
+.nc p.n-do{color:var(--cream);font-size:26px}
+.n-warn{font-size:28px;font-weight:600;color:var(--warn);border-top:2px solid var(--accent);padding-top:14px;margin-top:20px}
+.qb{font-size:32px;font-weight:600;color:var(--ink);background:var(--paper);border:1.5px solid #D5DFEA;padding:10px 16px;text-align:center}
+.alt .qb{background:var(--cream)}
+.qchip{background:var(--mist);border-top:4px solid var(--accent);padding:8px 14px;width:230px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.alt .qchip{background:var(--paper)}
+.qs{background:var(--royal);padding:128px;justify-content:center}
+.qs .n-eb{color:#BFE9F0;font-size:32px;margin-bottom:24px}
+.qs h1{font-weight:700;line-height:1.12;color:var(--cream);margin:0 0 56px;width:1650px}
+.qopts{display:flex;flex-direction:row-reverse;gap:24px}
+.qo{flex:1;background:var(--cream);border-radius:4px;padding:26px 28px;display:flex;flex-direction:row-reverse;align-items:center;gap:20px}
+.qo .k{font-family:'Heebo',Arial,sans-serif;font-size:56px;font-weight:700;color:var(--royal);flex:none}
+.qo p{font-size:36px;font-weight:600;color:var(--ink);line-height:1.2}
+.qs .qprompt{font-size:34px;color:#BFE9F0;margin-top:44px;border-top:2px solid rgba(255,255,255,0.4);padding-top:22px}
+.fragment{opacity:0;transform:translateY(20px);transition:opacity 400ms ease-out,transform 400ms ease-out}
+.fragment.visible{opacity:1;transform:translateY(0)}

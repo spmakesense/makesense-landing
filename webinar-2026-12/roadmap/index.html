@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפת הדרך אחרי הוובינר</title>
+<meta name="claude:search" content="רשימת פעולות בעברית לצופי וובינר על ביטחון כלכלי בגיל השלישי: 20 צעדים מסודרים לפי זמן, מהשבוע הראשון ועד הבדיקה השנתית. מסמנים כל צעד שבוצע, ומשולש בראש הדף מתמלא לפי שלוש הצלעות: הבית, הפנסיה והצוואה. מפת דרכים, צ'קליסט ותוכנית פעולה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE everyday and calm, for people 55+ and their children: large type, plain words
+   IDEA a printed route card handed out after the evening, like the reverse-mortgage roadmap
+   PICTURE the safety triangle; each side fills as its steps are ticked
+   COLOUR royal blue band, turquoise, ink on white; same at night on deep navy
+   TYPE Heebo throughout
+   LAYOUT band: title right, triangle left; then four time stations down a route, steps in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0b0f1a,#e9eef6);--body:light-dark(#2f3542,#c3ccda);--mute:light-dark(#5b6473,#93a0b4);--royal:#004aad;--band:light-dark(#004aad,#0a2a5e);--turq:#19b3c6;--line:light-dark(#d5dfea,#24324a);--card:light-dark(#f4f8fb,#111b2e);--h-bg:light-dark(#e3f6f8,#0f3540);--h-ink:light-dark(#0a6e78,#7fdde8);--p-bg:light-dark(#e4eefb,#14294d);--p-ink:light-dark(#004aad,#9cc4ff);--w-bg:light-dark(#eceef2,#1f2737);--w-ink:light-dark(#0b0f1a,#e9eef6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 'Heebo',Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{background:var(--band);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.kick{font-size:18px;font-weight:500;color:#bfe9f0;margin:0 0 8px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;font-weight:800;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:20px;color:#e4eef9;margin:0 0 24px;max-width:34em}
+.meter{display:flex;flex-wrap:wrap;gap:12px}
+.mt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:10px 16px;border-radius:4px;display:flex;align-items:center;gap:10px}
+.mt i{width:14px;height:14px;border-radius:2px;flex:none}
+.mt b{font-size:22px;white-space:nowrap}
+.mt span{font-size:16px;color:#dbe7f5}
+.tri{width:100%;max-width:420px;justify-self:center;display:block}
+.tri text{font-family:'Heebo',Arial,sans-serif}
+.tri .side{transition:stroke-dasharray .6s ease}
+.howto{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:8px}
+.howto p{margin:0;color:var(--body);font-size:17px}
+.btn{font:500 16px 'Heebo',Arial,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:4px;padding:10px 18px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--royal)}
+.btn:focus-visible,.chk:focus-visible{outline:3px solid var(--turq);outline-offset:2px}
+.stage{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding-block:32px;border-bottom:1px solid var(--line)}
+.sh{position:relative}
+.sh .when{font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1.1;color:var(--royal);margin:0}
+:root[data-theme=dark] .sh .when{color:#9cc4ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sh .when{color:#9cc4ff}}
+.sh .what{font-size:17px;color:var(--mute);margin:6px 0 0}
+.sh .cnt{display:inline-block;margin-top:12px;font-size:15px;font-weight:700;color:var(--h-ink);background:var(--h-bg);padding:2px 12px;border-radius:2px}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+li label{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:4px;padding:16px 20px;cursor:pointer}
+li label:hover{border-color:var(--royal)}
+.chk{appearance:none;width:30px;height:30px;margin:2px 0 0;border:2px solid var(--mute);border-radius:4px;background:var(--bg);display:grid;place-content:center;cursor:pointer}
+.chk::after{content:"";width:14px;height:8px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:translateY(-2px) rotate(-45deg);opacity:0}
+.chk:checked{background:var(--royal);border-color:var(--royal)}
+.chk:checked::after{opacity:1}
+.row1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.t{font-size:20px;font-weight:700;line-height:1.35}
+.lane{font-size:14px;font-weight:700;padding:1px 10px;border-radius:2px;white-space:nowrap}
+.lane.h{background:var(--h-bg);color:var(--h-ink)}.lane.p{background:var(--p-bg);color:var(--p-ink)}.lane.w{background:var(--w-bg);color:var(--w-ink)}
+.d{margin:6px 0 0;color:var(--body);font-size:17px}
+.go{display:inline-block;margin-top:8px;font-size:16px;font-weight:700;color:var(--p-ink);text-decoration:underline;text-underline-offset:3px}
+li.done label{background:var(--bg)}
+li.done .t{color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px}
+li.done .d,li.done .go{opacity:.6}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.wc{border:1.5px solid var(--line);border-top:6px solid var(--royal);border-radius:4px;padding:18px 20px}
+.wc.h{border-top-color:var(--turq)}.wc.w{border-top-color:var(--ink)}
+.wc p{margin:0}
+.wc .side-n{font-size:15px;font-weight:700;color:var(--mute)}
+.wc .nm{font-size:20px;font-weight:800}
+.wc .rl{font-size:16px;color:var(--body)}
+.wc .ph{font-size:18px;font-weight:700;margin-top:8px;white-space:nowrap}
+h2{font-size:clamp(26px,3vw,32px);line-height:1.15;margin:0 0 8px}
+.note{font-size:16px;color:var(--mute);margin:18px 0 0;max-width:62em}
+.warn{border-inline-start:4px solid var(--turq);background:var(--card);padding:14px 18px;margin-top:20px;font-size:17px;color:var(--ink)}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}.tri{max-width:340px;grid-row:2}.meter{grid-row:3}.stage{grid-template-columns:minmax(0,1fr);gap:16px}.who{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:17px}.t{font-size:19px}li label{padding:14px 14px;gap:12px;grid-template-columns:30px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tri .side{transition:none}}
+@media print{.top{background:#fff;color:#000}.btn{display:none}.stage{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <p class="kick">משולש ביטחון לגיל השלישי · וובינר 13.12.2026</p>
+      <h1>מפת הדרך אחרי הוובינר: 20 צעדים לסגור את המשולש</h1>
+      <p class="lead">הבית, הפנסיה והצוואה. כל צעד כתוב כפעולה אחת, לפי הסדר. מסמנים V, והמשולש מתמלא.</p>
+      <div class="meter" id="meter"></div>
+    </div>
+    <svg class="tri" id="tri" viewBox="0 0 420 390" role="img" aria-label="משולש הביטחון: כמה צעדים בוצעו בכל צלע"></svg>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="howto">
+      <p>לוחצים על צעד כדי לסמן שבוצע. הסימון נשמר בדפדפן הזה בלבד.</p>
+      <button class="btn" id="reset" type="button">ניקוי כל הסימונים</button>
+    </div>
+    <div id="stages"></div>
+
+    <section style="padding-top:36px">
+      <h2>למי פונים בכל צלע</h2>
+      <div class="who">
+        <div class="wc h"><p class="side-n">הבית</p><p class="nm">שיראל פרגר</p><p class="rl">כלכלן, יועץ משכנתאות ופתרונות מימון</p><p class="ph"><a href="tel:0524415395" dir="ltr">052-441-5395</a></p></div>
+        <div class="wc"><p class="side-n">הפנסיה</p><p class="nm">דורון שמואלי</p><p class="rl">סוכן ביטוח פנסיוני מורשה מטעם משרד האוצר</p><p class="ph" style="font-weight:500;font-size:16px;white-space:normal">תיאום דרך MAKE SENSE</p></div>
+        <div class="wc w"><p class="side-n">הצוואה</p><p class="nm">עו״ד סהר אלון</p><p class="rl">מקרקעין, מיסוי מקרקעין, צוואות וירושות</p><p class="ph"><a href="tel:0546920193" dir="ltr">054-6920193</a></p></div>
+      </div>
+      <p class="warn">כתובות רשמיות מסתיימות ב-<span dir="ltr">gov.il</span>. אתר שגובה תשלום על איתור כספים או פוליסות הוא אתר מסחרי של חברה פרטית.</p>
+      <p class="note">אין באמור ייעוץ פיננסי מותאם אישית ואין התחייבות לתוצאה; מומלץ לקבל ליווי אישי המתחשב במצבכם. שיעורי פטור, תקרות וזכאויות משתנים משנה לשנה, ויש לבדוק אותם לפני כל החלטה.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const LANES={h:'הבית',p:'הפנסיה',w:'הצוואה'};
+const STAGES=[
+ {id:'s1',when:'השבוע',what:'תמונת מצב. בודקים ואוספים, לא חותמים על כלום.'},
+ {id:'s2',when:'החודש הראשון',what:'בדיקות, טפסים ומסמכים משפטיים.'},
+ {id:'s3',when:'עד 3 חודשים',what:'החלטות גדולות, רק אחרי שיש תמונה מלאה.'},
+ {id:'s4',when:'פעם בשנה',what:'תחזוקה, כדי שהמשולש יישאר סגור.'}
+];
+const STEPS=[
+ ['s1','p','a1','לאתר כסף שנשכח בהר הכסף','חיפוש לפי תעודת זהות: חסכונות פנסיוניים, חשבונות בנק ופיקדונות ללא תנועה. אפשר לחפש גם על שם הורה שנפטר.','itur.mof.gov.il'],
+ ['s1','p','a2','להוריד את רשימת הפוליסות מהר הביטוח','כל הביטוחים הפעילים על שמכם: חיים, בריאות וסיעוד. מסמנים מה כפול ומה לא ברור.','harb.cma.gov.il'],
+ ['s1','p','a3','לאסוף את הדוחות השנתיים','הדוח השנתי האחרון מכל קופת פנסיה, ביטוח מנהלים וקרן השתלמות, ופירוט שנות הביטוח באזור האישי של ביטוח לאומי.'],
+ ['s1','h','a4','לבדוק כמה הבית שווה','עסקאות אמיתיות ברחוב ובשכונה, באתר מידע נדל״ן של רשות המסים. זו הערכה ראשונה, לא שמאות.','nadlan.gov.il'],
+ ['s1','w','a5','לרשום מה קיים היום','יש צוואה? מאיזו שנה, ואיפה המקור? יש ייפוי כוח מתמשך? כותבים בדף אחד מה יש ומה חסר.'],
+ ['s1','w','a6','לקבוע תאריך לשיחה משפחתית','ביומן, עם כל המשפחה. נעזרים במדריך השיחה המשפחתית: שאלות פתיחה, ומה לומר ומה לא.'],
+ ['s2','h','b1','לחשב את הפער החודשי','הכנסות מול הוצאות, לפי החשבון בפועל. כמה חסר בכל חודש, וכמה זה מצטבר לאורך כ-20 שנה.'],
+ ['s2','p','b2','לבקש את מה שמגיע מביטוח לאומי','תוספת ותק, השלמת הכנסה ותוספות נוספות. חלק מהן לא ניתנות אוטומטית וצריך להגיש בקשה. על איחור משלמים בדרך כלל רטרואקטיבית רק עד 12 חודשים.','www2.btl.gov.il/sites/Hovrot/ezrachVatik/index.html','חוברת הזכויות לאזרח הוותיק, ביטוח לאומי'],
+ ['s2','p','b3','להגיש טופס 161ד, בגרסה המלאה','קיבוע זכויות קובע כמה מהקצבה פטור ממס, והפטור לא אוטומטי. סדר הבדיקה: מענקים, פריסה, היוון, קיבוע. ממלאים עם יועץ פרישה או רואה חשבון.'],
+ ['s2','p','b4','לבדוק את המוטבים בכל קופה ופוליסה','כספי פנסיה וביטוח עוברים לפי רשימת המוטבים, לא לפי הצוואה. מוודאים שהשמות מעודכנים ושהם תואמים לצוואה.'],
+ ['s2','w','b5','לחתום על ייפוי כוח מתמשך','אצל עו״ד שעבר הכשרה של האפוטרופוס הכללי. המסמך מופקד אצל האפוטרופוס הכללי, ונכנס לתוקף רק אם יידרש.'],
+ ['s2','w','b6','לערוך או לעדכן צוואה','מפקידים ברשם הירושות. בני זוג בודקים גם צוואה הדדית.'],
+ ['s3','h','c1','להשוות חלופות לבית','משכנתה הפוכה, משכנתה רגילה לבני 55+, מעבר לדירה קטנה, השכרת חלק מהנכס או הלוואה משפחתית בהסכם כתוב.'],
+ ['s3','h','c2','לפני חתימה: 5 שאלות והשוואה של <span dir="ltr">2–3</span> גופים','מה העלות הכוללת עם ריבית ועמלות? מה קורה לבן או לבת הזוג שנשארים בבית? הילדים יודעים ומעורבים? מה קורה במעבר לדיור מוגן? הצוואה וייפוי הכוח מסודרים?'],
+ ['s3','h','c3','עזרה לילדים, עם תוכנית','קודם תחזית פרישה, ורק אז מחליטים כמה לתת. מתנה או הלוואה מתועדות בכתב, ומתואמות עם הצוואה.'],
+ ['s3','p','c4','לבדוק את הכיסוי לסיעוד','מה מכוסה, כמה ולכמה זמן. ביטוח סיעודי בקופת החולים משלם עד 5 שנים, ולכן מתכננים גם מה קורה אחריהן.'],
+ ['s3','p','c5','לנקות כפילויות והוצאות','ביטוחים כפולים והלוואות יקרות. מבטלים רק אחרי בדיקה: ביטוח בריאות שבוטל קשה מאוד לחדש בגיל מבוגר.'],
+ ['s4','p','d1','בדיקה שנתית של כל הכסף','הר הביטוח, הר הכסף, הדוחות השנתיים והמוטבים. שעה אחת בשנה.'],
+ ['s4','w','d2','לעדכן אחרי כל שינוי במשפחה','נישואין, גירושין, נכד, פטירה או מכירת נכס: חוזרים לצוואה ולמוטבים.'],
+ ['s4','w','d3','להגן מפני ניצול כלכלי','התראות ותקרות בחשבון הבנק, ושני מיופי כוח לפעולות גדולות.']
+];
+const KEY='ms-roadmap-2026-12';
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+
+const stagesEl=document.getElementById('stages');
+stagesEl.innerHTML=STAGES.map(s=>{
+  const items=STEPS.filter(x=>x[0]===s.id);
+  return `<section class="stage" aria-labelledby="h-${s.id}"><div class="sh"><p class="when" id="h-${s.id}">${s.when}</p><p class="what">${s.what}</p><span class="cnt" data-stage="${s.id}"></span></div><ol>${items.map(([,ln,id,t,d,url,lab])=>`<li id="li-${id}"><label><input class="chk" type="checkbox" id="${id}"><span><span class="row1"><span class="t">${t}</span><span class="lane ${ln}">${LANES[ln]}</span></span><p class="d">${d}</p>${url?`<a class="go" href="https://${url}" target="_blank" rel="noopener">${lab?lab:`<span dir="ltr">${url}</span>`}</a>`:''}</span></label></li>`).join('')}</ol></section>`;
+}).join('');
+
+const tri=document.getElementById('tri');
+const V={top:[210,44],r:[378,318],l:[42,318]};
+const SIDES=[
+ {k:'h',a:V.l,b:V.r,col:'#19B3C6',lx:210,ly:354},
+ {k:'p',a:V.top,b:V.r,col:'#8FC3FF',lx:332,ly:164},
+ {k:'w',a:V.top,b:V.l,col:'#FFFFFF',lx:88,ly:164}
+];
+tri.innerHTML=SIDES.map(s=>`<line x1="${s.a[0]}" y1="${s.a[1]}" x2="${s.b[0]}" y2="${s.b[1]}" stroke="rgba(255,255,255,.18)" stroke-width="16" stroke-linecap="round"/>`).join('')
+ +SIDES.map(s=>`<line class="side" id="side-${s.k}" pathLength="100" x1="${s.a[0]}" y1="${s.a[1]}" x2="${s.b[0]}" y2="${s.b[1]}" stroke="${s.col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 100"/>`).join('')
+ +SIDES.map(s=>`<text x="${s.lx}" y="${s.ly}" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">${LANES[s.k]}</text><text id="lbl-${s.k}" x="${s.lx}" y="${s.ly+(s.k==='h'?24:26)}" text-anchor="middle" fill="#dbe7f5" font-size="18"></text>`).join('')
+ +`<text id="pct" x="210" y="236" text-anchor="middle" fill="#fff" font-size="54" font-weight="800"></text><text x="210" y="266" text-anchor="middle" fill="#bfe9f0" font-size="18">מהמשולש סגור</text>`;
+
+const meter=document.getElementById('meter');
+function update(){
+  let all=0,tot=0;const html=[];
+  for(const s of SIDES){
+    const items=STEPS.filter(x=>x[1]===s.k);const n=items.filter(x=>done[x[2]]).length;
+    all+=n;tot+=items.length;
+    const p=Math.round(n/items.length*100);
+    document.getElementById('side-'+s.k).setAttribute('stroke-dasharray',p+' 100');
+    document.getElementById('lbl-'+s.k).textContent=n+' מתוך '+items.length;
+    html.push(`<div class="mt"><i style="background:${s.col}"></i><span>${LANES[s.k]}</span><b>${n}/${items.length}</b></div>`);
+  }
+  document.getElementById('pct').textContent=Math.round(all/tot*100)+'%';
+  meter.innerHTML=html.join('');
+  for(const st of STAGES){
+    const items=STEPS.filter(x=>x[0]===st.id);const n=items.filter(x=>done[x[2]]).length;
+    document.querySelector(`[data-stage="${st.id}"]`).textContent=n+' מתוך '+items.length+' בוצעו';
+  }
+  for(const x of STEPS){
+    const cb=document.getElementById(x[2]);cb.checked=!!done[x[2]];
+    document.getElementById('li-'+x[2]).classList.toggle('done',!!done[x[2]]);
+  }
+}
+stagesEl.addEventListener('change',e=>{
+  const cb=e.target.closest('.chk');if(!cb)return;
+  if(cb.checked)done[cb.id]=1;else delete done[cb.id];
+  save();update();
+});
+document.getElementById('reset').addEventListener('click',()=>{done={};save();update();});
+update();
+}
+</script>
+</body>
+</html>

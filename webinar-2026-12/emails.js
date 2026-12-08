@@ -5,6 +5,10 @@ const fs = require('fs');
 // להחליף בכתובת דף הנחיתה ב-FlowPages אחרי שהדף נוצר
 const LANDING = process.env.LANDING_URL || 'https://post.moneyflow-ai.com/book/73f13f06-117d-4784-817d-d12000ae27a7';
 const BOOK_CALL = 'https://post.moneyflow-ai.com/book/73f13f06-117d-4784-817d-d12000ae27a7/call-lead';
+// חוברת הזכויות של ביטוח לאומי לאזרח הוותיק
+const BTL_BOOKLET = 'https://www2.btl.gov.il/sites/Hovrot/ezrachVatik/index.html';
+// מפת הדרך לצופים: לשתף את הארטיפקט בקישור ציבורי, או להחליף בכתובת אחרת
+const ROADMAP = process.env.ROADMAP_URL || 'https://claude.ai/artifact/VvkkWQHnpFrxZydDZr6mnN';
 const WA_SHARE = 'https://wa.me/?text=' + encodeURIComponent(
   'נרשמתי לוובינר ללא עלות "משולש ביטחון לגיל השלישי". יום א\' 13.12 ב-20:00, רק 50 מקומות: ' + LANDING);
 
@@ -133,6 +137,11 @@ const steps = [
   { kind: 'email', subject: 'תודה שהייתם איתנו, ומה הצעד הבא?', delay_value: 0, content: doc([
     heading('תודה! והצעד הבא'),
     text(`<p>שלום,</p><p>תודה שהייתם איתנו בוובינר "משולש ביטחון לגיל השלישי". מקווה שיצאתם עם כמה תובנות ועם רשימה של דברים לבדוק.</p><p>הכי חשוב: לא להשאיר את זה במגירה. בחרו <strong>צלע אחת</strong> במשולש וטפלו בה החודש.</p><p>אם תרצו שנבדוק יחד איפה אתם עומדים, בתכנון הפרישה, בעזרה להורים או לילדים, או בצוואה ובייפוי כוח מתמשך, אפשר לקבוע שיחת היכרות קצרה:</p>`),
+    text(`<p style="margin:0 0 6px"><strong>🗺️ מפת הדרך: 20 צעדים לסגור את המשולש</strong></p><p style="margin:0">כל הפעולות מהוובינר, לפי הסדר: מה עושים השבוע, בחודש הראשון, עד 3 חודשים ופעם בשנה. מסמנים V על כל צעד שבוצע.</p>`, { backgroundColor: SOFT, padding: pad(16, 24, 16, 24) }),
+    button('לפתיחת מפת הדרך', ROADMAP),
+    text(`<p style="margin:0 0 6px"><strong>📘 חוברת הזכויות לאזרח הוותיק, של ביטוח לאומי</strong></p><p style="margin:0">החוברת הרשמית: קצבת זקנה, תוספת ותק, השלמת הכנסה ועוד הטבות. חלק מהזכויות לא ניתנות אוטומטית וצריך לבקש אותן, ולכן כדאי לעבור עליה עם בני המשפחה.</p>`, { backgroundColor: SOFT, padding: pad(16, 24, 16, 24) }),
+    button('לחוברת הזכויות באתר ביטוח לאומי', BTL_BOOKLET, AMBER, TEXT),
+    divider(),
     button('לקביעת שיחת היכרות', BOOK_CALL),
     text(`<p>ואם לא הספקתם לענות על השאלון הקצר, השיבו למייל הזה ואשלח לכם אותו שוב.</p>`),
     ...footer(),
