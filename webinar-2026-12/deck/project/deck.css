@@ -198,3 +198,5 @@ p,h1,h2,h3,li{direction:rtl}
 .hm-vr p{font-size:34px;padding:14px 28px}.hm-vh p{font-size:38px}
 .hm-li{font-size:44px;padding:22px 32px}.hm-li2{font-size:38px;padding:16px 0}
 .hm-body .nc p{font-size:34px}
+.hm-pts{display:grid;grid-template-columns:1fr 1fr;gap:16px;direction:rtl}
+.hm-pt{font-size:36px;font-weight:600;color:var(--ink);background:var(--mist);border-right:8px solid var(--royal);padding:16px 24px;border-radius:4px}
