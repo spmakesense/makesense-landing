@@ -1,4 +1,5 @@
-import { Check } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
+import { FLOWPAGES } from "@/lib/runtime";
 import { FAQ, GUIDE, SELECTION_DAY_CHECKLIST, SELECTION_DAY_INTRO } from "@/lib/content/guide";
 import { Chapter } from "../ui";
 
@@ -10,6 +11,19 @@ export function GuideSection() {
       title="מה חשוב לדעת לפני הבחירה"
       intro="עקרונות מעשיים לבחירה, לחוזה ולמימון. בכל מקרה, תנאי המכרז והיזם הם הקובעים."
     >
+      {!FLOWPAGES && (
+        <a
+          href="/mortgage-guide"
+          className="mb-6 flex items-center justify-between gap-4 rounded-[14px] border-2 border-brand/30 bg-cyan-light/50 p-4 transition-colors duration-150 hover:border-brand md:p-5"
+          data-testid="mortgage-guide-link"
+        >
+          <span>
+            <span className="block text-[18px] font-extrabold text-brand-deep md:text-[20px]">מדריך משכנתה ללווה: מפת הדרך</span>
+            <span className="mt-0.5 block text-[15px] text-ink-2">מאישור עקרוני ועד שהכסף עובר לקבלן, בשפה פשוטה.</span>
+          </span>
+          <ArrowLeft aria-hidden className="size-6 shrink-0 text-brand" />
+        </a>
+      )}
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="flex flex-col divide-y divide-line rounded-[12px] border border-line bg-surface shadow-soft">
           {GUIDE.map((g, i) => (

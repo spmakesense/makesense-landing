@@ -261,6 +261,8 @@ test("report picker: an unticked comparison is left out of the report", async ({
 });
 
 test("two parts: setup first, results on request, deep link and the buttons at the end of each part", async ({ page }) => {
+  // The part buttons scroll smoothly to the top of the new part; without motion the next click is not racing that scroll.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const tabs = page.getByTestId("part-tabs");
   await expect(tabs.getByRole("button", { name: /אפיון והזנת פרטים/ })).toHaveAttribute("aria-current", "step");
   await expect(page.locator("#project")).toBeVisible();
@@ -301,4 +303,18 @@ test("rent + mortgage chart: current rent, mortgage drawn by the schedule, mortg
   expect(sw).toBeLessThanOrEqual(cw);
   await page.goto("/calculator/report");
   await expect(page.getByTestId("report-cashflow")).toBeVisible();
+});
+
+test("mortgage guide: a separate page with the road map, key figures and sources, linked from the calculator", async ({ page }) => {
+  await results(page);
+  await page.getByTestId("mortgage-guide-link").click();
+  await expect(page).toHaveURL(/\/mortgage-guide$/);
+  await expect(page.getByRole("heading", { level: 1, name: "המשכנתה שלכם, צעד אחר צעד" })).toBeVisible();
+  await expect(page.getByTestId("road-map").locator("> li")).toHaveCount(9);
+  await expect(page.getByTestId("key-facts")).toContainText("עד 75%");
+  await expect(page.getByText("נדרשת בדיקת זכאות למימון מול היועץ והבנק").first()).toBeVisible();
+  const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  expect(sw).toBeLessThanOrEqual(cw);
+  const r = await new AxeBuilder({ page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"] }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
 });

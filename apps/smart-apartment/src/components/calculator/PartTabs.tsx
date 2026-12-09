@@ -40,7 +40,7 @@ export function PartTabs() {
 export function PartNext({ to }: { to: "setup" | "results" }) {
   const toResults = to === "results";
   return (
-    <div className="no-print mx-auto max-w-[1200px] px-4 pb-12 md:px-8">
+    <div className="no-print mx-auto max-w-[1200px] scroll-mb-28 px-4 pb-12 md:px-8 lg:scroll-mb-0">
       <div className="flex flex-col items-start gap-3 rounded-[14px] border border-line/80 bg-surface p-5 shadow-soft md:flex-row md:items-center md:justify-between md:p-6">
         <div>
           <p className="text-[18px] font-extrabold text-brand-deep md:text-[20px]">{toResults ? "סיימתם להזין? עוברים לנתוני הדוח" : "רוצים לשנות נתון?"}</p>

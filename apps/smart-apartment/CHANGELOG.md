@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.11.0 (2026-12-09)
+### Added
+- `/mortgage-guide`: a separate, simple borrower guide. A 9-station road map (budget → approval in principle → mix →
+  documents → appraisal → insurance → signing and liens → release by the payment schedule → living with the mortgage),
+  each with what to prepare and one tip; key figures, the main tracks, a short glossary and the sources. Content is
+  rewritten in our own words from public bank guides (Hapoalim 2018, Discount, Jerusalem 2022) in `src/content/mortgageGuide.ts`;
+  figures are marked as general and to be checked with the bank. Linked from the header and the guide chapter.
+### Fixed
+- The button at the end of each part keeps clear of the phone summary bar (scroll margin).
+
 ## 0.10.0 (2026-12-09)
 ### Added
 - Part 1, chapter 04 "לוח תשלומים, משכנתה ושכירות": current rent (optional), mortgage amount (optional, defaults to the

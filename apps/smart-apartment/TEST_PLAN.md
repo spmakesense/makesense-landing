@@ -44,6 +44,7 @@ unit derivation, presentation allow-list and URL validation (`src/lib/advisor/ad
 
 ## Manual checks per milestone
 - Screenshots at 390/768/1440. Read them, don't just generate them.
+- `/mortgage-guide`: the road map has 9 stations, key figures carry the bank-check note, sources are listed, no horizontal scroll at 390.
 - Print `/calculator/report` to A4 PDF: RTL is correct, text is selectable, page breaks are sensible.
 - Keyboard: skip link, focus rings, table regions are focusable, `<details>` work.
 - Check that no network requests go to third parties at runtime (fonts are self-hosted).

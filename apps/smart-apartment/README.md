@@ -15,7 +15,7 @@ cd apps/smart-apartment
 npm install
 npm run dev
 ```
-Open http://localhost:3000/calculator (`/` redirects there). The printable report is at `/calculator/report`.
+Open http://localhost:3000/calculator (`/` redirects there). The printable report is at `/calculator/report`. The borrower guide (road map) is at `/mortgage-guide`.
 
 ## Tests
 ```bash

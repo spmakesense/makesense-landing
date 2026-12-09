@@ -51,12 +51,19 @@ export function SiteHeader() {
               <span className="hidden text-[12.5px] text-white/75 sm:block">יועץ משכנתאות · דירה בהנחה</span>
             </span>
           </a>
+          <span className="flex shrink-0 items-center gap-1">
+          {!FLOWPAGES && (
+            <a href="/mortgage-guide" className="hidden min-h-10 items-center rounded-[10px] px-3 text-[15px] font-semibold text-white/90 hover:bg-white/10 sm:inline-flex">
+              מדריך משכנתה
+            </a>
+          )}
           <a
             href="#consult"
             className="inline-flex min-h-10 shrink-0 items-center rounded-[10px] bg-white px-4 text-[15px] font-bold text-brand-deep transition-colors duration-150 hover:bg-cyan-light"
           >
             לשיחה עם שיראל
           </a>
+          </span>
         </div>
       </div>
       <nav aria-label="פרקי המחשבון" className="border-b border-line bg-surface/95 backdrop-blur">
