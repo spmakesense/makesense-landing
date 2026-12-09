@@ -13,6 +13,8 @@ import {
   sensitivityMatrix,
   totalAcquisitionCosts,
   buildContractorSchedule,
+  buildConstructionCashflow,
+  type ConstructionCashflowResult,
   type ContractorScheduleResult,
   type AcquisitionTotal,
   STANDARD_TERMS,
@@ -29,7 +31,7 @@ import {
   type RentalResult,
   type SensitivityCell,
 } from "@/engine";
-import { d } from "@/engine";
+import { d, D } from "@/engine";
 import { resolvedAreas, type ApartmentTypeForm, type CalculatorState } from "./state";
 
 export interface ApartmentDerived {
@@ -61,6 +63,10 @@ export interface ApartmentDerived {
 export interface Derived {
   /** Contractor payment schedule for the selected apartment. */
   contractor: ContractorScheduleResult;
+  /** Monthly rent + mortgage during construction and after delivery (selected apartment). */
+  cashflow: ConstructionCashflowResult;
+  mortgageForSchedule: Dec | null;
+  mortgageOverridden: boolean;
   acquisition: AcquisitionTotal;
   vatRate: Dec | null;
   programWarning: string | null;
@@ -221,15 +227,32 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes" | "reportOptio
 
   const selected = apartments.find((a) => a.apt.id === s.selectedApartmentId) ?? apartments[0] ?? null;
 
+  // An entered mortgage amount replaces the calculated one: equity pays the rest of the price first.
+  const price = selected?.effectivePrice ?? null;
+  const mortgageOverride = maybe(s.schedule.mortgageAmount);
+  const equityForSchedule =
+    mortgageOverride !== null && price !== null ? D.max(price.minus(mortgageOverride), 0) : (selected?.funding.availableEquityForPurchase ?? null);
   const contractor = buildContractorSchedule({
-    price: selected?.effectivePrice ?? null,
-    equityForPurchase: selected?.funding.availableEquityForPurchase ?? null,
+    price,
+    equityForPurchase: equityForSchedule,
     annualIndexRate: percentToFraction(s.schedule.indexRatePercent),
     monthsToDelivery: s.schedule.monthsToDelivery,
   });
 
+  const cashflow = buildConstructionCashflow({
+    tranches: contractor.rows.map((r) => ({ month: r.month, amount: r.fromMortgage })),
+    annualRate: percentToFraction(s.finance.ratePercent),
+    years: s.finance.years,
+    currentRent: s.schedule.currentRent,
+    monthsToDelivery: s.schedule.monthsToDelivery,
+    mode: s.schedule.repayment,
+  });
+
   return {
     contractor,
+    cashflow,
+    mortgageForSchedule: contractor.totals.fromMortgage,
+    mortgageOverridden: mortgageOverride !== null,
     acquisition,
     vatRate,
     programWarning,

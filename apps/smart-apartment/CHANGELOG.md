@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.10.0 (2026-12-09)
+### Added
+- Part 1, chapter 04 "לוח תשלומים, משכנתה ושכירות": current rent (optional), mortgage amount (optional, defaults to the
+  calculated one) and repayment during construction (full, or interest only until delivery).
+- Part 2, schedule chapter: a continuous line chart of the monthly cost by month since signing — rent + mortgage and
+  mortgage alone (toggle), delivery marked, hover/tap read-out, key figures and a month-by-month table. Also in the report.
+- Engine `schedule/cashflow.ts` with tests (CALCULATIONS.md §12). Store version 6.
+
 ## 0.9.0 (2026-12-08)
 ### Changed
 - The calculator page is split into two parts: part 1 "אפיון והזנת פרטים" (all inputs) and part 2

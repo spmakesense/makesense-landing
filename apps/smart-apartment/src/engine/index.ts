@@ -12,4 +12,5 @@ export * from "./suitability/suitability";
 export * from "./ranking/ranking";
 export * from "./schedule/schedule";
 export * from "./schedule/contractor";
+export * from "./schedule/cashflow";
 export * from "./selection/selection";

@@ -277,3 +277,28 @@ test("two parts: setup first, results on request, deep link and the buttons at t
   await page.goto("/calculator#mortgage");
   await expect(page.locator("#mortgage")).toBeVisible();
 });
+
+test("rent + mortgage chart: current rent, mortgage drawn by the schedule, mortgage-only view, manual mortgage amount", async ({ page }) => {
+  await results(page);
+  const box = page.getByTestId("cashflow");
+  await box.scrollIntoViewIfNeeded();
+  await expect(box.locator("svg[role=img]")).toBeVisible();
+  await expect(box).toContainText("(לפי החישוב)");
+  await expect(box).toContainText("חודשים");
+  const summary = box.getByTestId("cashflow-summary");
+  const both = await summary.innerText();
+  await box.getByRole("button", { name: "משכנתה בלבד" }).click();
+  await expect(box.getByRole("button", { name: "משכנתה בלבד" })).toHaveAttribute("aria-pressed", "true");
+  await expect(summary).not.toHaveText(both);
+  await setup(page);
+  const sec = page.locator("#schedule-setup");
+  await sec.getByLabel("שכר דירה שאתם משלמים היום").fill("");
+  await sec.getByLabel("גובה המשכנתה").fill("900000");
+  await results(page);
+  await expect(page.getByTestId("cashflow")).toContainText("הוזנה ידנית");
+  await expect(page.getByTestId("cashflow")).toContainText("לא הוזן שכר דירה נוכחי");
+  const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  expect(sw).toBeLessThanOrEqual(cw);
+  await page.goto("/calculator/report");
+  await expect(page.getByTestId("report-cashflow")).toBeVisible();
+});

@@ -7,6 +7,7 @@ import { fmtNum } from "@/lib/format";
 import { ADVISOR } from "@/lib/brand";
 import { GUIDE, SELECTION_DAY_CHECKLIST, SELECTION_DAY_INTRO } from "@/lib/content/guide";
 import { GeometricBand, V } from "../ui";
+import { CashflowChart } from "../calculator/CashflowChart";
 import { ASSET } from "@/lib/assets";
 
 const tdc = "border-b border-line px-2 py-1.5 text-[12.5px] tabular whitespace-nowrap";
@@ -304,6 +305,24 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
             <p className="mt-2 text-[12px] text-ink-2">
               מדד תשומות שנתי משוער {state.schedule?.indexRatePercent || "—"}%, מסירה בעוד {state.schedule?.monthsToDelivery || "—"} חודשים. 20% הראשונים לא צמודים, היתר צמוד ב-50%. ההצמדה היא הערכה, מתווספת למחיר ואינה כלולה במשכנתה. המועדים להמחשה בלבד; התנאים נקבעים בחוזה.
             </p>
+            {derived.cashflow.points.length > 0 && derived.cashflow.deliveryMonth !== null && (
+              <div className="avoid-break mt-5" data-testid="report-cashflow">
+                <h3 className="mb-1 text-[15px] font-extrabold text-brand-deep">תשלום חודשי בתקופת הבנייה: {derived.cashflow.hasRent ? "שכירות + משכנתה" : "משכנתה"}</h3>
+                <dl className="grid gap-x-10 sm:grid-cols-2 print:grid-cols-2">
+                  <KV label="שכר דירה היום" v={maybe(state.schedule?.currentRent)} />
+                  <KV label="משכנתה בלוח התשלומים" v={derived.mortgageForSchedule} />
+                  <KV label="שיא חודשי לפני המסירה" v={derived.cashflow.summary.peakBeforeDelivery} />
+                  <KV label="החזר חודשי אחרי המסירה" v={derived.cashflow.summary.paymentAfterDelivery} />
+                </dl>
+                <div className="mt-3">
+                  <CashflowChart points={derived.cashflow.points} deliveryMonth={derived.cashflow.deliveryMonth} show="both" interactive={false} width={720} height={260} />
+                </div>
+                <p className="mt-1 text-[12px] text-ink-2">
+                  {derived.cashflow.hasRent && derived.cashflow.summary.overlapMonths ? `${derived.cashflow.summary.overlapMonths} חודשים עם שכירות ומשכנתה יחד. ` : ""}
+                  {state.schedule?.repayment === "interest" ? "ריבית בלבד עד המסירה, ואחריה החזר מלא." : "החזר מלא מכל משיכה מהחודש שאחריה."} ריבית {f.ratePercent || "—"}% ל-{f.years || "—"} שנה, להמחשה.
+                </p>
+              </div>
+            )}
           </section>
         )}
 

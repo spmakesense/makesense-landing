@@ -1,11 +1,18 @@
 "use client";
 
+import { useState } from "react";
+import { maybe } from "@/engine";
 import { useCalculator } from "@/lib/calculator/store";
-import { fmtNum } from "@/lib/format";
-import { Chapter, Field, Note, NumInput, Panel, StatusTag, TableScroll, td, th, V } from "../ui";
+import { fmtILS, fmtNum } from "@/lib/format";
+import { Chapter, Collapsible, Field, Note, NumInput, Panel, Select, StatusTag, TableScroll, td, th, V } from "../ui";
 import { ApartmentPicker } from "./ApartmentPicker";
+import { CashflowChart } from "./CashflowChart";
 import { SectionLink } from "./SectionLink";
 import { useDerived } from "./useDerived";
+
+// Compact cells so the month-by-month table fits a 390px phone.
+const cth = "sticky top-0 bg-page px-1.5 py-2 text-start text-[12px] font-bold text-ink-2 md:px-3 md:text-[13px]";
+const ctd = "border-t border-line px-1.5 py-1.5 text-[12.5px] tabular whitespace-nowrap md:px-3 md:text-[14px]";
 
 /**
  * Contractor payment schedule for the selected apartment: 7% at signing, 13% within 45 days, five payments of
@@ -19,6 +26,10 @@ export function ScheduleSection({ part }: { part: "setup" | "results" }) {
   const c = derived.contractor;
   const sel = derived.selected;
   const err = (field: string) => c.issues.find((i) => i.field === field && i.severity === "error")?.message ?? null;
+  const cf = derived.cashflow;
+  const fin = useCalculator((s) => s.finance);
+  const [show, setShow] = useState<"both" | "mortgage">("both");
+  const calcMortgage = sel?.funding.requiredMortgage ?? null;
   const monthLabel = (m: (typeof c.rows)[number]["month"]) => (m === null ? "—" : m.isZero() ? "בחתימה" : `חודש ${fmtNum(m, 1)}`);
 
   if (part === "setup")
@@ -26,10 +37,45 @@ export function ScheduleSection({ part }: { part: "setup" | "results" }) {
     <Chapter
       id="schedule-setup"
       number="04"
-      title="הנחות ללוח התשלומים לקבלן"
-      intro="לוח התשלומים המקובל: 7% בחתימה, 13% תוך 45 יום, 5 פעימות של 14% ופעימה אחרונה של 10%. כאן מזינים את ההנחות להצמדה."
+      title="לוח תשלומים, משכנתה ושכירות"
+      intro="לוח התשלומים המקובל לקבלן: 7% בחתימה, 13% תוך 45 יום, 5 פעימות של 14% ופעימה אחרונה של 10%. מכאן מחושבים מועדי משיכת המשכנתה וההחזר החודשי בתקופת הבנייה."
     >
-          <Panel className="max-w-[720px]">
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-2 lg:items-start">
+          <Panel title="משכנתה ושכירות בתקופת הבנייה">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:gap-x-4">
+              <Field label="שכר דירה שאתם משלמים היום" hint="אם משלמים. אפשר להשאיר ריק" className="col-span-2 sm:col-span-1">
+                {({ id, describedBy }) => (
+                  <NumInput id={id} describedBy={describedBy} unit="₪" value={sch.currentRent} onChange={(v) => set("currentRent", v)} />
+                )}
+              </Field>
+              <Field
+                label="גובה המשכנתה"
+                className="col-span-2 sm:col-span-1"
+                hint={`${sel ? `${sel.title}: ` : ""}לפי החישוב ${fmtILS(calcMortgage)}. ריק = לפי החישוב`}
+              >
+                {({ id, describedBy }) => (
+                  <NumInput id={id} describedBy={describedBy} unit="₪" value={sch.mortgageAmount} onChange={(v) => set("mortgageAmount", v)} placeholder={calcMortgage ? fmtNum(calcMortgage, 0) : undefined} />
+                )}
+              </Field>
+              <Field label="החזר בתקופת הבנייה" className="col-span-2">
+                {({ id }) => (
+                  <Select
+                    id={id}
+                    value={sch.repayment}
+                    onChange={(v) => set("repayment", v)}
+                    options={[
+                      { value: "full", label: "החזר מלא מכל משיכה (קרן וריבית)" },
+                      { value: "interest", label: "ריבית בלבד עד המסירה (גרייס חלקי)" },
+                    ]}
+                  />
+                )}
+              </Field>
+            </div>
+            <p className="mt-3 text-[13px] text-ink-2">
+              כל פעימה שממומנת מהמשכנתה נמשכת במועדה, וההחזר עליה מתחיל בחודש שאחרי. השכירות נמשכת עד המסירה. הריבית והתקופה נלקחות מהמסגרת הפיננסית.
+            </p>
+          </Panel>
+          <Panel title="הצמדה ומועד מסירה">
             <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:gap-x-4">
               <Field label="מדד תשומות שנתי משוער" hint="הערכה בלבד" error={err("indexRate")}>
                 {({ id, describedBy }) => (
@@ -48,6 +94,7 @@ export function ScheduleSection({ part }: { part: "setup" | "results" }) {
               <li>ההון העצמי משולם ראשון, והמשכנתה משלימה את היתרה.</li>
             </ul>
           </Panel>
+      </div>
     </Chapter>
     );
 
@@ -69,6 +116,99 @@ export function ScheduleSection({ part }: { part: "setup" | "results" }) {
             <Note tone="info">כדי לראות את לוח התשלומים צריך מחיר לדירה הנבחרת.</Note>
           ) : (
             <>
+              <section aria-labelledby="cashflow-title" className="rounded-[14px] border border-line/80 bg-surface p-4 shadow-soft md:p-6" data-testid="cashflow">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <h3 id="cashflow-title" className="text-[19px] font-extrabold text-brand-deep md:text-[21px]">כמה תשלמו כל חודש עד המסירה ואחריה</h3>
+                    <p className="mt-1 text-[14px] text-ink-2">
+                      משכנתה {fmtILS(derived.mortgageForSchedule)}{derived.mortgageOverridden ? " (הוזנה ידנית)" : " (לפי החישוב)"} · שכירות היום {sch.currentRent ? fmtILS(maybe(sch.currentRent)) : "לא הוזנה"} ·{" "}
+                      {sch.repayment === "full" ? "החזר מלא מכל משיכה" : "ריבית בלבד עד המסירה"}
+                    </p>
+                  </div>
+                  <div role="group" aria-label="מה להציג בגרף" className="inline-flex rounded-[10px] bg-page p-1">
+                    {(
+                      [
+                        ["both", "שכירות + משכנתה"],
+                        ["mortgage", "משכנתה בלבד"],
+                      ] as const
+                    ).map(([k, label]) => (
+                      <button
+                        key={k}
+                        type="button"
+                        aria-pressed={show === k}
+                        onClick={() => setShow(k)}
+                        className={`min-h-10 rounded-[8px] px-3 text-[14px] font-bold transition-colors duration-150 ${show === k ? "bg-brand-deep text-white" : "text-ink-2 hover:text-brand-deep"}`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {cf.points.length === 0 || cf.deliveryMonth === null ? (
+                  <Note tone="info" className="mt-4">
+                    {cf.issues.filter((i) => i.severity === "error").map((i) => i.message).join(" ") || "אין מספיק נתונים לגרף."}
+                  </Note>
+                ) : (
+                  <>
+                    <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4" data-testid="cashflow-summary">
+                      {(
+                        [
+                          [show === "both" ? "שיא חודשי לפני המסירה" : "החזר לפני המסירה (שיא)", show === "both" ? cf.summary.peakBeforeDelivery : cf.points.filter((p) => p.month < cf.deliveryMonth!).reduce((m, p) => (p.mortgage.gt(m) ? p.mortgage : m), cf.points[0]!.mortgage)],
+                          ["החזר חודשי אחרי המסירה", cf.summary.paymentAfterDelivery],
+                          ["שכירות עד המסירה (סה״כ)", cf.summary.rentUntilDelivery],
+                          ["החזרי משכנתה עד המסירה (סה״כ)", cf.summary.mortgageUntilDelivery],
+                        ] as const
+                      ).map(([label, v]) => (
+                        <div key={label} className="rounded-[10px] bg-page p-3">
+                          <dt className="text-[12.5px] text-ink-2">{label}</dt>
+                          <dd className="tabular text-[18px] font-extrabold text-brand-deep md:text-[20px]">
+                            <V v={v} />
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    {cf.hasRent && cf.summary.overlapMonths !== null && cf.summary.overlapMonths > 0 && (
+                      <p className="mt-3 text-[14px]">
+                        במשך <strong>{cf.summary.overlapMonths} חודשים</strong> תשלמו גם שכירות וגם משכנתה. כדאי לבדוק שההחזר המשולב נכנס בתקציב החודשי.
+                      </p>
+                    )}
+                    <div className="mt-4">
+                      <CashflowChart points={cf.points} deliveryMonth={cf.deliveryMonth} show={show} />
+                    </div>
+                    {cf.issues
+                      .filter((i) => i.severity === "warning")
+                      .map((i) => (
+                        <p key={i.code} className="mt-2"><StatusTag tone="warning">{i.message}</StatusTag></p>
+                      ))}
+                    <Collapsible className="mt-4" title="הנתונים לפי חודש" meta="טבלה" testId="cashflow-table">
+                      <div role="region" aria-label="תשלום חודשי לפי חודש" tabIndex={0} className="max-h-[360px] overflow-y-auto">
+                        <table className="w-full border-collapse">
+                          <thead>
+                            <tr>
+                              {["חודש", "שכירות", "משכנתה", "סה״כ"].map((h) => (
+                                <th key={h} scope="col" className={cth}>{h}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {cf.points.map((p) => (
+                              <tr key={p.month} className={p.month === cf.deliveryMonth ? "bg-cyan-light/50" : ""}>
+                                <th scope="row" className={`${ctd} text-start font-semibold`}>{p.month}{p.month === cf.deliveryMonth ? " · מסירה" : ""}</th>
+                                <td className={ctd}><V v={p.rent} /></td>
+                                <td className={ctd}><V v={p.mortgage} /></td>
+                                <td className={`${ctd} font-bold`}><V v={p.total} /></td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </Collapsible>
+                    <p className="mt-3 text-[13px] text-ink-2">
+                      להמחשה בלבד: ריבית קבועה {fin.ratePercent || "—"}% ל-{fin.years || "—"} שנה (מהמסגרת הפיננסית), מועדי הפעימות בפריסה שווה עד המסירה, בלי הצמדה למדד ובלי ביטוחים. {derived.profile.financingVerificationMessage}
+                    </p>
+                  </>
+                )}
+              </section>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4" data-testid="schedule-totals">
                 {[
                   ["מהון עצמי", c.totals.fromEquity],

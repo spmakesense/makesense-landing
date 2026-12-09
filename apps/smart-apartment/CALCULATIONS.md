@@ -136,3 +136,13 @@ Public calculator, selected apartment (3/4/5/6 rooms). Fixed typical schedule: 7
   `indexation = amount × 0.5 × ((1 + r)^(month / 12) − 1)`, r = estimated annual construction-input index (−50%..50%).
 - Indexation is an estimate added on top of the price; it is not part of the calculated mortgage.
 - Missing rate or months → indexation `null` with a warning; missing price → error; out-of-range → invalid.
+
+## 12. Rent + mortgage during construction (`schedule/cashflow.ts`)
+Selected apartment. Inputs: current monthly rent (optional), mortgage amount (optional override of the calculated
+required mortgage; equity then pays `price − mortgage` first), repayment mode, rate and term from the financial frame.
+- Each contractor payment funded by the mortgage is a tranche drawn at its month m; repayment starts in month floor(m)+1.
+- "full": each tranche is a Spitzer loan over the full term. "interest": interest only (amount × r/12) until delivery,
+  then one Spitzer loan on the whole drawn amount.
+- Rent is paid every month before delivery T and stops at delivery. Chart: month 0 to T+12, rent+mortgage and mortgage alone.
+- Summary: peak monthly cost before delivery, months with both rent and mortgage, payment after delivery, totals until delivery.
+- Missing rent → mortgage only with a warning. Indexation and insurance are not included.

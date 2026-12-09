@@ -35,7 +35,7 @@ interface Actions {
   setDefault: <K extends keyof DefaultsForm>(k: K, v: DefaultsForm[K]) => void;
   setFinance: <K extends keyof FinanceForm>(k: K, v: FinanceForm[K]) => void;
   setAcquisition: (k: keyof AcquisitionForm, v: string) => void;
-  setSchedule: (k: keyof ScheduleForm, v: string) => void;
+  setSchedule: <K extends keyof ScheduleForm>(k: K, v: ScheduleForm[K]) => void;
   setReportPart: (k: ReportPart, on: boolean) => void;
   setRental: <K extends keyof RentalForm>(k: K, v: RentalForm[K]) => void;
   setApartment: <K extends keyof ApartmentTypeForm>(id: string, k: K, v: ApartmentTypeForm[K]) => void;
@@ -106,7 +106,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
     {
       name: "makesense-calculator-v1",
       skipHydration: true,
-      version: 5,
+      version: 6,
       // v1 drafts had no shared defaults and stored "0" for an unset balcony/storage. Keep their values as
       // per-type overrides and add empty defaults, so nothing the visitor entered changes meaning.
       // v2 drafts had no notes. v3 drafts had one purchase-costs total: it moves to "other".
@@ -119,6 +119,8 @@ export const useCalculator = create<CalculatorState & Actions>()(
           s = { ...s, acquisition: { ...blankAcquisition(), other: old } };
         }
         if (version < 5) s = { ...s, schedule: blankSchedule(), reportOptions: defaultReportOptions() };
+        // v5 schedules had no rent, mortgage amount or repayment mode.
+        if (version < 6) s = { ...s, schedule: { ...blankSchedule(), ...(s.schedule ?? {}) } };
         return s as CalculatorState;
       },
       storage: createJSONStorage(() => safeStorage),

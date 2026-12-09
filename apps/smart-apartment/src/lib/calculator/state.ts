@@ -69,10 +69,16 @@ export interface ScheduleForm {
   /** Estimated annual construction-input index change, in percent. "" = not entered. */
   indexRatePercent: string;
   monthsToDelivery: string;
+  /** Monthly rent the household pays today. "" = not entered (the chart shows the mortgage only). */
+  currentRent: string;
+  /** Mortgage amount entered by the advisor. "" = use the calculated required mortgage. */
+  mortgageAmount: string;
+  /** Repayment during construction: full Spitzer per tranche, or interest only until delivery. */
+  repayment: "full" | "interest";
 }
 
 export function blankSchedule(): ScheduleForm {
-  return { indexRatePercent: "", monthsToDelivery: "36" };
+  return { indexRatePercent: "", monthsToDelivery: "36", currentRent: "", mortgageAmount: "", repayment: "full" };
 }
 
 /** Which comparisons go into the summary report. The cover, summary, advisor and assumptions are always included. */
@@ -244,7 +250,7 @@ export function exampleState(): CalculatorState {
       financingRatioPercent: "75",
     },
     // Synthetic assumption: 3% a year, 36 months to delivery.
-    schedule: { indexRatePercent: "3", monthsToDelivery: "36" },
+    schedule: { indexRatePercent: "3", monthsToDelivery: "36", currentRent: "5500", mortgageAmount: "", repayment: "full" },
     reportOptions: defaultReportOptions(),
     // Synthetic purchase costs, 25,000 in total.
     acquisition: { ...blankAcquisition(), lawyer: "8000", developerLegal: "5000", appraisal: "2000", bankFees: "1000", advisor: "6000", purchaseTax: "0", other: "3000" },
