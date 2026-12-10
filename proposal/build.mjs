@@ -75,13 +75,12 @@ const tracks = [
 ];
 const Y = 1, N = 0;
 const rows = [
-  ['אבחון פיננסי ויכולת החזר', Y, Y, Y],
-  ['תכנון אסטרטגיית מימון', Y, Y, Y],
+  ['אבחון פיננסי ואסטרטגיית מימון', Y, Y, Y],
   ['בניית תמהיל וסימולציות', Y, Y, Y],
   ['הגשות ואישורים עקרוניים', Y, Y, N],
   ['טיפול בדרישות הבנקים', Y, Y, N],
   ['מכרז ריביות ומשא ומתן', Y, Y, N],
-  ['אחריות למיצוי תנאי המימון', Y, Y, N],
+  ['מיצוי תנאי המימון בעזרת הקשרים שלי', Y, Y, N],
   ['ניהול עד החתימות', Y, Y, N],
   ['ניהול ביטחונות ורישומים', Y, N, N],
   ['תזמון משיכות ושחרור כספים', Y, N, N],
@@ -90,11 +89,11 @@ const rows = [
 const mark = (v) => v ? `<span class="mk yes">${icon('check', 11, 3, '#fff')}</span>` : `<span class="mk no"></span>`;
 
 // roadmap: M = manage, G = guidance, C = client
-const stations = ['אבחון פיננסי', 'אסטרטגיית מימון', 'הגשות ואישורים עקרוניים', 'בניית תמהיל', 'מכרז ריביות ומשא ומתן', 'חתימות בבנק', 'ביטחונות והשלמות', 'שחרור כספים'];
+const stations = ['אבחון פיננסי ואסטרטגיית מימון', 'הגשות ואישורים עקרוניים', 'בניית תמהיל', 'מכרז ריביות ומשא ומתן', 'חתימות בבנק', 'ביטחונות והשלמות', 'שחרור כספים'];
 const lanes = [
-  { k: 'full', name: 'ליווי מלא', s: 'MMMMMMMM' },
-  { k: 'part', name: 'ליווי חלקי', s: 'MMMMMMCC' },
-  { k: 'rem', name: 'ייעוץ מרחוק', s: 'GGCGCCCC' },
+  { k: 'full', name: 'ליווי מלא', s: 'MMMMMMM' },
+  { k: 'part', name: 'ליווי חלקי', s: 'MMMMMCC' },
+  { k: 'rem', name: 'ייעוץ מרחוק', s: 'GCGCCCC' },
 ];
 const dot = (t, k) => t === 'M' ? `<span class="dt m ${k}">${icon('check', 10, 3.2, '#fff')}</span>`
   : t === 'G' ? `<span class="dt g"><i></i></span>` : `<span class="dt c"></span>`;
@@ -274,7 +273,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .rm h3{font-size:10.5pt;font-weight:800;color:var(--navy)}
 .lg{display:flex;gap:5mm;font-size:7.8pt;font-weight:500;color:var(--mute)}
 .lg span{display:flex;align-items:center;gap:2.2mm}
-.rmg{display:grid;grid-template-columns:22mm repeat(8,1fr);direction:rtl;align-items:center}
+.rmg{display:grid;grid-template-columns:22mm repeat(7,1fr);direction:rtl;align-items:center}
 .st{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:7.8pt;font-weight:700;line-height:1.15;color:var(--navy);padding:0 1mm}
 .st{position:relative;align-self:start}
 .st:before{content:'';position:absolute;top:1.1mm;left:0;right:0;height:2.6mm;background:var(--blue)}
@@ -388,9 +387,9 @@ ${deco('left:0;top:0')}
 <div class="card rm" style="margin-top:3.4mm">
   <div class="hdr"><h3>מפת הדרך: מי אחראי בכל תחנה?</h3>
    <div class="lg"><span>${dot('M', 'full')} טיפול וניהול היועץ</span><span>${dot('G')} תכנון והכוונה מקצועית</span><span>${dot('C')} טיפול עצמאי של הלקוח</span></div></div>
-  <div class="rmg"><div></div>${stations.map((s, i) => `<div class="st${i > 5 ? ' t' : ''}${i === 0 ? ' first' : ''}${i === 7 ? ' last' : ''}"><i>${i + 1}</i>${s}</div>`).join('')}
-  <div></div><div class="br" style="grid-column:span 6"></div><div class="br t" style="grid-column:span 2"></div>
-  <div></div><div class="bl" style="grid-column:span 6">תכנון וניהול המימון</div><div class="bl t" style="grid-column:span 2">ניהול עד קבלת הכסף</div>${roadmap}</div>
+  <div class="rmg"><div></div>${stations.map((s, i) => `<div class="st${i > 4 ? ' t' : ''}${i === 0 ? ' first' : ''}${i === 6 ? ' last' : ''}"><i>${i + 1}</i>${s}</div>`).join('')}
+  <div></div><div class="br" style="grid-column:span 5"></div><div class="br t" style="grid-column:span 2"></div>
+  <div></div><div class="bl" style="grid-column:span 5">תכנון וניהול המימון</div><div class="bl t" style="grid-column:span 2">ניהול עד קבלת הכסף</div>${roadmap}</div>
 </div>
 
 <div class="card tb" style="margin-top:3.4mm"><div class="tw"><div class="tgr">
@@ -398,7 +397,7 @@ ${deco('left:0;top:0')}
     ${rows.map((r, i) => { const L = i === rows.length - 1 ? ' l' : ''; return `<div class="c cf">${mark(r[1])}</div><div class="c">${mark(r[2])}</div><div class="c">${mark(r[3])}</div><div class="t${L}">${r[0]}</div>`; }).join('')}
   </div></div></div>
 
-<div class="foot"><div class="lgd"><span class="mk yes">${icon('check', 10, 3.2, '#fff')}</span> באחריות היועץ &nbsp;&nbsp; <span class="mk no"></span> באחריות הלקוח &nbsp;&nbsp;|&nbsp;&nbsp; <b>מיצוי תנאי המימון</b> פירושו ניהול מקצועי של תחרות ומשא ומתן בין גופים מממנים, ולא התחייבות לריבית הנמוכה ביותר בשוק.</div><div class="rb" style="white-space:nowrap"><b>MAKE SENSE</b> · 052-4415395</div></div>
+<div class="foot"><div class="lgd"><span class="mk yes">${icon('check', 10, 3.2, '#fff')}</span> באחריות היועץ &nbsp;&nbsp; <span class="mk no"></span> באחריות הלקוח &nbsp;&nbsp;|&nbsp;&nbsp; <b>מיצוי תנאי המימון</b> פירושו ניהול מקצועי של תחרות ומשא ומתן בין גופים מממנים, בעזרת הקשרים שלי, ולא התחייבות לריבית הנמוכה ביותר בשוק.</div><div class="rb" style="white-space:nowrap"><b>MAKE SENSE</b> · 052-4415395</div></div>
 </section>
 
 <!-- ═════════ PAGE 2 ═════════ -->
