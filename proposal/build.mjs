@@ -59,13 +59,16 @@ const icon = (n, size = 20, sw = 1.7, col = 'currentColor') => `<svg viewBox="0 
 
 /* ───────── page 1 data ───────── */
 const tracks = [
-  { k: 'full', name: 'ליווי מלא', price: '8,000', tag: 'אני הראש והרגליים.',
-    bullets: ['אבחון, תכנון ותמהיל', 'הגשות, אישורים ומכרז ריביות', 'ניהול עד החתימות בבנק', 'ביטחונות ורישומים', 'תזמון ושחרור הכספים', 'ניהול התהליך עד לביצוע'],
+  { k: 'full', name: 'ליווי מלא', price: '8,500', tag: 'אני הראש והרגליים.',
+    who: 'מול כולם: בנק, שמאי, ביטוח, עו״ד',
+    bullets: ['אבחון, תכנון ותמהיל', 'הגשות, אישורים ומכרז ריביות', 'ניהול עד החתימות בבנק', 'ביטחונות, רישומים ושחרור כספים', 'ניהול התהליך עד לביצוע'],
     close: 'אתם מקבלים את ההחלטות. אני מנהל את הדרך.' },
-  { k: 'part', name: 'ליווי חלקי', price: '6,000', tag: 'אני מוביל. אתם משלימים.',
-    bullets: ['אבחון, תכנון ותמהיל', 'הגשות ואישורים עקרוניים', 'מכרז ריביות ומשא ומתן', 'מיצוי תנאי המימון', 'ניהול עד החתימות בבנק'],
+  { k: 'part', name: 'ליווי חלקי', price: '6,500', tag: 'אני מוביל. אתם משלימים.',
+    who: 'אני מול הבנק',
+    bullets: ['אבחון, תכנון ותמהיל', 'הגשות ואישורים עקרוניים', 'מכרז ריביות ומיצוי תנאי המימון', 'ניהול עד החתימות בבנק'],
     close: 'לאחר החתימות, האחריות לביטחונות ולביצוע עוברת אליכם.' },
-  { k: 'rem', name: 'ייעוץ מרחוק', price: '3,500', tag: 'אני הראש. אתם הרגליים.',
+  { k: 'rem', name: 'ייעוץ מרחוק', price: '4,000', tag: 'אני הראש. אתם הרגליים.',
+    who: 'אני לא פונה לבנק או לגורם אחר',
     bullets: ['אבחון ובחינת יכולת החזר', 'תכנון אסטרטגיית מימון', 'בניית תמהיל וסימולציות', 'בחינת חלופות והכוונה מקצועית'],
     close: 'אתם מגישים את הבקשות, מנהלים את המשא ומתן ומבצעים מול הבנקים.',
     note: 'אין אחריות להשגת תנאי המימון מול הבנקים.' },
@@ -245,6 +248,8 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .pc .pr b{font-family:'Rubik';font-size:25pt;font-weight:800;line-height:1;color:var(--blue)}
 .pc .pr small{font-size:8pt;color:var(--mute);font-weight:500}
 .pc .tl{font-size:9.2pt;font-weight:800;color:var(--tealD);margin-top:1mm}
+.pc .who{margin-top:1.2mm;display:inline-block;font-size:7.9pt;font-weight:800;color:var(--navy);background:#E3EDF8;border-radius:99px;padding:.5mm 2.6mm}
+.pc.full .who{background:rgba(255,255,255,.22);color:#fff}
 .pc ul{list-style:none;padding:1.4mm 4mm 0;flex:1}
 .pc li{font-size:8.2pt;line-height:1.26;padding:.32mm 0;display:flex;gap:1.6mm;align-items:flex-start}
 .pc li svg{flex:none;margin-top:.5mm;color:var(--teal)}
@@ -260,6 +265,8 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .guide .gl{flex:1;display:flex;flex-direction:column;justify-content:space-around;margin-top:1.2mm}
 .guide .it{display:flex;gap:2.4mm;align-items:center;font-size:8.6pt;line-height:1.28;font-weight:500}
 .guide .it i{flex:none;width:8mm;height:8mm;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.guide .av{margin-top:1.6mm;background:var(--ice);border-radius:2.2mm;padding:1.6mm 2.6mm;font-size:8pt;line-height:1.3;color:var(--ink)}
+.guide .av b{display:block;color:var(--tealD);font-weight:800;font-size:8.6pt}
 .guide .it b{display:block;font-weight:800;color:var(--navy);font-size:8.8pt}
 /* roadmap */
 .rm{padding:2.4mm 4mm 2.2mm;position:relative}
@@ -352,7 +359,7 @@ const deco = (side) => `<svg class="deco" style="${side}" width="70mm" height="7
 
 const card = (t) => `<div class="card pc ${t.k}">
  <div class="top"><div class="nm"><span>${t.name}</span>${t.k === 'full' ? '<span class="pill">הכי מקיף</span>' : ''}</div>
- <div class="pr"><b>${t.price} ₪</b><small>בתוספת מע״מ</small></div><div class="tl">${t.tag}</div></div>
+ <div class="pr"><b>${t.price} ₪</b><small>בתוספת מע״מ</small></div><div class="tl">${t.tag}</div><div class="who">${t.who}</div></div>
  <ul>${t.bullets.map(b => `<li>${icon('check', 11, 2.8)}<span>${b}</span></li>`).join('')}</ul>
  <div class="cl">${t.close}${t.note ? `<em>${t.note}</em>` : ''}</div></div>`;
 
@@ -375,7 +382,7 @@ ${deco('left:0;top:0')}
     <div class="it"><i style="background:#E1F3F6;color:#087D90">${icon('key', 16)}</i><div><b>רוצים שינהלו הכול</b>ליווי מלא</div></div>
     <div class="it"><i style="background:#E3EDF8;color:#0752A5">${icon('flag', 16)}</i><div><b>מוכנים לבצע בעצמכם</b>ליווי חלקי</div></div>
     <div class="it"><i style="background:#E6EBF1;color:#153A60">${icon('compass', 16)}</i><div><b>רוצים תכנון והכוונה</b>ייעוץ מרחוק</div></div>
-  </div></div></div>
+  </div><div class="av"><b>זמינות לכל אורך הדרך</b>קבוצה משותפת, שיחות ומיילים</div></div></div>
 </div>
 
 <div class="card rm" style="margin-top:3.4mm">
