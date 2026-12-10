@@ -239,7 +239,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .vat.tel{background:var(--teal);color:#fff;margin-left:4mm}.vat.tel b{color:#fff;font-family:'Rubik';font-size:11pt;direction:ltr;display:inline-block}
 .vat b{color:#7FE0EE;font-weight:800}
 /* price cards */
-.pc{height:61.5mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.pc{height:64.5mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .pc .top{padding:3.2mm 4mm 0}
 .pc .nm{font-size:10.5pt;font-weight:800;font-family:'Rubik';color:var(--navy);display:flex;align-items:center;justify-content:space-between}
 .pc .pill{font-size:7.4pt;font-weight:700;border-radius:99px;padding:.5mm 2.4mm;background:var(--ice);color:var(--tealD)}
@@ -260,12 +260,16 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .pc.full .pill{background:#fff;color:var(--tealD)}.pc.full li svg{color:#BFF1F7}
 .pc.full .cl{background:rgba(255,255,255,.17);color:#fff}
 .pc.part .pr b{color:var(--blue)}
-.guide{height:61.5mm;padding:3.6mm 4mm;display:flex;flex-direction:column}
+.guide{height:64.5mm;padding:3.6mm 4mm;display:flex;flex-direction:column}
 .guide h3 small{display:inline;margin-inline-start:2mm;font-family:'Heebo';font-size:8pt;font-weight:700;color:var(--tealD)}
 .guide h3{font-size:10.5pt;font-weight:800;color:var(--navy)}
 .guide .gl{flex:1;display:flex;flex-direction:column;justify-content:space-around;margin-top:1.2mm}
 .guide .it{display:flex;gap:2.4mm;align-items:center;font-size:8.6pt;line-height:1.28;font-weight:500}
 .guide .it i{flex:none;width:8mm;height:8mm;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.guide .bn{list-style:none;margin-top:1.4mm}
+.guide .bn li{display:flex;gap:1.6mm;font-size:8.2pt;line-height:1.25;padding:.45mm 0;font-weight:500}
+.guide .bn li:before{content:'';flex:none;width:1.5mm;height:1.5mm;border-radius:50%;background:var(--teal);margin-top:1.4mm}
+.guide .bn li b{color:var(--tealD);font-weight:800;white-space:nowrap}
 .guide .dsc{display:flex;align-items:center;gap:2.2mm;margin-top:1.2mm;font-size:7.9pt;line-height:1.2;font-weight:500}
 .guide .dsc b{flex:none;font-family:'Rubik';font-size:11pt;font-weight:800;color:var(--tealD);background:var(--ice);border-radius:2.2mm;padding:1mm 1.4mm;min-width:17mm;text-align:center}
 .guide .ex{margin-top:1.4mm;background:#FFF6EA;border-radius:2.2mm;padding:1.5mm 2.6mm;font-size:8pt;line-height:1.3}
@@ -395,11 +399,13 @@ ${deco('left:0;top:0')}
 <div class="g" style="margin-top:2mm">
   ${tracks.map(t => `<div class="s3">${card(t)}</div>`).join('')}
   <div class="s3"><div class="card guide"><h3>הטבות מוגדרות <small>ההטבות מצטברות</small></h3>
-    <div class="dsc"><b>15%</b><span>הנחה למילואימניקים (בשירות פעיל מעל 30 יום ב-12 החודשים האחרונים) ולנכים לצמיתות (ביטוח לאומי ומשהב״ט)</span></div>
-    <div class="dsc"><b>30%</b><span>הנחה בפתיחת 2 תיקים</span></div>
-    <div class="dsc"><b>1,000 ₪</b><span>הנחה: חבר מביא חבר / שכן, כולל מע״מ</span></div>
+    <ul class="bn">
+      <li><b>15%</b> הנחה: מילואימניקים (משרת מילואים פעיל 30 יום ב-12 החודשים האחרונים)</li>
+      <li><b>15%</b> הנחה: נכים לצמיתות (ביטוח לאומי ומשהב״ט)</li>
+      <li><b>30%</b> הנחה: פתיחת 2 תיקים</li>
+      <li><b>1,000 ₪</b> הנחה, כולל מע״מ: חבר מביא חבר / שכן</li></ul>
     <div class="ex"><b>ייתכנו תוספות בגין</b>ערבים, חברות בע״מ, דירוג אשראי, רישום נכס וטיפול מול רמ״י, חברה משכנת</div>
-    <div class="av"><b>זמינות:</b> קבוצה משותפת, שיחות ומיילים</div></div></div></div>
+    <div class="av"><b>זמינות:</b> קבוצה משותפת, שיחות ומיילים<br>ימים א׳–ה׳, 9:00–20:00</div></div></div></div>
 </div>
 
 <div class="card rm" style="margin-top:2.8mm">
