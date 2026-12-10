@@ -189,26 +189,24 @@ function chart4() {
   </svg>`;
 }
 const charts = [
-  { q: 'החזר שעולה או החזר יציב?', svg: chart1(), msg: 'תכננו את ההחזר לפי החיים שלכם, לא רק לפי היכולת שלכם היום.', tag: 'המחשה סכמטית' },
-  { q: 'כמה תישארו חייבים לבנק?', svg: chart2(), msg: 'לא מספיק לשלם בכל חודש. חשוב להבין כמה מהחוב באמת נפרע.', tag: `המחשה: ${f(P)} ₪, 5% קבועה` },
-  { q: 'כמה כסף תשלמו לבנק?', svg: chart3(), msg: 'ריבית, הצמדה ועמלות הן לא אותו דבר, וגם לא סך התשלומים עם החזר הקרן.', tag: 'המחשה: ריבית בלבד, 25 שנה, ללא הצמדה ועמלות' },
-  { q: 'מתי תסיימו לשלם?', svg: chart4(), msg: `קיצור התקופה חוסך ${f(L30.int - L20.int)} ₪ ריבית, אך מחייב החזר גבוה יותר.`, tag: 'המחשה: 5% קבועה, שפיצר' },
+  { q: 'החזר שעולה או החזר יציב?', svg: chart1(), msg: 'תכננו את ההחזר לפי החיים שלכם, לא רק לפי היום.' },
+  { q: 'כמה תישארו חייבים לבנק?', svg: chart2(), msg: 'חשוב להבין כמה מהחוב באמת נפרע.' },
+  { q: 'כמה כסף תשלמו לבנק?', svg: chart3(), msg: 'ריבית, הצמדה ועמלות הן לא אותו דבר.' },
+  { q: 'מתי תסיימו לשלם?', svg: chart4(), msg: `קיצור התקופה חוסך ${f(L30.int - L20.int)} ₪ ריבית, אך מעלה את ההחזר.` },
 ];
 
 /* ───────── page 2 data ───────── */
 const secs = [
-  ['stamp', 'רישומים ושעבודים', ['שטרי משכנתה והתחייבויות לרישום', 'רישום משכון ושעבוד זכויות', 'הערות אזהרה לטובת הקונה והבנק', 'דוחות שעבודים מרשם המשכונות']],
-  ['law', 'מסמכים משפטיים', ['ייפוי כוח נוטריוני', 'תיאום מול עורכי דין', 'אישורי זכויות, רמ״י וחברות משכנות', 'דרישות משפטיות של הגוף המממן']],
-  ['shield', 'שמאות, ביטוחים וערבים', ['תיאום שמאות', 'ביטוח חיים וביטוח מבנה', 'מסמכי ערבים וחתימות, ככל שנדרש']],
-  ['key', 'קבלנים ובנקים קיימים', ['ביטחונות וערבויות לפי חוק המכר', 'שוברי תשלום ומכתבי כוונות', 'סילוק הלוואות ושעבודים קיימים', 'תיאום בין גופים מממנים']],
-  ['clock', 'תזמון שחרור כספים', ['בחירת מועד המשיכה, מעקב עוגנים וריביות', 'משיכה לפני או אחרי שינוי ריבית', 'משיכות בפעימות וסדר המסלולים', 'הקדמת תשלומים לקבלן, הצמדה וריבית ביניים']],
-  ['flag', 'ניהול עד לביצוע', ['מעקב אחר תוקף תנאי המימון', 'טיפול בחסמים והשלמת מסמכים', 'עמידה בלוחות זמנים וצמצום קנסות', 'מעקב אחר שחרור כספי ההלוואה']],
+  ['stamp', 'רישומים ושעבודים', ['שטרי משכנתה ורישום משכון', 'הערות אזהרה לקונה ולבנק', 'דוחות שעבודים']],
+  ['law', 'מסמכים משפטיים', ['ייפוי כוח נוטריוני', 'תיאום מול עורכי דין', 'דרישות הגוף המממן']],
+  ['shield', 'שמאות, ביטוחים וערבים', ['תיאום שמאות', 'ביטוח חיים וביטוח מבנה', 'מסמכי ערבים, ככל שנדרש']],
+  ['key', 'קבלנים ובנקים קיימים', ['ביטחונות לפי חוק המכר', 'מכתבי כוונות ושוברים', 'סילוק שעבודים קיימים']],
+  ['clock', 'תזמון שחרור כספים', ['בחירת מועד המשיכה', 'משיכות בפעימות', 'ריבית ביניים והצמדה']],
+  ['flag', 'ניהול עד לביצוע', ['תוקף תנאי המימון', 'טיפול בחסמים והשלמות', 'עמידה בלוחות זמנים']],
 ];
 const faq = [
-  ['למה צריך יועץ אם הבנק נותן לי הצעה בחינם?', 'הבנק מציע את המוצרים שלו. אני בוחן את הצרכים שלכם, מתכנן את המימון ובמסלולי הליווי מנהל תחרות בין גופים מממנים.'],
-  ['כבר קיבלתי ריבית טובה. למה צריך יועץ?', 'ריבית טובה היא רק חלק מהתמונה. גם התמהיל, התקופות, ההצמדות והגמישות משפיעים על עלות ההלוואה.'],
   ['למה לא להסתפק בליווי חלקי?', 'אפשר בהחלט. אבל אחרי החתימות נותרות משימות רבות, וכל אחת עם מועד: תוקף הריביות והאישורים, אישורים מגורמים חיצוניים, השלמת מסמכים וביצוע בסדר הנכון. בליווי המלא אני מנהל את כל זה עד שחרור הכספים.'],
-  ['האם החיסכון מובטח?', 'לא. אני מתחייב לעבודה מקצועית, לבחינת חלופות ולניהול התהליך לפי המסלול. התוצאה תלויה בנתוני הלקוח ובתנאי השוק.'],
+  ['האם החיסכון מובטח?', 'לא. אני מתחייב לעבודה מקצועית, לבחינת חלופות ולניהול התהליך לפי המסלול. התוצאה תלויה בנתוני הלקוח ובתנאי השוק.']
 ];
 
 /* ───────── HTML ───────── */
@@ -227,11 +225,11 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .g{display:grid;grid-template-columns:repeat(12,1fr);margin:0 calc(var(--in) * -1);direction:ltr}
 .g.rt{direction:rtl}
 .g>*{margin:0 var(--in);direction:rtl;min-width:0}
-.s3{grid-column:span 3}.s2{grid-column:span 2}.s6{grid-column:span 6}.s12{grid-column:span 12}.s4{grid-column:span 4}
+.s3{grid-column:span 3}.s2{grid-column:span 2}.s6{grid-column:span 6}.s7{grid-column:span 7}.s5{grid-column:span 5}.s12{grid-column:span 12}.s4{grid-column:span 4}
 .card{background:#fff;border-radius:3mm;box-shadow:0 .4mm 1.6mm rgba(21,58,96,.10)}
 /* header */
 .hd{display:flex;align-items:center;gap:6mm;height:19mm;position:relative;z-index:2}
-.hd .logo{height:15.5mm;display:block}
+.hd .logo{height:16.5mm;display:block}
 .hd .eyebrow{font-size:8.8pt;font-weight:700;color:var(--tealD);letter-spacing:.02em}
 .hd h1{font-size:25pt;line-height:1.05;font-weight:800;color:var(--navy)}
 .hd .sub{font-size:11pt;color:var(--mute);margin-top:.8mm}
@@ -307,40 +305,38 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .foot{margin-top:auto;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--mute);padding-top:1.4mm;gap:6mm;line-height:1.3}
 .foot b{color:var(--navy)}.lgd{display:flex;align-items:center;gap:1.4mm}.lgd .mk{width:3.4mm;height:3.4mm}.lgd .mk.no{height:.5mm;width:3mm}
 /* page 2 */
-.ch{height:46.5mm;padding:3mm 3.4mm 2.4mm;display:flex;flex-direction:column}
+.ch{height:44mm;padding:3mm 3.4mm 2.4mm;display:flex;flex-direction:column}
 .ch h3{font-size:10.2pt;font-weight:800;color:var(--navy);line-height:1.15}
 .ch .cv{flex:1;display:flex;align-items:center;min-height:0}
 .ch .cv svg{display:block}
 .ch .m{font-size:8.2pt;font-weight:700;line-height:1.25;color:var(--navy);min-height:8mm;display:flex;align-items:center}
 .ch .tgl{font-size:7pt;color:var(--mute);font-weight:500;margin-top:.5mm}
-.band{background:linear-gradient(100deg,#153A60,#0752A5);color:#fff;border-radius:3mm;padding:2.2mm 6mm;display:flex;align-items:center;justify-content:space-between;gap:6mm;height:18.5mm;position:relative;overflow:hidden}
+.band{background:linear-gradient(100deg,#153A60,#0752A5);color:#fff;border-radius:3mm;padding:2.2mm 6mm;display:flex;align-items:center;justify-content:space-between;gap:6mm;height:16.5mm;position:relative;overflow:hidden}
 .band h2{font-size:17pt;font-weight:800;line-height:1.1}
 .band .b1{font-size:9.6pt;font-weight:700;color:#8FE5F0;margin-top:.9mm}
 .band .b2{font-size:8.4pt;line-height:1.35;max-width:126mm;color:#E2EEF8}
-.sc{height:41mm;padding:2.6mm 3mm 2mm}
+.sc{height:31mm;padding:3.2mm 3.4mm 2mm}
 .sc .t{display:flex;align-items:center;gap:2mm;margin-bottom:1.2mm}
 .sc .t span{flex:none;width:7.6mm;height:7.6mm;border-radius:2mm;background:var(--ice);color:var(--tealD);display:grid;place-items:center}
 .sc h3{font-size:8.8pt;font-weight:800;color:var(--navy);line-height:1.12}
 .sc ul{list-style:none}
-.sc li{font-size:7.7pt;line-height:1.22;padding:.35mm 0 .35mm 0;display:flex;gap:1.3mm}
+.sc li{font-size:8.1pt;line-height:1.25;padding:.35mm 0 .35mm 0;display:flex;gap:1.3mm}
 .sc li:before{content:'';flex:none;width:1.3mm;height:1.3mm;border-radius:50%;background:var(--teal);margin-top:1.45mm}
-.val{height:45mm;padding:3mm 4.6mm 2.4mm;background:#fff;display:flex;flex-direction:column}
-.val .vt{display:flex;gap:5mm;flex:1}
-.val .l{flex:1.05;display:flex;flex-direction:column}
-.val h2{font-size:11.6pt;font-weight:800;color:var(--navy);line-height:1.18}
-.val .big{font-family:'Rubik';font-size:32pt;font-weight:800;line-height:1;color:var(--teal);margin-top:2.4mm;white-space:nowrap}
-.val .bl{font-size:8.6pt;font-weight:700;color:var(--tealD);margin-top:.8mm}
-.val .r{flex:1;display:flex;flex-direction:column;gap:1.3mm;justify-content:space-between}
-.val .asm{font-size:7.8pt;color:var(--mute);line-height:1.3}
-.val .row{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:2mm;padding:1.1mm 2.6mm;font-size:8.2pt;font-weight:500}
-.val .row b{font-family:'Rubik';font-weight:700;color:var(--navy);font-size:8.4pt;display:flex;align-items:center}
-.val .gap{background:var(--navy);color:#fff;border-radius:2mm;padding:1.5mm 2.6mm;font-size:8.4pt;font-weight:700;line-height:1.28}
-.val .gap b{color:#7FE0EE;font-weight:800}
-.val .dis{font-size:6.9pt;color:#6E7C8A;line-height:1.28;padding-top:1.2mm}
-.faq{height:45mm;padding:2.4mm 4mm;display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 4.5mm;align-content:start}
-.faq h3{grid-column:1/-1;font-size:9.4pt;font-weight:800;color:var(--navy);margin-bottom:-.3mm}
-.faq .q{font-size:8.3pt;font-weight:800;color:var(--tealD);line-height:1.2}
-.faq .a{font-size:7.9pt;line-height:1.28;color:var(--ink);margin-top:.35mm}
+.val{height:44mm;padding:4mm 5.5mm;background:#fff;display:flex;gap:6mm;align-items:center}
+.val .l{flex:1.15}
+.val h2{font-size:12pt;font-weight:800;color:var(--navy);line-height:1.2}
+.val .big{font-family:'Rubik';font-size:34pt;font-weight:800;line-height:1;color:var(--teal);margin-top:2.6mm;white-space:nowrap}
+.val .bl{font-size:9pt;font-weight:700;color:var(--tealD);margin-top:.8mm}
+.val .asm{font-size:7.8pt;color:var(--mute);margin-top:1.8mm;display:flex;align-items:center;flex-wrap:wrap}
+.val .r{flex:.9;display:flex;flex-direction:column;gap:2.6mm}
+.val .gap{background:var(--navy);color:#fff;border-radius:2.4mm;padding:3mm 3.4mm;font-size:9.6pt;font-weight:700;line-height:1.35}
+.val .gap b{color:#7FE0EE;font-weight:800;font-size:12pt}
+.val .dis{font-size:7.2pt;color:#6E7C8A;line-height:1.3}
+.faq{height:44mm;padding:3.6mm 5mm;display:flex;flex-direction:column;gap:2.4mm}
+.faq h3{font-size:10pt;font-weight:800;color:var(--navy)}
+.faq .q{font-size:8.8pt;font-weight:800;color:var(--tealD);line-height:1.2}
+.faq .a{font-size:8.2pt;line-height:1.32;color:var(--ink);margin-top:.5mm}
+.fn{font-size:7.2pt;color:var(--mute);line-height:1.3;margin-top:2.4mm;text-align:center}
 .end{background:var(--navy);border-radius:3mm;height:17.6mm;padding:0 6mm;display:flex;align-items:center;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
 .end .ben{display:flex;gap:5mm}
 .end .bn{display:flex;align-items:center;gap:1.8mm;font-size:9.4pt;font-weight:800;font-family:'Rubik'}
@@ -407,33 +403,30 @@ ${deco('left:0;top:0')}
 </div>
 
 <div class="g rt" style="margin-top:1.6mm">
-  ${charts.map(c => `<div class="s3"><div class="card ch"><h3>${c.q}</h3><div class="cv">${c.svg}</div><div class="m">${c.msg}</div><div class="tgl">${c.tag}</div></div></div>`).join('')}
+  ${charts.map(c => `<div class="s3"><div class="card ch"><h3>${c.q}</h3><div class="cv">${c.svg}</div><div class="m">${c.msg}</div></div></div>`).join('')}
 </div>
 
-<div class="band" style="margin-top:3mm">
+<div class="band" style="margin-top:4.5mm">
   <div><h2>חתמתם בבנק? המשכנתה עדיין לא הסתיימה.</h2><div class="b1">אישור משכנתה אינו קבלת משכנתה. חתימה בבנק אינה שחרור הכסף.</div></div>
-  <div class="b2">גם אחרי החתימות יש החלטות כלכליות, משימות וביטחונות לנהל. לעיתים שינוי קטן בתזמון או בתנאי המשיכה שווה אלפי שקלים. אני מנהל, מתאם ומבקר מול בעלי המקצוע, ואיני מחליף עורך דין, שמאי, נוטריון או סוכן ביטוח.</div>
 </div>
 
-<div class="g rt" style="margin-top:2.6mm">
+<div class="g rt" style="margin-top:4.5mm">
   ${secs.map(s => `<div class="s2"><div class="card sc"><div class="t"><span>${icon(s[0], 18)}</span><h3>${s[1]}</h3></div><ul>${s[2].map(x => `<li>${x}</li>`).join('')}</ul></div></div>`).join('')}
 </div>
 
-<div class="g rt" style="margin-top:2.6mm">
-  <div class="s6"><div class="card val">
-    <div class="vt"><div class="l"><h2>לפעמים יומיים לכאן או לכאן יכולים להיות שווים אלפי שקלים.</h2>
-      <div class="big">${f(SAVE)} ₪</div><div class="bl">חיסכון מצטבר בריבית, בהמחשה</div></div>
-    <div class="r">
-      <div class="asm">${f(P)} ₪ · 25 שנה · שפיצר<br>קבועה לא צמודה: 5% ${ARW} 4.8%</div>
-      <div class="row"><span>החזר חודשי</span><b>${f(A_pmt)} ₪ ${ARW} ${f(B_pmt)} ₪</b></div>
-      <div class="row"><span>סך הריבית</span><b>${f(A_int)} ₪ ${ARW} ${f(B_int)} ₪</b></div>
-      <div class="gap">הפער בין ליווי חלקי לליווי מלא: <b>2,000 ₪ בלבד</b>, בתוספת מע״מ.</div></div></div>
-    <div class="dis">המחשה בלבד, בהנחה שהפחתת הריבית חלה על מלוא ההלוואה לאורך כל התקופה. שינוי מועד משיכה אינו מבטיח שיפור בריבית ועלול גם להרע את התנאים.</div>
+<div class="g rt" style="margin-top:4.5mm">
+  <div class="s7"><div class="card val">
+    <div class="l"><h2>לפעמים יומיים לכאן או לכאן יכולים להיות שווים אלפי שקלים.</h2>
+      <div class="big">${f(SAVE)} ₪</div><div class="bl">חיסכון מצטבר בריבית, בהמחשה</div>
+      <div class="asm">${f(P)} ₪ · 25 שנה · שפיצר · ריבית קבועה לא צמודה 5% ${ARW} 4.8%</div></div>
+    <div class="r"><div class="gap">הפער בין ליווי חלקי לליווי מלא:<br><b>2,000 ₪ בלבד</b>, בתוספת מע״מ.</div>
+      <div class="dis">המחשה בלבד, בהנחה שהפחתת הריבית חלה על כל ההלוואה לאורך כל התקופה. שינוי מועד משיכה אינו מבטיח שיפור בריבית ועלול גם להרע את התנאים.</div></div>
   </div></div>
-  <div class="s6"><div class="card faq"><h3>שאלות נפוצות</h3>${faq.map(([q, a]) => `<div><div class="q">${q}</div><div class="a">${a}</div></div>`).join('')}</div></div>
+  <div class="s5"><div class="card faq"><h3>שאלות נפוצות</h3>${faq.map(([q, a]) => `<div><div class="q">${q}</div><div class="a">${a}</div></div>`).join('')}</div></div>
 </div>
 
-<div class="end" style="margin-top:2.6mm">
+<div class="fn">כל הגרפים והמספרים הם המחשה בלבד (ריבית קבועה לא צמודה, שפיצר, ללא הצמדה ועמלות) ואינם התחייבות לתוצאה. הליווי הוא ניהול, תיאום ובקרה מול עורכי דין, שמאים, נוטריונים וסוכני ביטוח, ואינו מחליף אותם.</div>
+<div class="end" style="margin-top:2.4mm">
   <div class="ben"><div class="bn"><span>${icon('coin', 19)}</span>חיסכון כספי</div><div class="bn"><span>${icon('calm', 19)}</span>שקט נפשי</div><div class="bn"><span>${icon('shield', 19)}</span>ביטחון כלכלי</div></div>
   <div class="msg">אתם בוחרים את רמת הליווי. אני דואג שתבינו את המשמעות הכלכלית של ההחלטות שלכם.</div>
   <div class="sig"><b>איתכם לכל הדרך, שיראל.</b><span>MAKE SENSE · יועץ משכנתאות, נדל״ן ומימון</span><div class="ph">052-4415395</div></div>
