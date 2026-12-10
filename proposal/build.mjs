@@ -338,17 +338,17 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .sc ul{list-style:none}
 .sc li{font-size:8.5pt;line-height:1.25;padding:.35mm 0 .35mm 0;display:flex;gap:1.3mm}
 .sc li:before{content:'';flex:none;width:1.3mm;height:1.3mm;border-radius:50%;background:var(--teal);margin-top:1.45mm}
-.val{height:39mm;padding:4mm 5.5mm;background:#fff;display:flex;gap:6mm;align-items:center}
+.val{height:42mm;padding:4mm 5.5mm;background:#fff;display:flex;gap:6mm;align-items:center}
 .val .l{flex:1.15}
 .val h2{font-size:12pt;font-weight:800;color:var(--navy);line-height:1.2}
-.val .big{font-family:'Rubik';font-size:34pt;font-weight:800;line-height:1;color:var(--teal);margin-top:2.6mm;white-space:nowrap}
+.val .big{font-family:'Rubik';font-size:30pt;font-weight:800;line-height:1;color:var(--teal);margin-top:1.4mm;white-space:nowrap}
 .val .bl{font-size:9pt;font-weight:700;color:var(--tealD);margin-top:.8mm}
-.val .asm{font-size:8pt;color:var(--mute);margin-top:1.8mm;line-height:1.45}.val .asm svg{display:inline-block;vertical-align:middle}
+.val .asm{font-size:8pt;color:var(--mute);margin-top:1.2mm;line-height:1.4}.val .asm svg{display:inline-block;vertical-align:middle}
 .val .r{flex:.9;display:flex;flex-direction:column;gap:2.6mm}
 .val .gap{background:var(--navy);color:#fff;border-radius:2.4mm;padding:3mm 3.4mm;font-size:9.6pt;font-weight:700;line-height:1.35}
 .val .gap b{color:#7FE0EE;font-weight:800;font-size:12pt}
 .val .dis{font-size:7.7pt;color:#4A5A6B;line-height:1.3}
-.faq{height:39mm;padding:3.6mm 5mm;display:flex;flex-direction:column;gap:2.4mm}
+.faq{height:42mm;padding:3.6mm 5mm;display:flex;flex-direction:column;gap:2.4mm}
 .faq h3{font-size:10pt;font-weight:800;color:var(--navy)}
 .faq .q{font-size:9.6pt;font-weight:800;color:var(--tealD);line-height:1.2}
 .faq .a{font-size:8.8pt;line-height:1.4;color:var(--ink);margin-top:.5mm}
@@ -448,14 +448,14 @@ ${deco('left:0;top:0')}
   <div class="s7"><div class="card val">
     <div class="l"><h2>לפעמים יומיים לכאן או לכאן יכולים להיות שווים אלפי שקלים.</h2>
       <div class="big">${f(SAVE)} <span class="cur">₪</span></div><div class="bl">חיסכון מצטבר בריבית, בהמחשה</div>
-      <div class="asm">${f(P)} ₪ · 25 שנה · החזר חודשי קבוע<br>ריבית 5% ${ARW} 4.8% · ההחזר החודשי נמוך ב-${f(A_pmt - B_pmt)} ₪</div></div>
+      <div class="asm">${f(P)} ₪ · 25 שנה<br>ריבית משתנה (לא קבועה): 5% ${ARW} 4.8%<br>ההחזר החודשי נמוך ב-${f(A_pmt - B_pmt)} ₪</div></div>
     <div class="r"><div class="gap">הפער בין ליווי חלקי לליווי מלא:<br><b>2,000 ₪ בלבד</b>, בתוספת מע״מ.</div>
-      <div class="dis">המחשה בלבד, בהנחה שהפחתת הריבית חלה על כל ההלוואה לאורך כל התקופה. שינוי מועד משיכה אינו מבטיח שיפור בריבית ועלול גם להרע את התנאים.</div></div>
+      <div class="dis">המחשה בלבד, בהנחה שהפחתת הריבית חלה על כל ההלוואה לאורך כל התקופה, ושהריבית המשתנה נשארת ללא שינוי. שינוי מועד משיכה אינו מבטיח שיפור בריבית ועלול גם להרע את התנאים.</div></div>
   </div></div>
   <div class="s5"><div class="card faq"><h3>שאלות נפוצות</h3>${faq.map(([q, a]) => `<div><div class="q">${q}</div><div class="a">${a}</div></div>`).join('')}</div></div>
 </div>
 
-<div class="fn">הגרפים והמספרים הם המחשה בלבד ואינם התחייבות לתוצאה. הליווי הוא ניהול, תיאום ובקרה מול עורכי דין, שמאים, נוטריונים וסוכני ביטוח, ואינו מחליף אותם; עלויותיהם משולמות להם בנפרד. הצעה מדצמבר 2026.</div>
+<div class="fn">הגרפים והמספרים הם המחשה בלבד ואינם התחייבות לתוצאה. הליווי הוא ניהול, תיאום ובקרה מול עורכי דין, שמאים, נוטריונים וסוכני ביטוח, ואינו מחליף אותם; עלויותיהם משולמות להם בנפרד.</div>
 <div class="end" style="margin-top:2.4mm">
   <div class="ben"><div class="bn"><span>${icon('coin', 19)}</span>חיסכון כספי</div><div class="bn"><span>${icon('calm', 19)}</span>שקט נפשי</div><div class="bn"><span>${icon('shield', 19)}</span>ביטחון כלכלי</div></div>
   <div class="msg">אתם בוחרים את רמת הליווי. אני דואג שתבינו את המשמעות הכלכלית של ההחלטות שלכם.</div>
