@@ -274,8 +274,8 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .guide .bn li b{color:var(--tealD);font-weight:800;white-space:nowrap}
 .guide .dsc{display:flex;align-items:center;gap:2.2mm;margin-top:1.2mm;font-size:7.9pt;line-height:1.2;font-weight:500}
 .guide .dsc b{flex:none;font-family:'Rubik';font-size:11pt;font-weight:800;color:var(--tealD);background:var(--ice);border-radius:2.2mm;padding:1mm 1.4mm;min-width:17mm;text-align:center}
-.guide .ex{margin-top:1mm;background:#FFF6EA;border-radius:2.2mm;padding:1.5mm 2.6mm;font-size:8pt;line-height:1.3}
-.guide .ex b{display:inline;margin-inline-end:1.2mm;color:#A5611A;font-weight:800;font-size:8.6pt}
+.guide .ex{margin-top:1mm;background:#FFF6EA;border-radius:2.2mm;padding:1.1mm 2.4mm;font-size:7.6pt;line-height:1.25}
+.guide .ex b{display:block;color:#A5611A;font-weight:800;font-size:8.6pt}
 .guide .av{margin-top:1mm;background:var(--ice);border-radius:2.2mm;padding:.8mm 2.2mm;font-size:7.6pt;line-height:1.25;color:var(--ink)}
 .guide .av b{color:var(--tealD);font-weight:800;font-size:8.6pt}
 .guide .it b{display:block;font-weight:800;color:var(--navy);font-size:8.8pt}
@@ -419,7 +419,7 @@ ${deco('left:0;top:0')}
       <li><b>15%</b> הנחה: נכים לצמיתות (ביטוח לאומי ומשהב״ט)</li>
       <li><b>30%</b> הנחה: פתיחת 2 תיקים</li>
       <li><b>1,000 ₪</b> הנחה, כולל מע״מ: חבר מביא חבר / שכן</li></ul>
-    <div class="ex"><b>ייתכנו תוספות בגין</b>ערבים, חברות בע״מ, דירוג אשראי, מספר תיקים, טיב הלקוח והנכס</div>
+    <div class="ex"><b>ייתכנו תוספות: לווה או ערב נוסף</b>חברות בע״מ, דירוג אשראי, מספר תיקים, טיב הלקוח והנכס</div>
     <div class="av"><b>במתנה:</b> בדיקת מחזור שנתית ללא עלות<br><b>זמינות:</b> קבוצה משותפת, שיחות ומיילים<br>ימים א׳–ה׳, <span dir="ltr">9:00–20:00</span></div></div></div></div>
 </div>
 
@@ -606,7 +606,7 @@ ${mcard(tracks[0])}${mcard(tracks[1])}${mcard(tracks[2])}
   <li><span><b style="color:var(--tealD)">15%</b> הנחה: נכים לצמיתות (ביטוח לאומי ומשהב״ט)</span></li>
   <li><span><b style="color:var(--tealD)">30%</b> הנחה: פתיחת 2 תיקים</span></li>
   <li><span><b style="color:var(--tealD)">1,000 ₪</b> הנחה, כולל מע״מ: חבר מביא חבר / שכן</span></li></ul>
-  <div class="ex"><b>ייתכנו תוספות בגין</b>ערבים, חברות בע״מ, דירוג אשראי, מספר תיקים, טיב הלקוח והנכס</div>
+  <div class="ex"><b>ייתכנו תוספות: לווה או ערב נוסף</b>חברות בע״מ, דירוג אשראי, מספר תיקים, טיב הלקוח והנכס</div>
   <div class="av"><b>במתנה:</b> בדיקת מחזור שנתית ללא עלות<br><b>זמינות:</b> קבוצה משותפת, שיחות ומיילים<br>ימים א׳–ה׳, <span dir="ltr">9:00–20:00</span></div></div>
 <div class="m-sec">מי אחראי על מה?</div>
 <div class="mc" style="padding:8px 12px 12px"><div class="mrow h"><div class="cf">מלא</div><div>חלקי</div><div>מרחוק</div><div class="t">משימות ושירותים</div></div>${mrows}
