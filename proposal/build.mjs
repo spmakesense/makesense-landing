@@ -86,7 +86,7 @@ const rows = [
   ['ניהול ביטחונות ורישומים', Y, G, G],
   ['תזמון משיכות ושחרור כספים', Y, G, G],
   ['ניהול התהליך עד לביצוע', Y, G, G],
-  ['ליווי בפרעון הלוואות', Y, N, N],
+  ['ליווי בפרעון הלוואות', Y, G, G],
   ['מעקב משכנתה ושינויים עתידיים', Y, Y, N],
 ];
 const mark = (v) => v === 2 ? `<span class="mk gd"><i></i></span>` : v ? `<span class="mk yes">${icon('check', 11, 3, '#fff')}</span>` : `<span class="mk no"></span>`;
@@ -306,9 +306,9 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .bar{display:none}
 .dt{width:4.4mm;height:4.4mm;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1}
 .dt.m{background:var(--teal)}
-.dt.g{border:.5mm solid var(--blue);background:#fff}.dt.g i{width:2mm;height:2mm;border-radius:50%;background:linear-gradient(90deg,var(--blue) 50%,#fff 50%);border:.2mm solid var(--blue)}
+.dt.g{border:.5mm solid #9AA8B6;background:#fff}.dt.g i{width:2mm;height:2mm;border-radius:50%;background:var(--blue)}
 .dt.c{border:.5mm dashed #6F8091;background:#fff}
-.lg .dt{width:3.8mm;height:3.8mm}
+.lg .dt{width:3.8mm;height:3.8mm;justify-content:center}.lg .dt.g i{flex:none;display:block;width:2mm;height:2mm}
 /* table */
 .tb{padding:0;overflow:hidden}
 .tw{margin:0 calc(var(--in) * -1)}
@@ -320,7 +320,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .tgr .h.cf{background:var(--teal);color:#fff;background-clip:content-box}
 .tgr .l{box-shadow:none}
 .mk{display:grid;place-items:center;width:4.3mm;height:4.3mm;border-radius:50%}
-.mk.yes{background:var(--teal)}.mk.no{width:3mm;height:.5mm;background:#6F8091;border-radius:1mm}.mk.gd{border:.5mm solid var(--blue);background:#fff}.mk.gd i{width:1.9mm;height:1.9mm;border-radius:50%;background:linear-gradient(90deg,var(--blue) 50%,#fff 50%);border:.2mm solid var(--blue)}
+.mk.yes{background:var(--teal)}.mk.no{width:3mm;height:.5mm;background:#6F8091;border-radius:1mm}.mk.gd{border:.5mm solid #9AA8B6;background:#fff}.mk.gd i{width:1.9mm;height:1.9mm;border-radius:50%;background:var(--blue)}
 .ben{display:flex;align-items:center;gap:3mm;padding:1.6mm 4mm;height:11.5mm;font-size:8.4pt;line-height:1.28;font-weight:500}
 .ben b{display:block;font-weight:800;color:var(--tealD);font-size:8.8pt}
 .ben .bi{flex:none;width:7.6mm;height:7.6mm;border-radius:50%;background:var(--ice);color:var(--tealD);display:grid;place-items:center}
@@ -560,10 +560,10 @@ h1{font-size:25px;line-height:1.15;color:var(--navy);font-weight:800;margin-top:
 .mrow .t{padding:6px 8px 6px 0;font-size:14px;font-weight:500;line-height:1.25}
 .mrow.h{border-bottom:2px solid var(--line);min-height:40px}.mrow.h>div{font-family:'Rubik';font-weight:800;color:var(--navy);font-size:12px;text-align:center;line-height:1.1}.mrow.h .t{text-align:right;font-size:14px}
 .mrow .c{display:grid;place-items:center}
-.mk{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.mk.yes{background:var(--teal)}.mk.no{border:2px dashed #9AA8B6;background:transparent;width:20px;height:20px}.mk.gd{border:2px solid var(--blue);background:#fff}.mk.gd i{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.mk{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.mk.yes{background:var(--teal)}.mk.no{border:2px dashed #9AA8B6;background:transparent;width:20px;height:20px}.mk.gd{border:2px solid #9AA8B6;background:#fff}.mk.gd i{width:10px;height:10px;border-radius:50%;background:var(--blue)}
 .mrow .cf{background:#E6F5F8;align-self:stretch}
 .mrow.h .cf{background:var(--teal);color:#fff;display:grid;place-items:center}
-.dt{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.dt.m{background:var(--teal)}.dt.g{border:2px solid var(--blue);background:#fff}.dt.g i{width:10px;height:10px;border-radius:50%;background:var(--blue)}.dt.c{border:2px dashed #9AA8B6}
+.dt{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.dt.m{background:var(--teal)}.dt.g{border:2px solid #9AA8B6;background:#fff}.dt.g i{width:10px;height:10px;border-radius:50%;background:var(--blue)}.dt.c{border:2px dashed #9AA8B6}
 .num{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px;font-family:'Rubik'}
 .num.b2{background:var(--tealD)}
 .mleg{font-size:13px;color:var(--mute);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
