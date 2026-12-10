@@ -63,7 +63,7 @@ export function ConsultSection() {
         <div>
           <p className="flex items-center gap-2.5 text-[15px] font-bold text-sky">
             <span aria-hidden className="h-0.5 w-8 bg-sky" />
-            שיחת ייעוץ ראשונית
+            שיחת ייעוץ ראשונית ללא עלות
           </p>
           <h2 id="consult-title" className="mt-3 text-[28px] font-extrabold leading-tight md:text-[40px]">
             רוצים להגיע ליום הבחירה עם תוכנית מימון ורשימת דירות מסודרת?

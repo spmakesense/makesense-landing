@@ -187,7 +187,7 @@ export default function MortgageGuidePage() {
                 <img src={ASSET.portrait} alt="" className="size-16 shrink-0 rounded-full bg-white object-cover object-top" />
                 <div>
                   <h2 id="cta-title" className="text-[21px] font-extrabold md:text-[24px]">רוצים לעבור את הדרך עם ליווי?</h2>
-                  <p className="mt-1 text-[15px] text-white/80">{ADVISOR.name} · {ADVISOR.title}</p>
+                  <p className="mt-1 text-[15px] text-white/80">שיחת ייעוץ ראשונית ללא עלות · {ADVISOR.name}, {ADVISOR.title}</p>
                 </div>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">

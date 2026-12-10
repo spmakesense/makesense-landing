@@ -20,7 +20,8 @@ The static landing page at the repo root (`index.html`, `build.js`) is a separat
 - Unknown VAT status → the price is not used for financing, and a verification issue is shown.
 - Never promise financing rates such as "90% financing". Every financing result shows
   "נדרשת בדיקת זכאות למימון מול היועץ והבנק."
-- Never claim the consultation is free. Never invent testimonials, photos, rental values or regulatory facts.
+- The initial consultation call (15–20 min) may be described as free ("שיחת ייעוץ ראשונית ללא עלות", approved by the advisor
+  2026-12-10). Do not describe paid advisory services as free. Never invent testimonials, photos, rental values or regulatory facts.
 - Pricing and financing rules carry `verificationStatus`. An unverified rule is labelled as a reference or assumption in the UI.
 - Use synthetic data only until production security is approved. Never collect real sensitive financial data.
 - Never claim an email was sent unless delivery succeeded. In M1 the lead form is a labelled simulation.

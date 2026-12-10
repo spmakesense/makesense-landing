@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 0.11.1 (2026-12-10)
+### Changed
+- The initial consultation call is labelled "ללא עלות" (approved by the advisor) on the calculator, the mortgage guide,
+  the FlowPages page and the email drafts. Paid advisory work is not described as free.
+
 ## 0.11.0 (2026-12-09)
 ### Added
 - `/mortgage-guide`: a separate, simple borrower guide. A 9-station road map (budget → approval in principle → mix →

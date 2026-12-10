@@ -37,7 +37,7 @@ This file records what is implemented, the business rules, and what is still ope
 - Unknown VAT status requires verification and blocks financing calculations for that price.
 - Garden area, or balcony area above 30 sqm, with no verified rule → incomplete.
 - Every financing result shows "נדרשת בדיקת זכאות למימון מול היועץ והבנק."
-- Do not promise 90% financing. Do not claim the consultation is free.
+- Do not promise 90% financing. Only the initial consultation call may be described as free ("ללא עלות", approved 2026-12-10).
 
 ## Security and privacy (from the brief)
 - Synthetic data only until production security is approved. Do not collect real sensitive financial information.
