@@ -266,6 +266,10 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .guide .gl{flex:1;display:flex;flex-direction:column;justify-content:space-around;margin-top:1.2mm}
 .guide .it{display:flex;gap:2.4mm;align-items:center;font-size:8.6pt;line-height:1.28;font-weight:500}
 .guide .it i{flex:none;width:8mm;height:8mm;border-radius:50%;display:grid;place-items:center;font-style:normal}
+.guide .dsc{display:flex;align-items:center;gap:2.6mm;margin-top:1.6mm;font-size:8.6pt;line-height:1.25;font-weight:500}
+.guide .dsc b{flex:none;font-family:'Rubik';font-size:15pt;font-weight:800;color:var(--tealD);background:var(--ice);border-radius:2.2mm;padding:1.2mm 2mm;min-width:15mm;text-align:center}
+.guide .ex{margin-top:2mm;background:#FFF6EA;border-radius:2.2mm;padding:1.5mm 2.6mm;font-size:8pt;line-height:1.3}
+.guide .ex b{display:block;color:#A5611A;font-weight:800;font-size:8.6pt}
 .guide .av{margin-top:1.6mm;background:var(--ice);border-radius:2.2mm;padding:1.6mm 2.6mm;font-size:8pt;line-height:1.3;color:var(--ink)}
 .guide .av b{display:block;color:var(--tealD);font-weight:800;font-size:8.6pt}
 .guide .it b{display:block;font-weight:800;color:var(--navy);font-size:8.8pt}
@@ -310,6 +314,10 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .tgr .l{box-shadow:none}
 .mk{display:grid;place-items:center;width:4.3mm;height:4.3mm;border-radius:50%}
 .mk.yes{background:var(--teal)}.mk.no{width:3mm;height:.5mm;background:#6F8091;border-radius:1mm}
+.ben{display:flex;align-items:center;gap:3mm;padding:1.6mm 4mm;height:11.5mm;font-size:8.4pt;line-height:1.28;font-weight:500}
+.ben b{display:block;font-weight:800;color:var(--tealD);font-size:8.8pt}
+.ben .bi{flex:none;width:7.6mm;height:7.6mm;border-radius:50%;background:var(--ice);color:var(--tealD);display:grid;place-items:center}
+.ben.ex{background:#FFF6EA}.ben.ex b{color:#A5611A}.ben.ex .bi{background:#FBE3C3;color:#A5611A}
 .foot{margin-top:auto;display:flex;justify-content:space-between;font-size:7.9pt;color:var(--mute);padding-top:1.4mm;gap:6mm;line-height:1.3}
 .foot b{color:var(--navy)}.lgd{display:flex;align-items:center;gap:1.4mm}.lgd .mk{width:3.4mm;height:3.4mm}.lgd .mk.no{height:.5mm;width:3mm}
 /* page 2 */
@@ -380,11 +388,11 @@ ${deco('left:0;top:0')}
 
 <div class="g" style="margin-top:2mm">
   ${tracks.map(t => `<div class="s3">${card(t)}</div>`).join('')}
-  <div class="s3"><div class="card guide"><h3>איך בוחרים?</h3><div class="gl">
-    <div class="it"><i style="background:#E1F3F6;color:#087D90">${icon('key', 16)}</i><div><b>רוצים שינהלו הכול</b>ליווי מלא</div></div>
-    <div class="it"><i style="background:#E3EDF8;color:#0752A5">${icon('flag', 16)}</i><div><b>מוכנים לבצע בעצמכם</b>ליווי חלקי</div></div>
-    <div class="it"><i style="background:#E6EBF1;color:#153A60">${icon('compass', 16)}</i><div><b>רוצים תכנון והכוונה</b>ייעוץ מרחוק</div></div>
-  </div><div class="av"><b>זמינות לכל אורך הדרך</b>קבוצה משותפת, שיחות ומיילים<br>לא בטוחים איזה מסלול? נבחר יחד.</div></div></div>
+  <div class="s3"><div class="card guide"><h3>הטבות מוגדרות</h3>
+    <div class="dsc"><b>15%</b><span>הנחה למילואימניקים ולבעלי נכות לצמיתות</span></div>
+    <div class="dsc"><b>30%</b><span>הנחה בפתיחת 2 תיקים</span></div>
+    <div class="ex"><b>ייתכנו תוספות בגין</b>ערבים, חברות בע״מ, דירוג אשראי, רישום נכס וטיפול מול רמ״י, חברה משכנת</div>
+    <div class="av"><b>זמינות לכל אורך הדרך</b>קבוצה משותפת, שיחות ומיילים<br>לא בטוחים איזה מסלול? נבחר יחד.</div></div></div>
 </div>
 
 <div class="card rm" style="margin-top:3.4mm">
@@ -395,7 +403,7 @@ ${deco('left:0;top:0')}
   <div></div><div class="bl" style="grid-column:span 5">תכנון וניהול המימון</div><div class="bl t" style="grid-column:span 2">ניהול עד קבלת הכסף</div>${roadmap}</div>
 </div>
 
-<div class="card tb" style="margin-top:3.4mm"><div class="tw"><div class="tgr">
+<div class="card tb" style="margin-top:3mm"><div class="tw"><div class="tgr">
     <div class="h c cf">ליווי מלא</div><div class="h c">ליווי חלקי</div><div class="h c">ייעוץ מרחוק</div><div class="h">משימות ושירותים</div>
     ${rows.map((r, i) => { const L = i === rows.length - 1 ? ' l' : ''; return `<div class="c cf">${mark(r[1])}</div><div class="c">${mark(r[2])}</div><div class="c">${mark(r[3])}</div><div class="t${L}">${r[0]}</div>`; }).join('')}
   </div></div></div>
