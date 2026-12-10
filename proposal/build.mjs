@@ -207,7 +207,7 @@ const secs = [
 const faq = [
   ['למה צריך יועץ אם הבנק נותן לי הצעה בחינם?', 'הבנק מציע את המוצרים שלו. אני בוחן את הצרכים שלכם, מתכנן את המימון ובמסלולי הליווי מנהל תחרות בין גופים מממנים.'],
   ['כבר קיבלתי ריבית טובה. למה צריך יועץ?', 'ריבית טובה היא רק חלק מהתמונה. גם התמהיל, התקופות, ההצמדות והגמישות משפיעים על עלות ההלוואה.'],
-  ['למה לא להסתפק בליווי חלקי?', 'אפשר בהחלט. בליווי המלא אני ממשיך לנהל גם את הביטחונות, תזמון המשיכות, ההשלמות ושחרור הכספים.'],
+  ['למה לא להסתפק בליווי חלקי?', 'אפשר בהחלט. אבל אחרי החתימות נותרות משימות רבות, וכל אחת עם מועד: תוקף הריביות והאישורים, אישורים מגורמים חיצוניים, השלמת מסמכים וביצוע בסדר הנכון. בליווי המלא אני מנהל את כל זה עד שחרור הכספים.'],
   ['האם החיסכון מובטח?', 'לא. אני מתחייב לעבודה מקצועית, לבחינת חלופות ולניהול התהליך לפי המסלול. התוצאה תלויה בנתוני הלקוח ובתנאי השוק.'],
 ];
 
@@ -337,7 +337,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .val .gap{background:var(--navy);color:#fff;border-radius:2mm;padding:1.5mm 2.6mm;font-size:8.4pt;font-weight:700;line-height:1.28}
 .val .gap b{color:#7FE0EE;font-weight:800}
 .val .dis{font-size:6.9pt;color:#6E7C8A;line-height:1.28;padding-top:1.2mm}
-.faq{height:45mm;padding:2.8mm 4mm;display:grid;grid-template-columns:1fr 1fr;gap:1.8mm 4.5mm;align-content:start}
+.faq{height:45mm;padding:2.4mm 4mm;display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 4.5mm;align-content:start}
 .faq h3{grid-column:1/-1;font-size:9.4pt;font-weight:800;color:var(--navy);margin-bottom:-.3mm}
 .faq .q{font-size:8.3pt;font-weight:800;color:var(--tealD);line-height:1.2}
 .faq .a{font-size:7.9pt;line-height:1.28;color:var(--ink);margin-top:.35mm}
