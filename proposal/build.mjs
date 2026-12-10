@@ -434,7 +434,7 @@ ${deco('left:0;top:0')}
     ${rows.map((r, i) => { const L = i === rows.length - 1 ? ' l' : ''; return `<div class="c cf">${mark(r[1])}</div><div class="c">${mark(r[2])}</div><div class="c">${mark(r[3])}</div><div class="t${L}">${r[0]}</div>`; }).join('')}
   </div></div></div>
 
-<div class="foot"><div class="lgd"><span class="mk yes">${icon('check', 10, 3.2, '#fff')}</span> באחריות היועץ &nbsp; <span class="mk no"></span> באחריות הלקוח (אתם) &nbsp;|&nbsp; <b>מיצוי תנאי המימון:</b> ניהול תחרות ומשא ומתן בין גופים מממנים, בעזרת הקשרים שלי. אין התחייבות לריבית הנמוכה ביותר בשוק או לאישור משכנתה.</div></div>
+<div class="foot"><div class="lgd"><span class="mk yes">${icon('check', 10, 3.2, '#fff')}</span> באחריות היועץ &nbsp; <span class="mk no"></span> באחריות הלקוח (אתם)</div></div>
 </section>
 
 <!-- ═════════ PAGE 2 ═════════ -->
