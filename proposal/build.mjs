@@ -265,12 +265,12 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .guide .gl{flex:1;display:flex;flex-direction:column;justify-content:space-around;margin-top:1.2mm}
 .guide .it{display:flex;gap:2.4mm;align-items:center;font-size:8.6pt;line-height:1.28;font-weight:500}
 .guide .it i{flex:none;width:8mm;height:8mm;border-radius:50%;display:grid;place-items:center;font-style:normal}
-.guide .dsc{display:flex;align-items:center;gap:2.6mm;margin-top:1.6mm;font-size:8.6pt;line-height:1.25;font-weight:500}
-.guide .dsc b{flex:none;font-family:'Rubik';font-size:15pt;font-weight:800;color:var(--tealD);background:var(--ice);border-radius:2.2mm;padding:1.2mm 2mm;min-width:15mm;text-align:center}
-.guide .ex{margin-top:2mm;background:#FFF6EA;border-radius:2.2mm;padding:1.5mm 2.6mm;font-size:8pt;line-height:1.3}
+.guide .dsc{display:flex;align-items:center;gap:2.2mm;margin-top:1.2mm;font-size:7.9pt;line-height:1.2;font-weight:500}
+.guide .dsc b{flex:none;font-family:'Rubik';font-size:11pt;font-weight:800;color:var(--tealD);background:var(--ice);border-radius:2.2mm;padding:1mm 1.4mm;min-width:17mm;text-align:center}
+.guide .ex{margin-top:1.4mm;background:#FFF6EA;border-radius:2.2mm;padding:1.5mm 2.6mm;font-size:8pt;line-height:1.3}
 .guide .ex b{display:block;color:#A5611A;font-weight:800;font-size:8.6pt}
-.guide .av{margin-top:1.6mm;background:var(--ice);border-radius:2.2mm;padding:1.6mm 2.6mm;font-size:8pt;line-height:1.3;color:var(--ink)}
-.guide .av b{display:block;color:var(--tealD);font-weight:800;font-size:8.6pt}
+.guide .av{margin-top:1.2mm;background:var(--ice);border-radius:2.2mm;padding:1mm 2.6mm;font-size:8pt;line-height:1.3;color:var(--ink)}
+.guide .av b{color:var(--tealD);font-weight:800;font-size:8.6pt}
 .guide .it b{display:block;font-weight:800;color:var(--navy);font-size:8.8pt}
 /* roadmap */
 .rm{padding:2.4mm 4mm 2.2mm;position:relative}
@@ -394,10 +394,11 @@ ${deco('left:0;top:0')}
 <div class="g" style="margin-top:2mm">
   ${tracks.map(t => `<div class="s3">${card(t)}</div>`).join('')}
   <div class="s3"><div class="card guide"><h3>הטבות מוגדרות</h3>
-    <div class="dsc"><b>15%</b><span>הנחה למילואימניקים ולבעלי נכות לצמיתות</span></div>
+    <div class="dsc"><b>15%</b><span>הנחה למילואימניקים (בשירות פעיל מעל 30 יום ב-12 החודשים האחרונים) ולנכים לצמיתות (ביטוח לאומי ומשהב״ט)</span></div>
     <div class="dsc"><b>30%</b><span>הנחה בפתיחת 2 תיקים</span></div>
+    <div class="dsc"><b>1,000 ₪</b><span>הנחה: חבר מביא חבר / שכן, כולל מע״מ</span></div>
     <div class="ex"><b>ייתכנו תוספות בגין</b>ערבים, חברות בע״מ, דירוג אשראי, רישום נכס וטיפול מול רמ״י, חברה משכנת</div>
-    <div class="av"><b>זמינות לכל אורך הדרך</b>קבוצה משותפת, שיחות ומיילים<br>לא בטוחים איזה מסלול? נבחר יחד.</div></div></div>
+    <div class="av"><b>זמינות:</b> קבוצה משותפת, שיחות ומיילים</div></div></div></div>
 </div>
 
 <div class="card rm" style="margin-top:2.8mm">
