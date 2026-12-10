@@ -239,7 +239,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .vat{background:var(--navy);color:#fff;border-radius:2.4mm;padding:2mm 3.4mm;font-size:8.6pt;font-weight:500;line-height:1.3;text-align:center}
 .vat b{color:#7FE0EE;font-weight:800}
 /* price cards */
-.pc{height:62mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.pc{height:61.5mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .pc .top{padding:3.2mm 4mm 0}
 .pc .nm{font-size:10.5pt;font-weight:800;font-family:'Rubik';color:var(--navy);display:flex;align-items:center;justify-content:space-between}
 .pc .pill{font-size:7.4pt;font-weight:700;border-radius:99px;padding:.5mm 2.4mm;background:var(--ice);color:var(--tealD)}
@@ -257,7 +257,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .pc.full .pill{background:#fff;color:var(--tealD)}.pc.full li svg{color:#BFF1F7}
 .pc.full .cl{background:rgba(255,255,255,.17);color:#fff}
 .pc.part .pr b{color:var(--blue)}
-.guide{height:62mm;padding:3.6mm 4mm;display:flex;flex-direction:column}
+.guide{height:61.5mm;padding:3.6mm 4mm;display:flex;flex-direction:column}
 .guide h3{font-size:10.5pt;font-weight:800;color:var(--navy)}
 .guide .gl{flex:1;display:flex;flex-direction:column;justify-content:space-around;margin-top:1.2mm}
 .guide .it{display:flex;gap:2.4mm;align-items:center;font-size:8.6pt;line-height:1.28;font-weight:500}
@@ -271,12 +271,21 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .lg span{display:flex;align-items:center;gap:2.2mm}
 .rmg{display:grid;grid-template-columns:22mm repeat(8,1fr);direction:rtl;align-items:center}
 .st{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:7.8pt;font-weight:700;line-height:1.15;color:var(--navy);padding:0 1mm}
-.st i{font-style:normal;font-family:'Rubik';font-size:7.4pt;font-weight:800;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;margin-bottom:.7mm}
+.st{position:relative;align-self:start}
+.st:before{content:'';position:absolute;top:1.1mm;left:0;right:0;height:2.6mm;background:var(--blue)}
+.st.t:before{background:var(--teal)}
+.st.first:before{right:50%;border-radius:0}.st.last:before{left:50%}
+.st i{position:relative;z-index:1;font-style:normal;font-family:'Rubik';font-size:7.6pt;font-weight:800;width:4.8mm;height:4.8mm;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;margin-bottom:.8mm;border:.5mm solid #fff;box-shadow:0 0 0 .3mm var(--blue)}
+.st.t i{background:var(--teal);box-shadow:0 0 0 .3mm var(--teal)}
+.br{margin:.4mm 2mm 0;border:.4mm solid var(--blue);border-top:none;height:1.8mm}
+.br.t{border-color:var(--teal)}
+.bl{margin:0 2mm 1.2mm;text-align:center;font-size:8.8pt;font-weight:800;color:var(--blue);font-family:'Rubik'}
+.bl.t{color:var(--tealD)}
 .lane{display:contents}
 .ln{font-size:8.4pt;font-weight:800;padding:.3mm 0}
 .lane[data-k=full] .ln{color:var(--tealD)}.lane[data-k=part] .ln{color:var(--blue)}.lane[data-k=rem] .ln{color:var(--navy)}
 .track{display:contents}
-.cell{height:5.8mm;display:grid;place-items:center;position:relative}
+.cell{height:5mm;display:grid;place-items:center;position:relative}
 .bar{display:none}
 .dt{width:4.4mm;height:4.4mm;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1}
 .dt.m{background:var(--teal)}
@@ -287,7 +296,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .tb{padding:0;overflow:hidden}
 .tw{margin:0 calc(var(--in) * -1)}
 .tgr{display:grid;grid-template-columns:repeat(4,1fr);direction:ltr}
-.tgr>div{direction:rtl;display:flex;align-items:center;height:4.95mm;font-size:8.3pt;font-weight:500;padding:0 calc(var(--in) + 3mm);box-shadow:inset 0 -.2mm 0 #E6EDF3}
+.tgr>div{direction:rtl;display:flex;align-items:center;height:4.55mm;font-size:8.3pt;font-weight:500;padding:0 calc(var(--in) + 3mm);box-shadow:inset 0 -.2mm 0 #E6EDF3}
 .tgr .h{height:6.4mm;font-weight:800;font-family:'Rubik';font-size:8.8pt;color:var(--navy);box-shadow:inset 0 -.35mm 0 var(--line)}
 .tgr .c{justify-content:center;padding:0}
 .tgr .cf{background:#E6F5F8;background-clip:content-box;padding:0 var(--in);box-shadow:none}
@@ -376,7 +385,9 @@ ${deco('left:0;top:0')}
 <div class="card rm" style="margin-top:3.4mm">
   <div class="hdr"><h3>מפת הדרך: מי אחראי בכל תחנה?</h3>
    <div class="lg"><span>${dot('M', 'full')} טיפול וניהול היועץ</span><span>${dot('G')} תכנון והכוונה מקצועית</span><span>${dot('C')} טיפול עצמאי של הלקוח</span></div></div>
-  <div class="rmg"><div></div>${stations.map((s, i) => `<div class="st"><i>${i + 1}</i>${s}</div>`).join('')}${roadmap}</div>
+  <div class="rmg"><div></div>${stations.map((s, i) => `<div class="st${i > 5 ? ' t' : ''}${i === 0 ? ' first' : ''}${i === 7 ? ' last' : ''}"><i>${i + 1}</i>${s}</div>`).join('')}
+  <div></div><div class="br" style="grid-column:span 6"></div><div class="br t" style="grid-column:span 2"></div>
+  <div></div><div class="bl" style="grid-column:span 6">תכנון וניהול המימון</div><div class="bl t" style="grid-column:span 2">ניהול עד קבלת הכסף</div>${roadmap}</div>
 </div>
 
 <div class="card tb" style="margin-top:3.4mm"><div class="tw"><div class="tgr">
