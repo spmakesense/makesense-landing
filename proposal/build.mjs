@@ -213,6 +213,36 @@ const faq = [
   ['למה לא להסתפק בליווי חלקי?', 'אפשר בהחלט. אבל אחרי החתימות נותרות משימות רבות, וכל אחת עם מועד: תוקף הריביות והאישורים, אישורים מגורמים חיצוניים, השלמת מסמכים וביצוע בסדר הנכון. בליווי המלא אני מנהל את כל זה עד שחרור הכספים.']
 ];
 
+
+/* ───────── appendix: ancillary third-party costs (2026, indicative) ───────── */
+const nb = (x) => `<bdi dir="ltr">${x}</bdi>`;
+const costGroups = [
+  { k: 'a', no: '1', h: 'פותחים את התהליך', sub: 'לפני האישור העקרוני או איתו', rows: [
+    ['הפקת צ׳ק בנקאי', 'בנק', `${nb('12–22')} ₪`, 'חיוני לחתימת הסכם מכר'],
+    ['מס רכישה', 'רשות המסים', 'לפי מדרגות', 'מומלץ לאמוד מראש עם עו״ד'],
+    ['דמי תיווך', 'מתווך', `כ-${nb('2%')}`, 'משווי העסקה + מע״מ, אם נעזרים במתווך'],
+    ['שכר טרחת עו״ד', 'עו״ד פרטי', `כ-${nb('0.5%')}`, 'משווי העסקה + מע״מ. לא כלול בתעריפון הבנק'],
+    ['רישום בספרי מקרקעין', 'עו״ד הקבלן', `${nb('5,915')} ₪`, `+ מע״מ, או ${nb('0.5%')} אם נמוך יותר. רק ברכישה מקבלן`],
+    ['נסח טאבו ומסמכי נכס', 'לשכת רישום / חברה משכנת', `${nb('18–200')} ₪`, `לשכה: ${nb('18')} ₪. חברה משכנת: ${nb('100–200')} ₪`],
+  ] },
+  { k: 'b', no: '2', h: 'רישומים ומסמכים', sub: 'בתוך 24 יום מהאישור העקרוני, כדי לשמר את הריבית', rows: [
+    ['תיק בית משותף', 'משרד המשפטים', `${nb('39')} ₪`, 'כשהנכס רשום בלשכת רישום המקרקעין'],
+    ['ייפוי כוח נוטריוני', 'נוטריון', `כ-${nb('197')} ₪`, `+ מע״מ. חתימה נוספת: ${nb('77')} ₪ + מע״מ`],
+    ['הערת אזהרה ורישום משכנתא', 'לשכת רישום מקרקעין', `כ-${nb('127–188')} ₪`, `מקוון: ${nb('150')} ₪. נסח מעודכן: ${nb('18')} ₪`],
+    ['אישור היעדר חובות', 'עירייה / מועצה מקומית', 'כמה עשרות ₪', 'ארנונה והיטל השבחה. תנאי לרישום שטר'],
+    ['רישום משכון', 'רשם המשכונות', `${nb('190–225')} ₪`, `+ אגרת דוח עיון: ${nb('12')} ₪ לכל ת.ז.`],
+    ['תצהיר ״דירה יחידה/חליפית״', 'עו״ד', `${nb('300–600')} ₪`, '+ מע״מ. רק במימון מעל 50%. ללא עלות אם העו״ד כבר מלווה את העסקה'],
+  ] },
+  { k: 'c', no: '2', h: 'שמאי ובנק', sub: 'גם הם בתוך אותם 24 יום', rows: [
+    ['הערכת שמאי מקרקעין', 'שמאי מטעם הגוף המממן', `כ-${nb('390–1,200')} ₪`, '+ מע״מ, לנכס עד 4 מש״ח. לעיתים לא נדרש בקבלן עם ערבות חוק מכר'],
+    ['פתיחת תיק הלוואה', 'בנק / גוף מממן', `${nb('360')} ₪`, `לדיור, בבנק. הלוואה עסקית: עד ${nb('2%')}`],
+    ['הסכמה לרישום שעבוד', 'בנק / גוף מממן', `${nb('150')} ₪`, ''],
+    ['תעודת זכאות', 'בנק / גוף מממן', `${nb('60')} ₪`, 'הנפקה מול משרד הבינוי והשיכון'],
+    ['פירעון מוקדם', 'בנק / גוף מממן', `${nb('60')} ₪`, 'עמלה תפעולית לכל הלוואה שנפרעת'],
+  ], sum: 'הסעיפים הגדולים: מס רכישה, תיווך, עו״ד ועו״ד הקבלן. בשאר, בדרך כלל עשרות עד כאלף ש״ח.' },
+];
+const costsFn = 'הסכומים משוערים לשנת 2026 ועשויים להשתנות לפי הגוף המממן, סוג הנכס והעסקה. הרשימה מנחה בלבד, וייתכנו עלויות נוספות שיידרשו על ידי גורמים שלישיים. העלויות משולמות ישירות לגורם המטפל, אינן כלולות בשכר הטרחה, ואין בהן מעורבות או קיזוז מצד היועץ.';
+
 /* ───────── HTML ───────── */
 const css = `
 ${fonts}
@@ -231,6 +261,25 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .g>*{margin:0 var(--in);direction:rtl;min-width:0}
 .s3{grid-column:span 3}.s2{grid-column:span 2}.s6{grid-column:span 6}.s7{grid-column:span 7}.s5{grid-column:span 5}.s12{grid-column:span 12}.s4{grid-column:span 4}.s8{grid-column:span 8}
 .card{background:#fff;border-radius:3mm;box-shadow:0 .4mm 1.6mm rgba(21,58,96,.10)}
+
+/* appendix */
+.ap{margin-top:3mm}
+.ap .g{margin-top:0}
+.cg{height:142mm;display:flex;flex-direction:column;overflow:hidden}
+.cg .th{display:flex;align-items:center;gap:2.6mm;padding:0 4mm;height:16mm;color:#fff;flex:none}
+.cg.a .th{background:var(--blue)}.cg.b .th{background:var(--tealD)}.cg.c .th{background:var(--teal)}
+.cg .th .no{width:8mm;height:8mm;border-radius:50%;background:#fff;color:var(--navy);font-family:'Rubik';font-weight:800;font-size:12pt;display:grid;place-items:center;flex:none}
+.cg .th h3{font-size:12.5pt;font-weight:800;line-height:1.1;font-family:'Rubik'}
+.cg .th span{font-size:8pt;opacity:.92;display:block;margin-top:.5mm;line-height:1.2}
+.cr{display:flex;align-items:center;gap:2.5mm;padding:0 4mm;height:21mm;border-bottom:.25mm solid #E6EDF3}
+.cr:last-child{border-bottom:0}
+.cr .cn{flex:1;min-width:0}
+.cr .to{display:block;font-size:7.8pt;font-weight:700;color:var(--tealD);line-height:1.15}
+.cr .cn b{display:block;font-size:9.6pt;font-weight:800;color:var(--navy);line-height:1.2;margin-top:.3mm}
+.cr .nt{display:block;font-size:8pt;color:var(--mute);line-height:1.25;margin-top:.5mm}
+.cr .ca{flex:none;width:31mm;text-align:left;font-family:'Rubik';font-weight:800;font-size:10.8pt;color:var(--tealD);line-height:1.15}
+.csum{margin:auto 4mm 4mm;background:var(--ice);border-radius:2.4mm;padding:3mm;font-size:8.8pt;font-weight:700;color:var(--navy);line-height:1.35;height:auto}
+.crs{flex:1;display:flex;flex-direction:column}
 /* header */
 .hd{display:flex;align-items:center;gap:6mm;height:17.5mm;position:relative;z-index:2}
 .hd .logo{height:14.5mm;display:block}
@@ -489,6 +538,22 @@ ${deco('left:0;top:0')}
   <div class="sig"><b>מוכנים להתחיל? איתכם לכל הדרך, שיראל.</b><span>MAKE SENSE · יועץ משכנתאות, נדל״ן ומימון</span><div class="ph">052-4415395</div></div>
 </div>
 </section>
+
+<!-- ═════════ APPENDIX ═════════ -->
+<section class="page" id="p3">
+${deco('left:0;top:0')}
+<div class="hd">
+  <img class="logo" src="${LOGO}" alt="MAKE SENSE">
+  <div><div class="eyebrow">נספח · עלויות נלוות</div><h1>מה עוד משלמים בדרך? העלויות מא׳ עד ת׳</h1><div class="sub">תשלומים לגורמים חיצוניים, מהצ׳ק הראשון ועד רישום השעבוד.</div></div>
+</div>
+<div class="ap">
+<div class="g">
+  ${costGroups.slice().reverse().map(gp => `<div class="s4"><div class="card cg ${gp.k}"><div class="th"><div class="no">${gp.no}</div><div><h3>${gp.h}</h3><span>${gp.sub}</span></div></div><div class="crs">${gp.rows.map(r => `<div class="cr"><div class="cn"><span class="to">${r[1]}</span><b>${r[0]}</b>${r[3] ? `<span class="nt">${r[3]}</span>` : ''}</div><div class="ca">${r[2]}</div></div>`).join('')}${gp.sum ? `<div class="csum">${gp.sum}</div>` : ''}</div></div></div>`).join('')}
+</div>
+</div>
+<div class="fn">${costsFn}</div>
+<div class="end" style="margin-top:2.4mm"><div class="msg" style="max-width:150mm;text-align:right">שאלות על העלויות? אני כאן כדי שתדעו מראש כמה, למי ומתי, בלי הפתעות בדרך.</div><div class="sig"><b>איתכם לכל הדרך, שיראל.</b><span>MAKE SENSE · יועץ משכנתאות, נדל״ן ומימון</span><div class="ph">052-4415395</div></div></div>
+</section>
 </body></html>`;
 
 fs.writeFileSync(path.join(__dir, 'source.html'), html);
@@ -587,6 +652,15 @@ h1{font-size:25px;line-height:1.15;color:var(--navy);font-weight:800;margin-top:
 .phm{display:block;margin-top:12px;background:var(--teal);color:#fff;border-radius:14px;padding:12px;font-family:'Rubik';font-weight:800;font-size:26px;direction:ltr;text-decoration:none}
 .hm{max-width:230px;margin-top:10px}.hm .lgm{display:flex;gap:10px;font-size:12px;margin-top:4px}.hm .lgm i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:4px}
 .vis ul{margin-top:8px}
+.cgm{background:#fff;border-radius:16px;box-shadow:0 1px 5px rgba(21,58,96,.12);margin-top:12px;overflow:hidden}
+.cgm .th{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#fff}
+.cgm.a .th{background:#0752A5}.cgm.b .th{background:#087D90}.cgm.c .th{background:#19AABD}
+.cgm .no{width:30px;height:30px;border-radius:50%;background:#fff;color:#153A60;font-family:'Rubik';font-weight:800;display:grid;place-items:center;flex:none}
+.cgm h3{font-family:'Rubik';font-size:18px;font-weight:800;line-height:1.1}.cgm .th span{font-size:13px;opacity:.92;display:block;margin-top:2px}
+.cgm .cr{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #E6EDF3}.cgm .cr:last-child{border-bottom:0}
+.cgm .cn{flex:1}.cgm .to{display:block;font-size:12.5px;font-weight:700;color:#087D90}.cgm .cn b{display:block;font-size:15.5px;color:#153A60;line-height:1.2}.cgm .nt{display:block;font-size:13px;color:#4A5A6B;line-height:1.3;margin-top:2px}
+.cgm .ca{flex:none;width:112px;white-space:nowrap;text-align:left;font-family:'Rubik';font-weight:800;font-size:15px;color:#087D90;line-height:1.15}
+.cgm .csum{margin:4px 14px 14px;background:#DDF2F5;border-radius:10px;padding:10px;font-weight:700;color:#153A60;font-size:14px}
 `;
 const mcard = (t) => `<div class="mc ${t.k}">${t.k === 'full' ? '<div class="badge">מכסה את כל הדרך</div>' : ''}
   <h2>${t.name}</h2><div class="pr"><div class="n">${t.price}<i>₪</i></div><div class="v">בתוספת מע״מ</div></div>
@@ -634,6 +708,10 @@ ${secs.map(s => `<div class="mc"><div class="st"><span>${icon(s[0], 22)}</span><
  <div class="nt" style="font-size:14px;color:var(--ink);margin-top:6px">${f(P)} ₪ · 25 שנה · ריבית משתנה (לא קבועה): מ-5% ל-4.8% · ההחזר החודשי נמוך ב-${f(A_pmt - B_pmt)} ₪</div>
  <div class="gapm">הפער בין ליווי חלקי לליווי מלא:<br><b>2,000 ₪ בלבד</b>, בתוספת מע״מ.</div></div>
 <div class="mc fq"><h2>שאלות נפוצות</h2>${faq.map(([q, a]) => `<div style="margin-top:8px"><div class="q">${q}</div><div class="a">${a}</div></div>`).join('')}</div>
+<div class="m-sec">מה עוד משלמים בדרך?</div>
+<div class="m-sub">העלויות הנלוות מא׳ עד ת׳, תשלומים לגורמים חיצוניים.</div>
+${costGroups.map(gp => `<div class="cgm ${gp.k}"><div class="th"><div class="no">${gp.no}</div><div><h3>${gp.h}</h3><span>${gp.sub}</span></div></div>${gp.rows.map(r => `<div class="cr"><div class="cn"><span class="to">${r[1]}</span><b>${r[0]}</b>${r[3] ? `<span class="nt">${r[3]}</span>` : ''}</div><div class="ca">${r[2]}</div></div>`).join('')}${gp.sum ? `<div class="csum">${gp.sum}</div>` : ''}</div>`).join('')}
+<div class="fnm">${costsFn}</div>
 <div class="fnm">הגרפים והמספרים הם המחשה בלבד ואינם התחייבות לתוצאה. גרף העלויות: ריבית בלבד על 1,000,000 ₪, ללא הצמדה ועמלות. ההמחשה הכלכלית מניחה שהפחתת הריבית חלה על כל ההלוואה ושהריבית המשתנה לא משתנה; שינוי מועד משיכה אינו מבטיח שיפור בריבית ועלול גם להרע את התנאים. הליווי הוא ניהול, תיאום ובקרה מול בעלי המקצוע, ואינו מחליף עורך דין, שמאי, נוטריון או סוכן ביטוח; עלויותיהם משולמות להם בנפרד.</div>
 <div class="endm"><div class="bens"><div><span>${icon('coin', 24)}</span>חיסכון כספי</div><div><span>${icon('calm', 24)}</span>שקט נפשי</div><div><span>${icon('shield', 24)}</span>ביטחון כלכלי</div></div>
  <div class="msgm">אתם בוחרים את רמת הליווי. אני דואג שתבינו את המשמעות הכלכלית של ההחלטות שלכם.</div>
@@ -684,7 +762,7 @@ h1{font-size:26px;line-height:1.15;color:#153A60;font-weight:800;margin-top:4px;
 <div class="vat">כל המחירים בתוספת מע״מ</div>
 <div class="q">איך נוח לכם לצפות?</div>
 <a class="btn a" id="btnMobile"><div class="ic">${phoneIc}</div><div><b>צפייה בטלפון</b><span>עמוד 2 · גלילה אחת, טקסט גדול</span></div></a>
-<a class="btn b" id="btnDesk"><div class="ic">${deskIc}</div><div><b>צפייה במחשב</b><span>עמודים <span dir="ltr">3–4</span> · מסמך A4 לרוחב</span></div></a>
+<a class="btn b" id="btnDesk"><div class="ic">${deskIc}</div><div><b>צפייה במחשב</b><span>עמודים <span dir="ltr">3–5</span> · מסמך A4 לרוחב</span></div></a>
 <div class="ph">דברו איתי<b>052-4415395</b></div>
 </body></html>`;
 const cp = await browser.newPage({ viewport: { width: 420, height: 760 } });
