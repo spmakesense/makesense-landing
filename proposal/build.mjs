@@ -60,42 +60,43 @@ const icon = (n, size = 20, sw = 1.7, col = 'currentColor') => `<svg viewBox="0 
 /* ───────── page 1 data ───────── */
 const tracks = [
   { k: 'full', name: 'ליווי מלא', price: '8,500', tag: 'אני הראש והרגליים.',
-    who: 'מול כולם: בנק, שמאי, ביטוח, עו״ד',
+    who: 'מול כל הגורמים: בנק, שמאי, ביטוח, עו״ד',
     bullets: ['אבחון, תכנון ותמהיל', 'הגשות, אישורים ותחרות בין בנקים', 'ניהול עד החתימות בבנק', 'ביטחונות, רישומים ושחרור כספים', 'ניהול התהליך עד לביצוע'],
     close: 'אתם מקבלים את ההחלטות. אני מנהל את הדרך.' },
   { k: 'part', name: 'ליווי חלקי', price: '6,500', tag: 'אני מוביל. אתם משלימים.',
-    who: 'אני מול הבנק',
-    bullets: ['אבחון, תכנון ותמהיל', 'הגשות ואישורים עקרוניים', 'תחרות בין בנקים ומיצוי תנאי המימון', 'ניהול עד החתימות בבנק'],
-    close: 'לאחר החתימות, האחריות לביטחונות ולביצוע עוברת אליכם.' },
+    who: 'אני מול הבנקים, עד החתימות',
+    bullets: ['אבחון, תכנון ותמהיל', 'הגשות, אישורים ופתיחת תיק', 'תחרות בין בנקים ומיצוי תנאי המימון', 'חתימה וקבלת מסמכי הביטחונות'],
+    close: 'מכאן אני מדריך אתכם מה לעשות ולמי לפנות. אני לא פונה לגורמים נוספים.' },
   { k: 'rem', name: 'ייעוץ מרחוק', price: '4,000', tag: 'אני הראש. אתם הרגליים.',
-    who: 'אני לא פונה לבנק או לגורם אחר',
-    bullets: ['אבחון ובחינת יכולת החזר', 'תכנון אסטרטגיית מימון', 'בניית תמהיל וסימולציות', 'בחינת חלופות והכוונה מקצועית'],
-    close: 'אתם מגישים את הבקשות, מנהלים משא ומתן ומבצעים מול הבנקים.',
+    who: 'אני מולכם בלבד, לא מול גורמים נוספים',
+    bullets: ['אבחון ובחינת יכולת החזר', 'תכנון אסטרטגיית מימון', 'בניית תמהיל וסימולציות', 'ליווי טלפוני לאורך כל התהליך'],
+    close: 'אתם מבצעים מול הבנקים ואנשי המקצוע, ואני מכוון אתכם צעד אחר צעד.',
     note: 'אין אחריות להשגת תנאי המימון מול הבנקים.' },
 ];
-const Y = 1, N = 0;
+const Y = 1, N = 0, G = 2;
 const rows = [
   ['אבחון ואסטרטגיית מימון לדיור ולכל מטרה', Y, Y, Y],
   ['בניית תמהיל מסלולים וסימולציות', Y, Y, Y],
-  ['הגשות ואישורים עקרוניים', Y, Y, N],
-  ['טיפול בדרישות הבנקים', Y, Y, N],
-  ['תחרות בין בנקים על הריבית ומשא ומתן', Y, Y, N],
+  ['הגשות, אישורים ופתיחת תיק בבנק', Y, Y, G],
+  ['טיפול בדרישות הבנקים', Y, Y, G],
+  ['תחרות בין בנקים על הריבית ומשא ומתן', Y, Y, G],
   ['מיצוי תנאי המימון בעזרת הקשרים שלי', Y, Y, N],
-  ['ניהול עד החתימות', Y, Y, N],
-  ['ניהול ביטחונות ורישומים', Y, N, N],
-  ['תזמון משיכות ושחרור כספים', Y, N, N],
-  ['ניהול התהליך עד לביצוע', Y, N, N],
+  ['ניהול עד החתימות וקבלת מסמכי ביטחונות', Y, Y, G],
+  ['מול שמאי, ביטוח, עו״ד וחברה משכנת', Y, G, G],
+  ['ניהול ביטחונות ורישומים', Y, G, G],
+  ['תזמון משיכות ושחרור כספים', Y, G, G],
+  ['ניהול התהליך עד לביצוע', Y, G, G],
   ['ליווי בפרעון הלוואות', Y, N, N],
   ['מעקב משכנתה ושינויים עתידיים', Y, Y, N],
 ];
-const mark = (v) => v ? `<span class="mk yes">${icon('check', 11, 3, '#fff')}</span>` : `<span class="mk no"></span>`;
+const mark = (v) => v === 2 ? `<span class="mk gd"><i></i></span>` : v ? `<span class="mk yes">${icon('check', 11, 3, '#fff')}</span>` : `<span class="mk no"></span>`;
 
 // roadmap: M = manage, G = guidance, C = client
 const stations = ['אבחון ואסטרטגיית מימון', 'הגשות ואישורים עקרוניים', 'בניית תמהיל', 'תחרות על הריבית ומשא ומתן', 'חתימות בבנק', 'ביטחונות והשלמות', 'שחרור כספים'];
 const lanes = [
   { k: 'full', name: 'ליווי מלא', s: 'MMMMMMM' },
-  { k: 'part', name: 'ליווי חלקי', s: 'MMMMMCC' },
-  { k: 'rem', name: 'ייעוץ מרחוק', s: 'GCGCCCC' },
+  { k: 'part', name: 'ליווי חלקי', s: 'MMMMMGG' },
+  { k: 'rem', name: 'ייעוץ מרחוק', s: 'GGGGGGG' },
 ];
 const dot = (t, k) => t === 'M' ? `<span class="dt m ${k}">${icon('check', 10, 3.2, '#fff')}</span>`
   : t === 'G' ? `<span class="dt g"><i></i></span>` : `<span class="dt c"></span>`;
@@ -301,7 +302,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .ln{font-size:8.4pt;font-weight:800;padding:.3mm 0}
 .ln{color:var(--navy)}
 .track{display:contents}
-.cell{height:4.3mm;display:grid;place-items:center;position:relative}
+.cell{height:4mm;display:grid;place-items:center;position:relative}
 .bar{display:none}
 .dt{width:4.4mm;height:4.4mm;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1}
 .dt.m{background:var(--teal)}
@@ -312,14 +313,14 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .tb{padding:0;overflow:hidden}
 .tw{margin:0 calc(var(--in) * -1)}
 .tgr{display:grid;grid-template-columns:repeat(4,1fr);direction:ltr}
-.tgr>div{direction:rtl;display:flex;align-items:center;height:4.3mm;font-size:8.6pt;font-weight:500;padding:0 calc(var(--in) + 3mm);box-shadow:inset 0 -.2mm 0 #E6EDF3}
+.tgr>div{direction:rtl;display:flex;align-items:center;height:4mm;font-size:8.4pt;font-weight:500;padding:0 calc(var(--in) + 3mm);box-shadow:inset 0 -.2mm 0 #E6EDF3}
 .tgr .h{height:6.4mm;font-weight:800;font-family:'Rubik';font-size:8.8pt;color:var(--navy);box-shadow:inset 0 -.35mm 0 var(--line)}
 .tgr .c{justify-content:center;padding:0}
 .tgr .cf{background:#E6F5F8;background-clip:content-box;padding:0 var(--in);box-shadow:none}
 .tgr .h.cf{background:var(--teal);color:#fff;background-clip:content-box}
 .tgr .l{box-shadow:none}
 .mk{display:grid;place-items:center;width:4.3mm;height:4.3mm;border-radius:50%}
-.mk.yes{background:var(--teal)}.mk.no{width:3mm;height:.5mm;background:#6F8091;border-radius:1mm}
+.mk.yes{background:var(--teal)}.mk.no{width:3mm;height:.5mm;background:#6F8091;border-radius:1mm}.mk.gd{border:.5mm solid var(--blue);background:#fff}.mk.gd i{width:1.9mm;height:1.9mm;border-radius:50%;background:linear-gradient(90deg,var(--blue) 50%,#fff 50%);border:.2mm solid var(--blue)}
 .ben{display:flex;align-items:center;gap:3mm;padding:1.6mm 4mm;height:11.5mm;font-size:8.4pt;line-height:1.28;font-weight:500}
 .ben b{display:block;font-weight:800;color:var(--tealD);font-size:8.8pt}
 .ben .bi{flex:none;width:7.6mm;height:7.6mm;border-radius:50%;background:var(--ice);color:var(--tealD);display:grid;place-items:center}
@@ -425,7 +426,7 @@ ${deco('left:0;top:0')}
 
 <div class="card rm" style="margin-top:2.8mm">
   <div class="hdr"><h3>מפת הדרך: מי אחראי בכל תחנה?</h3>
-   <div class="lg"><span>${dot('M', 'full')} טיפול וניהול היועץ</span><span>${dot('G')} תכנון והכוונה מקצועית</span><span>${dot('C')} טיפול עצמאי של הלקוח</span></div></div>
+   <div class="lg"><span>${dot('M', 'full')} טיפול וניהול היועץ</span><span>${dot('G')} הכוונה וליווי טלפוני</span><span>${dot('C')} טיפול עצמאי של הלקוח</span></div></div>
   <div class="rmg"><div></div>${stations.map((s, i) => `<div class="st${i > 4 ? ' t' : ''}${i === 0 ? ' first' : ''}${i === 6 ? ' last' : ''}"><i>${i + 1}</i>${s}</div>`).join('')}
   <div></div><div class="br" style="grid-column:span 5"></div><div class="br t" style="grid-column:span 2"></div>
   <div></div><div class="bl" style="grid-column:span 5">תכנון וניהול המימון</div><div class="bl t" style="grid-column:span 2">ניהול עד קבלת הכסף</div>${roadmap}</div>
@@ -436,7 +437,7 @@ ${deco('left:0;top:0')}
     ${rows.map((r, i) => { const L = i === rows.length - 1 ? ' l' : ''; return `<div class="c cf">${mark(r[1])}</div><div class="c">${mark(r[2])}</div><div class="c">${mark(r[3])}</div><div class="t${L}">${r[0]}</div>`; }).join('')}
   </div></div></div>
 
-<div class="foot"><div class="lgd"><span class="mk yes">${icon('check', 10, 3.2, '#fff')}</span> באחריות היועץ &nbsp; <span class="mk no"></span> באחריות הלקוח (אתם)</div></div>
+<div class="foot"><div class="lgd"><span class="mk yes">${icon('check', 10, 3.2, '#fff')}</span> היועץ מטפל &nbsp; <span class="mk gd"><i></i></span> היועץ מכוון ומדריך, הלקוח מבצע &nbsp; <span class="mk no"></span> באחריות הלקוח</div></div>
 </section>
 
 <!-- ═════════ PAGE 2 ═════════ -->
@@ -559,7 +560,7 @@ h1{font-size:25px;line-height:1.15;color:var(--navy);font-weight:800;margin-top:
 .mrow .t{padding:6px 8px 6px 0;font-size:14px;font-weight:500;line-height:1.25}
 .mrow.h{border-bottom:2px solid var(--line);min-height:40px}.mrow.h>div{font-family:'Rubik';font-weight:800;color:var(--navy);font-size:12px;text-align:center;line-height:1.1}.mrow.h .t{text-align:right;font-size:14px}
 .mrow .c{display:grid;place-items:center}
-.mk{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.mk.yes{background:var(--teal)}.mk.no{border:2px dashed #9AA8B6;background:transparent;width:20px;height:20px}
+.mk{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.mk.yes{background:var(--teal)}.mk.no{border:2px dashed #9AA8B6;background:transparent;width:20px;height:20px}.mk.gd{border:2px solid var(--blue);background:#fff}.mk.gd i{width:10px;height:10px;border-radius:50%;background:var(--blue)}
 .mrow .cf{background:#E6F5F8;align-self:stretch}
 .mrow.h .cf{background:var(--teal);color:#fff;display:grid;place-items:center}
 .dt{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.dt.m{background:var(--teal)}.dt.g{border:2px solid var(--blue);background:#fff}.dt.g i{width:10px;height:10px;border-radius:50%;background:var(--blue)}.dt.c{border:2px dashed #9AA8B6}
@@ -610,10 +611,10 @@ ${mcard(tracks[0])}${mcard(tracks[1])}${mcard(tracks[2])}
   <div class="av"><b>במתנה:</b> בדיקת מחזור שנתית ללא עלות<br><b>זמינות:</b> קבוצה משותפת, שיחות ומיילים<br>ימים א׳–ה׳, <span dir="ltr">9:00–20:00</span></div></div>
 <div class="m-sec">מי אחראי על מה?</div>
 <div class="mc" style="padding:8px 12px 12px"><div class="mrow h"><div class="cf">מלא</div><div>חלקי</div><div>מרחוק</div><div class="t">משימות ושירותים</div></div>${mrows}
- <div class="mleg"><span><span class="mk yes" style="width:18px;height:18px">${icon('check', 10, 3, '#fff')}</span> באחריות היועץ</span><span><span class="mk no" style="width:18px;height:18px"></span> באחריות הלקוח</span></div></div>
+ <div class="mleg"><span><span class="mk yes" style="width:18px;height:18px">${icon('check', 10, 3, '#fff')}</span> היועץ מטפל</span><span><span class="mk gd" style="width:18px;height:18px"><i style="width:8px;height:8px"></i></span> מכוון ומדריך</span><span><span class="mk no" style="width:18px;height:18px"></span> הלקוח</span></div></div>
 <div class="m-sec">מפת הדרך</div>
 <div class="mc" style="padding:8px 12px 12px"><div class="mrow h"><div class="cf">מלא</div><div>חלקי</div><div>מרחוק</div><div class="t">שבע תחנות</div></div>${mroad}
- <div class="mleg"><span><span class="dt m full" style="width:18px;height:18px">${icon('check', 10, 3.2, '#fff')}</span> טיפול וניהול היועץ</span><span><span class="dt g" style="width:18px;height:18px"><i style="width:8px;height:8px"></i></span> תכנון והכוונה</span><span><span class="dt c" style="width:18px;height:18px"></span> טיפול עצמאי</span></div></div>
+ <div class="mleg"><span><span class="dt m full" style="width:18px;height:18px">${icon('check', 10, 3.2, '#fff')}</span> טיפול וניהול היועץ</span><span><span class="dt g" style="width:18px;height:18px"><i style="width:8px;height:8px"></i></span> הכוונה וליווי</span><span><span class="dt c" style="width:18px;height:18px"></span> טיפול עצמאי</span></div></div>
 
 <div class="m-sec">איזו משכנתה הייתם מעדיפים?</div>
 <div class="m-sub">אותו סכום הלוואה. החלטות שונות. תוצאות שונות.</div>
