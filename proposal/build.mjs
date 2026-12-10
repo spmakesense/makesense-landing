@@ -85,6 +85,8 @@ const rows = [
   ['ניהול ביטחונות ורישומים', Y, N, N],
   ['תזמון משיכות ושחרור כספים', Y, N, N],
   ['ניהול התהליך עד לביצוע', Y, N, N],
+  ['ליווי בפרעון הלוואות', Y, N, N],
+  ['מעקב משכנתה ושינויים עתידיים', Y, Y, N],
 ];
 const mark = (v) => v ? `<span class="mk yes">${icon('check', 11, 3, '#fff')}</span>` : `<span class="mk no"></span>`;
 
@@ -239,7 +241,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .vat.tel{background:var(--teal);color:#fff;margin-left:4mm}.vat.tel b{color:#fff;font-family:'Rubik';font-size:11pt;direction:ltr;display:inline-block}
 .vat b{color:#7FE0EE;font-weight:800}
 /* price cards */
-.pc{height:64.5mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.pc{height:66.5mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
 .pc .top{padding:3.2mm 4mm 0}
 .pc .nm{font-size:10.5pt;font-weight:800;font-family:'Rubik';color:var(--navy);display:flex;align-items:center;justify-content:space-between}
 .pc .pill{font-size:7.4pt;font-weight:700;border-radius:99px;padding:.5mm 2.4mm;background:var(--ice);color:var(--tealD)}
@@ -260,7 +262,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .pc.full .pill{background:#fff;color:var(--tealD)}.pc.full li svg{color:#BFF1F7}
 .pc.full .cl{background:rgba(255,255,255,.17);color:#fff}
 .pc.part .pr b{color:var(--blue)}
-.guide{height:64.5mm;padding:3.6mm 4mm;display:flex;flex-direction:column}
+.guide{height:66.5mm;padding:3.6mm 4mm;display:flex;flex-direction:column}
 .guide h3 small{display:inline;margin-inline-start:2mm;font-family:'Heebo';font-size:8pt;font-weight:700;color:var(--tealD)}
 .guide h3{font-size:10.5pt;font-weight:800;color:var(--navy)}
 .guide .gl{flex:1;display:flex;flex-direction:column;justify-content:space-around;margin-top:1.2mm}
@@ -272,9 +274,9 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .guide .bn li b{color:var(--tealD);font-weight:800;white-space:nowrap}
 .guide .dsc{display:flex;align-items:center;gap:2.2mm;margin-top:1.2mm;font-size:7.9pt;line-height:1.2;font-weight:500}
 .guide .dsc b{flex:none;font-family:'Rubik';font-size:11pt;font-weight:800;color:var(--tealD);background:var(--ice);border-radius:2.2mm;padding:1mm 1.4mm;min-width:17mm;text-align:center}
-.guide .ex{margin-top:1.4mm;background:#FFF6EA;border-radius:2.2mm;padding:1.5mm 2.6mm;font-size:8pt;line-height:1.3}
-.guide .ex b{display:block;color:#A5611A;font-weight:800;font-size:8.6pt}
-.guide .av{margin-top:1.2mm;background:var(--ice);border-radius:2.2mm;padding:1mm 2.6mm;font-size:8pt;line-height:1.3;color:var(--ink)}
+.guide .ex{margin-top:1mm;background:#FFF6EA;border-radius:2.2mm;padding:1.5mm 2.6mm;font-size:8pt;line-height:1.3}
+.guide .ex b{display:inline;margin-inline-end:1.2mm;color:#A5611A;font-weight:800;font-size:8.6pt}
+.guide .av{margin-top:1mm;background:var(--ice);border-radius:2.2mm;padding:.8mm 2.2mm;font-size:7.6pt;line-height:1.25;color:var(--ink)}
 .guide .av b{color:var(--tealD);font-weight:800;font-size:8.6pt}
 .guide .it b{display:block;font-weight:800;color:var(--navy);font-size:8.8pt}
 /* roadmap */
@@ -299,7 +301,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .ln{font-size:8.4pt;font-weight:800;padding:.3mm 0}
 .ln{color:var(--navy)}
 .track{display:contents}
-.cell{height:4.8mm;display:grid;place-items:center;position:relative}
+.cell{height:4.3mm;display:grid;place-items:center;position:relative}
 .bar{display:none}
 .dt{width:4.4mm;height:4.4mm;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1}
 .dt.m{background:var(--teal)}
@@ -310,7 +312,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .tb{padding:0;overflow:hidden}
 .tw{margin:0 calc(var(--in) * -1)}
 .tgr{display:grid;grid-template-columns:repeat(4,1fr);direction:ltr}
-.tgr>div{direction:rtl;display:flex;align-items:center;height:4.6mm;font-size:8.8pt;font-weight:500;padding:0 calc(var(--in) + 3mm);box-shadow:inset 0 -.2mm 0 #E6EDF3}
+.tgr>div{direction:rtl;display:flex;align-items:center;height:4.3mm;font-size:8.6pt;font-weight:500;padding:0 calc(var(--in) + 3mm);box-shadow:inset 0 -.2mm 0 #E6EDF3}
 .tgr .h{height:6.4mm;font-weight:800;font-family:'Rubik';font-size:8.8pt;color:var(--navy);box-shadow:inset 0 -.35mm 0 var(--line)}
 .tgr .c{justify-content:center;padding:0}
 .tgr .cf{background:#E6F5F8;background-clip:content-box;padding:0 var(--in);box-shadow:none}
@@ -417,8 +419,8 @@ ${deco('left:0;top:0')}
       <li><b>15%</b> הנחה: נכים לצמיתות (ביטוח לאומי ומשהב״ט)</li>
       <li><b>30%</b> הנחה: פתיחת 2 תיקים</li>
       <li><b>1,000 ₪</b> הנחה, כולל מע״מ: חבר מביא חבר / שכן</li></ul>
-    <div class="ex"><b>ייתכנו תוספות בגין</b>ערבים, חברות בע״מ, דירוג אשראי, רישום נכס וטיפול מול רמ״י, חברה משכנת</div>
-    <div class="av"><b>זמינות:</b> קבוצה משותפת, שיחות ומיילים<br>ימים א׳–ה׳, 9:00–20:00</div></div></div></div>
+    <div class="ex"><b>ייתכנו תוספות בגין</b>ערבים, חברות בע״מ, דירוג אשראי, מספר תיקים, טיב הלקוח והנכס</div>
+    <div class="av"><b>במתנה:</b> בדיקת מחזור שנתית ללא עלות<br><b>זמינות:</b> קבוצה משותפת, שיחות ומיילים<br>ימים א׳–ה׳, <span dir="ltr">9:00–20:00</span></div></div></div></div>
 </div>
 
 <div class="card rm" style="margin-top:2.8mm">
@@ -510,5 +512,141 @@ const issues = await pg.evaluate(() => {
 console.log('layout issues:', JSON.stringify(issues));
 const pdfPath = path.join(__dir, 'MAKE_SENSE_Mortgage_Service_Proposal.pdf');
 await pg.pdf({ path: pdfPath, width: '297mm', height: '210mm', printBackground: true, preferCSSPageSize: true });
+
+/* ───────── MOBILE VERSION (single narrow page, portrait, ≥14px text) ───────── */
+const mcss = `
+${fonts}
+:root{--blue:#0752A5;--navy:#153A60;--teal:#19AABD;--tealD:#087D90;--ice:#DDF2F5;--bg:#F1F4F7;--ink:#1B2B3C;--mute:#4A5A6B;--line:#DCE4EC;--amber:#E8923A}
+@page{margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:420px;background:var(--bg);font-family:'Heebo',sans-serif;color:var(--ink);direction:rtl;padding:16px 14px 20px;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:15px;line-height:1.4}
+h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
+.m-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.m-hd img{height:46px}
+.m-call{background:var(--teal);color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;text-align:center;line-height:1.2}
+.m-call b{display:block;font-family:'Rubik';font-size:17px;direction:ltr}
+.m-eyebrow{color:var(--blue);font-weight:700;font-size:14px;margin-top:14px}
+h1{font-size:25px;line-height:1.15;color:var(--navy);font-weight:800;margin-top:2px}
+.m-sub{color:var(--mute);font-size:15px;margin-top:4px}
+.m-chip{display:inline-block;background:var(--navy);color:#fff;border-radius:10px;padding:5px 12px;font-weight:700;font-size:14px;margin-top:10px}
+.mc{background:#fff;border-radius:16px;box-shadow:0 1px 5px rgba(21,58,96,.12);padding:16px;margin-top:12px;position:relative}
+.mc.full{background:linear-gradient(160deg,#0F8FA3,#066B7C);color:#fff}
+.mc h2{font-size:20px;font-weight:800;color:var(--navy)}
+.mc.full h2{color:#fff}
+.pr{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.pr .n{font-family:'Rubik';font-weight:800;font-size:42px;line-height:1;color:var(--blue);direction:ltr}
+.mc.full .pr .n{color:#fff}
+.pr .n i{font-style:normal;font-size:.62em;margin-inline-start:4px}
+.pr .v{font-size:14px;color:var(--mute)}
+.mc.full .pr .v{color:#D6F1F5}
+.tag{font-weight:800;color:var(--tealD);margin-top:6px;font-size:16px}
+.mc.full .tag{color:#fff}
+.who{display:inline-block;background:var(--ice);color:var(--navy);border-radius:9px;padding:4px 10px;font-weight:700;font-size:14px;margin-top:8px}
+.mc.full .who{background:rgba(255,255,255,.2);color:#fff}
+.mc ul{list-style:none;margin-top:10px}
+.mc li{padding:3px 0 3px 0;font-size:15px;display:flex;gap:8px;align-items:flex-start}
+.mc li:before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:7px}
+.mc.full li:before{background:#fff}
+.cl{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-weight:800;color:var(--navy);font-size:15px}
+.mc.full .cl{border-color:rgba(255,255,255,.35);color:#fff}
+.nt{font-size:13px;color:var(--mute);margin-top:4px}
+.badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--tealD);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:800}
+.ex{background:#FFF6EA;border-radius:10px;padding:9px 11px;font-size:14px;margin-top:10px}.ex b{display:block;color:#A5611A;font-size:15px}
+.av{background:var(--ice);border-radius:10px;padding:9px 11px;font-size:14px;margin-top:8px}.av b{color:var(--tealD)}
+.m-sec{font-family:'Rubik';font-size:22px;font-weight:800;color:var(--navy);margin-top:22px}
+.mrow{display:grid;grid-template-columns:44px 44px 44px 1fr;direction:ltr;align-items:center;border-bottom:1px solid #E6EDF3;min-height:38px}
+.mrow>*{direction:rtl}
+.mrow .t{padding:6px 8px 6px 0;font-size:14px;font-weight:500;line-height:1.25}
+.mrow.h{border-bottom:2px solid var(--line);min-height:40px}.mrow.h>div{font-family:'Rubik';font-weight:800;color:var(--navy);font-size:12px;text-align:center;line-height:1.1}.mrow.h .t{text-align:right;font-size:14px}
+.mrow .c{display:grid;place-items:center}
+.mk{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.mk.yes{background:var(--teal)}.mk.no{border:2px dashed #9AA8B6;background:transparent;width:20px;height:20px}
+.mrow .cf{background:#E6F5F8;align-self:stretch}
+.mrow.h .cf{background:var(--teal);color:#fff;display:grid;place-items:center}
+.dt{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.dt.m{background:var(--teal)}.dt.g{border:2px solid var(--blue);background:#fff}.dt.g i{width:10px;height:10px;border-radius:50%;background:var(--blue)}.dt.c{border:2px dashed #9AA8B6}
+.num{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px;font-family:'Rubik'}
+.num.b2{background:var(--tealD)}
+.mleg{font-size:13px;color:var(--mute);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.mleg span{display:inline-flex;align-items:center;gap:6px}
+.chm h3{font-size:18px;color:var(--navy);font-weight:800}
+.chm .cv{margin-top:8px}.chm .m{font-weight:700;color:var(--navy);margin-top:6px;font-size:15px}
+.nm{color:var(--tealD);font-weight:800}
+.bandm{background:linear-gradient(160deg,#153A60,#0752A5);color:#fff;border-radius:16px;padding:18px 16px;margin-top:22px}
+.bandm h2{font-size:24px;font-weight:800;line-height:1.2}.bandm p{margin-top:6px;font-size:15px;color:#DDEBF7}
+.mc .st{display:flex;align-items:center;gap:10px}.mc .st span{width:36px;height:36px;border-radius:10px;background:var(--ice);color:var(--tealD);display:grid;place-items:center;flex:none}
+.mc .st h3{font-size:17px;font-weight:800;color:var(--navy)}
+.big{font-family:'Rubik';font-weight:800;font-size:46px;color:var(--teal);line-height:1;direction:ltr;text-align:right}
+.big .cur{font-size:.6em}
+.gapm{background:var(--navy);color:#fff;border-radius:12px;padding:12px;margin-top:12px;font-size:15px;line-height:1.4}.gapm b{font-size:20px;font-family:'Rubik'}
+.fq .q{font-weight:800;color:var(--navy);font-size:16px}.fq .a{font-size:15px;margin-top:4px}
+.fnm{font-size:12.5px;color:var(--mute);margin-top:14px;line-height:1.45}
+.endm{background:#fff;border-radius:16px;box-shadow:0 1px 5px rgba(21,58,96,.12);padding:16px;margin-top:16px;text-align:center}
+.bens{display:flex;justify-content:space-around;gap:6px}.bens div{font-weight:800;color:var(--navy);font-size:14px;display:flex;flex-direction:column;align-items:center;gap:6px}.bens span{width:44px;height:44px;border-radius:50%;background:var(--ice);color:var(--tealD);display:grid;place-items:center}
+.msgm{margin-top:12px;font-weight:700;color:var(--navy);font-size:16px}
+.sigm{margin-top:12px;font-size:14px;color:var(--mute)}.sigm b{display:block;color:var(--navy);font-size:16px}
+.phm{display:block;margin-top:12px;background:var(--teal);color:#fff;border-radius:14px;padding:12px;font-family:'Rubik';font-weight:800;font-size:26px;direction:ltr;text-decoration:none}
+.hm{max-width:230px;margin-top:10px}.hm .lgm{display:flex;gap:10px;font-size:12px;margin-top:4px}.hm .lgm i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:4px}
+.vis ul{margin-top:8px}
+`;
+const mcard = (t) => `<div class="mc ${t.k}">${t.k === 'full' ? '<div class="badge">מכסה את כל הדרך</div>' : ''}
+  <h2>${t.name}</h2><div class="pr"><div class="n">${t.price}<i>₪</i></div><div class="v">בתוספת מע״מ</div></div>
+  <div class="tag">${t.tag}</div><div class="who">${t.who}</div>
+  <ul>${t.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+  <div class="cl">${t.close}</div>${t.note ? `<div class="nt">${t.note}</div>` : ''}</div>`;
+const mrows = rows.map(r => `<div class="mrow"><div class="c cf">${mark(r[1])}</div><div class="c">${mark(r[2])}</div><div class="c">${mark(r[3])}</div><div class="t">${r[0]}</div></div>`).join('');
+const mroad = stations.map((st, i) => `<div class="mrow"><div class="c cf">${dot(lanes[0].s[i], 'full')}</div><div class="c">${dot(lanes[1].s[i], 'part')}</div><div class="c">${dot(lanes[2].s[i], 'rem')}</div><div class="t" style="display:flex;gap:8px;align-items:center"><span class="num ${i > 3 ? 'b2' : ''}">${i + 1}</span>${st}</div></div>`).join('');
+const mobile = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=420"><title>MAKE SENSE – הצעת שירות (גרסת טלפון)</title><style>${mcss}</style></head><body>
+<div class="m-hd"><img src="${LOGO}" alt="MAKE SENSE"><div class="m-call">דברו איתי<b>052-4415395</b></div></div>
+<div class="m-eyebrow">בוחרים את רמת הליווי</div>
+<h1>המשכנתה שלכם. הבחירה שלכם.</h1>
+<div class="m-sub">אותה מקצועיות. שלוש רמות של ליווי.</div>
+<div class="m-chip">כל המחירים בתוספת מע״מ</div>
+${mcard(tracks[0])}${mcard(tracks[1])}${mcard(tracks[2])}
+<div class="mc"><h2>הטבות מוגדרות <span style="font-size:14px;color:var(--tealD)">· ההטבות מצטברות</span></h2>
+  <ul><li><span><b style="color:var(--tealD)">15%</b> הנחה: מילואימניקים (משרת מילואים פעיל 30 יום ב-12 החודשים האחרונים)</span></li>
+  <li><span><b style="color:var(--tealD)">15%</b> הנחה: נכים לצמיתות (ביטוח לאומי ומשהב״ט)</span></li>
+  <li><span><b style="color:var(--tealD)">30%</b> הנחה: פתיחת 2 תיקים</span></li>
+  <li><span><b style="color:var(--tealD)">1,000 ₪</b> הנחה, כולל מע״מ: חבר מביא חבר / שכן</span></li></ul>
+  <div class="ex"><b>ייתכנו תוספות בגין</b>ערבים, חברות בע״מ, דירוג אשראי, מספר תיקים, טיב הלקוח והנכס</div>
+  <div class="av"><b>במתנה:</b> בדיקת מחזור שנתית ללא עלות<br><b>זמינות:</b> קבוצה משותפת, שיחות ומיילים<br>ימים א׳–ה׳, <span dir="ltr">9:00–20:00</span></div></div>
+<div class="m-sec">מי אחראי על מה?</div>
+<div class="mc" style="padding:8px 12px 12px"><div class="mrow h"><div class="cf">מלא</div><div>חלקי</div><div>מרחוק</div><div class="t">משימות ושירותים</div></div>${mrows}
+ <div class="mleg"><span><span class="mk yes" style="width:18px;height:18px">${icon('check', 10, 3, '#fff')}</span> באחריות היועץ</span><span><span class="mk no" style="width:18px;height:18px"></span> באחריות הלקוח</span></div></div>
+<div class="m-sec">מפת הדרך</div>
+<div class="mc" style="padding:8px 12px 12px"><div class="mrow h"><div class="cf">מלא</div><div>חלקי</div><div>מרחוק</div><div class="t">שבע תחנות</div></div>${mroad}
+ <div class="mleg"><span><span class="dt m full" style="width:18px;height:18px">${icon('check', 10, 3.2, '#fff')}</span> טיפול וניהול היועץ</span><span><span class="dt g" style="width:18px;height:18px"><i style="width:8px;height:8px"></i></span> תכנון והכוונה</span><span><span class="dt c" style="width:18px;height:18px"></span> טיפול עצמאי</span></div></div>
+
+<div class="m-sec">איזו משכנתה הייתם מעדיפים?</div>
+<div class="m-sub">אותו סכום הלוואה. החלטות שונות. תוצאות שונות.</div>
+${charts.map(c => `<div class="mc chm"><h3>${c.q}</h3><div class="cv">${c.svg}</div><div class="m">${c.msg}</div></div>`).join('')}
+
+<div class="bandm"><h2>חתמתם בבנק? המשכנתה עדיין לא הסתיימה.</h2><p>אישור משכנתה אינו קבלת משכנתה. חתימה בבנק אינה שחרור הכסף.</p></div>
+${secs.map(s => `<div class="mc"><div class="st"><span>${icon(s[0], 22)}</span><h3>${s[1]}</h3></div><ul>${s[2].map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}
+<div class="mc"><h2>ריבית דיור או כל מטרה?</h2><ul>
+ <li><span><b>ריבית דיור:</b> משכנתה לדירת מגורים, בדרך כלל זולה יותר.</span></li>
+ <li><span><b>ריבית כל מטרה:</b> מימון כנגד נכס לכל צורך אחר, בדרך כלל יקרה יותר.</span></li>
+ <li><span><b>מה אפשר?</b> במקרים מסוימים אפשר לתמחר גם צורך של כל מטרה בריביות דיור. אביא לכם הצעה כזו, כשהדבר אפשרי ובכפוף לאישור הגוף המממן.</span></li></ul></div>
+<div class="mc vis"><h2>מה אני רואה שאתם לא?</h2><ul>
+ <li>תמונת מצב של אישורים וריביות בכל הבנקים</li><li>מצב העוגנים בכל בנק: איפה הריבית ירדה ואיפה עלתה</li><li>תמהילי הבנקים מול השוק (איור להמחשה)</li><li>תחזיות ולוחות פרסום לתזמון נכון (אינן הבטחה)</li></ul>${HEAT}</div>
+
+<div class="mc"><h2>לפעמים יומיים לכאן או לכאן יכולים להיות שווים אלפי שקלים.</h2>
+ <div class="big" style="margin-top:12px">${f(SAVE)} <span class="cur">₪</span></div><div class="nt">חיסכון מצטבר בריבית, בהמחשה</div>
+ <div class="nt" style="font-size:14px;color:var(--ink);margin-top:6px">${f(P)} ₪ · 25 שנה · ריבית משתנה (לא קבועה): מ-5% ל-4.8% · ההחזר החודשי נמוך ב-${f(A_pmt - B_pmt)} ₪</div>
+ <div class="gapm">הפער בין ליווי חלקי לליווי מלא:<br><b>2,000 ₪ בלבד</b>, בתוספת מע״מ.</div></div>
+<div class="mc fq"><h2>שאלות נפוצות</h2>${faq.map(([q, a]) => `<div style="margin-top:8px"><div class="q">${q}</div><div class="a">${a}</div></div>`).join('')}</div>
+<div class="fnm">הגרפים והמספרים הם המחשה בלבד ואינם התחייבות לתוצאה. גרף העלויות: ריבית בלבד על 1,000,000 ₪, ללא הצמדה ועמלות. ההמחשה הכלכלית מניחה שהפחתת הריבית חלה על כל ההלוואה ושהריבית המשתנה לא משתנה; שינוי מועד משיכה אינו מבטיח שיפור בריבית ועלול גם להרע את התנאים. הליווי הוא ניהול, תיאום ובקרה מול בעלי המקצוע, ואינו מחליף עורך דין, שמאי, נוטריון או סוכן ביטוח; עלויותיהם משולמות להם בנפרד.</div>
+<div class="endm"><div class="bens"><div><span>${icon('coin', 24)}</span>חיסכון כספי</div><div><span>${icon('calm', 24)}</span>שקט נפשי</div><div><span>${icon('shield', 24)}</span>ביטחון כלכלי</div></div>
+ <div class="msgm">אתם בוחרים את רמת הליווי. אני דואג שתבינו את המשמעות הכלכלית של ההחלטות שלכם.</div>
+ <div class="sigm"><b>מוכנים להתחיל? איתכם לכל הדרך, שיראל.</b>MAKE SENSE · יועץ משכנתאות, נדל״ן ומימון</div>
+ <a class="phm" href="tel:0524415395">052-4415395</a></div>
+</body></html>`;
+fs.writeFileSync(path.join(__dir, 'source_mobile.html'), mobile);
+const mp = await browser.newPage({ viewport: { width: 420, height: 900 } });
+await mp.setContent(mobile, { waitUntil: 'load' });
+await mp.evaluate(() => document.fonts.ready);
+const mh = await mp.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
+await mp.pdf({ path: path.join(__dir, 'MAKE_SENSE_Mortgage_Service_Proposal_Mobile.pdf'), width: '420px', height: mh + 'px', printBackground: true });
+await mp.screenshot({ path: path.join(__dir, 'preview_mobile.png'), fullPage: true });
+console.log('mobile height', mh);
+
 await browser.close();
 console.log('pdf written');
