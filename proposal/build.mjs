@@ -228,7 +228,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .g{display:grid;grid-template-columns:repeat(12,1fr);margin:0 calc(var(--in) * -1);direction:ltr}
 .g.rt{direction:rtl}
 .g>*{margin:0 var(--in);direction:rtl;min-width:0}
-.s3{grid-column:span 3}.s2{grid-column:span 2}.s6{grid-column:span 6}.s7{grid-column:span 7}.s5{grid-column:span 5}.s12{grid-column:span 12}.s4{grid-column:span 4}
+.s3{grid-column:span 3}.s2{grid-column:span 2}.s6{grid-column:span 6}.s7{grid-column:span 7}.s5{grid-column:span 5}.s12{grid-column:span 12}.s4{grid-column:span 4}.s8{grid-column:span 8}
 .card{background:#fff;border-radius:3mm;box-shadow:0 .4mm 1.6mm rgba(21,58,96,.10)}
 /* header */
 .hd{display:flex;align-items:center;gap:6mm;height:17.5mm;position:relative;z-index:2}
@@ -345,10 +345,10 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .sc ul{list-style:none}
 .sc li{font-size:8.5pt;line-height:1.25;padding:.35mm 0 .35mm 0;display:flex;gap:1.3mm}
 .sc li:before{content:'';flex:none;width:1.3mm;height:1.3mm;border-radius:50%;background:var(--teal);margin-top:1.45mm}
-.val{height:38.5mm;padding:4mm 5.5mm;background:#fff;display:flex;gap:6mm;align-items:center}
+.val{height:38.5mm;padding:3mm 5.5mm;background:#fff;display:flex;gap:6mm;align-items:center}
 .val .l{flex:1.15}
-.val h2{font-size:11pt;font-weight:800;color:var(--navy);line-height:1.2}
-.val .big{font-family:'Rubik';font-size:30pt;font-weight:800;line-height:1;color:var(--teal);margin-top:1.4mm;white-space:nowrap}
+.val h2{font-size:10pt;font-weight:800;color:var(--navy);line-height:1.2}
+.val .big{font-family:'Rubik';font-size:27pt;font-weight:800;line-height:1;color:var(--teal);margin-top:1mm;white-space:nowrap}
 .val .bl{font-size:9pt;font-weight:700;color:var(--tealD);margin-top:.8mm}
 .val .asm{font-size:8pt;color:var(--mute);margin-top:1.2mm;line-height:1.4}.val .asm svg{display:inline-block;vertical-align:middle}
 .val .r{flex:.9;display:flex;flex-direction:column;gap:2.6mm}
@@ -472,13 +472,13 @@ ${deco('left:0;top:0')}
 </div>
 
 <div class="g rt" style="margin-top:2.8mm">
-  <div class="s7"><div class="card val">
-    <div class="l"><h2>לפעמים יומיים לכאן או לכאן יכולים להיות שווים אלפי שקלים.</h2>
+  <div class="s8"><div class="card val">
+    <div class="l"><h2>לפעמים יומיים לכאן או לכאן יכולים להיות שווים עשרות אלפי שקלים בריבית, ושעות של טלפונים ועבודה.</h2>
       <div class="big">${f(SAVE)} <span class="cur">₪</span></div><div class="bl">חיסכון מצטבר בריבית, בהמחשה</div>
       <div class="asm">${f(P)} ₪ · 25 שנה<br>ריבית משתנה (לא קבועה): 5% ${ARW} 4.8%<br>ההחזר החודשי נמוך ב-${f(A_pmt - B_pmt)} ₪</div></div>
     <div class="r"><div class="gap">הפער בין ליווי חלקי לליווי מלא:<br><b>2,000 ₪ בלבד</b>, בתוספת מע״מ.</div></div>
   </div></div>
-  <div class="s5"><div class="card faq"><h3>שאלות נפוצות</h3>${faq.map(([q, a]) => `<div><div class="q">${q}</div><div class="a">${a}</div></div>`).join('')}</div></div>
+  <div class="s4"><div class="card faq"><h3>שאלות נפוצות</h3>${faq.map(([q, a]) => `<div><div class="q">${q}</div><div class="a">${a}</div></div>`).join('')}</div></div>
 </div>
 
 <div class="fn">הגרפים והמספרים הם המחשה בלבד ואינם התחייבות לתוצאה. גרף העלויות: ריבית בלבד על 1,000,000 ₪, ללא הצמדה ועמלות. ההמחשה הכלכלית מניחה שהפחתת הריבית חלה על כל ההלוואה ושהריבית המשתנה לא משתנה; שינוי מועד משיכה אינו מבטיח שיפור בריבית ועלול גם להרע את התנאים. הליווי הוא ניהול, תיאום ובקרה מול עורכי דין, שמאים, נוטריונים וסוכני ביטוח, ואינו מחליף אותם; עלויותיהם משולמות להם בנפרד.</div>
@@ -628,7 +628,7 @@ ${secs.map(s => `<div class="mc"><div class="st"><span>${icon(s[0], 22)}</span><
 <div class="mc vis"><h2>מה אני רואה שאתם לא?</h2><ul>
  <li>תמונת מצב של אישורים וריביות בכל הבנקים</li><li>מצב העוגנים בכל בנק: איפה הריבית ירדה ואיפה עלתה</li><li>תמהילי הבנקים מול השוק (איור להמחשה)</li><li>תחזיות ולוחות פרסום לתזמון נכון (אינן הבטחה)</li></ul>${HEAT}</div>
 
-<div class="mc"><h2>לפעמים יומיים לכאן או לכאן יכולים להיות שווים אלפי שקלים.</h2>
+<div class="mc"><h2>לפעמים יומיים לכאן או לכאן יכולים להיות שווים עשרות אלפי שקלים בריבית, ושעות של טלפונים ועבודה.</h2>
  <div class="big" style="margin-top:12px">${f(SAVE)} <span class="cur">₪</span></div><div class="nt">חיסכון מצטבר בריבית, בהמחשה</div>
  <div class="nt" style="font-size:14px;color:var(--ink);margin-top:6px">${f(P)} ₪ · 25 שנה · ריבית משתנה (לא קבועה): מ-5% ל-4.8% · ההחזר החודשי נמוך ב-${f(A_pmt - B_pmt)} ₪</div>
  <div class="gapm">הפער בין ליווי חלקי לליווי מלא:<br><b>2,000 ₪ בלבד</b>, בתוספת מע״מ.</div></div>
