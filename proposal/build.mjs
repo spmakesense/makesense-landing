@@ -261,6 +261,7 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .pc.full .cl{background:rgba(255,255,255,.17);color:#fff}
 .pc.part .pr b{color:var(--blue)}
 .guide{height:61.5mm;padding:3.6mm 4mm;display:flex;flex-direction:column}
+.guide h3 small{display:inline;margin-inline-start:2mm;font-family:'Heebo';font-size:8pt;font-weight:700;color:var(--tealD)}
 .guide h3{font-size:10.5pt;font-weight:800;color:var(--navy)}
 .guide .gl{flex:1;display:flex;flex-direction:column;justify-content:space-around;margin-top:1.2mm}
 .guide .it{display:flex;gap:2.4mm;align-items:center;font-size:8.6pt;line-height:1.28;font-weight:500}
@@ -393,7 +394,7 @@ ${deco('left:0;top:0')}
 
 <div class="g" style="margin-top:2mm">
   ${tracks.map(t => `<div class="s3">${card(t)}</div>`).join('')}
-  <div class="s3"><div class="card guide"><h3>הטבות מוגדרות</h3>
+  <div class="s3"><div class="card guide"><h3>הטבות מוגדרות <small>ההטבות מצטברות</small></h3>
     <div class="dsc"><b>15%</b><span>הנחה למילואימניקים (בשירות פעיל מעל 30 יום ב-12 החודשים האחרונים) ולנכים לצמיתות (ביטוח לאומי ומשהב״ט)</span></div>
     <div class="dsc"><b>30%</b><span>הנחה בפתיחת 2 תיקים</span></div>
     <div class="dsc"><b>1,000 ₪</b><span>הנחה: חבר מביא חבר / שכן, כולל מע״מ</span></div>
