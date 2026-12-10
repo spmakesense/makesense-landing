@@ -510,7 +510,7 @@ const issues = await pg.evaluate(() => {
   return out;
 });
 console.log('layout issues:', JSON.stringify(issues));
-const pdfPath = path.join(__dir, 'MAKE_SENSE_Mortgage_Service_Proposal.pdf');
+const pdfPath = path.join(__dir, 'MAKE_SENSE_Mortgage_Service_Proposal_Desktop.pdf');
 await pg.pdf({ path: pdfPath, width: '297mm', height: '210mm', printBackground: true, preferCSSPageSize: true });
 
 /* ───────── MOBILE VERSION (single narrow page, portrait, ≥14px text) ───────── */
@@ -648,5 +648,53 @@ await mp.pdf({ path: path.join(__dir, 'MAKE_SENSE_Mortgage_Service_Proposal_Mobi
 await mp.screenshot({ path: path.join(__dir, 'preview_mobile.png'), fullPage: true });
 console.log('mobile height', mh);
 
+/* ───────── CHOOSER PAGE (page 1 of the combined PDF) + merge with internal links ───────── */
+const phoneIc = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>';
+const deskIc = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+const chooser = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>${fonts}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:420px;height:760px;background:var(--bg,#F1F4F7);font-family:'Heebo',sans-serif;color:#1B2B3C;direction:rtl;padding:26px 20px;display:flex;flex-direction:column;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#F1F4F7}
+h1,.rb{font-family:'Rubik','Heebo',sans-serif}
+img{height:54px;align-self:flex-start}
+.eb{color:#0752A5;font-weight:700;font-size:15px;margin-top:34px}
+h1{font-size:26px;line-height:1.15;color:#153A60;font-weight:800;margin-top:4px;white-space:nowrap}
+.sub{color:#4A5A6B;font-size:16px;margin-top:6px}
+.prices{display:flex;gap:8px;margin-top:22px}
+.prices div{flex:1;background:#fff;border-radius:12px;padding:10px 6px;text-align:center;box-shadow:0 1px 4px rgba(21,58,96,.12)}
+.prices b{display:block;font-family:'Rubik';font-weight:800;font-size:21px;color:#0752A5;direction:ltr}
+.prices span{font-size:13px;color:#4A5A6B;font-weight:500}
+.prices div.f b{color:#087D90}
+.vat{font-size:13px;color:#4A5A6B;margin-top:6px}
+.q{font-family:'Rubik';font-weight:800;font-size:21px;color:#153A60;margin-top:26px}
+.btn{display:flex;align-items:center;gap:14px;border-radius:18px;padding:16px 18px;margin-top:12px;text-decoration:none}
+.btn.a{background:linear-gradient(160deg,#19AABD,#087D90);color:#fff}
+.btn.b{background:#fff;color:#153A60;border:2px solid #0752A5}
+.btn .ic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.btn.a .ic{background:rgba(255,255,255,.2)}.btn.b .ic{background:#DDF2F5;color:#0752A5}
+.btn b{display:block;font-family:'Rubik';font-weight:800;font-size:21px;line-height:1.15}
+.btn span{font-size:14px;opacity:.9}
+.ph{margin-top:auto;text-align:center;font-size:14px;color:#4A5A6B}.ph b{display:block;font-family:'Rubik';font-size:24px;color:#153A60;direction:ltr}
+</style></head><body>
+<img src="${LOGO}" alt="MAKE SENSE">
+<div class="eb">הצעת שירות · משכנתאות ומימון</div>
+<h1>המשכנתה שלכם. הבחירה שלכם.</h1>
+<div class="sub">אותה מקצועיות. שלוש רמות של ליווי.</div>
+<div class="prices"><div class="f"><b>8,500 ₪</b><span>ליווי מלא</span></div><div><b>6,500 ₪</b><span>ליווי חלקי</span></div><div><b>4,000 ₪</b><span>ייעוץ מרחוק</span></div></div>
+<div class="vat">כל המחירים בתוספת מע״מ</div>
+<div class="q">איך נוח לכם לצפות?</div>
+<a class="btn a" id="btnMobile"><div class="ic">${phoneIc}</div><div><b>צפייה בטלפון</b><span>עמוד 2 · גלילה אחת, טקסט גדול</span></div></a>
+<a class="btn b" id="btnDesk"><div class="ic">${deskIc}</div><div><b>צפייה במחשב</b><span>עמודים <span dir="ltr">3–4</span> · מסמך A4 לרוחב</span></div></a>
+<div class="ph">דברו איתי<b>052-4415395</b></div>
+</body></html>`;
+const cp = await browser.newPage({ viewport: { width: 420, height: 760 } });
+await cp.setContent(chooser, { waitUntil: 'load' });
+await cp.evaluate(() => document.fonts.ready);
+const btn = await cp.evaluate(() => Object.fromEntries(['btnMobile', 'btnDesk'].map(id => { const r = document.getElementById(id).getBoundingClientRect(); return [id, [r.left, r.top, r.right, r.bottom]]; })));
+await cp.pdf({ path: path.join(__dir, '_chooser.pdf'), width: '420px', height: '760px', printBackground: true });
+await cp.screenshot({ path: path.join(__dir, 'preview_chooser.png') });
+fs.writeFileSync(path.join(__dir, '_btn.json'), JSON.stringify(btn));
+
 await browser.close();
+const { execFileSync } = await import('child_process');
+execFileSync('python3', [path.join(__dir, 'merge.py')], { stdio: 'inherit' });
 console.log('pdf written');
