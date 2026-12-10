@@ -61,25 +61,25 @@ const icon = (n, size = 20, sw = 1.7, col = 'currentColor') => `<svg viewBox="0 
 const tracks = [
   { k: 'full', name: 'ליווי מלא', price: '8,500', tag: 'אני הראש והרגליים.',
     who: 'מול כולם: בנק, שמאי, ביטוח, עו״ד',
-    bullets: ['אבחון, תכנון ותמהיל', 'הגשות, אישורים ומכרז ריביות', 'ניהול עד החתימות בבנק', 'ביטחונות, רישומים ושחרור כספים', 'ניהול התהליך עד לביצוע'],
+    bullets: ['אבחון, תכנון ותמהיל', 'הגשות, אישורים ותחרות בין בנקים', 'ניהול עד החתימות בבנק', 'ביטחונות, רישומים ושחרור כספים', 'ניהול התהליך עד לביצוע'],
     close: 'אתם מקבלים את ההחלטות. אני מנהל את הדרך.' },
   { k: 'part', name: 'ליווי חלקי', price: '6,500', tag: 'אני מוביל. אתם משלימים.',
     who: 'אני מול הבנק',
-    bullets: ['אבחון, תכנון ותמהיל', 'הגשות ואישורים עקרוניים', 'מכרז ריביות ומיצוי תנאי המימון', 'ניהול עד החתימות בבנק'],
+    bullets: ['אבחון, תכנון ותמהיל', 'הגשות ואישורים עקרוניים', 'תחרות בין בנקים ומיצוי תנאי המימון', 'ניהול עד החתימות בבנק'],
     close: 'לאחר החתימות, האחריות לביטחונות ולביצוע עוברת אליכם.' },
   { k: 'rem', name: 'ייעוץ מרחוק', price: '4,000', tag: 'אני הראש. אתם הרגליים.',
     who: 'אני לא פונה לבנק או לגורם אחר',
     bullets: ['אבחון ובחינת יכולת החזר', 'תכנון אסטרטגיית מימון', 'בניית תמהיל וסימולציות', 'בחינת חלופות והכוונה מקצועית'],
-    close: 'אתם מגישים את הבקשות, מנהלים את המשא ומתן ומבצעים מול הבנקים.',
+    close: 'אתם מגישים את הבקשות, מנהלים משא ומתן ומבצעים מול הבנקים.',
     note: 'אין אחריות להשגת תנאי המימון מול הבנקים.' },
 ];
 const Y = 1, N = 0;
 const rows = [
   ['אבחון פיננסי ואסטרטגיית מימון', Y, Y, Y],
-  ['בניית תמהיל וסימולציות', Y, Y, Y],
+  ['בניית תמהיל מסלולים וסימולציות', Y, Y, Y],
   ['הגשות ואישורים עקרוניים', Y, Y, N],
   ['טיפול בדרישות הבנקים', Y, Y, N],
-  ['מכרז ריביות ומשא ומתן', Y, Y, N],
+  ['תחרות בין בנקים על הריבית ומשא ומתן', Y, Y, N],
   ['מיצוי תנאי המימון בעזרת הקשרים שלי', Y, Y, N],
   ['ניהול עד החתימות', Y, Y, N],
   ['ניהול ביטחונות ורישומים', Y, N, N],
@@ -89,7 +89,7 @@ const rows = [
 const mark = (v) => v ? `<span class="mk yes">${icon('check', 11, 3, '#fff')}</span>` : `<span class="mk no"></span>`;
 
 // roadmap: M = manage, G = guidance, C = client
-const stations = ['אבחון פיננסי ואסטרטגיית מימון', 'הגשות ואישורים עקרוניים', 'בניית תמהיל', 'מכרז ריביות ומשא ומתן', 'חתימות בבנק', 'ביטחונות והשלמות', 'שחרור כספים'];
+const stations = ['אבחון פיננסי ואסטרטגיית מימון', 'הגשות ואישורים עקרוניים', 'בניית תמהיל', 'תחרות על הריבית ומשא ומתן', 'חתימות בבנק', 'ביטחונות והשלמות', 'שחרור כספים'];
 const lanes = [
   { k: 'full', name: 'ליווי מלא', s: 'MMMMMMM' },
   { k: 'part', name: 'ליווי חלקי', s: 'MMMMMCC' },
@@ -105,7 +105,7 @@ const roadmap = lanes.map(l => {
 
 /* ───────── page 2 charts ───────── */
 const svgOpen = (h = 92) => `<svg viewBox="0 0 220 ${h}" width="100%" direction="ltr" font-family="Heebo" font-size="9.5">`;
-const col = { teal: '#19AABD', tealD: '#087D90', blue: '#0752A5', navy: '#153A60', amber: '#E8923A', grey: '#9AA9B8', light: '#DDF2F5' };
+const col = { teal: '#19AABD', tealD: '#087D90', blue: '#0752A5', navy: '#153A60', amber: '#E8923A', grey: '#566677', light: '#DDF2F5' };
 
 // chart 1 – schematic payment paths
 function chart1() {
@@ -127,9 +127,9 @@ function chart1() {
    <text x="${x1 + 8}" y="${Yv(.6) + 3.5}" fill="${col.tealD}">יציב</text>
    <text x="${x1 + 8}" y="${Yv(.37) + 3.5}" fill="${col.blue}">פוחת</text></g>
   <circle cx="${x1}" cy="${Yv(.86)}" r="2.6" fill="${col.amber}"/><circle cx="${x1}" cy="${Yv(.6)}" r="2.6" fill="${col.teal}"/><circle cx="${x1}" cy="${Yv(.37)}" r="2.6" fill="${col.blue}"/>
-  <text x="${x0}" y="${yb + 13}" fill="${col.grey}" font-size="8.5">0</text>
-  <text x="${x1}" y="${yb + 13}" fill="${col.grey}" font-size="8.5" text-anchor="end">שנים</text>
-  <text x="${x0 + 5}" y="${yt - 3}" fill="${col.grey}" font-size="8.5">החזר חודשי</text>
+  <text x="${x0}" y="${yb + 13}" fill="${col.grey}" font-size="9.5">0</text>
+  <text x="${x1}" y="${yb + 13}" fill="${col.grey}" font-size="9.5" text-anchor="end">שנים</text>
+  <text x="${x0 + 5}" y="${yt - 3}" fill="${col.grey}" font-size="9.5">החזר חודשי</text>
   </svg>`;
 }
 // chart 2 – balance 30y vs 20y
@@ -149,10 +149,10 @@ function chart2() {
   <text x="${xa + 15}" y="${y30 - 7}" fill="${col.navy}" font-weight="800" font-size="10">פער ${f(b10_30 - b10_20)} ₪</text>
   <text x="${X(30) + 3}" y="${Yv(bal(P, .05, 360, 360 - 40)) - 6}" fill="#B96A1C" font-weight="800" font-size="9.5" text-anchor="end">30 שנה</text>
   <text x="${X(20) + 4}" y="${yb - 5}" fill="${col.blue}" font-weight="800" font-size="9.5">20 שנה</text>
-  <text x="${xa}" y="${yb + 13}" fill="${col.grey}" text-anchor="middle" font-size="8.5">אחרי 10 שנים</text>
-  <text x="${x0}" y="${yb + 13}" fill="${col.grey}" font-size="8.5">0</text>
-  <text x="${x1 + 4}" y="${yb + 13}" fill="${col.grey}" font-size="8.5" text-anchor="end">שנים</text>
-  <text x="${x0 + 5}" y="${yt - 3}" fill="${col.grey}" font-size="8.5">יתרת חוב</text>
+  <text x="${xa}" y="${yb + 13}" fill="${col.grey}" text-anchor="middle" font-size="9.5">אחרי 10 שנים</text>
+  <text x="${x0}" y="${yb + 13}" fill="${col.grey}" font-size="9.5">0</text>
+  <text x="${x1 + 4}" y="${yb + 13}" fill="${col.grey}" font-size="9.5" text-anchor="end">שנים</text>
+  <text x="${x0 + 5}" y="${yt - 3}" fill="${col.grey}" font-size="9.5">יתרת חוב</text>
   </svg>`;
 }
 // chart 3 – interest cost before/after (interest only; principal identical in both)
@@ -185,16 +185,16 @@ function chart4() {
    <text x="${x0 + 7}" y="${y + 14}" fill="#fff" font-weight="800" font-size="10.5">${label}</text>
    <text x="${X(yrs) - 6}" y="${y + 14}" fill="#fff" font-weight="700" font-size="9.5" text-anchor="end">${sub}</text>`;
   return `${svgOpen()}
-  ${[0, 10, 20, 30].map(t => `<line x1="${X(t)}" y1="8" x2="${X(t)}" y2="66" stroke="#E1E8EF"/><text x="${X(t)}" y="80" text-anchor="${t === 0 ? 'start' : t === 30 ? 'end' : 'middle'}" fill="${col.grey}" font-size="8.5">${t === 30 ? '30 שנים' : t}</text>`).join('')}
+  ${[0, 10, 20, 30].map(t => `<line x1="${X(t)}" y1="8" x2="${X(t)}" y2="66" stroke="#E1E8EF"/><text x="${X(t)}" y="80" text-anchor="${t === 0 ? 'start' : t === 30 ? 'end' : 'middle'}" fill="${col.grey}" font-size="9.5">${t === 30 ? '30 שנים' : t}</text>`).join('')}
   ${bar(10, 30, col.amber, '30 שנה', f(L30.p) + ' ₪ בחודש')}
   ${bar(40, 20, col.blue, '20 שנה', f(L20.p) + ' ₪ בחודש')}
   </svg>`;
 }
 const charts = [
   { q: 'החזר שעולה או החזר יציב?', svg: chart1(), msg: 'תכננו את ההחזר לפי החיים שלכם, לא רק לפי היום.' },
-  { q: 'כמה תישארו חייבים לבנק?', svg: chart2(), msg: 'חשוב להבין כמה מהחוב באמת נפרע.' },
-  { q: 'כמה כסף תשלמו לבנק?', svg: chart3(), msg: 'ריבית, הצמדה ועמלות הן לא אותו דבר.' },
-  { q: 'מתי תסיימו לשלם?', svg: chart4(), msg: `קיצור התקופה חוסך ${f(L30.int - L20.int)} ₪ ריבית, אך מעלה את ההחזר.` },
+  { q: 'כמה תישארו חייבים לבנק?', svg: chart2(), msg: `אחרי 10 שנים הפער ביתרת החוב: <span class="nm">${f(b10_30 - b10_20)} ₪</span>.` },
+  { q: 'כמה כסף תשלמו לבנק?', svg: chart3(), msg: 'ריבית, הצמדה ועמלות הן לא אותו דבר. בגרף: ריבית בלבד על 1,000,000 ₪.' },
+  { q: 'מתי תסיימו לשלם?', svg: chart4(), msg: `קיצור התקופה חוסך <span class="nm">${f(L30.int - L20.int)} ₪</span> ריבית, אך מעלה את ההחזר.` },
 ];
 
 /* ───────── page 2 data ───────── */
@@ -208,13 +208,13 @@ const secs = [
 ];
 const faq = [
   ['למה לא להסתפק בליווי חלקי?', 'אפשר בהחלט. אבל אחרי החתימות נותרות משימות רבות, וכל אחת עם מועד: תוקף הריביות והאישורים, אישורים מגורמים חיצוניים, השלמת מסמכים וביצוע בסדר הנכון. בליווי המלא אני מנהל את כל זה עד שחרור הכספים.'],
-  ['האם החיסכון מובטח?', 'לא. אני מתחייב לעבודה מקצועית, לבחינת חלופות ולניהול התהליך לפי המסלול. התוצאה תלויה בנתוני הלקוח ובתנאי השוק.']
+  ['האם החיסכון מובטח?', 'לא. גם אישור המשכנתה נתון להחלטת הגוף המממן. אני מתחייב לעבודה מקצועית, לבחינת חלופות ולניהול התהליך לפי המסלול. התוצאה תלויה בנתוני הלקוח ובתנאי השוק.']
 ];
 
 /* ───────── HTML ───────── */
 const css = `
 ${fonts}
-:root{--blue:#0752A5;--navy:#153A60;--teal:#19AABD;--tealD:#087D90;--ice:#DDF2F5;--bg:#F1F4F7;--ink:#1B2B3C;--mute:#5B6B7C;--line:#DCE4EC;--amber:#E8923A;--in:1.6mm}
+:root{--blue:#0752A5;--navy:#153A60;--teal:#19AABD;--tealD:#087D90;--ice:#DDF2F5;--bg:#F1F4F7;--ink:#1B2B3C;--mute:#4A5A6B;--line:#DCE4EC;--amber:#E8923A;--in:1.6mm}
 @page{size:297mm 210mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff}
@@ -231,12 +231,13 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .card{background:#fff;border-radius:3mm;box-shadow:0 .4mm 1.6mm rgba(21,58,96,.10)}
 /* header */
 .hd{display:flex;align-items:center;gap:6mm;height:19mm;position:relative;z-index:2}
-.hd .logo{height:16.5mm;display:block}
+.hd .logo{height:17.5mm;display:block}
 .hd .eyebrow{font-size:8.8pt;font-weight:700;color:var(--tealD);letter-spacing:.02em}
 .hd h1{font-size:25pt;line-height:1.05;font-weight:800;color:var(--navy)}
 .hd .sub{font-size:11pt;color:var(--mute);margin-top:.8mm}
 .hd .sp{flex:1}
 .vat{background:var(--navy);color:#fff;border-radius:2.4mm;padding:2mm 3.4mm;font-size:8.6pt;font-weight:500;line-height:1.3;text-align:center}
+.vat.tel{background:var(--teal);color:#fff;margin-left:4mm}.vat.tel b{color:#fff;font-family:'Rubik';font-size:11pt;direction:ltr;display:inline-block}
 .vat b{color:#7FE0EE;font-weight:800}
 /* price cards */
 .pc{height:61.5mm;display:flex;flex-direction:column;overflow:hidden;position:relative}
@@ -244,17 +245,18 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .pc .nm{font-size:10.5pt;font-weight:800;font-family:'Rubik';color:var(--navy);display:flex;align-items:center;justify-content:space-between}
 .pc .pill{font-size:7.4pt;font-weight:700;border-radius:99px;padding:.5mm 2.4mm;background:var(--ice);color:var(--tealD)}
 .pc .pr{display:flex;align-items:baseline;gap:1.6mm;margin-top:.8mm}
+.cur{font-size:.62em;margin-inline-end:.1em}
 .pc .pr b{font-family:'Rubik';font-size:25pt;font-weight:800;line-height:1;color:var(--blue)}
 .pc .pr small{font-size:8pt;color:var(--mute);font-weight:500}
 .pc .tl{font-size:9.2pt;font-weight:800;color:var(--tealD);margin-top:1mm}
 .pc .who{margin-top:1.2mm;display:inline-block;font-size:7.9pt;font-weight:800;color:var(--navy);background:#E3EDF8;border-radius:99px;padding:.5mm 2.6mm}
 .pc.full .who{background:rgba(255,255,255,.22);color:#fff}
 .pc ul{list-style:none;padding:1.4mm 4mm 0;flex:1}
-.pc li{font-size:8.2pt;line-height:1.26;padding:.32mm 0;display:flex;gap:1.6mm;align-items:flex-start}
+.pc li{font-size:8.5pt;line-height:1.26;padding:.32mm 0;display:flex;gap:1.6mm;align-items:flex-start}
 .pc li svg{flex:none;margin-top:.5mm;color:var(--teal)}
 .pc .cl{margin-top:auto;padding:2mm 4mm;font-size:8.3pt;font-weight:700;line-height:1.28;min-height:11.6mm;background:#EEF3F8;color:var(--navy)}
 .pc .cl em{display:block;font-style:normal;font-weight:500;font-size:7.5pt;color:var(--mute);margin-top:.6mm}
-.pc.full{background:linear-gradient(160deg,#19AABD 0%,#087D90 100%);box-shadow:0 1.2mm 4mm rgba(8,125,144,.35)}
+.pc.full{background:linear-gradient(160deg,#0F8FA3 0%,#066B7C 100%);box-shadow:0 1.2mm 4mm rgba(8,125,144,.35)}
 .pc.full .nm,.pc.full .pr b,.pc.full li{color:#fff}.pc.full .pr small{color:#D5F3F7}.pc.full .tl{color:#CFF4F8}
 .pc.full .pill{background:#fff;color:var(--tealD)}.pc.full li svg{color:#BFF1F7}
 .pc.full .cl{background:rgba(255,255,255,.17);color:#fff}
@@ -271,10 +273,10 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .rm{padding:2.4mm 4mm 2.2mm;position:relative}
 .rm .hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2mm}
 .rm h3{font-size:10.5pt;font-weight:800;color:var(--navy)}
-.lg{display:flex;gap:5mm;font-size:7.8pt;font-weight:500;color:var(--mute)}
+.lg{display:flex;gap:5mm;font-size:8.2pt;font-weight:500;color:var(--mute)}
 .lg span{display:flex;align-items:center;gap:2.2mm}
 .rmg{display:grid;grid-template-columns:22mm repeat(7,1fr);direction:rtl;align-items:center}
-.st{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:7.8pt;font-weight:700;line-height:1.15;color:var(--navy);padding:0 1mm}
+.st{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:8.3pt;font-weight:700;line-height:1.15;color:var(--navy);padding:0 1mm}
 .st{position:relative;align-self:start}
 .st:before{content:'';position:absolute;top:1.1mm;left:0;right:0;height:2.6mm;background:var(--blue)}
 .st.t:before{background:var(--teal)}
@@ -287,35 +289,36 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .bl.t{color:var(--tealD)}
 .lane{display:contents}
 .ln{font-size:8.4pt;font-weight:800;padding:.3mm 0}
-.lane[data-k=full] .ln{color:var(--tealD)}.lane[data-k=part] .ln{color:var(--blue)}.lane[data-k=rem] .ln{color:var(--navy)}
+.ln{color:var(--navy)}
 .track{display:contents}
-.cell{height:5mm;display:grid;place-items:center;position:relative}
+.cell{height:4.8mm;display:grid;place-items:center;position:relative}
 .bar{display:none}
 .dt{width:4.4mm;height:4.4mm;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1}
 .dt.m{background:var(--teal)}
 .dt.g{border:.5mm solid var(--blue);background:#fff}.dt.g i{width:2mm;height:2mm;border-radius:50%;background:linear-gradient(90deg,var(--blue) 50%,#fff 50%);border:.2mm solid var(--blue)}
-.dt.c{border:.45mm dashed #A9B6C4;background:#fff}
+.dt.c{border:.5mm dashed #6F8091;background:#fff}
 .lg .dt{width:3.8mm;height:3.8mm}
 /* table */
 .tb{padding:0;overflow:hidden}
 .tw{margin:0 calc(var(--in) * -1)}
 .tgr{display:grid;grid-template-columns:repeat(4,1fr);direction:ltr}
-.tgr>div{direction:rtl;display:flex;align-items:center;height:4.55mm;font-size:8.3pt;font-weight:500;padding:0 calc(var(--in) + 3mm);box-shadow:inset 0 -.2mm 0 #E6EDF3}
+.tgr>div{direction:rtl;display:flex;align-items:center;height:4.6mm;font-size:8.8pt;font-weight:500;padding:0 calc(var(--in) + 3mm);box-shadow:inset 0 -.2mm 0 #E6EDF3}
 .tgr .h{height:6.4mm;font-weight:800;font-family:'Rubik';font-size:8.8pt;color:var(--navy);box-shadow:inset 0 -.35mm 0 var(--line)}
 .tgr .c{justify-content:center;padding:0}
 .tgr .cf{background:#E6F5F8;background-clip:content-box;padding:0 var(--in);box-shadow:none}
 .tgr .h.cf{background:var(--teal);color:#fff;background-clip:content-box}
 .tgr .l{box-shadow:none}
-.mk{display:grid;place-items:center;width:3.9mm;height:3.9mm;border-radius:50%}
-.mk.yes{background:var(--teal)}.mk.no{width:3mm;height:.5mm;background:#B3BFCB;border-radius:1mm}
-.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--mute);padding-top:1.4mm;gap:6mm;line-height:1.3}
+.mk{display:grid;place-items:center;width:4.3mm;height:4.3mm;border-radius:50%}
+.mk.yes{background:var(--teal)}.mk.no{width:3mm;height:.5mm;background:#6F8091;border-radius:1mm}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:7.9pt;color:var(--mute);padding-top:1.4mm;gap:6mm;line-height:1.3}
 .foot b{color:var(--navy)}.lgd{display:flex;align-items:center;gap:1.4mm}.lgd .mk{width:3.4mm;height:3.4mm}.lgd .mk.no{height:.5mm;width:3mm}
 /* page 2 */
 .ch{height:44mm;padding:3mm 3.4mm 2.4mm;display:flex;flex-direction:column}
 .ch h3{font-size:10.2pt;font-weight:800;color:var(--navy);line-height:1.15}
 .ch .cv{flex:1;display:flex;align-items:center;min-height:0}
 .ch .cv svg{display:block}
-.ch .m{font-size:8.2pt;font-weight:700;line-height:1.25;color:var(--navy);min-height:8mm;display:flex;align-items:center}
+.nm{color:var(--tealD);font-weight:800;white-space:nowrap}
+.ch .m{font-size:8.2pt;font-weight:700;line-height:1.25;color:var(--navy);min-height:8mm}
 .ch .tgl{font-size:7pt;color:var(--mute);font-weight:500;margin-top:.5mm}
 .band{background:linear-gradient(100deg,#153A60,#0752A5);color:#fff;border-radius:3mm;padding:2.2mm 6mm;display:flex;align-items:center;justify-content:space-between;gap:6mm;height:16.5mm;position:relative;overflow:hidden}
 .band h2{font-size:17pt;font-weight:800;line-height:1.1}
@@ -326,23 +329,23 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .sc .t span{flex:none;width:7.6mm;height:7.6mm;border-radius:2mm;background:var(--ice);color:var(--tealD);display:grid;place-items:center}
 .sc h3{font-size:8.8pt;font-weight:800;color:var(--navy);line-height:1.12}
 .sc ul{list-style:none}
-.sc li{font-size:8.1pt;line-height:1.25;padding:.35mm 0 .35mm 0;display:flex;gap:1.3mm}
+.sc li{font-size:8.5pt;line-height:1.25;padding:.35mm 0 .35mm 0;display:flex;gap:1.3mm}
 .sc li:before{content:'';flex:none;width:1.3mm;height:1.3mm;border-radius:50%;background:var(--teal);margin-top:1.45mm}
 .val{height:44mm;padding:4mm 5.5mm;background:#fff;display:flex;gap:6mm;align-items:center}
 .val .l{flex:1.15}
 .val h2{font-size:12pt;font-weight:800;color:var(--navy);line-height:1.2}
 .val .big{font-family:'Rubik';font-size:34pt;font-weight:800;line-height:1;color:var(--teal);margin-top:2.6mm;white-space:nowrap}
 .val .bl{font-size:9pt;font-weight:700;color:var(--tealD);margin-top:.8mm}
-.val .asm{font-size:7.8pt;color:var(--mute);margin-top:1.8mm;display:flex;align-items:center;flex-wrap:wrap}
+.val .asm{font-size:8pt;color:var(--mute);margin-top:1.8mm;line-height:1.45}.val .asm svg{display:inline-block;vertical-align:middle}
 .val .r{flex:.9;display:flex;flex-direction:column;gap:2.6mm}
 .val .gap{background:var(--navy);color:#fff;border-radius:2.4mm;padding:3mm 3.4mm;font-size:9.6pt;font-weight:700;line-height:1.35}
 .val .gap b{color:#7FE0EE;font-weight:800;font-size:12pt}
-.val .dis{font-size:7.2pt;color:#6E7C8A;line-height:1.3}
+.val .dis{font-size:7.7pt;color:#4A5A6B;line-height:1.3}
 .faq{height:44mm;padding:3.6mm 5mm;display:flex;flex-direction:column;gap:2.4mm}
 .faq h3{font-size:10pt;font-weight:800;color:var(--navy)}
 .faq .q{font-size:8.8pt;font-weight:800;color:var(--tealD);line-height:1.2}
 .faq .a{font-size:8.2pt;line-height:1.32;color:var(--ink);margin-top:.5mm}
-.fn{font-size:7.2pt;color:var(--mute);line-height:1.3;margin-top:2.4mm;text-align:center}
+.fn{font-size:7.7pt;color:var(--mute);line-height:1.3;margin-top:2.4mm;text-align:center}
 .end{background:var(--navy);border-radius:3mm;height:17.6mm;padding:0 6mm;display:flex;align-items:center;justify-content:space-between;color:#fff;position:relative;overflow:hidden}
 .end .ben{display:flex;gap:5mm}
 .end .bn{display:flex;align-items:center;gap:1.8mm;font-size:9.4pt;font-weight:800;font-family:'Rubik'}
@@ -351,14 +354,14 @@ h1,h2,h3,.rb{font-family:'Rubik','Heebo',sans-serif}
 .end .sig{text-align:left;direction:rtl;line-height:1.28}
 .end .sig b{font-family:'Rubik';font-size:10pt;display:block}
 .end .sig span{font-size:7.6pt;color:#B9CCE0;display:block}
-.end .sig .ph{font-size:10pt;font-weight:800;color:#7FE0EE;direction:ltr;text-align:left;font-family:'Rubik'}
+.end .sig .ph{font-size:13pt;font-weight:800;color:#7FE0EE;direction:ltr;text-align:left;font-family:'Rubik'}
 `;
 
-const deco = (side) => `<svg class="deco" style="${side}" width="70mm" height="70mm" viewBox="0 0 100 100"><path d="M0 0H100A100 100 0 010 100z" fill="#DDF2F5" opacity=".75"/><path d="M0 0H62A62 62 0 010 62z" fill="#19AABD" opacity=".16"/><path d="M0 0H30A30 30 0 010 30z" fill="#0752A5" opacity=".22"/></svg>`;
+const deco = (side) => `<svg class="deco" style="${side}" width="58mm" height="58mm" viewBox="0 0 100 100" opacity=".7"><path d="M0 0H100A100 100 0 010 100z" fill="#DDF2F5" opacity=".75"/><path d="M0 0H62A62 62 0 010 62z" fill="#19AABD" opacity=".16"/><path d="M0 0H30A30 30 0 010 30z" fill="#0752A5" opacity=".22"/></svg>`;
 
 const card = (t) => `<div class="card pc ${t.k}">
- <div class="top"><div class="nm"><span>${t.name}</span>${t.k === 'full' ? '<span class="pill">הכי מקיף</span>' : ''}</div>
- <div class="pr"><b>${t.price} ₪</b><small>בתוספת מע״מ</small></div><div class="tl">${t.tag}</div><div class="who">${t.who}</div></div>
+ <div class="top"><div class="nm"><span>${t.name}</span>${t.k === 'full' ? '<span class="pill">מכסה את כל הדרך</span>' : ''}</div>
+ <div class="pr"><b>${t.price} <span class="cur">₪</span></b><small>בתוספת מע״מ</small></div><div class="tl">${t.tag}</div><div class="who">${t.who}</div></div>
  <ul>${t.bullets.map(b => `<li>${icon('check', 11, 2.8)}<span>${b}</span></li>`).join('')}</ul>
  <div class="cl">${t.close}${t.note ? `<em>${t.note}</em>` : ''}</div></div>`;
 
@@ -372,7 +375,7 @@ ${deco('left:0;top:0')}
   <img class="logo" src="${LOGO}" alt="MAKE SENSE">
   <div><div class="eyebrow">בוחרים את רמת הליווי</div><h1>המשכנתה שלכם. הבחירה שלכם.</h1><div class="sub">אותה מקצועיות. שלוש רמות של ליווי.</div></div>
   <div class="sp"></div>
-  <div class="vat" style="margin-left:4mm">כל המחירים<br><b>בתוספת מע״מ</b></div>
+  <div class="vat" style="margin-left:2mm">כל המחירים<br><b>בתוספת מע״מ</b></div><div class="vat tel">דברו איתי<br><b>052-4415395</b></div>
 </div>
 
 <div class="g" style="margin-top:2mm">
@@ -381,7 +384,7 @@ ${deco('left:0;top:0')}
     <div class="it"><i style="background:#E1F3F6;color:#087D90">${icon('key', 16)}</i><div><b>רוצים שינהלו הכול</b>ליווי מלא</div></div>
     <div class="it"><i style="background:#E3EDF8;color:#0752A5">${icon('flag', 16)}</i><div><b>מוכנים לבצע בעצמכם</b>ליווי חלקי</div></div>
     <div class="it"><i style="background:#E6EBF1;color:#153A60">${icon('compass', 16)}</i><div><b>רוצים תכנון והכוונה</b>ייעוץ מרחוק</div></div>
-  </div><div class="av"><b>זמינות לכל אורך הדרך</b>קבוצה משותפת, שיחות ומיילים</div></div></div>
+  </div><div class="av"><b>זמינות לכל אורך הדרך</b>קבוצה משותפת, שיחות ומיילים<br>לא בטוחים איזה מסלול? נבחר יחד.</div></div></div>
 </div>
 
 <div class="card rm" style="margin-top:3.4mm">
@@ -397,7 +400,7 @@ ${deco('left:0;top:0')}
     ${rows.map((r, i) => { const L = i === rows.length - 1 ? ' l' : ''; return `<div class="c cf">${mark(r[1])}</div><div class="c">${mark(r[2])}</div><div class="c">${mark(r[3])}</div><div class="t${L}">${r[0]}</div>`; }).join('')}
   </div></div></div>
 
-<div class="foot"><div class="lgd"><span class="mk yes">${icon('check', 10, 3.2, '#fff')}</span> באחריות היועץ &nbsp;&nbsp; <span class="mk no"></span> באחריות הלקוח &nbsp;&nbsp;|&nbsp;&nbsp; <b>מיצוי תנאי המימון</b> פירושו ניהול מקצועי של תחרות ומשא ומתן בין גופים מממנים, בעזרת הקשרים שלי, ולא התחייבות לריבית הנמוכה ביותר בשוק.</div><div class="rb" style="white-space:nowrap"><b>MAKE SENSE</b> · 052-4415395</div></div>
+<div class="foot"><div class="lgd"><span class="mk yes">${icon('check', 10, 3.2, '#fff')}</span> באחריות היועץ &nbsp; <span class="mk no"></span> באחריות הלקוח (אתם) &nbsp;|&nbsp; <b>מיצוי תנאי המימון:</b> ניהול תחרות ומשא ומתן בין גופים מממנים, בעזרת הקשרים שלי. אין התחייבות לריבית הנמוכה ביותר בשוק או לאישור משכנתה.</div></div>
 </section>
 
 <!-- ═════════ PAGE 2 ═════════ -->
@@ -423,19 +426,19 @@ ${deco('left:0;top:0')}
 <div class="g rt" style="margin-top:4.5mm">
   <div class="s7"><div class="card val">
     <div class="l"><h2>לפעמים יומיים לכאן או לכאן יכולים להיות שווים אלפי שקלים.</h2>
-      <div class="big">${f(SAVE)} ₪</div><div class="bl">חיסכון מצטבר בריבית, בהמחשה</div>
-      <div class="asm">${f(P)} ₪ · 25 שנה · שפיצר · ריבית קבועה לא צמודה 5% ${ARW} 4.8%</div></div>
+      <div class="big">${f(SAVE)} <span class="cur">₪</span></div><div class="bl">חיסכון מצטבר בריבית, בהמחשה</div>
+      <div class="asm">${f(P)} ₪ · 25 שנה · החזר חודשי קבוע<br>ריבית 5% ${ARW} 4.8% · ההחזר החודשי נמוך ב-${f(A_pmt - B_pmt)} ₪</div></div>
     <div class="r"><div class="gap">הפער בין ליווי חלקי לליווי מלא:<br><b>2,000 ₪ בלבד</b>, בתוספת מע״מ.</div>
       <div class="dis">המחשה בלבד, בהנחה שהפחתת הריבית חלה על כל ההלוואה לאורך כל התקופה. שינוי מועד משיכה אינו מבטיח שיפור בריבית ועלול גם להרע את התנאים.</div></div>
   </div></div>
   <div class="s5"><div class="card faq"><h3>שאלות נפוצות</h3>${faq.map(([q, a]) => `<div><div class="q">${q}</div><div class="a">${a}</div></div>`).join('')}</div></div>
 </div>
 
-<div class="fn">כל הגרפים והמספרים הם המחשה בלבד (ריבית קבועה לא צמודה, שפיצר, ללא הצמדה ועמלות) ואינם התחייבות לתוצאה. הליווי הוא ניהול, תיאום ובקרה מול עורכי דין, שמאים, נוטריונים וסוכני ביטוח, ואינו מחליף אותם.</div>
+<div class="fn">כל הגרפים והמספרים הם המחשה בלבד (ריבית קבועה לא צמודה, החזר חודשי קבוע, ללא הצמדה ועמלות) ואינם התחייבות לתוצאה. עלויות עורך דין, שמאי וביטוח משולמות לבעלי המקצוע בנפרד. הליווי הוא ניהול, תיאום ובקרה מול עורכי דין, שמאים, נוטריונים וסוכני ביטוח, ואינו מחליף אותם.</div>
 <div class="end" style="margin-top:2.4mm">
   <div class="ben"><div class="bn"><span>${icon('coin', 19)}</span>חיסכון כספי</div><div class="bn"><span>${icon('calm', 19)}</span>שקט נפשי</div><div class="bn"><span>${icon('shield', 19)}</span>ביטחון כלכלי</div></div>
   <div class="msg">אתם בוחרים את רמת הליווי. אני דואג שתבינו את המשמעות הכלכלית של ההחלטות שלכם.</div>
-  <div class="sig"><b>איתכם לכל הדרך, שיראל.</b><span>MAKE SENSE · יועץ משכנתאות, נדל״ן ומימון</span><div class="ph">052-4415395</div></div>
+  <div class="sig"><b>מוכנים להתחיל? איתכם לכל הדרך, שיראל.</b><span>MAKE SENSE · יועץ משכנתאות, נדל״ן ומימון · הצעה מדצמבר 2026</span><div class="ph">052-4415395</div></div>
 </div>
 </section>
 </body></html>`;
