@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקת תיק אישית אחרי הוובינר</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F3A;--paper:#F3F8FD;--blue:#004aad;--sky:#30A3D5;--line:#BFD1E4;--mute:#475B74}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Heebo,Arial,sans-serif;font-size:19px;line-height:1.65;color:var(--ink);background:var(--paper)}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.top{background:var(--ink);color:#fff;padding:14px 0}.top .wrap{font:900 22px Heebo;letter-spacing:1.5px}
+main{padding:48px 0 56px}
+.g{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.lbl{font:800 15px Heebo;letter-spacing:1px;color:var(--blue);margin-bottom:10px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12;font-weight:900;margin-bottom:18px}
+.sub{font-size:21px;color:var(--mute);margin-bottom:24px;max-width:560px}
+ol{list-style:none;counter-reset:s;border-top:2px solid var(--ink);max-width:560px}
+li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:18px}
+li:before{content:counter(s);font:900 30px/1 Heebo;color:var(--blue)}
+.card{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:26px 26px 22px}
+.card h2{font-size:26px;line-height:1.2;margin-bottom:4px}.card .s{color:var(--mute);font-size:16px;margin-bottom:16px}
+.f{margin-bottom:14px}.f label{display:block;font:700 16px Heebo;margin-bottom:5px}
+.f input[type=text],.f input[type=tel],.f input[type=email],.f textarea{width:100%;min-height:52px;padding:10px 14px;border:2px solid var(--ink);border-radius:0;font:19px Heebo,Arial;background:#fff;color:var(--ink)}
+.f textarea{min-height:90px;resize:vertical}
+.consent{display:flex;gap:10px;font-size:14px;color:var(--mute);line-height:1.5;margin:4px 0 16px}
+.consent input{width:20px;height:20px;accent-color:var(--blue);flex:none;margin-top:2px}
+button.btn{width:100%;min-height:56px;border:2px solid var(--ink);background:var(--blue);color:#fff;font:800 20px Heebo,Arial;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.note{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);max-width:560px}
+footer{background:var(--ink);color:#C9D8EA;font-size:14px;padding:26px 0}footer a{color:#fff}
+@media(max-width:860px){.g{grid-template-columns:1fr;gap:32px}.card{box-shadow:5px 5px 0 var(--ink)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">MAKE SENSE</div></div>
+<main><div class="wrap g">
+<div>
+<div class="lbl">אחרי הוובינר: משולש הביטחון של הגיל השלישי</div>
+<h1>בדיקת תיק אישית, בשיחת וידאו קצרה</h1>
+<p class="sub">אחרי הוובינר אפשר לעבור יחד על המצב של המשפחה. משאירים פרטים, ואני חוזרת אליכם לתאם שיחה.</p>
+<ol>
+<li><span>משאירים כאן שם, טלפון ומייל, ואם רוצים, כמה מילים על מה חשוב לכם.</span></li>
+<li><span>אני חוזרת אליכם ומתאמת שיחת וידאו קצרה ביומן שלי.</span></li>
+<li><span>בשיחה עוברים על התמונה הכללית ומחליטים יחד אם יש מה להמשיך.</span></li>
+</ol>
+<p class="note">זו אפשרות ולא חובה, וההשארת פרטים אינה התחייבות. התוכן כללי בלבד. אין באמור ייעוץ פיננסי מותאם אישית ואין התחייבות לתוצאה; מומלץ לקבל ליווי אישי המתחשב במצבכם.</p>
+</div>
+<div class="card" id="form">
+<h2>השאירו פרטים ואחזור אליכם</h2>
+<p class="s">פחות מדקה.</p>
+<form>
+<div class="f"><label for="name">שם מלא</label><input type="text" id="name" name="name" required></div>
+<div class="f"><label for="phone">טלפון</label><input type="tel" id="phone" name="phone" required></div>
+<div class="f"><label for="email">אימייל</label><input type="email" id="email" name="email" required></div>
+<div class="f"><label for="note">מה חשוב לכם שנבדוק? (לא חובה)</label><textarea id="note" name="note"></textarea></div>
+<label class="consent"><input type="checkbox" data-mf-consent><span>מאשר/ת קבלת תכנים והודעות מ-MAKE SENSE בדוא״ל. אפשר להסיר בכל עת.</span></label>
+<button class="btn" type="submit">אני רוצה שתחזרו אליי</button>
+</form>
+</div>
+</div></main>
+<footer><div class="wrap">MAKE SENSE · שיראל פרגר · הנאמנים 14, חיפה · <a href="tel:0524415395">052-441-5395</a></div></footer>
+</body>
+</html>
