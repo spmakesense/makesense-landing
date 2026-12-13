@@ -76,7 +76,8 @@ main { margin-top: -32px; }
   overflow: hidden;
 }
 
-.controls { padding: 22px 20px 16px; margin-bottom: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 28px; overflow: visible; }
+.controls { padding: 22px 20px 16px; margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 28px; overflow: visible; }
+.ctitle { grid-column: 1 / -1; margin: 0; font-size: 17px; text-align: center; }
 .field label { display: block; text-align: center; margin-bottom: 8px; font-size: 15px; color: var(--ink); }
 .field .row { display: flex; align-items: center; gap: 14px; }
 .num { width: 112px; flex: none; height: 42px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--ink); text-align: center; font: 700 15px var(--font-body); padding: 0 10px; direction: ltr; font-variant-numeric: tabular-nums; }
@@ -90,6 +91,38 @@ input[type=range]::-moz-range-track { background: transparent; }
 #reset { border: 1px solid var(--ink-2); background: transparent; color: var(--ink); border-radius: 999px; padding: 7px 18px; font: 500 14px var(--font-body); cursor: pointer; }
 #reset:hover { background: var(--soft); }
 @media (max-width: 860px) { .controls { grid-template-columns: 1fr; } }
+
+.summary { padding: 22px 20px 20px; margin-bottom: 20px; overflow: visible; }
+.summary h2 { margin: 0 0 14px; font-size: 20px; text-align: center; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+.lbl { display: block; text-align: center; margin-bottom: 8px; font-size: 15px; }
+.ychips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ychips button { min-width: 48px; height: 42px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font: 700 15px var(--font-body); cursor: pointer; padding: 0 12px; }
+.ychips button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.result { margin-top: 20px; border-radius: 18px; background: var(--soft); border: 1px solid var(--line); padding: 18px; display: grid; gap: 14px; }
+.big { text-align: center; }
+.big span { display: block; font-size: clamp(38px, 11vw, 54px); font-weight: 800; color: var(--brand); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.big span::before { content: "₪"; margin-inline-start: 6px; }
+.big small { display: block; margin-top: 4px; font-size: 15px; color: var(--ink-2); }
+.result dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.result dl div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 8px; text-align: center; }
+.result dt { font-size: 12px; color: var(--ink-2); }
+.result dd { margin: 2px 0 0; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+td.sel { background: var(--hover) !important; color: var(--ink); font-weight: 800; box-shadow: inset 0 0 0 2px var(--brand); }
+.closing { margin-top: 24px; padding: 24px 22px; text-align: center; }
+.closing p { margin: 0 auto 10px; max-width: 56ch; color: var(--ink); }
+.closing .lead { font-size: 22px; font-weight: 800; color: var(--brand); }
+.closing .wish { font-weight: 700; margin-bottom: 0; }
+footer { max-width: 78ch; line-height: 1.6; }
+@media (max-width: 860px) { .pick { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  header.hero { padding: 20px 0 44px; }
+  .result dl { grid-template-columns: 1fr; }
+  .result dl div { display: flex; justify-content: space-between; align-items: center; text-align: right; padding: 10px 14px; }
+  .result dt { font-size: 14px; }
+  .field .row { flex-wrap: wrap; }
+  .num { width: 100%; order: 2; }
+}
 .scroller { overflow-x: auto; }
 .bar { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 14px 16px; border-bottom: 1px solid var(--line); }
 .bar b { font-size: 17px; color: var(--ink); }
@@ -149,7 +182,7 @@ html, body { overflow-x: hidden; }
   <div class="wrap">
     <img class="logo" src="logo.png" width="640" height="387" alt="MAKE SENSE, יעוץ פיננסי וליווי לחופש כלכלי">
     <h1>כמה תשלמו בחודש<span class="l2">על המשכנתה?</span></h1>
-    <p class="sub">שנו את הריבית ואת טווח הסכומים בסרגלים. סכום משכנתה בשורות ותקופה בעמודות. המספר במשבצת הוא ההחזר החודשי המשוער בש"ח, לא השנתי.</p>
+    <p class="sub">בחרו סכום ומספר שנים וראו מיד כמה תשלמו בחודש. למטה תמצאו טבלה מלאה להשוואה. כל המספרים הם החזר חודשי בש"ח.</p>
     <div class="facts">
       <span class="chip">ריבית שנתית <b id="chipRate">4.9%</b></span>
       <span class="chip">שיטת חישוב <b>לוח שפיצר</b></span>
@@ -159,7 +192,42 @@ html, body { overflow-x: hidden; }
 </header>
 
 <main class="wrap">
+  <section class="card summary" aria-label="סיכום ההחזר שלכם">
+    <h2>חשבו את ההחזר שלכם</h2>
+    <div class="pick">
+      <div class="field">
+        <label for="selAmt">סכום המשכנתה</label>
+        <div class="row"><input id="selAmt" type="range" min="500000" max="1500000" step="100000" value="1000000"><output id="selAmtOut" class="num" for="selAmt">1,000,000</output></div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="yrsLbl">לכמה שנים?</span>
+        <div id="yearChips" class="ychips" role="group" aria-labelledby="yrsLbl"></div>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big"><span id="resMonthly">0</span><small>החזר חודשי משוער</small></div>
+      <dl>
+        <div><dt>סכום ההלוואה</dt><dd id="resAmt"></dd></div>
+        <div><dt>פריסה בשנים</dt><dd id="resYrs"></dd></div>
+        <div><dt>החזר חודשי משוער</dt><dd id="resMon2"></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="card tablecard" aria-label="טבלת החזר חודשי">
+    <div class="bar"><b>החזר חודשי בש"ח</b><span>סכום משכנתה בשורות, שנים בעמודות</span></div>
+    <div class="scroller">
+      <table id="tbl">
+        <caption class="sr">החזר חודשי משוער בשקלים לפי סכום משכנתה ומספר שנים</caption>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="hint">אפשר לגלול הצידה כדי לראות עוד שנים.</div>
+  </section>
+
   <section class="card controls" aria-label="הגדרות הטבלה">
+    <h2 class="ctitle">התאמת הריבית וטווח הסכומים בטבלה</h2>
     <div class="field">
       <label for="rate">ריבית שנתית (%)</label>
       <div class="row"><input id="rate" type="range" min="0.5" max="10" step="0.1" value="4.9"><input id="rateNum" class="num" type="number" min="0.5" max="10" step="0.1" value="4.9" inputmode="decimal"></div>
@@ -175,24 +243,18 @@ html, body { overflow-x: hidden; }
     <div class="actions"><span id="rowsInfo" class="rows-info" aria-live="polite"></span><button id="reset" type="button">איפוס לברירת מחדל</button></div>
   </section>
 
-  <section class="card tablecard" aria-label="טבלת החזר חודשי">
-    <div class="bar"><b>החזר חודשי בש"ח</b><span>סכום משכנתה בשורות, שנים בעמודות</span></div>
-    <div class="scroller">
-      <table id="tbl">
-        <caption class="sr">החזר חודשי משוער בשקלים לפי סכום משכנתה ומספר שנים</caption>
-        <thead id="thead"></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-    <div class="hint">אפשר לגלול הצידה כדי לראות עוד שנים.</div>
-  </section>
-
   <div class="notes">
     <p><b>איך מחשבים:</b> בלוח שפיצר ההחזר החודשי קבוע לאורך כל התקופה. הוא כולל קרן וריבית, ומחושב לפי הנוסחה <span dir="ltr" style="unicode-bidi:isolate">P · r / (1 − (1 + r)<sup>−n</sup>)</span>, כאשר r היא הריבית החודשית (<span id="noteRate">4.9%</span> חלקי 12) ו-n מספר החודשים.</p>
-    <p><b>מה לא כלול:</b> הצמדה למדד, ביטוח חיים, ביטוח נכס ועמלות. ההחזר בפועל תלוי בתמהיל המסלולים ובתנאי הבנק.</p>
   </div>
 
-  <footer>הטבלה היא הערכה כללית ואינה הצעה מחייבת או ייעוץ. לבניית תמהיל לפי המצב שלכם, <b>קבעו שיחה עם שיראל פרגר</b>.</footer>
+  <section class="card closing">
+    <p class="lead">יש לכם התלבטות? בשביל זה אני כאן.</p>
+    <p>אל תהססו להתייעץ איתי גם בזמן בחירת הדירה. לפעמים החלטה שמתקבלת בתוך דקות משפיעה על ההתנהלות הכלכלית שלכם במשך עשרות שנים.</p>
+    <p>המטרה שלנו היא לא רק שתוכלו לקנות את הבית, אלא שתוכלו גם ליהנות מהחיים בתוכו.</p>
+    <p class="wish">מאחל לכם בחירה מוצלחת, מרגשת וחכמה! ❤️</p>
+  </section>
+
+  <footer>ההחזרים המוצגים הינם אומדנים להמחשה בלבד, המבוססים על הנחות ריבית ותקופת החזר. הם אינם מהווים הצעת אשראי או התחייבות מצד הבנק, אינם כוללים ביטוחים ועשויים להשתנות בהתאם לתמהיל, לריביות, להצמדות ולמועדי משיכת הכספים בפועל.</footer>
 </main>
 
 <script>
@@ -239,6 +301,7 @@ html, body { overflow-x: hidden; }
     $("chipRange").textContent = "₪" + nf.format(state.min) + " עד ₪" + nf.format(state.max);
     $("rowsInfo").textContent = amounts.length + " שורות בטבלה";
     cacheCells();
+    if (window.__updateSel) window.__updateSel();
   }
 
   function sync() {
@@ -275,6 +338,38 @@ html, body { overflow-x: hidden; }
   $("maxNum").addEventListener("change", function (e) { setMax(e.target.value); });
   $("reset").addEventListener("click", function () { state.rate = DEF.rate; state.min = DEF.min; state.max = DEF.max; sync(); });
 
+  var sel = { amt: 1000000, yrs: 20 };
+  var chips = $("yearChips");
+  years.forEach(function (y) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = y; b.setAttribute("data-y", y);
+    b.addEventListener("click", function () { sel.yrs = y; updateSel(); });
+    chips.appendChild(b);
+  });
+  function updateSel() {
+    sel.amt = clamp(snap(sel.amt), state.min, state.max);
+    var sa = $("selAmt");
+    sa.min = state.min; sa.max = state.max; sa.value = sel.amt;
+    sa.disabled = state.min === state.max;
+    sa.style.setProperty("--p", state.max === state.min ? "100%" : pct(sa));
+    $("selAmtOut").textContent = nf.format(sel.amt);
+    Array.prototype.forEach.call(chips.children, function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-y") === sel.yrs)); });
+    var m = nf.format(Math.round(pmt(sel.amt, sel.yrs)));
+    $("resMonthly").textContent = m;
+    $("resAmt").textContent = "₪" + nf.format(sel.amt);
+    $("resYrs").textContent = sel.yrs + " שנים";
+    $("resMon2").textContent = "₪" + m;
+    Array.prototype.forEach.call(document.querySelectorAll("#tbl td.sel"), function (c) { c.classList.remove("sel"); });
+    var cell = document.querySelector('#tbl td[data-r="' + sel.amt + '"][data-c="' + sel.yrs + '"]');
+    if (cell) cell.classList.add("sel");
+  }
+  $("selAmt").addEventListener("input", function (e) { sel.amt = parseFloat(e.target.value); updateSel(); });
+  tbody.addEventListener("click", function (e) {
+    var td = e.target.closest("td");
+    if (td) { sel.amt = +td.getAttribute("data-r"); sel.yrs = +td.getAttribute("data-c"); updateSel(); }
+  });
+  window.__updateSel = updateSel;
+
   var all = [];
   function cacheCells() { all = Array.prototype.slice.call(document.querySelectorAll("#tbl [data-r], #tbl [data-c]")); }
   function clear() { all.forEach(function (el) { el.classList.remove("on", "hit"); }); }
@@ -290,6 +385,7 @@ html, body { overflow-x: hidden; }
   tbody.addEventListener("click", function (e) { var td = e.target.closest("td"); if (td) mark(td); });
   tbody.addEventListener("mouseleave", clear);
 
+  updateSel();
   sync();
 })();
 </script>
