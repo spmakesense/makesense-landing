@@ -211,11 +211,6 @@ html, body { overflow-x: hidden; }
     <img class="logo" src="logo.png" width="640" height="387" alt="MAKE SENSE, יעוץ פיננסי וליווי לחופש כלכלי">
     <h1>כמה תשלמו בחודש<span class="l2">על המשכנתה?</span></h1>
     <p class="sub">בחרו סכום ומספר שנים וראו מיד כמה תשלמו בחודש. למטה תמצאו טבלה מלאה להשוואה. כל המספרים הם החזר חודשי בש"ח.</p>
-    <div class="facts">
-      <span class="chip">ריבית שנתית <b id="chipRate">4.9%</b></span>
-      <span class="chip">שיטת חישוב <b>לוח שפיצר</b></span>
-      <span class="chip">סכומים <b id="chipRange">₪500,000 עד ₪1,500,000</b></span>
-    </div>
   </div>
 </header>
 
@@ -342,9 +337,7 @@ html, body { overflow-x: hidden; }
       tbody.appendChild(tr);
     });
     var rt = state.rate.toFixed(1).replace(/\.0$/, "") + "%";
-    $("chipRate").textContent = rt;
     $("noteRate").textContent = rt;
-    $("chipRange").textContent = "₪" + nf.format(state.min) + " עד ₪" + nf.format(state.max);
     $("rowsInfo").textContent = amounts.length + " שורות בטבלה";
     cacheCells();
     if (window.__updateSel) window.__updateSel();
