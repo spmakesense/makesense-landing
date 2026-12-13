@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טבלת החזר חודשי למשכנתה</title>
+<meta name="claude:search" content="טבלת החזרים חודשיים למשכנתה בעברית. השורות הן סכום המשכנתה מ-500,000 עד 1,500,000 ש&quot;ח בקפיצות של 100,000, והעמודות הן תקופה מ-2 עד 30 שנים בקפיצות של שנתיים. החישוב לפי לוח שפיצר בריבית 4.9% לשנה. עיצוב כחול נקי, מחשבון משכנתה, טבלת שפיצר.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: navy header band, one wide table with sticky amount column and sticky year header, hover crosshair. */
+:root {
+  --brand: #004aad;
+  --brand-deep: #002a63;
+  --ink: #14263d;
+  --ink-2: #55606c;
+  --paper: #f3f6fb;
+  --card: #ffffff;
+  --line: #dde5f0;
+  --accent: #ff9d00;
+  --head-text: #ffffff;
+  --row-alt: #f7f9fd;
+  --hover: #e4eefc;
+  --cross: #cfe0fa;
+  --font-display: "Rubik", "Arial", sans-serif;
+  --font-body: "Rubik", "Arial", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #5b9bff;
+    --brand-deep: #0b2347;
+    --ink: #e8eef8;
+    --ink-2: #9fb0c6;
+    --paper: #0d1623;
+    --card: #131f31;
+    --line: #243652;
+    --accent: #ffb733;
+    --head-text: #ffffff;
+    --row-alt: #162439;
+    --hover: #1d3355;
+    --cross: #1a2d4a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --brand: #5b9bff;
+  --brand-deep: #0b2347;
+  --ink: #e8eef8;
+  --ink-2: #9fb0c6;
+  --paper: #0d1623;
+  --card: #131f31;
+  --line: #243652;
+  --accent: #ffb733;
+  --head-text: #ffffff;
+  --row-alt: #162439;
+  --hover: #1d3355;
+  --cross: #1a2d4a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
+
+header.hero {
+  background: var(--brand-deep);
+  color: var(--head-text);
+  padding: 28px 0 56px;
+}
+header.hero .wrap { padding-bottom: 0; }
+.brand { font-size: 13px; letter-spacing: .08em; font-weight: 600; color: var(--accent); }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 4.4vw, 40px);
+  line-height: 1.15;
+  margin: 8px 0 10px;
+  text-wrap: balance;
+}
+.sub { margin: 0; max-width: 62ch; color: #c9d7ee; font-size: 16px; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.chip {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: #fff;
+}
+.chip b { font-weight: 700; color: var(--accent); }
+
+main { margin-top: -32px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0, 42, 99, .10);
+  overflow: hidden;
+}
+.scroller { overflow-x: auto; }
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  min-width: 980px;
+  font-variant-numeric: tabular-nums;
+}
+th, td { padding: 12px 10px; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--line); }
+thead th {
+  background: var(--brand-deep);
+  color: var(--head-text);
+  font-weight: 600;
+  font-size: 14px;
+  position: sticky; top: 0; z-index: 2;
+}
+thead th small { display: block; font-weight: 400; font-size: 11px; color: #b6c8e6; }
+thead th.corner { text-align: right; padding-inline: 16px; z-index: 3; }
+tbody th {
+  background: var(--card);
+  position: sticky; right: 0; z-index: 1;
+  text-align: right;
+  padding-inline: 16px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--brand);
+  border-left: 1px solid var(--line);
+}
+thead th.corner { position: sticky; right: 0; }
+tbody tr:nth-child(even) td, tbody tr:nth-child(even) th { background: var(--row-alt); }
+tbody td { font-size: 15px; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+td.on, th.on { background: var(--cross) !important; }
+td.hit { background: var(--hover) !important; color: var(--brand); font-weight: 700; box-shadow: inset 0 0 0 2px var(--brand); }
+
+.hint { display: none; padding: 10px 16px; font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .hint { display: block; } }
+
+.notes { margin-top: 20px; display: grid; gap: 8px; color: var(--ink-2); font-size: 14px; max-width: 78ch; }
+.notes p { margin: 0; }
+.notes b { color: var(--ink); }
+
+footer { margin-top: 26px; font-size: 13px; color: var(--ink-2); }
+footer b { color: var(--ink); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+html, body { overflow-x: hidden; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">MAKE SENSE · שיראל פרגר</div>
+    <h1>כמה תשלמו בחודש על המשכנתה?</h1>
+    <p class="sub">בחרו סכום משכנתה בשורות ותקופה בעמודות. המספר במשבצת הוא ההחזר החודשי המשוער.</p>
+    <div class="facts">
+      <span class="chip">ריבית שנתית <b>4.9%</b></span>
+      <span class="chip">שיטת חישוב <b>לוח שפיצר</b></span>
+      <span class="chip">סכומים <b>₪500,000 עד ₪1,500,000</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-label="טבלת החזר חודשי">
+    <div class="scroller">
+      <table id="tbl">
+        <caption class="sr">החזר חודשי משוער בשקלים לפי סכום משכנתה ומספר שנים</caption>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="hint">אפשר לגלול הצידה כדי לראות עוד שנים.</div>
+  </section>
+
+  <div class="notes">
+    <p><b>איך מחשבים:</b> בלוח שפיצר ההחזר החודשי קבוע לאורך כל התקופה. הוא כולל קרן וריבית, ומחושב לפי הנוסחה <span dir="ltr" style="unicode-bidi:isolate">P · r / (1 − (1 + r)<sup>−n</sup>)</span>, כאשר r היא הריבית החודשית (4.9% חלקי 12) ו-n מספר החודשים.</p>
+    <p><b>מה לא כלול:</b> הצמדה למדד, ביטוח חיים, ביטוח נכס ועמלות. ההחזר בפועל תלוי בתמהיל המסלולים ובתנאי הבנק.</p>
+  </div>
+
+  <footer>הטבלה היא הערכה כללית ואינה הצעה מחייבת או ייעוץ. לבניית תמהיל לפי המצב שלכם, <b>קבעו שיחה עם שיראל פרגר</b>.</footer>
+</main>
+
+<script>
+(function () {
+  var RATE = 0.049;
+  var amounts = [], years = [];
+  for (var a = 500000; a <= 1500000; a += 100000) amounts.push(a);
+  for (var y = 2; y <= 30; y += 2) years.push(y);
+
+  function pmt(p, yrs) {
+    var r = RATE / 12, n = yrs * 12;
+    return p * r / (1 - Math.pow(1 + r, -n));
+  }
+  var nf = new Intl.NumberFormat("he-IL", { maximumFractionDigits: 0 });
+
+  var thead = document.getElementById("thead");
+  var tbody = document.getElementById("tbody");
+
+  var hr = document.createElement("tr");
+  hr.innerHTML = '<th class="corner" scope="col">סכום משכנתה</th>' +
+    years.map(function (y) { return '<th scope="col" data-c="' + y + '">' + y + '<small>שנים</small></th>'; }).join("");
+  thead.appendChild(hr);
+
+  amounts.forEach(function (a) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<th scope="row" data-r="' + a + '">₪' + nf.format(a) + '</th>' +
+      years.map(function (y) {
+        return '<td data-r="' + a + '" data-c="' + y + '">' + nf.format(Math.round(pmt(a, y))) + '</td>';
+      }).join("");
+    tbody.appendChild(tr);
+  });
+
+  var all = document.querySelectorAll("#tbl [data-r], #tbl [data-c]");
+  function clear() { all.forEach(function (el) { el.classList.remove("on", "hit"); }); }
+  function mark(cell) {
+    clear();
+    var r = cell.getAttribute("data-r"), c = cell.getAttribute("data-c");
+    all.forEach(function (el) {
+      var er = el.getAttribute("data-r"), ec = el.getAttribute("data-c");
+      if (el === cell) el.classList.add("hit");
+      else if ((r && er === r && el.tagName === "TH") || (c && ec === c && el.tagName === "TH")) el.classList.add("on");
+      else if (er === r || ec === c) el.classList.add("on");
+    });
+  }
+  tbody.addEventListener("mouseover", function (e) {
+    var td = e.target.closest("td");
+    if (td) mark(td); else clear();
+  });
+  tbody.addEventListener("click", function (e) {
+    var td = e.target.closest("td");
+    if (td) mark(td);
+  });
+  tbody.addEventListener("mouseleave", clear);
+})();
+</script>
+</body>
+</html>
