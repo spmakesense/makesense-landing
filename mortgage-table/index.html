@@ -197,7 +197,7 @@ html, body { overflow-x: hidden; }
     <div class="pick">
       <div class="field">
         <label for="selAmt">סכום המשכנתה</label>
-        <div class="row"><input id="selAmt" type="range" min="500000" max="1500000" step="100000" value="1000000"><output id="selAmtOut" class="num" for="selAmt">1,000,000</output></div>
+        <div class="row"><input id="selAmt" type="range" min="500000" max="1500000" step="25000" value="1000000"><output id="selAmtOut" class="num" for="selAmt">1,000,000</output></div>
       </div>
       <div class="field">
         <span class="lbl" id="yrsLbl">לכמה שנים?</span>
@@ -347,9 +347,9 @@ html, body { overflow-x: hidden; }
     chips.appendChild(b);
   });
   function updateSel() {
-    sel.amt = clamp(snap(sel.amt), state.min, state.max);
+    sel.amt = clamp(Math.round(sel.amt / 25000) * 25000, state.min, state.max);
     var sa = $("selAmt");
-    sa.min = state.min; sa.max = state.max; sa.value = sel.amt;
+    sa.min = state.min; sa.max = state.max; sa.step = 25000; sa.value = sel.amt;
     sa.disabled = state.min === state.max;
     sa.style.setProperty("--p", state.max === state.min ? "100%" : pct(sa));
     $("selAmtOut").textContent = nf.format(sel.amt);
