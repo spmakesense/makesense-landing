@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>טבלת החזר חודשי למשכנתה</title>
-<meta name="claude:search" content="טבלת החזרים חודשיים למשכנתה בעברית. השורות הן סכום המשכנתה מ-500,000 עד 1,500,000 ש&quot;ח בקפיצות של 100,000, והעמודות הן תקופה מ-2 עד 30 שנים בקפיצות של שנתיים. החישוב לפי לוח שפיצר בריבית 4.9% לשנה. עיצוב כחול נקי, מחשבון משכנתה, טבלת שפיצר.">
+<meta name="claude:search" content="טבלת החזרים חודשיים למשכנתה בעברית. השורות הן סכום המשכנתה מ-500,000 עד 1,500,000 ש&quot;ח בקפיצות של 100,000, והעמודות הן תקופה מ-10 עד 30 שנים בקפיצות של שנתיים. החישוב לפי לוח שפיצר בריבית 4.9% לשנה. עיצוב כחול נקי, מחשבון משכנתה, טבלת שפיצר.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -136,7 +136,7 @@ table {
   border-collapse: separate;
   border-spacing: 0;
   width: 100%;
-  min-width: 980px;
+  min-width: 760px;
   font-variant-numeric: tabular-nums;
 }
 th, td { padding: 12px 10px; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--line); }
@@ -239,7 +239,7 @@ html, body { overflow-x: hidden; }
   var STEP = 100000, LO = 100000, HI = 5000000;
   var state = { rate: DEF.rate, min: DEF.min, max: DEF.max };
   var years = [];
-  for (var y = 2; y <= 30; y += 2) years.push(y);
+  for (var y = 10; y <= 30; y += 2) years.push(y);
 
   var nf = new Intl.NumberFormat("he-IL", { maximumFractionDigits: 0 });
   function pmt(p, yrs) {
