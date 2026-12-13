@@ -15,55 +15,20 @@
   --brand-deep: #3f403a;
   --ink: #3b3b3b;
   --ink-2: #6b6b6b;
-  --paper: #f2f2f2;
+  --paper: #ffffff;
   --card: #ffffff;
-  --line: #e4e4e4;
+  --line: #dfe5ee;
   --accent: #2ea8f5;
   --head-text: #ffffff;
-  --row-alt: #f8f8f8;
+  --row-alt: #f6f8fb;
   --hover: #d9eefd;
   --cross: #e9f5fe;
   --thead: #2ea8f5;
-  --track: #e3e3e3;
+  --track: #e3e8ef;
+  --soft: #f3f6fa;
   --font-display: "Heebo", "Arial", sans-serif;
   --font-body: "Heebo", "Arial", sans-serif;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --brand: #4db6fa;
-    --brand-deep: #2b2c28;
-    --ink: #ececec;
-    --ink-2: #a9a9a9;
-    --paper: #1f201d;
-    --card: #2a2b27;
-    --line: #3d3e39;
-    --accent: #4db6fa;
-    --head-text: #ffffff;
-    --row-alt: #2f302c;
-    --hover: #1f4a66;
-    --cross: #2a3b46;
-    --thead: #1f86c9;
-    --track: #44453f;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --brand: #4db6fa;
-  --brand-deep: #2b2c28;
-  --ink: #ececec;
-  --ink-2: #a9a9a9;
-  --paper: #1f201d;
-  --card: #2a2b27;
-  --line: #3d3e39;
-  --accent: #4db6fa;
-  --head-text: #ffffff;
-  --row-alt: #2f302c;
-  --hover: #1f4a66;
-  --cross: #2a3b46;
-  --thead: #1f86c9;
-  --track: #44453f;
-  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -76,11 +41,8 @@ body {
 }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
 
-header.hero {
-  background: var(--brand-deep);
-  color: var(--head-text);
-  padding: 36px 0 52px; text-align: center;
-}
+header.hero { background: #fff; color: var(--ink); padding: 28px 0 56px; text-align: center; border-bottom: 1px solid var(--line); }
+.logo { display: block; width: min(300px, 72vw); height: auto; margin: 0 auto 18px; }
 header.hero .wrap { padding-bottom: 0; }
 .brand { font-size: 13px; letter-spacing: .08em; font-weight: 500; color: #d4d4cf; }
 h1 .l2 { display: block; color: var(--brand); }
@@ -92,16 +54,16 @@ h1 {
   margin: 8px 0 10px;
   text-wrap: balance;
 }
-.sub { margin: 0 auto; max-width: 62ch; color: #d4d4cf; font-size: 16px; }
+.sub { margin: 0 auto; max-width: 62ch; color: var(--ink-2); font-size: 16px; }
 
 .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
 .chip {
-  background: transparent;
-  border: 1px solid rgba(255,255,255,.55);
+  background: var(--soft);
+  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 6px 18px;
   font-size: 14px;
-  color: #fff;
+  color: var(--ink);
 }
 .chip b { font-weight: 700; color: var(--accent); }
 
@@ -110,14 +72,14 @@ main { margin-top: -32px; }
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 22px;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, .08);
+  box-shadow: 0 6px 22px rgba(0, 42, 99, .08);
   overflow: hidden;
 }
 
 .controls { padding: 22px 20px 16px; margin-bottom: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 28px; overflow: visible; }
 .field label { display: block; text-align: center; margin-bottom: 8px; font-size: 15px; color: var(--ink); }
 .field .row { display: flex; align-items: center; gap: 14px; }
-.num { width: 112px; flex: none; height: 42px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-align: center; font: 700 15px var(--font-body); padding: 0 10px; direction: ltr; font-variant-numeric: tabular-nums; }
+.num { width: 112px; flex: none; height: 42px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--ink); text-align: center; font: 700 15px var(--font-body); padding: 0 10px; direction: ltr; font-variant-numeric: tabular-nums; }
 input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 14px; border-radius: 999px; outline-offset: 6px; cursor: pointer;
   background: linear-gradient(to left, var(--brand) var(--p, 50%), var(--track) var(--p, 50%)); }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); border: 3px solid var(--card); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
@@ -126,7 +88,7 @@ input[type=range]::-moz-range-track { background: transparent; }
 .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 14px; }
 .rows-info { font-size: 14px; color: var(--ink-2); }
 #reset { border: 1px solid var(--ink-2); background: transparent; color: var(--ink); border-radius: 999px; padding: 7px 18px; font: 500 14px var(--font-body); cursor: pointer; }
-#reset:hover { background: var(--paper); }
+#reset:hover { background: var(--soft); }
 @media (max-width: 860px) { .controls { grid-template-columns: 1fr; } }
 .scroller { overflow-x: auto; }
 .bar { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 14px 16px; border-bottom: 1px solid var(--line); }
@@ -185,8 +147,8 @@ html, body { overflow-x: hidden; }
 <body>
 <header class="hero">
   <div class="wrap">
-    <div class="brand">MAKE SENSE · שיראל פרגר</div>
-    <h1>טבלת משכנתה<span class="l2">כמה תשלמו בחודש?</span></h1>
+    <img class="logo" src="logo.png" width="640" height="387" alt="MAKE SENSE, יעוץ פיננסי וליווי לחופש כלכלי">
+    <h1>כמה תשלמו בחודש<span class="l2">על המשכנתה?</span></h1>
     <p class="sub">שנו את הריבית ואת טווח הסכומים בסרגלים. סכום משכנתה בשורות ותקופה בעמודות. המספר במשבצת הוא ההחזר החודשי המשוער בש"ח, לא השנתי.</p>
     <div class="facts">
       <span class="chip">ריבית שנתית <b id="chipRate">4.9%</b></span>
