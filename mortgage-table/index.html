@@ -114,6 +114,16 @@ input[type=range]::-moz-range-track { background: transparent; }
 .warn { margin: 0; padding: 12px 14px; border-radius: 12px; background: #fff7e6; border: 1px solid #f3d9a4; color: #5a4310; font-size: 14px; line-height: 1.55; }
 .warn b { color: #8a5a00; }
 td.sel { background: var(--hover) !important; color: var(--ink); font-weight: 800; box-shadow: inset 0 0 0 2px var(--brand); }
+.cta { margin-top: 24px; padding: 24px 20px; text-align: center; }
+.cta h2 { margin: 0 0 14px; font-size: 20px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn { flex: 1 1 220px; max-width: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; border-radius: 999px; text-decoration: none; color: #fff; font-weight: 800; font-size: 18px; padding: 10px 20px; }
+.btn small { font-weight: 500; font-size: 13px; opacity: .92; }
+.btn.call { background: var(--brand); }
+.btn.wa { background: #25d366; color: #0b3d1e; }
+.wa-float { position: fixed; left: 16px; bottom: 16px; width: 60px; height: 60px; border-radius: 50%; background: #25d366; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.28); z-index: 50; }
+.wa-float:hover { transform: scale(1.06); }
+main.wrap { padding-bottom: 96px; }
 .closing { margin-top: 24px; padding: 24px 22px; text-align: center; }
 .closing p { margin: 0 auto 10px; max-width: 56ch; color: var(--ink); }
 .closing .lead { font-size: 22px; font-weight: 800; color: var(--brand); }
@@ -268,9 +278,18 @@ html, body { overflow-x: hidden; }
     <p class="wish">מאחל לכם בחירה מוצלחת, מרגשת וחכמה! ❤️</p>
   </section>
 
+  <section class="card cta" aria-label="יצירת קשר">
+    <h2>רוצים לבדוק מה מתאים לכם?</h2>
+    <div class="btns">
+      <a class="btn call" href="tel:0524415395">חייגו אליי<small dir="ltr">052-4415395</small></a>
+      <a class="btn wa" href="https://wa.me/972524415395?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%98%D7%91%D7%9C%D7%AA%20%D7%94%D7%94%D7%97%D7%96%D7%A8%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%94" target="_blank" rel="noopener">שלחו וואטסאפ<small>הודעה מוכנה מראש</small></a>
+    </div>
+  </section>
+
   <footer>ההחזרים המוצגים הינם אומדנים להמחשה בלבד, המבוססים על הנחות ריבית ותקופת החזר. הם אינם מהווים הצעת אשראי או התחייבות מצד הבנק, אינם כוללים ביטוחים ועשויים להשתנות בהתאם לתמהיל, לריביות, להצמדות ולמועדי משיכת הכספים בפועל.</footer>
 </main>
 
+<a class="wa-float" href="https://wa.me/972524415395?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%98%D7%91%D7%9C%D7%AA%20%D7%94%D7%94%D7%97%D7%96%D7%A8%D7%99%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%94" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.6L3 29l7.2-2.2a13 13 0 0 0 5.8 1.4c7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.4c-1.9 0-3.700-.5-5.300-1.500l-.4-.2-4.200 1.300 1.400-4-.3-.4a10.200 10.200 0 0 1-1.700-5.600C5.500 9.700 10.200 5.100 16 5.100s10.500 4.600 10.500 10.300S21.800 26.400 16 26.400zm5.800-7.600c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.200-.7.100a8.500 8.500 0 0 1-4.200-3.600c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400s-1.200 1.100-1.200 2.800 1.200 3.200 1.400 3.500 2.400 3.700 5.800 5.100c2.100.9 2.900.9 3.900.8.600-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
 <script>
 (function () {
   var DEF = { rate: 4.9, min: 500000, max: 1500000 };
