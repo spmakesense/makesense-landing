@@ -107,6 +107,9 @@ main { margin-top: -32px; }
   overflow: hidden;
 }
 .scroller { overflow-x: auto; }
+.bar { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.bar b { font-size: 17px; color: var(--brand); }
+.bar span { font-size: 13px; color: var(--ink-2); }
 table {
   border-collapse: separate;
   border-spacing: 0;
@@ -162,7 +165,7 @@ html, body { overflow-x: hidden; }
   <div class="wrap">
     <div class="brand">MAKE SENSE · שיראל פרגר</div>
     <h1>כמה תשלמו בחודש על המשכנתה?</h1>
-    <p class="sub">בחרו סכום משכנתה בשורות ותקופה בעמודות. המספר במשבצת הוא ההחזר החודשי המשוער.</p>
+    <p class="sub">בחרו סכום משכנתה בשורות ותקופה בעמודות. המספר במשבצת הוא ההחזר החודשי המשוער בש"ח, לא השנתי.</p>
     <div class="facts">
       <span class="chip">ריבית שנתית <b>4.9%</b></span>
       <span class="chip">שיטת חישוב <b>לוח שפיצר</b></span>
@@ -173,6 +176,7 @@ html, body { overflow-x: hidden; }
 
 <main class="wrap">
   <section class="card" aria-label="טבלת החזר חודשי">
+    <div class="bar"><b>החזר חודשי בש"ח</b><span>סכום משכנתה בשורות, שנים בעמודות</span></div>
     <div class="scroller">
       <table id="tbl">
         <caption class="sr">החזר חודשי משוער בשקלים לפי סכום משכנתה ומספר שנים</caption>
@@ -208,7 +212,7 @@ html, body { overflow-x: hidden; }
   var tbody = document.getElementById("tbody");
 
   var hr = document.createElement("tr");
-  hr.innerHTML = '<th class="corner" scope="col">סכום משכנתה</th>' +
+  hr.innerHTML = '<th class="corner" scope="col">סכום משכנתה<small>החזר חודשי בתוך הטבלה</small></th>' +
     years.map(function (y) { return '<th scope="col" data-c="' + y + '">' + y + '<small>שנים</small></th>'; }).join("");
   thead.appendChild(hr);
 
@@ -216,7 +220,7 @@ html, body { overflow-x: hidden; }
     var tr = document.createElement("tr");
     tr.innerHTML = '<th scope="row" data-r="' + a + '">₪' + nf.format(a) + '</th>' +
       years.map(function (y) {
-        return '<td data-r="' + a + '" data-c="' + y + '">' + nf.format(Math.round(pmt(a, y))) + '</td>';
+        return '<td data-r="' + a + '" data-c="' + y + '" title="₪' + nf.format(Math.round(pmt(a, y))) + ' לחודש">' + nf.format(Math.round(pmt(a, y))) + '</td>';
       }).join("");
     tbody.appendChild(tr);
   });
