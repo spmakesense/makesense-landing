@@ -136,7 +136,7 @@ export function ConsultSection() {
                   )}
                 </Field>
                 <Field label="פרויקט" htmlFor="lead-project">
-                  {({ id }) => <TextInput id={id} value={form.project} placeholder={project.projectName} onChange={(v) => set("project", v)} />}
+                  {({ id }) => <TextInput id={id} value={form.project} onChange={(v) => set("project", v)} />}
                 </Field>
                 <Field label="מספר הגרלה" htmlFor="lead-lottery">
                   {({ id }) => <TextInput id={id} value={form.lottery} placeholder={project.lotteryNumber} onChange={(v) => set("lottery", v)} />}

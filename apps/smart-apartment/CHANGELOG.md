@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.15.0 (2026-12-19)
+### Removed
+- The public calculator no longer asks for the housing program, the pricing method or the price source. Prices are
+  always computed from the per-sqm prices with the Price Target 3.0 reference rule (still labelled unverified); an
+  official price per apartment can still be entered as an override.
+- Lottery details are reduced to lottery number, city and selection position (removed: project name, neighbourhood,
+  developer, tender number, complex number, number of apartments). The report cover shows the three kept details.
+- The questionnaire drops its first two questions (program, pricing method): 12 questions.
+- Store version 9: older drafts are moved to the per-sqm method and the removed details are cleared.
+
 ## 0.14.0 (2026-12-19)
 ### Added
 - Part 1 is a questionnaire: one question on screen, answered with a tap where possible (a tap moves on),

@@ -11,7 +11,7 @@ This file records what is implemented, the business rules, and what is still ope
 
 ## M1: public calculator (`/calculator`), implemented
 1. Hero with the approved headline and the CTA "בואו נחשב את מחיר הדירה". No sign-up required.
-2. Project and lottery data: program, pricing method, per-sqm prices excluding VAT, VAT, discount, cap, grant (verified flag).
+2. Project and lottery data (lottery number, city, selection position only; no program, pricing-method or price-source choice since 0.15.0): per-sqm prices excluding VAT, VAT, discount, cap, grant (verified flag).
 3. Apartment types: areas, parking, official price with VAT status, market value and expected rent.
 4. Price comparison table and chart, with an explanation of each step and of the binding constraint.
 5. Equity and mortgage:

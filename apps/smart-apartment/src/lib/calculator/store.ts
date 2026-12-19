@@ -131,7 +131,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
     {
       name: "makesense-calculator-v1",
       skipHydration: true,
-      version: 8,
+      version: 9,
       // v1 drafts had no shared defaults and stored "0" for an unset balcony/storage. Keep their values as
       // per-type overrides and add empty defaults, so nothing the visitor entered changes meaning.
       // v2 drafts had no notes. v3 drafts had one purchase-costs total: it moves to "other".
@@ -150,6 +150,24 @@ export const useCalculator = create<CalculatorState & Actions>()(
         if (version < 7 && s.finance) s = { ...s, finance: { ...s.finance, financingRule: "lottery" } };
         // v7 drafts had no repayment cap: 35% of disposable income.
         if (version < 8 && s.finance) s = { ...s, finance: { ...s.finance, paymentCapPercent: "35" } };
+        // v8 drafts could choose the program and pricing method. The public calculator now always
+        // prices by the per-sqm reference rule, and the hidden project details are cleared.
+        if (version < 9 && s.project)
+          s = {
+            ...s,
+            project: {
+              ...s.project,
+              program: "mechir_matara",
+              pricingMethod: "price_target_3_reference",
+              priceSource: "",
+              projectName: "",
+              neighborhood: "",
+              developer: "",
+              tenderNumber: "",
+              complexNumber: "",
+              subsidizedCount: "",
+            },
+          };
         return s as CalculatorState;
       },
       storage: createJSONStorage(() => safeStorage),

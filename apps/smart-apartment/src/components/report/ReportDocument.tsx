@@ -1,6 +1,6 @@
 "use client";
 
-import { HOUSING_PROGRAMS, maybe, PRICE_SOURCE_LABELS, PRICE_TARGET_3_REFERENCE_V1 as RULE, type Dec } from "@/engine";
+import { maybe, PRICE_SOURCE_LABELS, PRICE_TARGET_3_REFERENCE_V1 as RULE, type Dec } from "@/engine";
 import type { Derived } from "@/lib/calculator/derive";
 import { defaultReportOptions, type CalculatorState } from "@/lib/calculator/state";
 import { fmtNum } from "@/lib/format";
@@ -39,7 +39,6 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
   const f = state.finance;
   const prof = derived.profile;
   const sel = derived.selected;
-  const programLabel = HOUSING_PROGRAMS.find((x) => x.id === p.program)?.label ?? "";
   const hasRental = derived.apartments.some((a) => a.rental);
   const dateText = new Intl.DateTimeFormat("he-IL", { dateStyle: "long" }).format(generatedAt);
   const unverified: string[] = [
@@ -69,12 +68,12 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
             <h1 className="mt-6 text-[32px] font-black leading-tight">תוכנית אישית לבחירת דירה</h1>
             <p className="mt-2 text-[15px] text-white/85">דוח מחשבון ציבורי · בוחרים דירה נכון</p>
             <dl className="mt-5 grid grid-cols-2 gap-x-8 gap-y-1 text-[13px]">
-              <dt className="text-white/70">פרויקט</dt>
-              <dd className="font-semibold">{p.projectName || "—"}</dd>
-              <dt className="text-white/70">תוכנית</dt>
-              <dd className="font-semibold">{programLabel}</dd>
               <dt className="text-white/70">מספר הגרלה</dt>
               <dd className="font-semibold">{p.lotteryNumber || "—"}</dd>
+              <dt className="text-white/70">יישוב</dt>
+              <dd className="font-semibold">{p.city || "—"}</dd>
+              <dt className="text-white/70">מיקום בתור הבחירה</dt>
+              <dd className="font-semibold">{p.selectionPosition || "—"}</dd>
               <dt className="text-white/70">תאריך הדוח</dt>
               <dd className="font-semibold">{dateText}</dd>
             </dl>
@@ -159,7 +158,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
             <KV label="מחיר בסיס למ״ר כולל מע״מ" v={derived.apartments[0]?.price?.grossBasePricePerSqm ?? null} />
           </dl>
           <p className="mt-2 text-[12px] text-ink-2">
-            מקדמים: שטח עיקרי 100% · מרפסת עד {RULE.coefficients.balconyThreshold} מ״ר 30% · מחסן 40% · חניה 2 מ״ר שווה ערך. גרסת כלל: {RULE.version}. מקור המחיר: {p.priceSource || "—"}.
+            מקדמים: שטח עיקרי 100% · מרפסת עד {RULE.coefficients.balconyThreshold} מ״ר 30% · מחסן 40% · חניה 2 מ״ר שווה ערך. גרסת כלל: {RULE.version}.
           </p>
           <table className="rpt-table mt-3 w-full border-collapse avoid-break">
             <thead>

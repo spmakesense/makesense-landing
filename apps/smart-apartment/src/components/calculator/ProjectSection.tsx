@@ -1,8 +1,8 @@
 "use client";
 
-import { HOUSING_PROGRAMS, maybe, netToGross, percentToFraction, type HousingProgramId } from "@/engine";
+import { maybe, netToGross, percentToFraction } from "@/engine";
 import { useCalculator } from "@/lib/calculator/store";
-import { Chapter, Checkbox, Collapsible, Field, Note, NumInput, Panel, Select, TextInput, V, Button } from "../ui";
+import { Chapter, Checkbox, Collapsible, Field, Note, NumInput, Panel, TextInput, V, Button } from "../ui";
 import { issueFor, useDerived } from "./useDerived";
 
 export function ProjectSection() {
@@ -19,7 +19,6 @@ export function ProjectSection() {
     const n = maybe(net);
     return n && vat && !vat.isNegative() && vat.lt(1) ? netToGross(n, vat) : null;
   };
-  const usePt3 = p.pricingMethod === "price_target_3_reference";
 
   return (
     <Chapter
@@ -50,35 +49,8 @@ export function ProjectSection() {
       )}
 
       <div className="grid gap-4 md:gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <Panel title="מחירים ושיטת התמחור">
+        <Panel title="מחירים למ״ר">
           <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:gap-x-5">
-            <Field label="סוג התוכנית" className="col-span-2 sm:col-span-1">
-              {({ id }) => (
-                <Select<HousingProgramId>
-                  id={id}
-                  value={p.program}
-                  onChange={(v) => set("program", v)}
-                  options={HOUSING_PROGRAMS.map((x) => ({ value: x.id, label: x.label }))}
-                />
-              )}
-            </Field>
-            <Field label="שיטת התמחור" className="col-span-2 sm:col-span-1" hint={usePt3 ? "נוסחת ייחוס שטרם אומתה מול מסמכי המכרז." : "מזינים את המחיר הרשמי של כל סוג דירה בפרק הבא."}>
-              {({ id, describedBy }) => (
-                <Select
-                  id={id}
-                  describedBy={describedBy}
-                  value={p.pricingMethod}
-                  onChange={(v) => set("pricingMethod", v)}
-                  options={[
-                    { value: "price_target_3_reference", label: "חישוב לפי מחיר מטרה 3.0 (ייחוס)" },
-                    { value: "official_only", label: "מחיר רשמי בלבד" },
-                  ]}
-                />
-              )}
-            </Field>
-
-            {usePt3 && (
-              <>
                 <Field
                   label="מחיר בסיס למ״ר ללא מע״מ"
                   hint={
@@ -120,17 +92,7 @@ export function ProjectSection() {
                     <NumInput id={id} describedBy={describedBy} unit="₪" value={p.discountCap} onChange={(v) => set("discountCap", v)} invalid={!!issueFor(firstIssues, "discountCap")} />
                   )}
                 </Field>
-              </>
-            )}
-            <Field label="מקור נתוני המחיר" hint="לדוגמה: אתר ההגרלה, טופס ג׳4, מחירון היזם" className="col-span-2 sm:col-span-1">
-              {({ id, describedBy }) => <TextInput id={id} describedBy={describedBy} value={p.priceSource} onChange={(v) => set("priceSource", v)} />}
-            </Field>
           </div>
-          {derived.programWarning && (
-            <Note tone="warning" className="mt-5">
-              {derived.programWarning}
-            </Note>
-          )}
         </Panel>
 
         <div className="flex flex-col gap-4 md:gap-6">
@@ -148,18 +110,12 @@ export function ProjectSection() {
             </div>
           </Collapsible>
 
-          <Collapsible title="פרטי ההגרלה והפרויקט" meta="לא חובה לחישוב">
+          <Collapsible title="פרטי ההגרלה" meta="לא חובה לחישוב">
             <div className="grid grid-cols-2 gap-3 md:gap-4">
               {(
                 [
                   ["lotteryNumber", "מספר הגרלה", true],
-                  ["projectName", "שם הפרויקט", false],
                   ["city", "יישוב", false],
-                  ["neighborhood", "שכונה", false],
-                  ["developer", "שם היזם", false],
-                  ["tenderNumber", "מספר מכרז", false],
-                  ["complexNumber", "מספר מתחם", false],
-                  ["subsidizedCount", "מספר הדירות בתוכנית", true],
                   ["selectionPosition", "המיקום שלכם בתור הבחירה", true],
                 ] as const
               ).map(([k, label, numeric]) => (

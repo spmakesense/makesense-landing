@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ArrowRight, Check, ListChecks } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ACQUISITION_CATEGORIES, HOUSING_PROGRAMS, maybe, netToGross, percentToFraction, type AcquisitionKey, type HousingProgramId } from "@/engine";
+import { ACQUISITION_CATEGORIES, maybe, netToGross, percentToFraction, type AcquisitionKey } from "@/engine";
 import { fmtILS } from "@/lib/format";
 import { DEFAULT_AREA_ROOMS, defaultAreaFor, type DefaultAreaRooms, type ProjectForm } from "@/lib/calculator/state";
 import { useCalculator } from "@/lib/calculator/store";
@@ -46,7 +46,6 @@ export function SetupWizard() {
   const [rentsOut, setRentsOut] = useState<boolean | null>(s.apartments.some((a) => a.monthlyRent.trim()) ? true : null);
 
   const p = s.project;
-  const usePt3 = p.pricingMethod === "price_target_3_reference";
   const firstIssues = derived.apartments[0]?.price?.issues;
   const vat = percentToFraction(p.vatPercent);
   const grossOf = (net: string) => {
@@ -58,43 +57,9 @@ export function SetupWizard() {
 
   const all: Step[] = [
     {
-      id: "program",
-      title: "באיזו תוכנית זכיתם?",
-      auto: true,
-      body: (
-        <ChoiceCards<HousingProgramId>
-          name="wz-program"
-          legend="סוג התוכנית"
-          value={p.program}
-          options={HOUSING_PROGRAMS.map((x) => ({ value: x.id, label: x.label }))}
-          onChoose={(v) => choose(() => s.setProject("program", v))}
-        />
-      ),
-    },
-    {
-      id: "pricing",
-      title: "איך נדע את מחיר הדירה?",
-      help: "אפשר לחשב לפי המחיר למ״ר שבאתר ההגרלה, או להזין מחיר רשמי שקיבלתם.",
-      auto: true,
-      body: (
-        <ChoiceCards<ProjectForm["pricingMethod"]>
-          name="wz-pricing"
-          legend="שיטת התמחור"
-          value={p.pricingMethod}
-          columns={1}
-          options={[
-            { value: "price_target_3_reference", label: "לפי המחיר למ״ר באתר ההגרלה", sub: "חישוב לפי מחיר מטרה 3.0 (נוסחת ייחוס)" },
-            { value: "official_only", label: "יש לי מחיר רשמי לכל דירה", sub: "מטופס ג׳4 או מהיזם" },
-          ]}
-          onChoose={(v) => choose(() => s.setProject("pricingMethod", v))}
-        />
-      ),
-    },
-    {
       id: "sqm",
       title: "מה המחיר למ״ר באתר ההגרלה?",
       help: "שני המחירים מופיעים בדף ההגרלה, ללא מע״מ.",
-      show: usePt3,
       body: (
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="מחיר בסיס למ״ר ללא מע״מ" htmlFor="wz-base" hint={<>כולל מע״מ: <V v={grossOf(p.basePriceNet)} /></>} error={issueFor(firstIssues, "basePricePerSqm")}>
@@ -148,8 +113,8 @@ export function SetupWizard() {
     },
     {
       id: "areas",
-      title: usePt3 ? "מה השטח של כל דירה?" : "מה המחיר הרשמי של כל דירה?",
-      help: usePt3 ? "השטח העיקרי במ״ר, מתוך תוכנית הדירה או אתר ההגרלה." : "המחיר כולל מע״מ, כפי שמופיע בטופס ג׳4 או אצל היזם.",
+      title: "מה השטח של כל דירה?",
+      help: "השטח העיקרי במ״ר, מתוך תוכנית הדירה או אתר ההגרלה.",
       body: (
         <div className="grid gap-4 sm:grid-cols-2">
           {s.apartments.length === 0 && <Note tone="warning">לא נבחרו דירות. חזרו שאלה אחת אחורה וסמנו לפחות סוג אחד.</Note>}
@@ -157,7 +122,7 @@ export function SetupWizard() {
             const r = a.rooms.trim();
             const shared = (DEFAULT_AREA_ROOMS as readonly string[]).includes(r);
             const title = derived.apartments[i]?.title ?? a.label;
-            return usePt3 ? (
+            return (
               <Field key={a.id} label={`שטח עיקרי · ${title}`} htmlFor={`wz-area-${a.id}`} info={false}>
                 {({ id }) => (
                   <NumInput
@@ -168,14 +133,9 @@ export function SetupWizard() {
                   />
                 )}
               </Field>
-            ) : (
-              <Field key={a.id} label={`מחיר רשמי · ${title}`} htmlFor={`wz-official-${a.id}`} info={false}>
-                {({ id }) => <NumInput id={id} unit="₪" value={a.officialPrice} onChange={(v) => s.setApartment(a.id, "officialPrice", v)} />}
-              </Field>
             );
           })}
-          {usePt3 && (
-            <Collapsible className="sm:col-span-2" title="מרפסת ומחסן (לכל הדירות)" meta={`${s.defaults.balconyArea || "—"} מ״ר · ${s.defaults.storageArea || "—"} מ״ר`}>
+          <Collapsible className="sm:col-span-2" title="מרפסת ומחסן (לכל הדירות)" meta={`${s.defaults.balconyArea || "—"} מ״ר · ${s.defaults.storageArea || "—"} מ״ר`}>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="שטח מרפסת" htmlFor="wz-balcony">
                   {({ id }) => <NumInput id={id} unit="מ״ר" value={s.defaults.balconyArea} onChange={(v) => s.setDefault("balconyArea", v)} />}
@@ -185,7 +145,6 @@ export function SetupWizard() {
                 </Field>
               </div>
             </Collapsible>
-          )}
         </div>
       ),
     },

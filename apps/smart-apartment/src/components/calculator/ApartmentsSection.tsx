@@ -20,7 +20,6 @@ export function ApartmentsSection() {
   const setApt = useCalculator((s) => s.setApartment);
   const add = useCalculator((s) => s.addApartment);
   const remove = useCalculator((s) => s.removeApartment);
-  const usePt3 = useCalculator((s) => s.project.pricingMethod === "price_target_3_reference");
   const defaults = useCalculator((s) => s.defaults);
   const setDefault = useCalculator((s) => s.setDefault);
   const derived = useDerived();
@@ -161,11 +160,6 @@ export function ApartmentsSection() {
                 {d?.officialIssues[0] && (
                   <Note tone="warning" className="col-span-2 md:col-span-4">
                     {d.officialIssues[0].message}
-                  </Note>
-                )}
-                {!usePt3 && !a.officialPrice && (
-                  <Note tone="info" className="col-span-2 md:col-span-4">
-                    יש להזין מחיר רשמי כדי לחשב משכנתה ותזרים לסוג דירה זה.
                   </Note>
                 )}
                 <div className="col-span-2 flex justify-end md:col-span-4">

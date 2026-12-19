@@ -217,7 +217,7 @@ export function exampleState(): CalculatorState {
       lotteryNumber: "",
       city: "",
       neighborhood: "",
-      projectName: "פרויקט לדוגמה",
+      projectName: "",
       developer: "",
       tenderNumber: "",
       complexNumber: "",
@@ -230,7 +230,7 @@ export function exampleState(): CalculatorState {
       vatPercent: "18",
       discountPercent: "25",
       discountCap: "600000",
-      priceSource: "נתוני דוגמה סינתטיים",
+      priceSource: "",
     },
     // Synthetic shared defaults, entered once and inherited by every apartment type.
     defaults: { balconyArea: "12", storageArea: "6", area3: "80", area4: "100", area5: "120", area6: "140" },

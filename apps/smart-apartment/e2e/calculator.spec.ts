@@ -384,10 +384,6 @@ test("questionnaire: one question at a time, a tap moves on, and the last step o
   await expect(wz).toBeVisible();
   await expect(page.locator("#project")).toHaveCount(0);
   await expect(page.getByTestId("wizard-progress")).toContainText("שאלה 1 מתוך");
-  await expect(wz.getByRole("heading", { level: 2 })).toHaveText("באיזו תוכנית זכיתם?");
-  await wz.getByText("דירה בהנחה", { exact: true }).click();
-  await expect(wz.getByRole("heading", { level: 2 })).toHaveText("איך נדע את מחיר הדירה?");
-  await wz.getByText("לפי המחיר למ״ר באתר ההגרלה").click();
   await expect(wz.getByRole("heading", { level: 2 })).toHaveText("מה המחיר למ״ר באתר ההגרלה?");
   await wz.getByRole("button", { name: "הבא" }).click();
   // Rooms: 6 off, then on again.
@@ -446,3 +442,14 @@ test("prices are listed once: no second price list in the mortgage, rental or pa
   await expect(page.getByTestId("price-explain")).toBeVisible();
 });
 
+
+test("part 1 has no program, pricing-method or price-source choice, and only three lottery details", async ({ page }) => {
+  const setup = page.locator("[data-part-body]");
+  for (const label of ["סוג התוכנית", "שיטת התמחור", "מקור נתוני המחיר", "שם הפרויקט", "שכונה", "שם היזם", "מספר מכרז", "מספר מתחם"]) {
+    await expect(setup.getByLabel(label, { exact: true })).toHaveCount(0);
+  }
+  await page.getByText("פרטי ההגרלה", { exact: true }).click();
+  for (const label of ["מספר הגרלה", "יישוב", "המיקום שלכם בתור הבחירה"]) {
+    await expect(page.locator("#project").getByLabel(label, { exact: true })).toBeVisible();
+  }
+});
