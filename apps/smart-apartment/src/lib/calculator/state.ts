@@ -54,6 +54,8 @@ export interface FinanceForm {
   financingRatioPercent: string;
   /** "lottery" = the advisor's tiered minimum-equity rule (CALCULATIONS.md §13); "ratio" = one financing percentage. */
   financingRule: "lottery" | "ratio";
+  /** Repayment cap as a percentage of disposable income (income − obligations). Default 35, at most 40. */
+  paymentCapPercent: string;
 }
 
 /** Advisor client profiles keep one purchase-costs total. */
@@ -251,6 +253,7 @@ export function exampleState(): CalculatorState {
       years: "25",
       financingRatioPercent: "75",
       financingRule: "lottery",
+      paymentCapPercent: "35",
     },
     // Synthetic assumption: 3% a year, 36 months to delivery.
     schedule: { indexRatePercent: "3", monthsToDelivery: "36", currentRent: "5500", mortgageAmount: "", repayment: "full" },
@@ -292,7 +295,7 @@ export function emptyState(): CalculatorState {
     },
     defaults: blankDefaults(),
     apartments: apts,
-    finance: { ...(blank(s.finance as unknown as Record<string, unknown>) as unknown as FinanceForm), years: "25", ratePercent: "4.5", financingRatioPercent: "75", financingRule: "lottery" },
+    finance: { ...(blank(s.finance as unknown as Record<string, unknown>) as unknown as FinanceForm), years: "25", ratePercent: "4.5", financingRatioPercent: "75", financingRule: "lottery", paymentCapPercent: "35" },
     acquisition: blankAcquisition(),
     schedule: blankSchedule(),
     reportOptions: defaultReportOptions(),

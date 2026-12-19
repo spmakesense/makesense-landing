@@ -34,12 +34,6 @@ export function RentalSection({ part }: { part: "setup" | "results" }) {
   const sel = derived.selected;
   const vacancyError = derived.apartments.find((a) => a.rental)?.rental?.issues.find((i) => i.field === "vacantMonthsPerYear" && i.severity === "error")?.message ?? null;
 
-  const maxBar = derived.apartments.reduce<Dec>((m, a) => {
-    const rent = maybe(a.apt.monthlyRent);
-    const pmt = a.funding.monthlyPayment;
-    return D.max(m, rent ?? 0, pmt ?? 0);
-  }, new D(0));
-  const pct = (v: Dec | null) => (v && maxBar.gt(0) ? Number(v.div(maxBar).times(100).toFixed(2)) : 0);
 
   const scenarioRows = sel && sel.rentalScenarios.length ? sel.rentalScenarios.map((x) => ({ label: x.label, res: x.result })) : null;
 
@@ -98,32 +92,6 @@ export function RentalSection({ part }: { part: "setup" | "results" }) {
       intro="תשואה ותזרים חודשי למי שמתכננים להשכיר. ההכנסה מתחילה רק אחרי מסירת הדירה."
     >
       <div>
-
-        <Panel title="השוואה חזותית: שכירות מול החזר">
-          <figure>
-            <figcaption className="sr-only">
-              {derived.apartments.map((a) => `${a.title}: שכר דירה ${fmtILS(maybe(a.apt.monthlyRent))}, החזר ${fmtILS(a.funding.monthlyPayment)}`).join(". ")}
-            </figcaption>
-            <ul aria-hidden className="flex flex-col gap-4">
-              {derived.apartments.map((a) => (
-                <li key={a.apt.id} className="grid grid-cols-[88px_1fr] items-center gap-3 text-[13px]">
-                  <span className="font-bold text-brand-deep">{a.title}</span>
-                  <div className="flex flex-col gap-1">
-                    <div className="h-3 rounded-[2px] bg-turquoise" style={{ width: `${pct(maybe(a.apt.monthlyRent))}%` }} />
-                    <div className="h-3 rounded-[2px] bg-brand-deep" style={{ width: `${pct(a.funding.monthlyPayment)}%` }} />
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div aria-hidden className="mt-4 flex flex-wrap gap-5 text-[13px] text-ink-2">
-              <span className="flex items-center gap-2"><span className="inline-block h-3 w-6 rounded-[2px] bg-turquoise" />שכר דירה חודשי</span>
-              <span className="flex items-center gap-2"><span className="inline-block h-3 w-6 rounded-[2px] bg-brand-deep" />החזר משכנתה חודשי</span>
-            </div>
-          </figure>
-        </Panel>
-      </div>
-
-      <div className="mt-8">
             <h3 className="mb-3 text-[20px] font-extrabold text-brand-deep">שכר דירה מול החזר המשכנתה</h3>
             {/* Narrow screens: one card per apartment type, with the rent input on the card. */}
             <ul aria-label="תשואה ותזרים לפי סוג דירה" className="grid gap-3 md:grid-cols-2 xl:hidden" data-testid="rental-cards">

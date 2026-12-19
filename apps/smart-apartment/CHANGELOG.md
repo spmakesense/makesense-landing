@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 0.14.0 (2026-12-19)
+### Added
+- Part 1 is a questionnaire: one question on screen, answered with a tap where possible (a tap moves on),
+  "next"/"previous", a progress bar, and the last step opens part 2. The full form is one tap away
+  ("כל השדות בטופס אחד") and the choice is remembered. Store version 8.
+- Income and obligations as sliders in 500 ₪ steps (with −/+ buttons and an exact-amount box), a repayment cap
+  of the disposable income (default 35%, at most 40%), and below them the maximum mortgage by income and the net
+  income needed for the requested mortgage, with the missing amount when it is short (engine: `incomeCapacity`,
+  CALCULATIONS.md §14). The maximum monthly repayment now comes from income × cap; it is printed in the report.
+### Changed
+- Fewer repeated price lists: apartment prices are listed once, in the part-2 price comparison. Removed the second
+  price chart, the price per type in the part-1 apartment list and in "which apartment can you buy", and the
+  rent-vs-payment bar chart that repeated the rental table. "How the price was calculated" shows one apartment,
+  chosen with the apartment picker.
+
 ## 0.13.0 (2026-12-19)
 ### Changed
 - Public look (`.theme-public` in globals.css) for /calculator, its report, /mortgage-guide and the FlowPages page.

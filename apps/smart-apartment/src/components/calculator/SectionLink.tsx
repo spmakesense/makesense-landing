@@ -9,7 +9,11 @@ export function goToSection(id: string) {
   const { part, setPart } = useCalculator.getState();
   const target = partOf(id);
   const scroll = () => {
-    const el = id === "setup" || id === "results" ? document.getElementById("parts") : document.getElementById(id);
+    // In questionnaire mode the part-1 chapters are not on the page: their links lead to the questionnaire.
+    const el =
+      id === "setup" || id === "results"
+        ? document.getElementById("parts")
+        : (document.getElementById(id) ?? (partOf(id) === "setup" ? document.getElementById("wizard") : null));
     el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     // Move focus for keyboard and screen-reader users without scrolling again.
     if (el) {

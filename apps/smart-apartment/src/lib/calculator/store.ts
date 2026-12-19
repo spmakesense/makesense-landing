@@ -27,9 +27,18 @@ import {
 /** The page has two parts: setup (data entry) and results (the report's data). Not persisted. */
 export type PagePart = "setup" | "results";
 
+/** Part 1 is shown as a questionnaire (one question at a time) or as the full form. The choice is remembered. */
+export type SetupView = "wizard" | "form";
+
 interface Actions {
   part: PagePart;
   setPart: (p: PagePart) => void;
+  setupView: SetupView;
+  setSetupView: (v: SetupView) => void;
+  wizardStep: number;
+  setWizardStep: (n: number) => void;
+  /** Adds an apartment type with this room count, or removes the types that have it. */
+  toggleRooms: (rooms: string) => void;
   setNotes: (k: keyof NotesForm, v: string) => void;
   setProject: <K extends keyof ProjectForm>(k: K, v: ProjectForm[K]) => void;
   setDefault: <K extends keyof DefaultsForm>(k: K, v: DefaultsForm[K]) => void;
@@ -77,6 +86,22 @@ export const useCalculator = create<CalculatorState & Actions>()(
       ...exampleState(),
       part: "setup" as PagePart,
       setPart: (part) => set({ part }),
+      setupView: "wizard" as SetupView,
+      setSetupView: (setupView) => set({ setupView }),
+      wizardStep: 0,
+      setWizardStep: (wizardStep) => set({ wizardStep }),
+      toggleRooms: (rooms) =>
+        set((s) => {
+          if (s.apartments.some((a) => a.rooms.trim() === rooms)) {
+            const apartments = s.apartments.filter((a) => a.rooms.trim() !== rooms);
+            const selectedApartmentId = apartments.some((a) => a.id === s.selectedApartmentId) ? s.selectedApartmentId : (apartments[0]?.id ?? null);
+            return { apartments, selectedApartmentId };
+          }
+          const apartments = [...s.apartments, blankApartment(rooms, `${rooms} חדרים`)].sort(
+            (a, b) => (Number(a.rooms) || 99) - (Number(b.rooms) || 99),
+          );
+          return { apartments, selectedApartmentId: s.selectedApartmentId ?? apartments[0]!.id };
+        }),
       setProject: (k, v) => set((s) => ({ project: { ...s.project, [k]: v } })),
       setDefault: (k, v) => set((s) => ({ defaults: { ...s.defaults, [k]: v } })),
       setFinance: (k, v) => set((s) => ({ finance: { ...s.finance, [k]: v } })),
@@ -106,7 +131,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
     {
       name: "makesense-calculator-v1",
       skipHydration: true,
-      version: 7,
+      version: 8,
       // v1 drafts had no shared defaults and stored "0" for an unset balcony/storage. Keep their values as
       // per-type overrides and add empty defaults, so nothing the visitor entered changes meaning.
       // v2 drafts had no notes. v3 drafts had one purchase-costs total: it moves to "other".
@@ -123,6 +148,8 @@ export const useCalculator = create<CalculatorState & Actions>()(
         if (version < 6) s = { ...s, schedule: { ...blankSchedule(), ...(s.schedule ?? {}) } };
         // v6 drafts had only a financing percentage: the lottery tiers become the default.
         if (version < 7 && s.finance) s = { ...s, finance: { ...s.finance, financingRule: "lottery" } };
+        // v7 drafts had no repayment cap: 35% of disposable income.
+        if (version < 8 && s.finance) s = { ...s, finance: { ...s.finance, paymentCapPercent: "35" } };
         return s as CalculatorState;
       },
       storage: createJSONStorage(() => safeStorage),
@@ -138,6 +165,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
         rental: s.rental,
         notes: s.notes,
         selectedApartmentId: s.selectedApartmentId,
+        setupView: s.setupView,
       }),
     },
   ),

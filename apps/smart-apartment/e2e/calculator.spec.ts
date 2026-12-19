@@ -10,6 +10,8 @@ test.beforeEach(async ({ page }) => {
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  // Part 1 opens as a questionnaire; most tests work with the full form (the choice is remembered across reloads).
+  if (!test.info().title.startsWith("questionnaire")) await page.getByRole("button", { name: "כל השדות בטופס אחד" }).click();
 });
 
 // The page has two parts: 1 setup (data entry), 2 the report's data. Only one is rendered at a time.
@@ -77,7 +79,8 @@ test("number fields: replacing a value and typing digit by digit", async ({ page
 test("apartment types start collapsed, expand for editing and collapse again", async ({ page }) => {
   const toggle = page.locator("#apartments").getByRole("button", { name: /^4 חדרים/ });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(toggle).toContainText("1,598,595");
+  // The price itself is listed once, in part 2.
+  await expect(toggle).toContainText("המחיר חושב");
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   const panel = page.locator(`#${await toggle.getAttribute("aria-controls")}`);
@@ -96,10 +99,10 @@ test("shared area defaults are entered once and update every type", async ({ pag
   await expect(row).toContainText("110 מ״ר");
 });
 
-test("price chart shows the discount amount above each bar", async ({ page }) => {
+test("the price comparison shows the discount of each apartment type", async ({ page }) => {
   await results(page);
-  // 4 rooms: base 1,868,780.16 − price 1,598,594.88 = 270,185.28
-  await expect(page.locator("#prices").getByText("270,185 ₪ הנחה")).toBeVisible();
+  // 4 rooms: discount from the base price = 270,185 ₪
+  await expect(priceRow(page, "4 חדרים")).toContainText("270,185");
 });
 
 test("missing values are shown as a dash, never as zero", async ({ page }) => {
@@ -326,6 +329,8 @@ test("info buttons: every input in part 1 has an 'i' that opens an explanation o
   const missing = await fields.evaluateAll((els) =>
     els
       .filter((el) => !["checkbox", "radio"].includes((el as HTMLInputElement).type))
+      // The exact-amount box of a slider shares the slider's label and "i".
+      .filter((el) => !(el.getAttribute("aria-label") ?? "").endsWith("סכום מדויק"))
       .map((el) => document.querySelector(`label[for="${el.id}"]`))
       .filter((l) => !l?.parentElement?.querySelector("[data-testid=info-tip]"))
       .map((l) => l?.textContent ?? "(no label)"),
@@ -373,3 +378,71 @@ test("report prints on A4 without cut tables", async ({ page }) => {
   expect(cut).toBe(0);
   await expect(page.getByTestId("report-cashflow").getByTestId("cashflow-periods")).toBeVisible();
 });
+
+test("questionnaire: one question at a time, a tap moves on, and the last step opens the report's data", async ({ page }) => {
+  const wz = page.getByTestId("wizard");
+  await expect(wz).toBeVisible();
+  await expect(page.locator("#project")).toHaveCount(0);
+  await expect(page.getByTestId("wizard-progress")).toContainText("שאלה 1 מתוך");
+  await expect(wz.getByRole("heading", { level: 2 })).toHaveText("באיזו תוכנית זכיתם?");
+  await wz.getByText("דירה בהנחה", { exact: true }).click();
+  await expect(wz.getByRole("heading", { level: 2 })).toHaveText("איך נדע את מחיר הדירה?");
+  await wz.getByText("לפי המחיר למ״ר באתר ההגרלה").click();
+  await expect(wz.getByRole("heading", { level: 2 })).toHaveText("מה המחיר למ״ר באתר ההגרלה?");
+  await wz.getByRole("button", { name: "הבא" }).click();
+  // Rooms: 6 off, then on again.
+  await expect(wz.getByRole("heading", { level: 2 })).toHaveText("אילו דירות מעניינות אתכם?");
+  const six = wz.getByRole("checkbox", { name: /6/ });
+  await expect(six).toBeChecked();
+  await six.uncheck({ force: true });
+  await expect(six).not.toBeChecked();
+  await six.check({ force: true });
+  await wz.getByRole("button", { name: "הקודם" }).click();
+  await expect(wz.getByRole("heading", { level: 2 })).toHaveText("מה המחיר למ״ר באתר ההגרלה?");
+  // Go to the end.
+  for (let i = 0; i < 20; i++) {
+    const done = wz.getByRole("button", { name: "לצפייה בנתוני הדוח" });
+    if (await done.isVisible()) break;
+    await wz.getByRole("button", { name: /^(הבא|המשך)/ }).click();
+  }
+  await expect(wz.getByRole("heading", { level: 2 })).toHaveText("מה ייכנס לדוח?");
+  await wz.getByRole("button", { name: "לצפייה בנתוני הדוח" }).click();
+  await expect(page.locator("#prices")).toBeVisible();
+  const r = await new AxeBuilder({ page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"] }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+});
+
+test("questionnaire income step: sliders in 500 steps, max mortgage, required income and the 40% ceiling", async ({ page }) => {
+  const wz = page.getByTestId("wizard");
+  for (let i = 0; i < 12; i++) {
+    if ((await wz.getByRole("heading", { level: 2 }).textContent()) === "מה ההכנסות וההתחייבויות שלכם?") break;
+    await wz.getByRole("button", { name: /^(הבא|המשך)/ }).click();
+  }
+  const income = page.getByRole("slider", { name: "הכנסה חודשית נטו של משק הבית" });
+  await expect(income).toHaveAttribute("step", "500");
+  await expect(income).toHaveValue("24000");
+  const maxM = page.getByTestId("max-mortgage-by-income");
+  const before = await maxM.textContent();
+  await page.getByRole("button", { name: "הוספת 500 ₪" }).first().click();
+  await expect(income).toHaveValue("24500");
+  await expect(maxM).not.toHaveText(before!);
+  await expect(page.getByTestId("required-income-value")).toContainText("₪");
+  // A big obligation shows how much income is missing.
+  await page.getByRole("slider", { name: "התחייבויות חודשיות קיימות" }).fill("12000");
+  await expect(page.getByTestId("required-income")).toContainText("חסרים");
+  const cap = page.getByLabel("תקרת החזר מההכנסה הפנויה");
+  await cap.fill("45");
+  await expect(page.getByTestId("income-capacity")).toContainText("עד 40%");
+  await cap.fill("40");
+  await expect(page.getByTestId("income-capacity")).not.toContainText("תקרת ההחזר חייבת");
+});
+
+test("prices are listed once: no second price list in the mortgage, rental or part-1 sections", async ({ page }) => {
+  await expect(page.locator("#apartments")).not.toContainText("1,598,595");
+  await results(page);
+  await expect(page.getByTestId("which-apartment")).not.toContainText("1,598,595");
+  await expect(page.locator("#rental")).not.toContainText("השוואה חזותית");
+  await expect(page.locator("#prices")).not.toContainText("השוואה חזותית");
+  await expect(page.getByTestId("price-explain")).toBeVisible();
+});
+

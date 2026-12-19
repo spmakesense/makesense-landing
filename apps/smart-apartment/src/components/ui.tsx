@@ -601,3 +601,134 @@ export function GeometricBand({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+/* ───────────── Range ("bar") input ───────────── */
+
+/**
+ * A slider in fixed steps (e.g. 500 ₪) with − / + buttons and the exact value typed in a box.
+ * "" means not entered: the value reads "לא הוזן" and the slider rests at the start until it is moved.
+ */
+export function RangeField({
+  id,
+  label,
+  value,
+  onChange,
+  min = 0,
+  max,
+  step,
+  unit = "₪",
+  hint,
+  testId,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  min?: number;
+  max: number;
+  step: number;
+  unit?: string;
+  hint?: ReactNode;
+  testId?: string;
+}) {
+  const n = value.trim() === "" ? null : Number(value);
+  const shown = n === null || Number.isNaN(n) ? min : Math.min(Math.max(n, min), max);
+  const fmt = (v: number) => `${v.toLocaleString("he-IL")} ${unit}`;
+  const bump = (dir: 1 | -1) => onChange(String(Math.min(Math.max((n ?? min) + dir * step, min), max)));
+  return (
+    <div className="flex flex-col gap-2" data-testid={testId}>
+      <div className="flex flex-wrap items-center gap-x-1 gap-y-1">
+        <label htmlFor={id} className="text-[15px] font-semibold text-ink">
+          {label}
+        </label>
+        {FIELD_HELP[label] && <InfoTip text={FIELD_HELP[label]} label={label} />}
+        <span className="grad-num ms-auto tabular text-[26px] font-black leading-none text-brand-deep md:text-[30px]" aria-hidden>
+          {n === null ? <span className="text-[16px] font-semibold text-ink-2">לא הוזן</span> : fmt(n)}
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => bump(-1)}
+          aria-label={`הפחתת ${step.toLocaleString("he-IL")} ${unit}`}
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-[22px] font-bold text-brand hover:border-brand"
+        >
+          −
+        </button>
+        <input
+          id={id}
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={shown}
+          aria-valuetext={n === null ? "לא הוזן" : fmt(n)}
+          onChange={(e) => onChange(e.target.value)}
+          className="h-11 min-w-0 flex-1 cursor-pointer accent-[var(--color-brand)]"
+        />
+        <button
+          type="button"
+          onClick={() => bump(1)}
+          aria-label={`הוספת ${step.toLocaleString("he-IL")} ${unit}`}
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-[22px] font-bold text-brand hover:border-brand"
+        >
+          +
+        </button>
+      </div>
+      <div className="flex items-center justify-between gap-3 text-[13px] text-ink-2">
+        <span>{hint}</span>
+        <span className="w-[150px] shrink-0">
+          <NumInput value={value} onChange={onChange} unit={unit} integer ariaLabel={`${label}: סכום מדויק`} />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** Large clickable answer cards for a questionnaire step (radio group). */
+export function ChoiceCards<T extends string>({
+  name,
+  legend,
+  value,
+  options,
+  onChoose,
+  columns = 2,
+}: {
+  name: string;
+  legend: string;
+  value: T | null;
+  options: { value: T; label: string; sub?: string }[];
+  onChoose: (v: T) => void;
+  columns?: 1 | 2 | 3 | 4;
+}) {
+  const cols = { 1: "", 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "grid-cols-2 sm:grid-cols-4" }[columns];
+  return (
+    <fieldset>
+      <legend className="sr-only">{legend}</legend>
+      <div className={`grid gap-3 ${cols}`}>
+        {options.map((o) => {
+          const on = o.value === value;
+          return (
+            <label
+              key={o.value}
+              className={`flex min-h-16 cursor-pointer flex-col justify-center rounded-[18px] border-2 px-5 py-3 text-start transition-colors duration-150 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-turquoise ${
+                on ? "border-brand bg-brand text-white shadow-raised" : "border-line bg-surface text-ink hover:border-brand"
+              }`}
+            >
+              <input
+                type="radio"
+                name={name}
+                className="sr-only"
+                checked={on}
+                onChange={() => onChoose(o.value)}
+                onClick={() => on && onChoose(o.value)}
+              />
+              <span className="text-[17px] font-extrabold leading-tight">{o.label}</span>
+              {o.sub && <span className={`mt-0.5 text-[14px] ${on ? "text-white/80" : "text-ink-2"}`}>{o.sub}</span>}
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}

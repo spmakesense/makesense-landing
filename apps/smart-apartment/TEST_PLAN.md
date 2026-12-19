@@ -55,3 +55,7 @@ unit derivation, presentation allow-list and URL validation (`src/lib/advisor/ad
 - Screen-reader walkthrough (NVDA/VoiceOver).
 - G4 extraction acceptance tests against the real document (not uploaded yet).
 - Visual regression baselines.
+- Questionnaire (e2e): one question at a time, a tap moves on, back/next, rooms toggle, last step opens part 2, axe clean.
+- Income sliders (e2e + unit): 500 ₪ steps, max mortgage updates, required income and shortfall, cap above 40% rejected.
+- Duplicates (e2e): prices appear only in the price comparison.
+

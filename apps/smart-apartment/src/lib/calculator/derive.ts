@@ -31,7 +31,7 @@ import {
   type RentalResult,
   type SensitivityCell,
 } from "@/engine";
-import { d, D, LOTTERY_EQUITY_RULE } from "@/engine";
+import { d, D, incomeCapacity, LOTTERY_EQUITY_RULE, type IncomeCapacityResult } from "@/engine";
 import { resolvedAreas, type ApartmentTypeForm, type CalculatorState } from "./state";
 
 export interface ApartmentDerived {
@@ -71,6 +71,10 @@ export interface Derived {
   vatRate: Dec | null;
   programWarning: string | null;
   profile: FundingPlanResult;
+  /** Repayment capacity from income and obligations, and the income needed for the requested mortgage. */
+  income: IncomeCapacityResult;
+  /** Maximum monthly repayment used everywhere: income × cap when income is known, else the entered maximum. */
+  maxPayment: Dec | null;
   apartments: ApartmentDerived[];
   selected: ApartmentDerived | null;
   rates: string[];
@@ -106,6 +110,16 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes" | "reportOptio
     ? [{ id: "project-grant", label: "מענק", amount: p.grantAmount, verified: p.grantVerified }]
     : [];
 
+  const capacityInput = {
+    monthlyNetIncome: f.monthlyNetIncome,
+    existingMonthlyObligations: f.existingObligations,
+    paymentCapRatio: percentToFraction(f.paymentCapPercent ?? "35"),
+    annualRate: percentToFraction(f.ratePercent),
+    years: f.years,
+  };
+  const capacity = incomeCapacity(capacityInput);
+  const maxPayment = capacity.maxMonthlyPayment ?? maybe(f.maxPayment);
+
   const financeBase: Omit<FundingPlanInput, "purchasePrice" | "marketValue"> = {
     availableEquity: f.availableEquity,
     additionalExpectedEquity: f.additionalEquity,
@@ -116,7 +130,7 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes" | "reportOptio
     monthlyNetIncome: f.monthlyNetIncome,
     existingMonthlyObligations: f.existingObligations,
     desiredMonthlyPayment: f.desiredPayment,
-    maxMonthlyPayment: f.maxPayment,
+    maxMonthlyPayment: maxPayment,
     annualRate: percentToFraction(f.ratePercent),
     years: f.years,
     assumedMaxFinancingRatio: percentToFraction(f.financingRatioPercent),
@@ -200,7 +214,7 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes" | "reportOptio
     }
 
     const sensitivity =
-      funding.requiredMortgage !== null ? sensitivityMatrix(funding.requiredMortgage, ILLUSTRATIVE_RATES, STANDARD_TERMS, maybe(f.maxPayment)) : null;
+      funding.requiredMortgage !== null ? sensitivityMatrix(funding.requiredMortgage, ILLUSTRATIVE_RATES, STANDARD_TERMS, maxPayment) : null;
 
     const discountAmount =
       price?.basePrice && price.finalPrice ? price.basePrice.minus(price.finalPrice.minus(price.parkingAddition ?? d(0))) : null;
@@ -240,6 +254,8 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes" | "reportOptio
     monthsToDelivery: s.schedule.monthsToDelivery,
   });
 
+  const income = incomeCapacity({ ...capacityInput, targetMortgage: mortgageOverride ?? selected?.funding.requiredMortgage ?? null });
+
   const cashflow = buildConstructionCashflow({
     tranches: contractor.rows.map((r) => ({ month: r.month, amount: r.fromMortgage })),
     annualRate: percentToFraction(s.finance.ratePercent),
@@ -258,6 +274,8 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes" | "reportOptio
     vatRate,
     programWarning,
     profile,
+    income,
+    maxPayment,
     apartments,
     selected,
     rates: ILLUSTRATIVE_RATES,

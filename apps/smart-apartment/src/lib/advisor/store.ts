@@ -74,6 +74,7 @@ export function blankFinance(): ClientFinanceForm {
     years: "25",
     financingRatioPercent: "75",
     financingRule: "lottery",
+    paymentCapPercent: "35",
   };
 }
 

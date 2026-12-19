@@ -7,6 +7,7 @@ export * from "./pricing/priceSources";
 export * from "./mortgage/amortization";
 export * from "./mortgage/fundingPlan";
 export * from "./mortgage/equityRule";
+export * from "./mortgage/incomeCapacity";
 export * from "./acquisition/acquisition";
 export * from "./rental/rental";
 export * from "./suitability/suitability";

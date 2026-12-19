@@ -12,7 +12,9 @@ export function SiteHeader() {
   const [active, setActive] = useState<string | null>(null);
   const bar = useRef<HTMLUListElement>(null);
   const part = useCalculator((s) => s.part);
-  const NAV = ALL_NAV.filter((n) => n.part === part);
+  const view = useCalculator((s) => s.setupView);
+  // Questionnaire mode has no part-1 chapters to jump to.
+  const NAV = ALL_NAV.filter((n) => n.part === part && !(part === "setup" && view === "wizard"));
 
   useEffect(() => {
     const els = NAV.map((n) => document.getElementById(n.id)).filter((e): e is HTMLElement => !!e);
@@ -26,7 +28,7 @@ export function SiteHeader() {
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [part]);
+  }, [part, view]);
 
   // Keep the active chip visible inside the horizontally scrolling bar (phones).
   useEffect(() => {

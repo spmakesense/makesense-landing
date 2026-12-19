@@ -168,3 +168,16 @@ when the visitor keeps "מדרגות לזוכי הגרלה" (the default); a sin
   tier 3 → E ÷ 25% when above 2,100,000. The maximum affordable price is the lower of this and the payment limit.
 - Every result still shows "נדרשת בדיקת זכאות למימון מול היועץ והבנק."
 
+## 14. Repayment capacity from income (`src/engine/mortgage/incomeCapacity.ts`)
+- Disposable income = net monthly income − existing monthly obligations.
+- Repayment cap = a share of the disposable income: default 35%, at most 40% (above 40% the input is invalid).
+- Maximum monthly repayment = disposable income × cap (0 when obligations ≥ income).
+- Maximum mortgage = the principal whose Spitzer payment equals the maximum repayment (Mode D).
+- Requested mortgage = the mortgage entered under the payment schedule, otherwise the required mortgage of the
+  selected apartment. Its payment = Spitzer payment at the entered rate and term.
+- Required net income = payment ÷ cap + obligations. Shortfall = required income − income when positive.
+- Missing income → incomplete (never 0). The maximum monthly repayment used by the funding plan is income × cap
+  when income is known, otherwise the entered maximum. Every result shows the bank-verification message.
+- Example (synthetic): income 24,000, obligations 0, cap 35%, 4.5% for 25 years → repayment 8,400, maximum
+  mortgage 1,511,247.
+

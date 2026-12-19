@@ -117,7 +117,7 @@ describe("which apartment can you buy (withinMaxPrice)", () => {
       expect(a.withinMaxPrice).toBe(a.effectivePrice!.lte(max));
     }
     // Synthetic example: with the lottery tiers 435,000 equity reaches 2,100,000, so the payment limit decides (≈1,784,327).
-    expect(max.toFixed(0)).toBe("1784327");
+    expect(max.toFixed(0)).toBe("1946247");
     expect(r.profile.maxAffordablePriceConstraint).toBe("monthlyPayment");
     expect(r.apartments.map((a) => a.withinMaxPrice)).toEqual([true, true, false, false]);
   });
@@ -135,9 +135,31 @@ describe("which apartment can you buy (withinMaxPrice)", () => {
     const s = exampleState();
     s.finance.maxPayment = "";
     s.finance.desiredPayment = "";
+    s.finance.monthlyNetIncome = "";
     s.finance.financingRatioPercent = "";
     const r = deriveCalculator(s);
     expect(r.profile.maxAffordablePrice).toBeNull();
     expect(r.apartments.every((a) => a.withinMaxPrice === null)).toBe(true);
+  });
+});
+
+describe("repayment capacity from income", () => {
+  it("max repayment = (income − obligations) × 35%; the required income follows the requested mortgage", () => {
+    const s = exampleState();
+    s.finance.existingObligations = "1500";
+    const r = deriveCalculator(s);
+    expect(r.maxPayment!.toNumber()).toBe(7875);
+    expect(r.income.targetMortgage!.eq(r.selected!.funding.requiredMortgage!)).toBe(true);
+    expect(r.income.requiredIncome!.eq(r.income.targetMonthlyPayment!.div("0.35").plus(1500))).toBe(true);
+    s.schedule.mortgageAmount = "1000000";
+    expect(deriveCalculator(s).income.targetMortgage!.toNumber()).toBe(1000000);
+  });
+
+  it("the cap can be raised to 40% but not above", () => {
+    const s = exampleState();
+    s.finance.paymentCapPercent = "40";
+    expect(deriveCalculator(s).maxPayment!.toNumber()).toBe(9600);
+    s.finance.paymentCapPercent = "45";
+    expect(deriveCalculator(s).income.status).toBe("invalid");
   });
 });

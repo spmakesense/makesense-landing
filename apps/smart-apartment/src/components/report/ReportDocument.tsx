@@ -105,7 +105,11 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
             <KV label="הון עצמי זמין כעת" v={maybe(f.availableEquity)} />
             <KV label="הון עצמי זמין לרכישה" v={prof.availableEquityForPurchase} />
             <KV label="החזר חודשי רצוי" v={maybe(f.desiredPayment)} />
-            <KV label="החזר חודשי מרבי" v={maybe(f.maxPayment)} />
+            <KV label="הכנסה חודשית נטו" v={maybe(f.monthlyNetIncome)} />
+            <KV label="התחייבויות חודשיות" v={maybe(f.existingObligations)} />
+            <KV label={`החזר חודשי מרבי (${f.paymentCapPercent || "—"}% מההכנסה הפנויה)`} v={derived.maxPayment} />
+            <KV label="משכנתה מרבית לפי ההכנסה" v={derived.income.maxMortgage} />
+            <KV label="הכנסה נדרשת למשכנתה המבוקשת" v={derived.income.requiredIncome} />
             <KV label="כרית ביטחון" v={maybe(f.financialReserve)} />
             <KV label="הוצאות רכישה" v={derived.acquisition.total} />
           </dl>

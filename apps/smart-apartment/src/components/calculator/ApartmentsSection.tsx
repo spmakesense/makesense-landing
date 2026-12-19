@@ -116,10 +116,8 @@ export function ApartmentsSection() {
                   </span>
                   <span className="ms-auto flex items-center gap-2">
                     {d?.effectivePrice ? (
-                      <>
-                        <span className="text-[13px] text-ink-2">{d.effectiveKind === "official_g4" ? "מחיר רשמי" : "מחיר מחושב"}</span>
-                        <span className="tabular text-[18px] font-black text-ink">{fmtILS(d.effectivePrice)}</span>
-                      </>
+                      // The price itself is shown once, in part 2 (price comparison).
+                      <span className="text-[13px] font-semibold text-positive">{d.effectiveKind === "official_g4" ? "מחיר רשמי הוזן" : "המחיר חושב"}</span>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-[14px] font-semibold text-warning">
                         <AlertTriangle aria-hidden className="size-4" />

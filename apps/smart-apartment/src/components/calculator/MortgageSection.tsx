@@ -8,6 +8,7 @@ import { Chapter, Collapsible, Field, Note, NumInput, Panel, Select, StatusTag, 
 import { issueFor, useDerived } from "./useDerived";
 import { ApartmentPicker } from "./ApartmentPicker";
 import { ExpenseList } from "./ExpenseList";
+import { IncomeCapacityPanel } from "./IncomeCapacityPanel";
 
 // Compact cells so the 5-column sensitivity table fits a 390px phone without scrolling.
 const thc = "bg-page px-1.5 py-2 text-start text-[12px] font-bold text-ink-2 md:px-3 md:text-[13px]";
@@ -22,7 +23,7 @@ export function MortgageSection({ part }: { part: "setup" | "results" }) {
   const sel = derived.selected;
   const fp = sel?.funding;
   const issues = fp?.issues ?? derived.profile.issues;
-  const maxPmt = maybe(f.maxPayment);
+  const maxPmt = derived.maxPayment;
   const desired = maybe(f.desiredPayment);
   const acq = derived.acquisition;
   const acqError = acq.invalid ? "יש סכום שאינו תקין (שלילי או לא מספר). הוא לא נספר." : issueFor(issues, "acquisitionExpenses");
@@ -56,10 +57,7 @@ export function MortgageSection({ part }: { part: "setup" | "results" }) {
           <div className="grid grid-cols-2 gap-x-3 gap-y-4 md:grid-cols-4 md:gap-x-4">
             {num("availableEquity", "הון עצמי זמין כעת", "₪", "כסף נזיל שזמין היום", undefined, true)}
             {num("financialReserve", "כרית ביטחון", "₪", "לא נוגעים בו")}
-            {num("monthlyNetIncome", "הכנסה חודשית נטו", "₪", "של כל משק הבית")}
-            {num("existingObligations", "הלוואות קיימות", "₪", "החזר בחודש", "existingMonthlyObligations")}
             {num("desiredPayment", "החזר רצוי", "₪", "בחודש", "desiredMonthlyPayment")}
-            {num("maxPayment", "החזר מרבי", "₪", "בחודש, לאורך זמן", "maxMonthlyPayment")}
             {num("ratePercent", "ריבית שנתית", "%", "להמחשה, לא הצעת בנק", "annualRate")}
             <Field label="תקופת המשכנתה" error={issueFor(issues, "years")}>
               {({ id }) => (
@@ -72,6 +70,10 @@ export function MortgageSection({ part }: { part: "setup" | "results" }) {
               )}
             </Field>
           </div>
+          <section aria-labelledby="income-title" className="mt-6 border-t border-line pt-5">
+            <h3 id="income-title" className="mb-4 text-[19px] font-extrabold text-brand-deep">הכנסות, התחייבויות ומשכנתה מרבית</h3>
+            <IncomeCapacityPanel idPrefix="form-cap" />
+          </section>
           <div className="mt-5 rounded-[14px] border border-line p-4" data-testid="financing-rule">
             <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-start">
               <Field label="איך מחושב ההון העצמי הנדרש">
@@ -333,11 +335,7 @@ export function MortgageSection({ part }: { part: "setup" | "results" }) {
                     <StatusTag tone="negative">מעל המחיר המשוער</StatusTag>
                   )}
                 </div>
-                <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[14px] sm:grid-cols-4">
-                  <div>
-                    <dt className="text-[12.5px] text-ink-2">מחיר</dt>
-                    <dd className="font-bold"><V v={a.effectivePrice} /></dd>
-                  </div>
+                <dl className="mt-3 grid grid-cols-3 gap-x-4 gap-y-2 text-[14px]">
                   <div>
                     <dt className="text-[12.5px] text-ink-2">משכנתה נדרשת</dt>
                     <dd className="font-bold"><V v={a.funding.requiredMortgage} /></dd>
