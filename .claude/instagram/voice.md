@@ -14,7 +14,9 @@
 - **Format:** לפעמים פנים מול מצלמה (גם הרצאות מול קהל), לפעמים הקלטת מסך.
 - **Language:** עברית נקייה. בלי אימוג'י. בלי קללות. בלי הביטויים האסורים ב-`reference/hebrew-ai-writing-rules.txt`.
 - **Words I use / never use:** TBD (to be filled from the user's reels)
-- **Pace (wpm):** TBD
+- **Pace (wpm):** TBD (will be measured from videos he sends)
+- **Reel length:** 40-60 שניות.
+- **Main content pillars:** טעויות שכיחות בלקיחת משכנתה; מדריכי מסך (איך לבדוק ולהשוות). בהמשך: חינוך פיננסי/תכנון משפחתי ונדל"ן מהניסיון האישי.
 
 ## My positions
 1. משכנתה היא לא רק עסקת מימון אלא חלק מאסטרטגיה כלכלית רחבה לבניית עתיד המשפחה.
