@@ -14,22 +14,22 @@ export function GuideSection() {
       {!FLOWPAGES && (
         <a
           href="/mortgage-guide"
-          className="mb-6 flex items-center justify-between gap-4 rounded-[14px] border-2 border-brand/30 bg-cyan-light/50 p-4 transition-colors duration-150 hover:border-brand md:p-5"
+          className="mb-6 flex items-center justify-between gap-4 rounded-full border border-brand/30 bg-cyan-light px-6 py-4 transition-colors duration-150 hover:border-brand md:p-5"
           data-testid="mortgage-guide-link"
         >
           <span>
             <span className="block text-[18px] font-extrabold text-brand-deep md:text-[20px]">מדריך משכנתה ללווה: מפת הדרך</span>
             <span className="mt-0.5 block text-[15px] text-ink-2">מאישור עקרוני ועד שהכסף עובר לקבלן, בשפה פשוטה.</span>
           </span>
-          <ArrowLeft aria-hidden className="size-6 shrink-0 text-brand" />
+          <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-white"><ArrowLeft className="size-5" /></span>
         </a>
       )}
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-        <div className="flex flex-col divide-y divide-line rounded-[12px] border border-line bg-surface shadow-soft">
+        <div className="ui-panel flex flex-col divide-y divide-line rounded-[18px] border border-line bg-surface shadow-soft">
           {GUIDE.map((g, i) => (
             <details key={g.id} className="group" open={i === 0}>
               <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 px-5 py-3 md:px-6">
-                <span aria-hidden className="w-8 shrink-0 text-[22px] font-black text-turquoise-ink">{String(i + 1).padStart(2, "0")}</span>
+                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full border border-turquoise bg-cyan-light text-[15px] font-black text-brand">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[19px] font-extrabold text-brand-deep">{g.title}</span>
               </summary>
               <div className="px-5 pb-5 md:ps-[72px] md:pe-6">
@@ -47,13 +47,13 @@ export function GuideSection() {
           ))}
         </div>
 
-        <aside aria-labelledby="checklist-title" className="self-start rounded-[12px] bg-brand-deep p-6 text-white shadow-raised">
+        <aside aria-labelledby="checklist-title" className="self-start rounded-[28px] bg-brand-deep p-6 text-white shadow-raised md:p-7">
           <h3 id="checklist-title" className="text-[22px] font-black">מה להביא ליום הבחירה</h3>
           <p className="mt-3 whitespace-pre-line text-[16px] text-white/90">{SELECTION_DAY_INTRO}</p>
           <ul className="mt-4 flex flex-col gap-3">
             {SELECTION_DAY_CHECKLIST.map((item) => (
               <li key={item} className="flex gap-3 text-[16px] leading-snug">
-                <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-turquoise-ink" />
+                <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-sky" />
                 {item}
               </li>
             ))}

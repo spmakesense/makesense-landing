@@ -87,6 +87,110 @@
   }
 }
 
+/*
+ * Public theme for the winners' experience (/calculator, its report, /mortgage-guide and the FlowPages build).
+ * White and blue (the advisor's colours). Layout and UI patterns studied from a reference site (Dec 2026):
+ * navy and white bands, two-tone headlines (heavy + light condensed), pill buttons, cards with a coloured top rule,
+ * big gradient numerals, numbered steppers, a floating bottom bar on phones and line drawings. See DESIGN.md.
+ * The advisor workspace keeps the default tokens above.
+ */
+.theme-public {
+  --color-brand: #004aad;
+  --color-brand-deep: #002a63;     /* navy bands */
+  --color-sky: #8fd0f2;            /* light blue: text and rules on navy only (8.2:1) */
+  --color-turquoise: #30a3d5;      /* rules, graphics */
+  --color-teal: #004aad;
+  --color-turquoise-ink: #2a7fd0;  /* large numerals on white (>=3:1) */
+  --color-cyan-light: #eaf2fb;
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-ink: #14263d;
+  --color-ink-2: #55606c;
+  --color-line: #dde6f0;
+  --color-sun-bg: #e8f4fb;
+  --color-sun-ink: #0b5a85;
+  --font-sans: "Heebo", system-ui, "Segoe UI", Arial, sans-serif;
+  --font-accent: "Karantina", "Heebo", system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgba(0, 42, 99, 0.05), 0 8px 24px rgba(0, 42, 99, 0.06);
+  --shadow-raised: 0 16px 40px rgba(0, 42, 99, 0.16);
+  --accent-grad: linear-gradient(135deg, #1f6fd1 0%, #004aad 100%);
+  --num-grad: linear-gradient(135deg, #2a7fd0 0%, #002a63 100%);
+  --band-soft: #f4f8fc;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+.theme-public ::selection {
+  background: #d6e8fa;
+}
+.theme-public :focus-visible {
+  outline-color: #30a3d5;
+}
+.theme-public .band-soft {
+  background: var(--band-soft);
+}
+/* Two-tone headline: the light, condensed second voice. */
+.theme-public .accent {
+  font-family: var(--font-accent);
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+.theme-public .eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-brand);
+}
+.theme-public .grad-num {
+  background: var(--num-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.theme-public .btn-accent {
+  background: var(--accent-grad);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 74, 173, 0.28);
+}
+.theme-public .btn-accent:hover {
+  filter: brightness(1.05);
+}
+/* Shared primitives (ui.tsx) restyled inside the warm theme only. */
+.theme-public .ui-btn {
+  border-radius: 999px;
+  font-weight: 700;
+}
+.theme-public .ui-btn-primary {
+  background: var(--accent-grad);
+  color: #fff;
+}
+.theme-public .ui-btn-primary:hover {
+  background: var(--accent-grad);
+  filter: brightness(1.08);
+}
+.theme-public .ui-btn-onDark {
+  background: #fff;
+  color: #002a63;
+}
+.theme-public .ui-panel {
+  border-radius: 18px;
+  border-top: 3px solid var(--color-turquoise);
+}
+.theme-public .ui-input {
+  border-radius: 12px;
+}
+.theme-public .ui-note {
+  border-radius: 14px;
+}
+.theme-public .ui-table {
+  border-radius: 16px;
+}
+/* Original line drawing of residential buildings, used as a quiet divider. */
+.theme-public .lineart {
+  color: #c9dcf0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -140,4 +244,9 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+}
+
+/* Alternate white and soft-blue bands between the steps of each part. */
+.theme-public [data-part-body] > section:nth-of-type(even) {
+  background: var(--band-soft);
 }

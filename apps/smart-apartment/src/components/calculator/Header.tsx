@@ -53,13 +53,13 @@ export function SiteHeader() {
           </a>
           <span className="flex shrink-0 items-center gap-1">
           {!FLOWPAGES && (
-            <a href="/mortgage-guide" className="hidden min-h-10 items-center rounded-[10px] px-3 text-[15px] font-semibold text-white/90 hover:bg-white/10 sm:inline-flex">
+            <a href="/mortgage-guide" className="hidden min-h-10 items-center rounded-full px-4 text-[15px] font-semibold text-white/90 hover:bg-white/10 sm:inline-flex">
               מדריך משכנתה
             </a>
           )}
           <a
             href="#consult"
-            className="inline-flex min-h-10 shrink-0 items-center rounded-[10px] bg-white px-4 text-[15px] font-bold text-brand-deep transition-colors duration-150 hover:bg-cyan-light"
+            className="inline-flex min-h-10 shrink-0 items-center rounded-full bg-white px-5 text-[15px] font-bold text-brand-deep transition-colors duration-150 hover:bg-cyan-light"
           >
             לשיחה עם שיראל
           </a>
@@ -70,14 +70,14 @@ export function SiteHeader() {
         <ul ref={bar} className="no-scrollbar mx-auto flex max-w-[1200px] items-center gap-1 overflow-x-auto px-2 md:gap-3 md:px-6">
           <li className="shrink-0 py-1.5 pe-1 md:pe-2">
             {/* Which part of the page is shown; the other part is one tap away. */}
-            <span className="inline-flex rounded-[9px] bg-page p-0.5" data-testid="header-parts">
+            <span className="inline-flex rounded-full bg-cyan-light p-0.5" data-testid="header-parts">
               {PARTS.map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   aria-pressed={p.id === part}
                   onClick={() => goToSection(p.id)}
-                  className={`min-h-9 rounded-[7px] px-2.5 text-[13.5px] font-bold transition-colors duration-150 md:px-3 ${
+                  className={`min-h-9 rounded-full px-3 text-[13.5px] font-bold transition-colors duration-150 md:px-3 ${
                     p.id === part ? "bg-brand-deep text-white" : "text-ink-2 hover:text-brand-deep"
                   }`}
                 >

@@ -2,6 +2,7 @@ import { ArrowDown, Check } from "lucide-react";
 import { ADVISOR } from "@/lib/brand";
 import { ASSET } from "@/lib/assets";
 import { HeroPreview } from "./HeroPreview";
+import { LineArt } from "./LineArt";
 import { SectionLink } from "./SectionLink";
 
 const POINTS = ["כמה הדירה תעלה בפועל, כולל מע״מ", "כמה הון עצמי וכמה משכנתה תצטרכו", "איזה סוג דירה מתאים להחזר החודשי שלכם"];
@@ -10,10 +11,11 @@ const POINTS = ["כמה הדירה תעלה בפועל, כולל מע״מ", "כ�
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden bg-brand-deep text-white">
-      {/* One quiet diagonal of the secondary colour, the only decoration. */}
-      <div aria-hidden className="pointer-events-none absolute -left-24 top-0 h-full w-[46%] -skew-x-12 bg-brand/40" />
+      {/* Soft blue glow and an original line drawing of a residential street along the bottom edge. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(48,163,213,0.35),transparent_55%),radial-gradient(ellipse_at_90%_100%,rgba(0,74,173,0.55),transparent_60%)]" />
+      <LineArt className="pointer-events-none absolute inset-x-0 bottom-0 h-28 text-white/[0.12] md:h-44" />
 
-      <div className="relative mx-auto grid max-w-[1200px] gap-8 px-4 pb-10 pt-8 md:px-8 md:pb-16 md:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
+      <div className="relative mx-auto grid max-w-[1200px] gap-8 px-4 pb-24 pt-8 md:px-8 md:pb-36 md:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
         <div>
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -30,10 +32,11 @@ export function Hero() {
             </div>
           </div>
 
-          <h1 id="hero-title" className="mt-6 text-[34px] font-extrabold leading-[1.12] md:text-[52px]">
+          {/* Two-tone headline: a heavy line and a light condensed line. */}
+          <h1 id="hero-title" className="mt-7 text-[40px] font-black leading-[1.05] md:text-[64px]">
             זכיתם בדירה בהנחה?
             <br />
-            <span className="text-sky">בואו נעשה את החשבון עד הסוף.</span>
+            <span className="accent block pt-1 text-[48px] text-sky md:text-[78px]">בואו נעשה את החשבון עד הסוף.</span>
           </h1>
           <p className="mt-4 max-w-[40ch] text-[17px] leading-relaxed text-white/85 md:text-[19px]">
             ממלאים כמה נתונים על הפרויקט והמצב שלכם, ורואים את התמונה המלאה לפני יום הבחירה.
@@ -51,14 +54,14 @@ export function Hero() {
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <SectionLink
               to="project"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-white px-6 text-[17px] font-bold text-brand-deep transition-colors duration-150 hover:bg-cyan-light sm:w-auto"
+              className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-8 text-[18px] font-bold text-brand-deep shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-colors duration-150 hover:bg-cyan-light sm:w-auto"
             >
               מתחילים לחשב
               <ArrowDown aria-hidden className="size-5" />
             </SectionLink>
             <a
               href="#consult"
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-[10px] border border-white/40 px-6 text-[17px] font-semibold text-white transition-colors duration-150 hover:bg-white/10 sm:w-auto"
+              className="inline-flex min-h-14 w-full items-center justify-center rounded-full border border-sky/70 px-8 text-[18px] font-semibold text-white transition-colors duration-150 hover:bg-white/10 sm:w-auto"
             >
               מעדיפים לדבר קודם?
             </a>

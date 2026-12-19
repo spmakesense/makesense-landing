@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 0.13.0 (2026-12-19)
+### Changed
+- Public look (`.theme-public` in globals.css) for /calculator, its report, /mortgage-guide and the FlowPages page.
+  White and blue stay the colours. Layout and phone UI follow a reference site the advisor chose: two-tone headlines
+  (heavy Heebo + light condensed Karantina), pill buttons, cards with a blue top rule, centred step headings with a
+  large gradient numeral, a navy two-step indicator for the two parts, alternating white and soft-blue bands,
+  a floating navy pill bar on phones, an original line drawing of a residential street, a navy centred footer.
+  The advisor workspace is unchanged.
+
 ## 0.12.0 (2026-12-19)
 ### Added
 - Financing tiers for lottery winners (CALCULATIONS.md §13), the default rule: up to 1,675,000 ₪ equity 100,000 ₪,

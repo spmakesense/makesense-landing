@@ -88,6 +88,16 @@ Heebo is self-hosted through `@fontsource/heebo` (OFL), weights 400–900. It ne
 - Icons come from lucide-react. Directional icons (arrows) point by RTL meaning.
 - Decorative duplicates (the report preview) are `aria-hidden` and `inert`.
 
+## Public theme (0.13.0)
+Applied with the `theme-public` class on the page wrapper; it overrides the tokens above and restyles the shared
+primitives through hook classes (`ui-btn`, `ui-panel`, `ui-input`, `ui-note`, `ui-table`). Colours: white and blue
+(brand #004aad, navy #002a63, light blue #8fd0f2 on navy only, soft band #f4f8fc). Fonts: Heebo (body and heavy
+headlines) and Karantina 300 (`.accent`, the light second line of a two-tone headline). Patterns, studied from a
+reference site in Dec 2026 (structure only; no content, images or artwork copied): pill buttons (`btn-accent` gradient),
+cards with a 3-4px blue top rule and 18-28px radius, centred step headings with a gradient numeral (`grad-num`) and a
+letter-spaced eyebrow, a navy stepper card for the two parts, alternating bands, a floating pill summary bar on phones,
+and `LineArt` (an original line drawing) as a quiet decoration on navy bands. No photos (none approved).
+
 ## Advisor workspace
 - Shell: white header, demo banner (warning tone), right sidebar on lg+, fixed bottom navigation (4 items) below lg. Max width 1600.
 - Lists become cards below xl (inventory) or md (payment schedule); tables only where they fit.

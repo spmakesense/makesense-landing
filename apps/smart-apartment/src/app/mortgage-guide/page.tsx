@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function MortgageGuidePage() {
   return (
-    <>
+    <div className="theme-public">
       <a href="#road" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-[8px] focus:bg-white focus:px-4 focus:py-2 focus:text-brand">
         דילוג למפת הדרך
       </a>
@@ -223,6 +223,6 @@ export default function MortgageGuidePage() {
         </section>
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

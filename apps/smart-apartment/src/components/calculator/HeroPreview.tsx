@@ -16,7 +16,7 @@ export function HeroPreview() {
     { label: "שיעור מימון", value: f?.loanToPrice ? fmtPct(f.loanToPrice.times(100), 1) : MISSING },
   ];
   return (
-    <div className="rounded-[16px] border border-line/80 bg-white p-5 text-ink shadow-raised md:p-6">
+    <div className="rounded-[24px] border-t-4 border-turquoise bg-white p-5 text-ink shadow-raised md:p-7">
       <div className="flex items-center justify-between gap-3">
         <p className="text-[14px] font-bold text-teal">{sel ? sel.title : "דירה לניתוח"}</p>
         <span className="rounded-full bg-cyan-light px-2.5 py-0.5 text-[12px] font-bold text-brand-deep">
@@ -24,10 +24,10 @@ export function HeroPreview() {
         </span>
       </div>
       <p className="mt-3 text-[13px] text-ink-2">מחיר הדירה, כולל מע״מ</p>
-      <p className="tabular text-[36px] font-black leading-none text-brand-deep md:text-[40px]">
+      <p className="grad-num tabular py-1 text-[44px] font-black leading-none text-brand-deep md:text-[52px]">
         {fmtILS(sel?.effectivePrice)}
       </p>
-      <div className="mt-4 flex items-baseline justify-between gap-3 rounded-[10px] bg-page px-4 py-3">
+      <div className="mt-4 flex items-baseline justify-between gap-3 rounded-full bg-cyan-light px-5 py-3">
         <span className="text-[14px] font-semibold text-ink-2">החזר חודשי משוער</span>
         <span className="tabular text-[22px] font-black text-ink">{fmtILS(f?.monthlyPayment)}</span>
       </div>

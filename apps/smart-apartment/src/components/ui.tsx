@@ -93,7 +93,7 @@ export function Field({
 }
 
 const controlBase =
-  "h-11 w-full rounded-[10px] border bg-surface px-3 text-[16px] text-ink transition-colors duration-150 " +
+  "ui-input h-11 w-full rounded-[10px] border bg-surface px-3 text-[16px] text-ink transition-colors duration-150 " +
   "placeholder:text-ink-2/60 hover:border-ink-2/50 focus:border-brand focus:outline-none focus-visible:outline-3 focus-visible:outline-turquoise " +
   "disabled:cursor-not-allowed disabled:bg-page disabled:text-ink-2";
 
@@ -307,7 +307,7 @@ export function Button({
     ghost: "text-brand hover:bg-cyan-light",
     onDark: "bg-white text-brand-deep hover:bg-cyan-light",
   }[variant];
-  const cls = `inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-5 text-[16px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`;
+  const cls = `ui-btn ui-btn-${variant} inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-5 text-[16px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${styles} ${className}`;
   if (href)
     return (
       <a href={href} className={cls} aria-label={ariaLabel}>
@@ -372,7 +372,7 @@ export function Note({
 }) {
   const s = noteStyles[tone];
   return (
-    <div className={`flex gap-3 rounded-[10px] border p-3.5 text-[15px] leading-relaxed ${s.cls} ${className}`}>
+    <div className={`ui-note flex gap-3 rounded-[10px] border p-3.5 text-[15px] leading-relaxed ${s.cls} ${className}`}>
       <s.Icon aria-hidden className={`mt-0.5 size-5 shrink-0 ${s.icon}`} />
       <div className="min-w-0">
         {title && <p className="font-semibold">{title}</p>}
@@ -420,16 +420,14 @@ export function Chapter({
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 py-10 md:py-16 lg:scroll-mt-28">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
-        {/* Advisor-guide style: a numbered step on the right edge, a thin rule, a plain heading. */}
-        <header className="mb-6 grid grid-cols-[auto_1fr] gap-x-4 border-t border-ink/15 pt-5 md:mb-10 md:gap-x-6 md:pt-7">
-          <span aria-hidden className="tabular row-span-2 text-[40px] font-light leading-none text-brand md:text-[64px]">{number}</span>
-          <div>
-            <p className="text-[13px] font-semibold tracking-wide text-ink-2 md:text-[14px]">{partNo ? `חלק ${partNo} · שלב ${Number(number)}` : `שלב ${Number(number)} · עם שיראל`}</p>
-            <h2 id={`${id}-title`} className="mt-1 text-[26px] font-extrabold leading-[1.15] text-brand-deep md:text-[38px]">
-              {title}
-            </h2>
-            {intro && <div className="mt-2 max-w-[62ch] text-[16px] leading-relaxed text-ink-2 md:mt-3 md:text-[18px]">{intro}</div>}
-          </div>
+        {/* A centred step heading: copper eyebrow, a large gradient numeral and a heavy title. */}
+        <header className="mx-auto mb-7 flex max-w-[760px] flex-col items-center text-center md:mb-11">
+          <span aria-hidden className="grad-num tabular text-[52px] font-black leading-none text-brand md:text-[76px]">{number}</span>
+          <p className="eyebrow mt-2 text-[13px] font-semibold tracking-wide text-ink-2 md:text-[14px]">{partNo ? `חלק ${partNo} · שלב ${Number(number)}` : `שלב ${Number(number)} · עם שיראל`}</p>
+          <h2 id={`${id}-title`} className="mt-2 text-[28px] font-extrabold leading-[1.12] text-brand-deep md:text-[42px]">
+            {title}
+          </h2>
+          {intro && <div className="mt-3 max-w-[60ch] text-[16px] leading-relaxed text-ink-2 md:text-[18px]">{intro}</div>}
         </header>
         {children}
       </div>
@@ -440,7 +438,7 @@ export function Chapter({
 export function Panel({ children, className = "", title, as = "div" }: { children: ReactNode; className?: string; title?: ReactNode; as?: "div" | "section" }) {
   const Tag = as;
   return (
-    <Tag className={`rounded-[14px] border border-line/80 bg-surface p-4 shadow-soft sm:p-5 md:p-6 ${className}`}>
+    <Tag className={`ui-panel rounded-[14px] border border-line/80 bg-surface p-4 shadow-soft sm:p-5 md:p-6 ${className}`}>
       {title && <h3 className="mb-4 text-[19px] font-extrabold text-ink md:text-[20px]">{title}</h3>}
       {children}
     </Tag>
@@ -453,7 +451,7 @@ export function TableScroll({ label, children }: { label: string; children: Reac
       role="region"
       aria-label={label}
       tabIndex={0}
-      className="relative overflow-x-auto rounded-[12px] border border-line bg-surface shadow-soft focus-visible:outline-3"
+      className="ui-table relative overflow-x-auto rounded-[12px] border border-line bg-surface shadow-soft focus-visible:outline-3"
     >
       {children}
     </div>
@@ -480,7 +478,7 @@ export function Collapsible({
   testId?: string;
 }) {
   return (
-    <details open={defaultOpen} data-testid={testId} className={`group rounded-[14px] border border-line/80 bg-surface shadow-soft ${className}`}>
+    <details open={defaultOpen} data-testid={testId} className={`ui-panel group rounded-[14px] border border-line/80 bg-surface shadow-soft ${className}`}>
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 md:px-5 [&::-webkit-details-marker]:hidden">
         <ChevronDown aria-hidden className="size-5 shrink-0 text-brand transition-transform duration-150 group-open:rotate-180" />
         <span className="text-[17px] font-extrabold leading-tight text-ink md:text-[19px]">{title}</span>
@@ -583,7 +581,7 @@ export function TextArea({
       aria-describedby={describedBy}
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full resize-y rounded-[10px] border border-line bg-surface px-3 py-2.5 text-[16px] leading-relaxed text-ink placeholder:text-ink-2/60 hover:border-ink-2/50 focus:border-brand focus:outline-none focus-visible:outline-3 focus-visible:outline-turquoise"
+      className="ui-input w-full resize-y rounded-[10px] border border-line bg-surface px-3 py-2.5 text-[16px] leading-relaxed text-ink placeholder:text-ink-2/60 hover:border-ink-2/50 focus:border-brand focus:outline-none focus-visible:outline-3 focus-visible:outline-turquoise"
     />
   );
 }

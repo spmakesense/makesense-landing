@@ -6,6 +6,7 @@ import { ADVISOR } from "@/lib/brand";
 import { useCalculator } from "@/lib/calculator/store";
 import { Button, Checkbox, Field, Note, Select, TextInput } from "../ui";
 import { ASSET } from "@/lib/assets";
+import { LineArt } from "./LineArt";
 
 type Contact = "phone" | "whatsapp" | "email";
 
@@ -58,22 +59,24 @@ export function ConsultSection() {
   };
 
   return (
-    <section id="consult" aria-labelledby="consult-title" className="scroll-mt-20 bg-brand-deep text-white">
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 md:grid-cols-[0.9fr_1.1fr] md:px-8 md:py-20">
+    <section id="consult" aria-labelledby="consult-title" className="relative scroll-mt-20 overflow-hidden bg-brand-deep text-white">
+      <LineArt className="pointer-events-none absolute inset-x-0 bottom-0 h-32 text-white/[0.08] md:h-48" />
+      <div className="relative mx-auto grid max-w-[1200px] gap-10 px-4 py-14 md:grid-cols-[0.9fr_1.1fr] md:px-8 md:py-20">
         <div>
           <p className="flex items-center gap-2.5 text-[15px] font-bold text-sky">
             <span aria-hidden className="h-0.5 w-8 bg-sky" />
             שיחת ייעוץ ראשונית ללא עלות
           </p>
-          <h2 id="consult-title" className="mt-3 text-[28px] font-extrabold leading-tight md:text-[40px]">
-            רוצים להגיע ליום הבחירה עם תוכנית מימון ורשימת דירות מסודרת?
+          <h2 id="consult-title" className="mt-3 text-[32px] font-black leading-[1.08] md:text-[46px]">
+            רוצים להגיע ליום הבחירה
+            <span className="accent block pt-1 text-[38px] text-sky md:text-[56px]">עם תוכנית מימון ורשימת דירות מסודרת?</span>
           </h2>
           <p className="mt-4 max-w-[46ch] text-[18px] text-white/85">
             בפגישת ייעוץ בונים יחד מסגרת תקציב, בודקים את אפשרויות המימון ומכינים רשימה מדורגת של הדירות שמתאימות לכם.
           </p>
           <div className="mt-8 flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ASSET.portrait} alt="" width={440} height={970} className="h-24 w-20 rounded-[10px] bg-white object-cover object-top" />
+            <img src={ASSET.portrait} alt="" width={440} height={970} className="size-20 rounded-full border-2 border-sky bg-white object-cover object-top" />
             <div>
               <p className="text-[20px] font-extrabold">{ADVISOR.name}</p>
               <p className="text-[15px] text-white/80">{ADVISOR.title} · {ADVISOR.brand}</p>
@@ -86,7 +89,7 @@ export function ConsultSection() {
             </Button>
             <a
               href={ADVISOR.phoneHref}
-              className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-white/50 px-5 font-semibold transition-colors duration-150 hover:bg-white/10"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-sky/70 px-5 font-semibold transition-colors duration-150 hover:bg-white/10"
             >
               <Phone aria-hidden className="size-5" />
               <span className="num" dir="ltr">{ADVISOR.phoneDisplay}</span>
@@ -94,7 +97,7 @@ export function ConsultSection() {
           </div>
         </div>
 
-        <div className="rounded-[12px] bg-surface p-5 text-ink shadow-raised md:p-7">
+        <div className="rounded-[28px] border-t-4 border-turquoise bg-surface p-5 text-ink shadow-raised md:p-8">
           {submitted ? (
             <div role="status" className="flex flex-col gap-4">
               <h3 className="text-[22px] font-black text-brand-deep">הטופס מולא כראוי</h3>
@@ -151,7 +154,7 @@ export function ConsultSection() {
                   אשמח לקבל גם תכנים ועדכונים שיווקיים (לא חובה)
                 </Checkbox>
               </div>
-              <Button type="submit" className="mt-5 w-full">לתיאום פגישת ייעוץ</Button>
+              <Button type="submit" className="mt-5 min-h-14 w-full text-[18px]">לתיאום פגישת ייעוץ</Button>
             </form>
           )}
         </div>

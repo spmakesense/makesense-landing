@@ -5,6 +5,14 @@ import "@fontsource/rubik/600.css";
 import "@fontsource/rubik/700.css";
 import "@fontsource/rubik/800.css";
 import "@fontsource/rubik/900.css";
+import "@fontsource/heebo/300.css";
+import "@fontsource/heebo/400.css";
+import "@fontsource/heebo/500.css";
+import "@fontsource/heebo/700.css";
+import "@fontsource/heebo/800.css";
+import "@fontsource/heebo/900.css";
+import "@fontsource/karantina/300.css";
+import "@fontsource/karantina/400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
