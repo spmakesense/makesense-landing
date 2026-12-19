@@ -1,2 +1,17 @@
 node_modules/
 *.log
+
+# video editor (ay-video-editor)
+motion/node_modules/
+motion/package-lock.json
+motion/package.json
+motion/dist/
+motion/work/
+motion/out/
+motion/v*/
+motion/ref*/
+motion/inputs/
+*.mp4
+*.mov
+*.wav
+__pycache__/
