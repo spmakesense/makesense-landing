@@ -18,6 +18,10 @@
 - **Reel length:** 40-60 שניות.
 - **Main content pillars:** טעויות שכיחות בלקיחת משכנתה; מדריכי מסך (איך לבדוק ולהשוות). בהמשך: חינוך פיננסי/תכנון משפחתי ונדל"ן מהניסיון האישי.
 
+## Voice sample (from his lecture video, auto-transcribed, may contain errors)
+Full text: `reference/lecture-transcript.txt`. Observed style: first person, calm, tells a personal story before the point; long flowing sentences (shorten them for reels); soft words like "ללוות משפחות", "להגשים חלומות ויעדים", "בית", "בסופו של דבר", "כסף כאמצעי ולא כחסם". Opening idea he uses: "לקחת החלטות פיננסיות בביטחון ואחריות".
+Story he tells: released from the army at 24, was a youth-movement guide for almost eight years, his parents made a risky real-estate move without a professional, it caused heavy stress and eventually divorce, which led him into this field. Today he helps people call where they live "home", whether renting while owning an investment property or living in their own home, and helps families invest in themselves.
+
 ## My positions
 1. משכנתה היא לא רק עסקת מימון אלא חלק מאסטרטגיה כלכלית רחבה לבניית עתיד המשפחה.
 2. חתימה בבנק היא לא סוף הדרך אלא תחילתה של מערכת יחסים פיננסית ארוכת טווח.
