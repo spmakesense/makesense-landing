@@ -146,3 +146,25 @@ required mortgage; equity then pays `price − mortgage` first), repayment mode,
 - Rent is paid every month before delivery T and stops at delivery. Chart: month 0 to T+12, rent+mortgage and mortgage alone.
 - Summary: peak monthly cost before delivery, months with both rent and mortgage, payment after delivery, totals until delivery.
 - Missing rent → mortgage only with a warning. Indexation and insurance are not included.
+
+**Periods (0.12.0).** `periods` groups the construction months with an unchanged monthly cost (rent, mortgage, total, and
+`periodTotal` = monthly total × months), then one row from delivery on. `totalUntilDelivery` = Σ (rent + mortgage) for
+months < T. The table under the chart and in the report shows these rows and the totals until delivery.
+
+## 13. Minimum equity by price tier (`mortgage/equityRule.ts`)
+Supplied by the advisor (2026-12-19), `verificationStatus: "advisor_provided"`. It replaces the single financing ratio
+when the visitor keeps "מדרגות לזוכי הגרלה" (the default); a single ratio can still be chosen.
+
+| Purchase price (incl. VAT) | Required equity | Maximum mortgage |
+|---|---|---|
+| ≤ 1,675,000 | 100,000 (fixed) | price − 100,000 |
+| ≤ 2,100,000 | 10% of price | 90% of price |
+| > 2,100,000 | 25% of price | 75% of price |
+
+- `equityRequirement(price)` returns the tier, required equity and maximum mortgage. `equityShortfall` = max(0, required −
+  (equity available for purchase + verified grant)).
+- `maxPriceForEquity(E)`: the tiers jump (100,000 at 1,675,000 → 167,500 just above), so the highest reachable price is
+  the best over all tiers: tier 1 if E ≥ 100,000 → 1,675,000; tier 2 → min(E ÷ 10%, 2,100,000) when above 1,675,000;
+  tier 3 → E ÷ 25% when above 2,100,000. The maximum affordable price is the lower of this and the payment limit.
+- Every result still shows "נדרשת בדיקת זכאות למימון מול היועץ והבנק."
+

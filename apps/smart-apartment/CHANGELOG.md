@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 0.12.0 (2026-12-19)
+### Added
+- Financing tiers for lottery winners (CALCULATIONS.md §13), the default rule: up to 1,675,000 ₪ equity 100,000 ₪,
+  up to 2,100,000 ₪ 10%, above 25%; maximum mortgage = price − required equity. A single financing ratio can still be
+  chosen. Results show required equity and maximum mortgage. Store version 7.
+- Under the rent + mortgage chart: the payment table for the construction period — each period with an unchanged
+  monthly cost (mortgage, rent, monthly total, period total), the totals until delivery and the payment from delivery.
+  Also in the report.
+- An "i" button above every input opens a short explanation of what to enter (`src/content/fieldHelp.ts`).
+### Fixed
+- The printed/PDF report no longer cuts wide tables: headers wrap and cells are tighter on A4.
+
 ## 0.11.1 (2026-12-10)
 ### Changed
 - The initial consultation call is labelled "ללא עלות" (approved by the advisor) on the calculator, the mortgage guide,

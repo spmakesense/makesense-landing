@@ -45,4 +45,19 @@ describe("construction cashflow", () => {
     expect(r.points[0]!.total.toNumber()).toBe(0);
     expect(buildConstructionCashflow({ ...base, annualRate: null }).points).toHaveLength(0);
   });
+
+  it("groups the construction months into periods with the same cost, then one row from delivery", () => {
+    const r = buildConstructionCashflow({
+      tranches: [tr(0, 0), tr(6, 300_000), tr(18, 300_000)],
+      annualRate: "0.05", years: 25, currentRent: 5000, monthsToDelivery: 24, mode: "full",
+    });
+    const p = r.periods;
+    expect(p.map((x) => [x.fromMonth, x.toMonth])).toEqual([[0, 6], [7, 18], [19, 23], [24, null]]);
+    expect(p[0]!.mortgage.toFixed(0)).toBe("0");
+    expect(p[0]!.periodTotal!.toFixed(0)).toBe("35000");
+    expect(p[3]!.afterDelivery).toBe(true);
+    expect(p[3]!.drawn.toFixed(0)).toBe("600000");
+    const sum = p.filter((x) => !x.afterDelivery).reduce((a, x) => a + x.periodTotal!.toNumber(), 0);
+    expect(sum).toBeCloseTo(r.totalUntilDelivery!.toNumber(), 6);
+  });
 });

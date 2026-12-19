@@ -52,6 +52,8 @@ export interface FinanceForm {
   financialReserve: string;
   years: string;
   financingRatioPercent: string;
+  /** "lottery" = the advisor's tiered minimum-equity rule (CALCULATIONS.md §13); "ratio" = one financing percentage. */
+  financingRule: "lottery" | "ratio";
 }
 
 /** Advisor client profiles keep one purchase-costs total. */
@@ -248,6 +250,7 @@ export function exampleState(): CalculatorState {
       financialReserve: "40000",
       years: "25",
       financingRatioPercent: "75",
+      financingRule: "lottery",
     },
     // Synthetic assumption: 3% a year, 36 months to delivery.
     schedule: { indexRatePercent: "3", monthsToDelivery: "36", currentRent: "5500", mortgageAmount: "", repayment: "full" },
@@ -289,7 +292,7 @@ export function emptyState(): CalculatorState {
     },
     defaults: blankDefaults(),
     apartments: apts,
-    finance: { ...(blank(s.finance as unknown as Record<string, unknown>) as unknown as FinanceForm), years: "25", ratePercent: "4.5", financingRatioPercent: "75" },
+    finance: { ...(blank(s.finance as unknown as Record<string, unknown>) as unknown as FinanceForm), years: "25", ratePercent: "4.5", financingRatioPercent: "75", financingRule: "lottery" },
     acquisition: blankAcquisition(),
     schedule: blankSchedule(),
     reportOptions: defaultReportOptions(),

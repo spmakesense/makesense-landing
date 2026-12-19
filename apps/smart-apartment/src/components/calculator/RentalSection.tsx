@@ -7,6 +7,7 @@ import { fmtILS } from "@/lib/format";
 import { Chapter, Collapsible, Field, Note, NumInput, Panel, RecordCard, StatusTag, TableScroll, td, th, V } from "../ui";
 import { ApartmentPicker } from "./ApartmentPicker";
 import { ExpenseList } from "./ExpenseList";
+import { RENT_PER_TYPE_HELP } from "@/content/fieldHelp";
 import { SectionLink } from "./SectionLink";
 import { useDerived } from "./useDerived";
 
@@ -54,7 +55,7 @@ export function RentalSection({ part }: { part: "setup" | "results" }) {
         <Panel title="שכר דירה חודשי צפוי">
           <ExpenseList
             testId="rental-rents"
-            items={derived.apartments.map((a) => ({ key: a.apt.id, label: a.title, value: a.apt.monthlyRent }))}
+            items={derived.apartments.map((a) => ({ key: a.apt.id, label: a.title, value: a.apt.monthlyRent, info: RENT_PER_TYPE_HELP }))}
             onChange={(id, v) => setApt(id, "monthlyRent", v)}
           />
           <p className="mt-3 text-[13px] text-ink-2">המחשבון לא מניח מחירי שכירות. מומלץ לבדוק מול מקור עדכני לאזור.</p>

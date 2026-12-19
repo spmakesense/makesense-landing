@@ -116,9 +116,19 @@ describe("which apartment can you buy (withinMaxPrice)", () => {
     for (const a of r.apartments) {
       expect(a.withinMaxPrice).toBe(a.effectivePrice!.lte(max));
     }
-    // Synthetic example: equity-limited maximum (435,000 ÷ 25% = 1,740,000) → 3 and 4 rooms fit, 5 and 6 do not.
-    expect(max.toFixed(0)).toBe("1740000");
+    // Synthetic example: with the lottery tiers 435,000 equity reaches 2,100,000, so the payment limit decides (≈1,784,327).
+    expect(max.toFixed(0)).toBe("1784327");
+    expect(r.profile.maxAffordablePriceConstraint).toBe("monthlyPayment");
     expect(r.apartments.map((a) => a.withinMaxPrice)).toEqual([true, true, false, false]);
+  });
+
+  it("lottery tiers: 4 rooms (≤1,675,000) need 100,000 equity; 6 rooms (>2,100,000) need 25%", () => {
+    const r = deriveCalculator(exampleState());
+    expect(r.apartments[1]!.funding.requiredEquity!.toFixed(0)).toBe("100000");
+    expect(r.apartments[3]!.funding.equityTierLabel).toContain("25%");
+    const s = exampleState();
+    s.finance.financingRule = "ratio";
+    expect(deriveCalculator(s).apartments[1]!.funding.equityTierLabel).toBeNull();
   });
 
   it("is null (not false) when the maximum price cannot be estimated", () => {

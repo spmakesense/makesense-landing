@@ -1,5 +1,6 @@
 import { d, max, maybe, min, sum, ZERO, type Dec, type NumLike } from "../money";
 import { statusFrom, type CalcStatus, type Issue, type Step } from "../types";
+import { equityRequirement, maxPriceForEquity, type EquityRule } from "./equityRule";
 import { maxPrincipalForPayment, monthlyPayment, STANDARD_TERMS, validateLoanTerms } from "./amortization";
 
 export interface Grant {
@@ -33,6 +34,8 @@ export interface FundingPlanInput {
    * NOT a verified regulatory rule; results always require bank/advisor verification.
    */
   assumedMaxFinancingRatio?: NumLike | null;
+  /** Tiered minimum-equity rule. When given it replaces assumedMaxFinancingRatio. */
+  equityRule?: EquityRule | null;
   terms?: number[];
 }
 
@@ -64,6 +67,10 @@ export interface FundingPlanResult {
   requiredEquity: Dec | null;
   /** Missing equity vs. the illustrative financing ratio. */
   equityShortfall: Dec | null;
+  /** Maximum mortgage under the financing rule: price − required equity. */
+  maxMortgageByRule: Dec | null;
+  /** The tier of the equity rule that applies to this price. */
+  equityTierLabel: string | null;
   loanToPrice: Dec | null;
   loanToMarketValue: Dec | null;
   monthlyPayment: Dec | null;
@@ -175,6 +182,8 @@ export function calculateFundingPlan(input: FundingPlanInput): FundingPlanResult
     surplusEquity: null,
     requiredEquity: null,
     equityShortfall: null,
+    maxMortgageByRule: null,
+    equityTierLabel: null,
     loanToPrice: null,
     loanToMarketValue: null,
     monthlyPayment: null,
@@ -224,7 +233,20 @@ export function calculateFundingPlan(input: FundingPlanInput): FundingPlanResult
     const maxMortgage = maxPrincipalForPayment(capacityPayment, rate!, years!);
     res.maxAffordableMortgage = maxMortgage;
     const byPayment = maxMortgage.plus(availableEquityForPurchase).plus(eligibleGrant);
-    if (ratio !== null && ratio.lt(1)) {
+    const rule = input.equityRule ?? null;
+    const byRule = rule ? maxPriceForEquity(availableEquityForPurchase.plus(eligibleGrant), rule) : null;
+    if (rule) {
+      if (byRule !== null && byRule.lt(byPayment)) {
+        res.maxAffordablePrice = byRule;
+        res.maxAffordablePriceConstraint = "equity";
+      } else if (byRule === null) {
+        res.maxAffordablePrice = ZERO;
+        res.maxAffordablePriceConstraint = "equity";
+      } else {
+        res.maxAffordablePrice = byPayment;
+        res.maxAffordablePriceConstraint = "monthlyPayment";
+      }
+    } else if (ratio !== null && ratio.lt(1)) {
       const byEquity = availableEquityForPurchase.plus(eligibleGrant).div(ONE_MINUS(ratio));
       res.maxAffordablePrice = min(byPayment, byEquity);
       res.maxAffordablePriceConstraint = byEquity.lt(byPayment) ? "equity" : "monthlyPayment";
@@ -254,10 +276,24 @@ export function calculateFundingPlan(input: FundingPlanInput): FundingPlanResult
   if (marketValue !== null && marketValue.gt(0)) res.loanToMarketValue = requiredMortgage.div(marketValue);
   res.remainingReserve = reserve.plus(surplusEquity);
 
-  if (ratio !== null) {
+  const req = input.equityRule ? equityRequirement(price, input.equityRule) : null;
+  if (req) {
+    res.requiredEquity = req.requiredEquity;
+    res.maxMortgageByRule = req.maxMortgage;
+    res.equityTierLabel = req.tierLabel;
+    res.equityShortfall = max(ZERO, req.requiredEquity.minus(availableEquityForPurchase.plus(eligibleGrant)));
+    steps.push({
+      label: "הון עצמי נדרש לפי מדרגות המימון",
+      formula: req.tierLabel,
+      value: req.requiredEquity,
+      unit: "ILS",
+    });
+    steps.push({ label: "משכנתה מרבית לפי המדרגות", formula: "מחיר רכישה − הון עצמי נדרש", value: req.maxMortgage, unit: "ILS" });
+  } else if (ratio !== null) {
     const requiredEquity = price.times(ONE_MINUS(ratio));
     res.requiredEquity = requiredEquity;
     res.equityShortfall = max(ZERO, requiredEquity.minus(availableEquityForPurchase.plus(eligibleGrant)));
+    res.maxMortgageByRule = price.minus(requiredEquity);
     steps.push({
       label: "הון עצמי נדרש לפי הנחת שיעור המימון",
       formula: "מחיר רכישה × (1 − שיעור מימון)",

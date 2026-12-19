@@ -4,8 +4,45 @@ import { AlertTriangle, CheckCircle2, ChevronDown, Info, XCircle } from "lucide-
 import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Dec } from "@/engine";
 import { fmtILS, fmtNum, fmtPct, fmtRatio, fmtSqm, MISSING } from "@/lib/format";
+import { FIELD_HELP } from "@/content/fieldHelp";
 
 /* ───────────── Form controls ───────────── */
+
+/**
+ * An "i" button that opens a short explanation of what to enter. The explanation opens in place under
+ * the label (no floating layer), so it never runs off a narrow screen. Escape or a second tap closes it.
+ */
+export function InfoTip({ text, label }: { text: ReactNode; label: string }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="מה להזין בשדה"
+        title={`מה להזין: ${label}`}
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+        }}
+        data-testid="info-tip"
+        className={`no-print -my-1 inline-flex size-7 shrink-0 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-turquoise ${open ? "bg-brand text-white" : "text-brand hover:bg-cyan-light"}`}
+      >
+        <Info aria-hidden className="size-[17px]" />
+      </button>
+      <span
+        id={id}
+        role="note"
+        hidden={!open}
+        className="order-last basis-full rounded-[10px] border border-brand/20 bg-cyan-light px-3 py-2 text-[13.5px] font-normal leading-snug text-ink"
+      >
+        {text}
+      </span>
+    </>
+  );
+}
 
 export function Field({
   label,
@@ -14,6 +51,7 @@ export function Field({
   children,
   htmlFor,
   className = "",
+  info,
 }: {
   label: ReactNode;
   hint?: ReactNode;
@@ -21,17 +59,23 @@ export function Field({
   children: (ids: { id: string; describedBy?: string }) => ReactNode;
   htmlFor?: string;
   className?: string;
+  /** What to enter. Defaults to FIELD_HELP[label]; false hides the "i" button. */
+  info?: ReactNode | false;
 }) {
   const auto = useId();
   const id = htmlFor ?? auto;
   const hintId = hint ? `${id}-hint` : undefined;
   const errId = error ? `${id}-err` : undefined;
   const describedBy = [hintId, errId].filter(Boolean).join(" ") || undefined;
+  const help = info === false ? null : (info ?? (typeof label === "string" ? FIELD_HELP[label] : undefined));
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
-      <label htmlFor={id} className="text-[15px] font-semibold text-ink">
-        {label}
-      </label>
+      <div className="flex flex-wrap items-center gap-x-1 gap-y-1.5">
+        <label htmlFor={id} className="text-[15px] font-semibold text-ink">
+          {label}
+        </label>
+        {help && <InfoTip text={help} label={typeof label === "string" ? label : "שדה"} />}
+      </div>
       {children({ id, describedBy })}
       {hint && (
         <p id={hintId} className="text-[13px] leading-snug text-ink-2">

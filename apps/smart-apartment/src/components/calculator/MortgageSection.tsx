@@ -1,6 +1,6 @@
 "use client";
 
-import { ACQUISITION_CATEGORIES, maybe, type AcquisitionKey, type Dec } from "@/engine";
+import { ACQUISITION_CATEGORIES, LOTTERY_EQUITY_RULE, maybe, type AcquisitionKey, type Dec } from "@/engine";
 import { fmtILS } from "@/lib/format";
 import { useCalculator } from "@/lib/calculator/store";
 import type { FinanceForm } from "@/lib/calculator/state";
@@ -72,6 +72,36 @@ export function MortgageSection({ part }: { part: "setup" | "results" }) {
               )}
             </Field>
           </div>
+          <div className="mt-5 rounded-[14px] border border-line p-4" data-testid="financing-rule">
+            <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-start">
+              <Field label="איך מחושב ההון העצמי הנדרש">
+                {({ id }) => (
+                  <Select
+                    id={id}
+                    value={f.financingRule}
+                    onChange={(v) => set("financingRule", v as FinanceForm["financingRule"])}
+                    options={[
+                      { value: "lottery", label: "מדרגות לזוכי הגרלה" },
+                      { value: "ratio", label: "שיעור מימון אחיד" },
+                    ]}
+                  />
+                )}
+              </Field>
+              {f.financingRule === "ratio" ? (
+                num("financingRatioPercent", "שיעור מימון", "%", "החלק מהמחיר שהמשכנתה מממנת", "assumedMaxFinancingRatio")
+              ) : (
+                <ul className="flex flex-col gap-1 text-[14px] text-ink-2" aria-label="מדרגות ההון העצמי">
+                  {LOTTERY_EQUITY_RULE.tiers.map((t) => (
+                    <li key={t.label} className="flex gap-2">
+                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
+                      {t.label}
+                    </li>
+                  ))}
+                  <li className="mt-1 text-[13px]">המשכנתה המרבית היא מחיר הדירה פחות ההון העצמי הנדרש.</li>
+                </ul>
+              )}
+            </div>
+          </div>
           <Collapsible
             className="mt-5"
             testId="acquisition"
@@ -96,7 +126,6 @@ export function MortgageSection({ part }: { part: "setup" | "results" }) {
           <details className="mt-3 rounded-[14px] border border-line">
             <summary className="flex min-h-11 cursor-pointer list-none items-center px-4 font-bold text-brand-deep">הנחות נוספות</summary>
             <div className="grid grid-cols-2 gap-3 border-t border-line p-4 md:gap-4">
-              {num("financingRatioPercent", "שיעור מימון להמחשה", "%", "הנחה בלבד. נקבע לפי כללי בנק ישראל והבנק.", "assumedMaxFinancingRatio", true)}
               {num("additionalEquity", "הון עצמי נוסף צפוי", "₪", "לא נספר בחישוב עד שיהיה זמין", "additionalExpectedEquity")}
               <Field label="מועד זמינות ההון הנוסף">
                 {({ id }) => (
@@ -135,6 +164,8 @@ export function MortgageSection({ part }: { part: "setup" | "results" }) {
                     ["משכנתה נדרשת", fp.requiredMortgage, "ils"],
                     [`החזר חודשי (${f.years || "—"} שנה)`, fp.monthlyPayment, "ils"],
                     ["שיעור מימון ממחיר הרכישה", fp.loanToPrice, "ratio"],
+                    ["הון עצמי נדרש", fp.requiredEquity, "ils"],
+                    ["משכנתה מרבית", fp.maxMortgageByRule, "ils"],
                     ["פער הון עצמי", fp.equityShortfall, "ils"],
                   ].map(([label, v, kind]) => (
                     <div key={label as string}>
@@ -149,7 +180,10 @@ export function MortgageSection({ part }: { part: "setup" | "results" }) {
 
               <div className="flex flex-col gap-3">
                 <Note tone="info" title="בדיקת זכאות למימון">
-                  {fp.financingVerificationMessage} שיעור המימון והפער בהון העצמי מחושבים לפי הנחה של {f.financingRatioPercent || "—"}% ואינם אישור למימון.
+                  {fp.financingVerificationMessage}{" "}
+                  {fp.equityTierLabel
+                    ? `ההון העצמי הנדרש והמשכנתה המרבית מחושבים לפי מדרגות לזוכי הגרלה (${fp.equityTierLabel}) ואינם אישור למימון.`
+                    : `ההון העצמי הנדרש והמשכנתה המרבית מחושבים לפי שיעור מימון של ${f.financingRatioPercent || "—"}% ואינם אישור למימון.`}
                 </Note>
                 {fp.fundingGap && fp.fundingGap.gt(0) && (
                   <Note tone="negative" title="פער מימון">
@@ -158,7 +192,7 @@ export function MortgageSection({ part }: { part: "setup" | "results" }) {
                 )}
                 {fp.equityShortfall && fp.equityShortfall.gt(0) && (
                   <Note tone="warning" title="חסר הון עצמי">
-                    לפי הנחת שיעור המימון, נדרש הון עצמי של <V v={fp.requiredEquity} /> לרכישה. חסרים <V v={fp.equityShortfall} />.
+                    לפי {fp.equityTierLabel ? "מדרגות המימון" : "שיעור המימון"}, נדרש הון עצמי של <V v={fp.requiredEquity} /> לרכישה. חסרים <V v={fp.equityShortfall} />.
                   </Note>
                 )}
                 {fp.excludedGrants.length > 0 && (
@@ -273,7 +307,7 @@ export function MortgageSection({ part }: { part: "setup" | "results" }) {
             </dl>
             <p className="mt-3 text-[13px] text-ink-2">
               {derived.profile.maxAffordablePriceConstraint === "equity"
-                ? "המחיר המרבי מוגבל כאן בהון העצמי, לפי הנחת שיעור המימון."
+                ? f.financingRule === "ratio" ? "המחיר המרבי מוגבל כאן בהון העצמי, לפי שיעור המימון." : "המחיר המרבי מוגבל כאן בהון העצמי, לפי מדרגות המימון לזוכי הגרלה."
                 : derived.profile.maxAffordablePriceConstraint === "monthlyPayment"
                   ? "המחיר המרבי מוגבל כאן בהחזר החודשי המרבי שהגדרתם."
                   : "יש להזין החזר חודשי מרבי או רצוי כדי לחשב."}{" "}

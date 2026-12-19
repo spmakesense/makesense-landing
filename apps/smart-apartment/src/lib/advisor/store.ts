@@ -73,6 +73,7 @@ export function blankFinance(): ClientFinanceForm {
     financialReserve: "",
     years: "25",
     financingRatioPercent: "75",
+    financingRule: "lottery",
   };
 }
 

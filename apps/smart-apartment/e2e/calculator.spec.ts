@@ -4,6 +4,8 @@ import AxeBuilder from "@axe-core/playwright";
 // All data used here is the built-in synthetic example. No real client data.
 
 test.beforeEach(async ({ page }) => {
+  // Part switches scroll smoothly; without motion a click is not racing that scroll (the app honours reduced motion).
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/calculator");
   await page.evaluate(() => localStorage.clear());
   await page.reload();
@@ -317,4 +319,57 @@ test("mortgage guide: a separate page with the road map, key figures and sources
   expect(sw).toBeLessThanOrEqual(cw);
   const r = await new AxeBuilder({ page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"] }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(r.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+});
+
+test("info buttons: every input in part 1 has an 'i' that opens an explanation of what to enter", async ({ page }) => {
+  const fields = page.locator("#project, #apartments, #finance, #schedule-setup, #rental-setup, #notes").locator("input:visible, select:visible, textarea:visible");
+  const missing = await fields.evaluateAll((els) =>
+    els
+      .filter((el) => !["checkbox", "radio"].includes((el as HTMLInputElement).type))
+      .map((el) => document.querySelector(`label[for="${el.id}"]`))
+      .filter((l) => !l?.parentElement?.querySelector("[data-testid=info-tip]"))
+      .map((l) => l?.textContent ?? "(no label)"),
+  );
+  expect(missing).toEqual([]);
+  const tip = page.locator("#finance label", { hasText: "הון עצמי זמין כעת" }).locator("xpath=..").getByTestId("info-tip");
+  await tip.scrollIntoViewIfNeeded();
+  await expect(tip).toHaveAttribute("aria-expanded", "false");
+  await tip.click();
+  await expect(tip).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator(`#${await tip.getAttribute("aria-controls")}`)).toContainText("כסף נזיל");
+  await tip.click();
+  await expect(tip).toHaveAttribute("aria-expanded", "false");
+});
+
+test("financing tiers: up to 1,675,000 needs 100,000 equity; above 2,100,000 needs 25%; a single ratio can replace them", async ({ page }) => {
+  await expect(page.getByTestId("financing-rule")).toContainText("עד 1,675,000 ₪: הון עצמי 100,000 ₪");
+  await results(page);
+  const box = page.locator("#mortgage");
+  await expect(box).toContainText("1,498,595"); // 1,598,595 − 100,000 maximum mortgage
+  await setup(page);
+  await page.getByLabel("איך מחושב ההון העצמי הנדרש").selectOption("ratio");
+  await expect(page.getByLabel("שיעור מימון")).toHaveValue("75");
+});
+
+test("construction payment table under the chart: periods, total until delivery, and the row from delivery", async ({ page }) => {
+  await results(page);
+  const t = page.getByTestId("cashflow").getByTestId("cashflow-periods");
+  await t.scrollIntoViewIfNeeded();
+  await expect(t).toContainText("שכירות לחודש");
+  await expect(page.getByTestId("cashflow").getByTestId("cashflow-periods-total")).toContainText("סה״כ עד המסירה");
+  await expect(t).toContainText("מהמסירה");
+  await page.getByTestId("cashflow").getByRole("button", { name: "משכנתה בלבד" }).click();
+  await expect(t).not.toContainText("שכירות לחודש");
+});
+
+test("report prints on A4 without cut tables", async ({ page }) => {
+  await page.goto("/calculator/report");
+  await expect(page.getByTestId("report-schedule")).toBeVisible();
+  await page.emulateMedia({ media: "print" });
+  await page.setViewportSize({ width: 700, height: 1000 }); // ≈ A4 text width at 96 dpi (210 − 24 mm)
+  const cut = await page.locator("article table").evaluateAll((ts) =>
+    ts.filter((t) => t.getBoundingClientRect().right > document.documentElement.clientWidth + 1 || t.getBoundingClientRect().left < -1).length,
+  );
+  expect(cut).toBe(0);
+  await expect(page.getByTestId("report-cashflow").getByTestId("cashflow-periods")).toBeVisible();
 });

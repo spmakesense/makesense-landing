@@ -19,6 +19,7 @@ import {
   type PriceTargetResult,
   type RankedItem,
   type SuitabilityResult,
+  LOTTERY_EQUITY_RULE,
 } from "@/engine";
 import type { AdvisorClient, AdvisorProject, InventoryUnit } from "./types";
 
@@ -105,6 +106,7 @@ export function analyseClient(c: AdvisorClient, p: AdvisorProject | null, units:
     annualRate: percentToFraction(f.ratePercent),
     years: f.years,
     assumedMaxFinancingRatio: percentToFraction(f.financingRatioPercent),
+    equityRule: (f.financingRule ?? "lottery") === "lottery" ? LOTTERY_EQUITY_RULE : null,
     terms: STANDARD_TERMS,
   };
   const profile = calculateFundingPlan({ ...base, purchasePrice: null });

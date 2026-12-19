@@ -1,7 +1,8 @@
 "use client";
 
 import { useId } from "react";
-import { NumInput } from "../ui";
+import { InfoTip, NumInput } from "../ui";
+import { FIELD_HELP } from "@/content/fieldHelp";
 
 /**
  * A phone-first list of money inputs: one row per item, the label (and a short hint) on the right and a
@@ -13,6 +14,8 @@ export interface ExpenseItem {
   hint?: string;
   value: string;
   unit?: string;
+  /** What to enter. Defaults to FIELD_HELP[label]. */
+  info?: string;
 }
 
 function Row({ item, onChange }: { item: ExpenseItem; onChange: (key: string, v: string) => void }) {
@@ -21,9 +24,12 @@ function Row({ item, onChange }: { item: ExpenseItem; onChange: (key: string, v:
   return (
     <li className="flex items-center gap-3 py-2.5">
       <div className="min-w-0 flex-1">
-        <label htmlFor={id} className="block text-[15px] font-semibold leading-snug text-ink">
-          {item.label}
-        </label>
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-1.5">
+          <label htmlFor={id} className="text-[15px] font-semibold leading-snug text-ink">
+            {item.label}
+          </label>
+          {(item.info ?? FIELD_HELP[item.label]) && <InfoTip text={item.info ?? FIELD_HELP[item.label]} label={item.label} />}
+        </div>
         {item.hint && (
           <p id={hintId} className="text-[12.5px] leading-snug text-ink-2">
             {item.hint}

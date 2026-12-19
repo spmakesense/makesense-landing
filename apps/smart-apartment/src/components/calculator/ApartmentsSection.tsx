@@ -40,7 +40,7 @@ export function ApartmentsSection() {
   };
 
   const defNum = (k: keyof DefaultsForm, label: string) => (
-    <Field label={label}>
+    <Field label={label} info={label.startsWith("שטח דירת") ? "השטח העיקרי במ״ר שמשמש כברירת מחדל לכל סוג דירה עם מספר החדרים הזה. אפשר לשנות לכל סוג בנפרד." : undefined}>
       {({ id }) => <NumInput id={id} unit="מ״ר" value={defaults[k]} onChange={(v) => setDefault(k, v)} />}
     </Field>
   );

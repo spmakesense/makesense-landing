@@ -31,7 +31,7 @@ import {
   type RentalResult,
   type SensitivityCell,
 } from "@/engine";
-import { d, D } from "@/engine";
+import { d, D, LOTTERY_EQUITY_RULE } from "@/engine";
 import { resolvedAreas, type ApartmentTypeForm, type CalculatorState } from "./state";
 
 export interface ApartmentDerived {
@@ -120,6 +120,7 @@ export function deriveCalculator(s: Omit<CalculatorState, "notes" | "reportOptio
     annualRate: percentToFraction(f.ratePercent),
     years: f.years,
     assumedMaxFinancingRatio: percentToFraction(f.financingRatioPercent),
+    equityRule: (f.financingRule ?? "lottery") === "lottery" ? LOTTERY_EQUITY_RULE : null,
     terms: STANDARD_TERMS,
   };
 

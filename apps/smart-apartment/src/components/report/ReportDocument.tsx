@@ -8,6 +8,7 @@ import { ADVISOR } from "@/lib/brand";
 import { GUIDE, SELECTION_DAY_CHECKLIST, SELECTION_DAY_INTRO } from "@/lib/content/guide";
 import { GeometricBand, V } from "../ui";
 import { CashflowChart } from "../calculator/CashflowChart";
+import { CashflowPeriodsTable } from "../calculator/CashflowPeriodsTable";
 import { ASSET } from "@/lib/assets";
 
 const tdc = "border-b border-line px-2 py-1.5 text-[12.5px] tabular whitespace-nowrap";
@@ -44,7 +45,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
   const unverified: string[] = [
     "כלל התמחור של מחיר מטרה 3.0 הוא כלל ייחוס שטרם אומת מול מסמכי המכרז.",
     `שיעור המע״מ (${p.vatPercent || "—"}%) לא אומת עבור המכרז.`,
-    `שיעור המימון (${f.financingRatioPercent || "—"}%) הוא הנחה להמחשה בלבד.`,
+    f.financingRule === "ratio" ? `ההון העצמי הנדרש מחושב לפי שיעור מימון של ${f.financingRatioPercent || "—"}%, להמחשה.` : "ההון העצמי הנדרש מחושב לפי מדרגות לזוכי הגרלה: עד 1,675,000 ₪ הון עצמי 100,000 ₪, עד 2,100,000 ₪ 10%, ומעל 25%.",
     `הריבית (${f.ratePercent || "—"}%) היא הנחה להמחשה ואינה הצעה של בנק.`,
   ];
   if (state.isExample) unverified.unshift("הדוח מבוסס על נתוני דוגמה סינתטיים ולא על נתוני הגרלה אמיתיים.");
@@ -156,7 +157,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
           <p className="mt-2 text-[12px] text-ink-2">
             מקדמים: שטח עיקרי 100% · מרפסת עד {RULE.coefficients.balconyThreshold} מ״ר 30% · מחסן 40% · חניה 2 מ״ר שווה ערך. גרסת כלל: {RULE.version}. מקור המחיר: {p.priceSource || "—"}.
           </p>
-          <table className="mt-3 w-full border-collapse avoid-break">
+          <table className="rpt-table mt-3 w-full border-collapse avoid-break">
             <thead>
               <tr>
                 <th className={thc}>סוג דירה</th>
@@ -190,7 +191,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
         {show.mortgage && (
         <section data-testid="report-mortgage">
           <H n={next()}>ניתוח משכנתה</H>
-          <table className="w-full border-collapse avoid-break">
+          <table className="rpt-table w-full border-collapse avoid-break">
             <thead>
               <tr>
                 <th className={thc}>סוג דירה</th>
@@ -220,7 +221,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
           {sel?.sensitivity && (
             <div className="avoid-break">
               <h3 className="mb-2 mt-5 text-[15px] font-extrabold text-brand-deep">רגישות לריבית — {sel.title}</h3>
-              <table className="w-full border-collapse">
+              <table className="rpt-table w-full border-collapse">
                 <thead>
                   <tr>
                     <th className={thc}>ריבית</th>
@@ -269,7 +270,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
         {show.schedule && sel && c.totals.amount !== null && (
           <section className="avoid-break" data-testid="report-schedule">
             <H n={next()}>לוח תשלומים לקבלן — {sel.title}</H>
-            <table className="w-full border-collapse">
+            <table className="rpt-table w-full border-collapse">
               <thead>
                 <tr>
                   {["תשלום", "אחוז", "מועד משוער", "סכום", "מהון עצמי", "ממשכנתה", "הצמדה משוערת", "סה״כ עם הצמדה"].map((h) => (
@@ -317,6 +318,8 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
                 <div className="mt-3">
                   <CashflowChart points={derived.cashflow.points} deliveryMonth={derived.cashflow.deliveryMonth} show="both" interactive={false} width={720} height={260} />
                 </div>
+                <h4 className="mb-1 mt-3 text-[13.5px] font-extrabold text-brand-deep">לוח התשלומים בתקופת הבנייה</h4>
+                <CashflowPeriodsTable cf={derived.cashflow} show="both" thClass={thc} tdClass={tdc} tableClass="rpt-table" />
                 <p className="mt-1 text-[12px] text-ink-2">
                   {derived.cashflow.hasRent && derived.cashflow.summary.overlapMonths ? `${derived.cashflow.summary.overlapMonths} חודשים עם שכירות ומשכנתה יחד. ` : ""}
                   {state.schedule?.repayment === "interest" ? "ריבית בלבד עד המסירה, ואחריה החזר מלא." : "החזר מלא מכל משיכה מהחודש שאחריה."} ריבית {f.ratePercent || "—"}% ל-{f.years || "—"} שנה, להמחשה.
@@ -330,7 +333,7 @@ export function ReportDocument({ state, derived, generatedAt }: { state: Calcula
         {show.rental && hasRental && (
           <section className="avoid-break">
             <H n={next()}>תשואה ותזרים</H>
-            <table className="w-full border-collapse">
+            <table className="rpt-table w-full border-collapse">
               <thead>
                 <tr>
                   <th className={thc}>סוג דירה</th>

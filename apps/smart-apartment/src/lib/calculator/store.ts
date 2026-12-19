@@ -106,7 +106,7 @@ export const useCalculator = create<CalculatorState & Actions>()(
     {
       name: "makesense-calculator-v1",
       skipHydration: true,
-      version: 6,
+      version: 7,
       // v1 drafts had no shared defaults and stored "0" for an unset balcony/storage. Keep their values as
       // per-type overrides and add empty defaults, so nothing the visitor entered changes meaning.
       // v2 drafts had no notes. v3 drafts had one purchase-costs total: it moves to "other".
@@ -121,6 +121,8 @@ export const useCalculator = create<CalculatorState & Actions>()(
         if (version < 5) s = { ...s, schedule: blankSchedule(), reportOptions: defaultReportOptions() };
         // v5 schedules had no rent, mortgage amount or repayment mode.
         if (version < 6) s = { ...s, schedule: { ...blankSchedule(), ...(s.schedule ?? {}) } };
+        // v6 drafts had only a financing percentage: the lottery tiers become the default.
+        if (version < 7 && s.finance) s = { ...s, finance: { ...s.finance, financingRule: "lottery" } };
         return s as CalculatorState;
       },
       storage: createJSONStorage(() => safeStorage),

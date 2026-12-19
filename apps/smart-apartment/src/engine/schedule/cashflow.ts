@@ -33,10 +33,33 @@ export interface CashflowPoint {
   total: Dec;
 }
 
+/**
+ * Consecutive construction months with the same monthly cost, then one row from delivery on.
+ * `periodTotal` = monthly total × months (null for the open-ended row from delivery).
+ */
+export interface CashflowPeriod {
+  fromMonth: number;
+  toMonth: number | null;
+  months: number | null;
+  afterDelivery: boolean;
+  /** Mortgage drawn so far (sum of tranches that started by this period). */
+  drawn: Dec;
+  rent: Dec;
+  mortgage: Dec;
+  total: Dec;
+  periodRent: Dec | null;
+  periodMortgage: Dec | null;
+  periodTotal: Dec | null;
+}
+
 export interface ConstructionCashflowResult {
   status: CalcStatus;
   issues: Issue[];
   points: CashflowPoint[];
+  /** The payment schedule during construction, grouped where the monthly cost is unchanged. */
+  periods: CashflowPeriod[];
+  /** Sum of rent + mortgage paid before delivery. */
+  totalUntilDelivery: Dec | null;
   deliveryMonth: number | null;
   hasRent: boolean;
   summary: {
@@ -57,6 +80,8 @@ function empty(issues: Issue[]): ConstructionCashflowResult {
     status: statusFrom(issues),
     issues,
     points: [],
+    periods: [],
+    totalUntilDelivery: null,
     deliveryMonth: null,
     hasRent: false,
     summary: { peakBeforeDelivery: null, peakMonth: null, overlapMonths: null, paymentAfterDelivery: null, rentUntilDelivery: null, mortgageUntilDelivery: null },
@@ -104,12 +129,38 @@ export function buildConstructionCashflow(input: ConstructionCashflowInput): Con
   }
 
   const before = points.filter((p) => p.month < delivery);
+  const drawnAt = (m: number) => draws.reduce((acc, t) => (m >= t.start ? acc.plus(t.amount) : acc), ZERO);
+  const periods: CashflowPeriod[] = [];
+  for (const p of before) {
+    const last = periods[periods.length - 1];
+    if (last && last.rent.eq(p.rent) && last.mortgage.eq(p.mortgage)) {
+      last.toMonth = p.month;
+      continue;
+    }
+    periods.push({
+      fromMonth: p.month, toMonth: p.month, months: null, afterDelivery: false, drawn: drawnAt(p.month),
+      rent: p.rent, mortgage: p.mortgage, total: p.total, periodRent: null, periodMortgage: null, periodTotal: null,
+    });
+  }
+  for (const q of periods) {
+    const k = q.toMonth! - q.fromMonth + 1;
+    q.months = k;
+    q.periodRent = q.rent.times(k);
+    q.periodMortgage = q.mortgage.times(k);
+    q.periodTotal = q.total.times(k);
+  }
+  periods.push({
+    fromMonth: delivery, toMonth: null, months: null, afterDelivery: true, drawn: totalDrawn,
+    rent: ZERO, mortgage: afterDelivery, total: afterDelivery, periodRent: null, periodMortgage: null, periodTotal: null,
+  });
   const peak = before.reduce<CashflowPoint | null>((b, p) => (b === null || p.total.gt(b.total) ? p : b), null);
   const hasRent = rentIn !== null && rentIn.gt(0);
   return {
     status: statusFrom(issues),
     issues,
     points,
+    periods,
+    totalUntilDelivery: before.reduce((acc, p) => acc.plus(p.total), ZERO),
     deliveryMonth: delivery,
     hasRent,
     summary: {

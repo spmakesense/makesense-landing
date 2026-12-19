@@ -7,6 +7,7 @@ import { fmtILS, fmtNum } from "@/lib/format";
 import { Chapter, Collapsible, Field, Note, NumInput, Panel, Select, StatusTag, TableScroll, td, th, V } from "../ui";
 import { ApartmentPicker } from "./ApartmentPicker";
 import { CashflowChart } from "./CashflowChart";
+import { CashflowPeriodsTable } from "./CashflowPeriodsTable";
 import { SectionLink } from "./SectionLink";
 import { useDerived } from "./useDerived";
 
@@ -174,6 +175,13 @@ export function ScheduleSection({ part }: { part: "setup" | "results" }) {
                     )}
                     <div className="mt-4">
                       <CashflowChart points={cf.points} deliveryMonth={cf.deliveryMonth} show={show} />
+                    </div>
+                    <h4 className="mt-5 text-[16px] font-extrabold text-brand-deep">
+                      לוח התשלומים בתקופת הבנייה: {show === "both" && cf.hasRent ? "משכנתה, שכירות וסה״כ" : "משכנתה"}
+                    </h4>
+                    <p className="mt-0.5 text-[13px] text-ink-2">כל שורה היא תקופה שבה התשלום החודשי לא משתנה. הוא עולה עם כל פעימה שנמשכת מהמשכנתה.</p>
+                    <div className="mt-2">
+                      <CashflowPeriodsTable cf={cf} show={show} thClass={`${cth.replace("sticky top-0 ", "")} align-bottom max-sm:px-0.5 max-sm:text-[11px]`} tdClass={`${ctd} max-sm:px-0.5 max-sm:text-[11px]`} />
                     </div>
                     {cf.issues
                       .filter((i) => i.severity === "warning")

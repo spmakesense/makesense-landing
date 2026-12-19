@@ -118,6 +118,24 @@
   .avoid-break {
     break-inside: avoid;
   }
+  /* Report tables fit the A4 text width: headers wrap, cells are tighter and smaller. */
+  .rpt-table {
+    width: 100%;
+    max-width: 100%;
+  }
+  .rpt-table th {
+    white-space: normal !important;
+    font-size: 8pt !important;
+    padding: 1.2mm 1mm !important;
+    vertical-align: bottom;
+  }
+  .rpt-table td {
+    font-size: 8.5pt !important;
+    padding: 1.2mm 1mm !important;
+  }
+  .rpt-table td:first-child {
+    white-space: normal !important;
+  }
   * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
