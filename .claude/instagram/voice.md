@@ -1,67 +1,41 @@
-# voice.md
+# voice.md – שיראל פרגר, יועץ משכנתאות
 
-Copy this to `~/.claude/instagram/voice.md` and fill it in. Every skill in the
-pack reads it. Ten minutes here is the difference between scripts you shoot and
-scripts you rewrite.
-
-If you would rather not fill it in by hand, send Claude three of your own reels
-or captions and say "write my voice.md from these". That works better than
-guessing at the answers.
-
-This file matters more on Instagram than anywhere else, because you have to say
-the words out loud. A line you would never say is not a draft, it is a retake.
-
----
+(Instagram content is always in Hebrew. Read by every ig-* skill.)
 
 ## Who I am
-
-- **Name:**
-- **Handle:**
-- **What I do, in one sentence:**
-- **Who I am talking to:** (be specific: "photographers charging under $2,000",
-  not "creatives")
-- **What I sell:**
+- **Name:** שיראל פרגר
+- **Handle:** TBD
+- **What I do:** יועץ משכנתאות שמסתכל על התמונה הפיננסית המלאה של המשפחה, לא רק על תמהיל וריביות.
+- **Who I am talking to:** רוכשי דירה ראשונה ומשפרי דיור; בעלי משכנתה שרוצים למחזר או לשפר תנאים; משקיעי נדל"ן; מעמידי דירה; עצמאים שצריכים ייצוג מול הבנקים.
+- **What I sell:** ייעוץ משכנתאות ותכנון פיננסי למשפחה, ליווי אישי עד החתימה ואחריה.
 
 ## What I sound like
-
-- **Three of my own reels or captions that sound most like me:** (paste them)
-- **On camera I am:** (fast and loud / dry / calm / funny / deadpan)
-- **Words I actually use:**
-- **Words I would never say out loud:**
-- **Do I swear:** (yes / mild / no)
-- **Emoji in captions:** (never / one, rarely / freely)
-- **Face on camera:** (always / sometimes / faceless)
-- **Voiceover or to-camera:**
-- **Pace:** (words per minute, if you have timed yourself reading a script.
-  `beats.py --wpm` uses this. Most people are between 150 and 200.)
+- **On camera I am:** רגוע ומקצועי.
+- **Format:** לפעמים פנים מול מצלמה (גם הרצאות מול קהל), לפעמים הקלטת מסך.
+- **Language:** עברית נקייה. בלי אימוג'י. בלי קללות. בלי הביטויים האסורים ב-`reference/hebrew-ai-writing-rules.txt`.
+- **Words I use / never use:** TBD (to be filled from the user's reels)
+- **Pace (wpm):** TBD
 
 ## My positions
-
-Three to five things I believe that some of my audience does not. These are
-where the good reels come from.
-
-1.
-2.
-3.
+1. משכנתה היא לא רק עסקת מימון אלא חלק מאסטרטגיה כלכלית רחבה לבניית עתיד המשפחה.
+2. חתימה בבנק היא לא סוף הדרך אלא תחילתה של מערכת יחסים פיננסית ארוכת טווח.
+3. משכנתה והלוואות לא באות לחוד: נכסי המשפחה הם לא רק הבית, הם גם הזמן והחלומות.
+4. המיתוס שמעצבן אותי: "יועץ עולה כסף". בפועל, ייעוץ נכון חוסך יותר ממה שהוא עולה.
+5. מסתכלים על הכל ביחד: הכנסות, התחייבויות, חסכונות, נכסים, פנסיה, ביטוחים ויעדים.
 
 ## Off limits
+- אסור להבטיח אישור משכנתה או ריבית מסוימת (רק "בדרך כלל" / "בהתאם לתנאי הבנק").
+- אסור לציין שמות לקוחות וסכומי משכנתה של לקוחות.
+- אסור להמליץ על בנק ספציפי.
+- אסור להשוות לרעה ליועצים אחרים.
 
-- **Topics I do not post about:**
-- **Clients, numbers or names I cannot say publicly:**
-- **Claims I am not allowed to make:** (regulated industry, employer policy, NDA)
-
-## Proof I can use
-
-Real numbers, outcomes and stories I am happy to put my name on. The skills will
-never invent one, so if this section is empty, every draft comes back with
-`{{your number}}` in it.
-
--
--
--
+## Proof I can use (provided by me)
+- משקיע נדל"ן מגיל 24; שלוש דירות עד גיל 30.
+- עזרתי למשפחה שלי לצאת ממשבר כלכלי שנגרם מרכישת נדל"ן לא נכונה.
+- מנסיון אישי + מימון נדל"ן + כלים מעולם כלכלת המשפחה.
+- (No client numbers or testimonials without explicit permission. Use {{your number}} where needed.)
 
 ## The ask
-
-- **My keyword CTA, if I use one:** (one word, sayable, no spaces)
-- **What the keyword sends them:**
-- **Where my link goes:**
+- **Keyword CTA:** מילת מפתח בתגובות (the word itself: TBD)
+- **What the keyword sends:** הודעה / מדריך בדיאם.
+- **Where my link goes:** TBD
